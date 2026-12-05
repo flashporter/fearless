@@ -1,0 +1,231 @@
+/* org/flixel/system/input/Mouse_ImgDefaultCursor.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const char *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_name(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_name(void *self, const char *v);
+static bool Mouse_ImgDefaultCursor__IFlexDisplayObject_get_visible(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_visible(void *self, bool v);
+static Number Mouse_ImgDefaultCursor__IFlexDisplayObject_get_alpha(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_alpha(void *self, Number v);
+static bool Mouse_ImgDefaultCursor__IFlexDisplayObject_get_cacheAsBitmap(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
+static Any Mouse_ImgDefaultCursor__IFlexDisplayObject_get_opaqueBackground(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
+static Rectangle *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_scrollRect(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
+static As3List *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_filters(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_filters(void *self, As3List *v);
+static const char *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_blendMode(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_blendMode(void *self, const char *v);
+static Rectangle *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_scale9Grid(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_scale9Grid(void *self, Rectangle *v);
+static AccessibilityProperties *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_accessibilityProperties(void *self);
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v);
+
+static const GameVT Mouse_ImgDefaultCursor_gvt = {
+	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
+	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
+	.DisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_get_width = (void *)BitmapAsset_get_width,
+	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
+	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
+	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
+	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
+	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)BitmapAsset_get_x,
+	.DisplayObject_get_y = (void *)BitmapAsset_get_y,
+	.DisplayObject_get_z = (void *)BitmapAsset_get_z,
+	.DisplayObject_get_rotationX = (void *)BitmapAsset_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)BitmapAsset_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)BitmapAsset_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)BitmapAsset_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)BitmapAsset_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)BitmapAsset_get_scaleZ,
+	.IFlexDisplayObject_get_root = (void *)DisplayObject_get_root,
+	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
+	.IFlexDisplayObject_get_name = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_name,
+	.IFlexDisplayObject_set_name = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_name,
+	.IFlexDisplayObject_get_parent = (void *)DisplayObject_get_parent,
+	.IFlexDisplayObject_get_mask = (void *)DisplayObject_get_mask,
+	.IFlexDisplayObject_set_mask = (void *)DisplayObject_set_mask,
+	.IFlexDisplayObject_get_visible = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_visible,
+	.IFlexDisplayObject_set_visible = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_visible,
+	.IFlexDisplayObject_get_x = (void *)BitmapAsset_get_x,
+	.IFlexDisplayObject_set_x = (void *)BitmapAsset_set_x,
+	.IFlexDisplayObject_get_y = (void *)BitmapAsset_get_y,
+	.IFlexDisplayObject_set_y = (void *)BitmapAsset_set_y,
+	.IFlexDisplayObject_get_scaleX = (void *)BitmapAsset_get_scaleX,
+	.IFlexDisplayObject_set_scaleX = (void *)BitmapAsset_set_scaleX,
+	.IFlexDisplayObject_get_scaleY = (void *)BitmapAsset_get_scaleY,
+	.IFlexDisplayObject_set_scaleY = (void *)BitmapAsset_set_scaleY,
+	.IFlexDisplayObject_get_mouseX = (void *)DisplayObject_get_mouseX,
+	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
+	.IFlexDisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
+	.IFlexDisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
+	.IFlexDisplayObject_get_alpha = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_width = (void *)BitmapAsset_get_width,
+	.IFlexDisplayObject_set_width = (void *)BitmapAsset_set_width,
+	.IFlexDisplayObject_get_height = (void *)BitmapAsset_get_height,
+	.IFlexDisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_opaqueBackground = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_opaqueBackground,
+	.IFlexDisplayObject_set_opaqueBackground = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_opaqueBackground,
+	.IFlexDisplayObject_get_scrollRect = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_scrollRect,
+	.IFlexDisplayObject_set_scrollRect = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_scrollRect,
+	.IFlexDisplayObject_get_filters = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_blendMode = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_blendMode,
+	.IFlexDisplayObject_set_blendMode = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_blendMode,
+	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
+	.IFlexDisplayObject_set_transform = (void *)DisplayObject_set_transform,
+	.IFlexDisplayObject_get_scale9Grid = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_scale9Grid,
+	.IFlexDisplayObject_set_scale9Grid = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_scale9Grid,
+	.IFlexDisplayObject_globalToLocal = (void *)DisplayObject_globalToLocal,
+	.IFlexDisplayObject_localToGlobal = (void *)DisplayObject_localToGlobal,
+	.IFlexDisplayObject_getBounds = (void *)DisplayObject_getBounds,
+	.IFlexDisplayObject_getRect = (void *)DisplayObject_getRect,
+	.IFlexDisplayObject_get_loaderInfo = (void *)DisplayObject_get_loaderInfo,
+	.IFlexDisplayObject_hitTestObject = (void *)DisplayObject_hitTestObject,
+	.IFlexDisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.IFlexDisplayObject_get_accessibilityProperties = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_get_accessibilityProperties,
+	.IFlexDisplayObject_set_accessibilityProperties = (void *)Mouse_ImgDefaultCursor__IFlexDisplayObject_set_accessibilityProperties,
+	.IFlexDisplayObject_get_measuredHeight = (void *)BitmapAsset_get_measuredHeight,
+	.IFlexDisplayObject_get_measuredWidth = (void *)BitmapAsset_get_measuredWidth,
+	.IFlexDisplayObject_move = (void *)BitmapAsset_move,
+	.IFlexDisplayObject_setActualSize = (void *)BitmapAsset_setActualSize,
+	.ILayoutDirectionElement_get_layoutDirection = (void *)BitmapAsset_get_layoutDirection,
+	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
+	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
+};
+const As3Class Mouse_ImgDefaultCursor_class = {
+	"Mouse_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))Mouse_ImgDefaultCursor_new,
+	.gvt = &Mouse_ImgDefaultCursor_gvt,
+};
+
+Mouse_ImgDefaultCursor *Mouse_ImgDefaultCursor_new(void)
+{
+	if (!Mouse_ImgDefaultCursor_inited)
+		Mouse_ImgDefaultCursor_static_init();
+	Mouse_ImgDefaultCursor *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Mouse_ImgDefaultCursor_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	Bitmap_fields((Bitmap *)self);
+	self->_height = NAN;
+	AS3_STORE_WB(const char *, self->_layoutDirection, "ltr");
+	Mouse_ImgDefaultCursor_ctor(self);
+	return self;
+}
+
+void Mouse_ImgDefaultCursor_ctor(Mouse_ImgDefaultCursor *self)
+{
+	SUPER(BitmapAsset_ctor((BitmapAsset *)self, NULL, "auto", false));
+	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/16_org.flixel.system.input.Mouse_ImgDefaultCursor.png");
+}
+
+bool Mouse_ImgDefaultCursor_inited;
+void Mouse_ImgDefaultCursor_static_init(void)
+{
+	if (Mouse_ImgDefaultCursor_inited)
+		return;
+	Mouse_ImgDefaultCursor_inited = true;
+	BitmapAsset_static_init();
+}
+
+static const char *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_name(void *self)
+{
+	return ((DisplayObject *)self)->name;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_name(void *self, const char *v)
+{
+	AS3_STORE_WB(const char *, ((DisplayObject *)self)->name, v);
+}
+static bool Mouse_ImgDefaultCursor__IFlexDisplayObject_get_visible(void *self)
+{
+	return ((DisplayObject *)self)->visible;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_visible(void *self, bool v)
+{
+	((DisplayObject *)self)->visible = v;
+}
+static Number Mouse_ImgDefaultCursor__IFlexDisplayObject_get_alpha(void *self)
+{
+	return ((DisplayObject *)self)->alpha;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_alpha(void *self, Number v)
+{
+	((DisplayObject *)self)->alpha = v;
+}
+static bool Mouse_ImgDefaultCursor__IFlexDisplayObject_get_cacheAsBitmap(void *self)
+{
+	return ((DisplayObject *)self)->cacheAsBitmap;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
+{
+	((DisplayObject *)self)->cacheAsBitmap = v;
+}
+static Any Mouse_ImgDefaultCursor__IFlexDisplayObject_get_opaqueBackground(void *self)
+{
+	return ((DisplayObject *)self)->opaqueBackground;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_opaqueBackground(void *self, Any v)
+{
+	AS3_STORE_WB_ANY(((DisplayObject *)self)->opaqueBackground, v);
+}
+static Rectangle *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_scrollRect(void *self)
+{
+	return ((DisplayObject *)self)->scrollRect;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
+{
+	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
+}
+static As3List *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_filters(void *self)
+{
+	return ((DisplayObject *)self)->filters;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_filters(void *self, As3List *v)
+{
+	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
+}
+static const char *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_blendMode(void *self)
+{
+	return ((DisplayObject *)self)->blendMode;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_blendMode(void *self, const char *v)
+{
+	AS3_STORE_WB(const char *, ((DisplayObject *)self)->blendMode, v);
+}
+static Rectangle *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_scale9Grid(void *self)
+{
+	return ((DisplayObject *)self)->scale9Grid;
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_scale9Grid(void *self, Rectangle *v)
+{
+	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scale9Grid, v);
+}
+static AccessibilityProperties *Mouse_ImgDefaultCursor__IFlexDisplayObject_get_accessibilityProperties(void *self)
+{
+	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+}
+static void Mouse_ImgDefaultCursor__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
+{
+	AS3_STORE_WB_ANY(((DisplayObject *)self)->accessibilityProperties, any_obj(v));
+}

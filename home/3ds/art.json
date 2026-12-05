@@ -1,0 +1,10 @@
+{"frame": "#f6e7c8",
+ "icon": [
+  {"pic": "original/assets/_assets/136_Core_bResults.png", "crop": [202, 2, 96, 96], "size": [48, 48], "smooth": true}
+ ],
+ "banner": [
+  {"fill": ["#7d6685", "#4a4455"]},
+  {"pic": "original/assets/_assets/166_Core_mBkg.png", "crop": [94, 46, 256, 128], "at": [128, 64]},
+  {"pic": "home/3ds/title.png", "crop": [52, 17, 165, 170], "at": [62, 64], "size": [124, 128], "smooth": true},
+  {"pic": "original/assets/_assets/168_Core_mTitle.png", "at": [174, 48], "shadow": "#2a2633cc"}
+ ]}

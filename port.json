@@ -1,0 +1,19 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "fearless",
+  "title": "Fear Less!",
+  "description": "Fear Less!: Escape the Nightmare (Flixel) for Nintendo 3DS",
+  "author": "Anna Oliver & Greg Lane / FlashPorter",
+  "original_repo": "Newgrounds / innomin",
+  "asset_root": "original/assets",
+  "3ds": {
+    "keys": [
+      ["A", 90, null, null],
+      ["B", 88, null, null],
+      ["TOUCH", 65536, null, null]
+    ],
+    "touch": {
+      "click_on_release": ["EscapeState"]
+    }
+  }
+}

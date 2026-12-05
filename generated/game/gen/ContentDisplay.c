@@ -1,0 +1,484 @@
+/* com/greensock/loading/display/ContentDisplay.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number ContentDisplay__DisplayObject_get_x(void *self);
+static Number ContentDisplay__DisplayObject_get_y(void *self);
+static Number ContentDisplay__DisplayObject_get_z(void *self);
+static Number ContentDisplay__DisplayObject_get_rotationX(void *self);
+static Number ContentDisplay__DisplayObject_get_rotationY(void *self);
+static Number ContentDisplay__DisplayObject_get_rotationZ(void *self);
+static Number ContentDisplay__DisplayObject_get_scaleX(void *self);
+static Number ContentDisplay__DisplayObject_get_scaleY(void *self);
+static Number ContentDisplay__DisplayObject_get_scaleZ(void *self);
+
+Any ContentDisplay__transformProps = {.tag = ANY_T_NULL};
+
+static const GameVT ContentDisplay_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)ContentDisplay__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)ContentDisplay__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)ContentDisplay__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)ContentDisplay__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)ContentDisplay__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)ContentDisplay__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)ContentDisplay__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)ContentDisplay__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)ContentDisplay__DisplayObject_get_scaleZ,
+};
+const As3Class ContentDisplay_class = {
+	"ContentDisplay", &Sprite_class, NULL,
+	.gvt = &ContentDisplay_gvt,
+};
+
+ContentDisplay *ContentDisplay_new(LoaderItem *param1)
+{
+	if (!ContentDisplay_inited)
+		ContentDisplay_static_init();
+	ContentDisplay *self = as3_alloc_obj(sizeof *self);
+	self->klass = &ContentDisplay_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	AS3_STORE_WB(const char *, self->_scaleMode, "stretch");
+	AS3_STORE_WB(const char *, self->_hAlign, "center");
+	AS3_STORE_WB(const char *, self->_vAlign, "center");
+	self->_bgAlpha = 0;
+	self->_fitWidth = NAN;
+	self->_fitHeight = NAN;
+	ContentDisplay_ctor(self, param1);
+	return self;
+}
+
+void ContentDisplay_ctor(ContentDisplay *self, LoaderItem *param1)
+{
+	SUPER(Sprite_ctor((Sprite *)self));
+	ContentDisplay_set_loader(self, param1);
+}
+
+void ContentDisplay_dispose(ContentDisplay *self, bool param1, bool param2)
+{
+	AS3_SELF(self);
+	ContentDisplay_set_rawContent(self, any_obj(NULL));
+	if (DisplayObject_get_parent((DisplayObject *)self) != NULL) {
+		DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self)), (DisplayObject *)self);
+	}
+	AS3_STORE_WB_ANY(self->gcProtect, any_obj(NULL));
+	if (self->_loader != NULL) {
+		if (param1) {
+			LoaderCore_unload((LoaderCore *)self->_loader);
+		}
+		if (param2) {
+			LoaderCore_dispose((LoaderCore *)self->_loader, false);
+			AS3_STORE_WB(LoaderItem *, self->_loader, NULL);
+		}
+	}
+}
+
+void ContentDisplay__update(ContentDisplay *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	Any _loc5_ = ANY_NULL;
+	Number _loc6_ = NAN;
+	Number _loc7_ = NAN;
+	Number _loc8_ = NAN;
+	Number _loc9_ = NAN;
+	Number _loc10_ = NAN;
+	Number _loc11_ = NAN;
+	Number _loc12_ = NAN;
+	Number _loc13_ = NAN;
+	Number _loc1_ = NAN;
+	Number _loc2_ = NAN;
+	DisplayObject *_loc3_ = NULL;
+	Matrix *_loc4_ = NULL;
+	Number _t1;
+	Number _t2;
+	DisplayObject *_t3;
+	DisplayObject *_t4;
+	AS3_SELF(self);
+	_loc5_ = any_obj(NULL);
+	_loc6_ = NAN;
+	_loc7_ = NAN;
+	_loc8_ = NAN;
+	_loc9_ = NAN;
+	_loc10_ = NAN;
+	_loc11_ = NAN;
+	_loc12_ = NAN;
+	_loc13_ = NAN;
+	_loc1_ = ((self->_centerRegistration && (self->_fitWidth > 0)) ? ((Number)self->_fitWidth / (-2)) : 0);
+	_loc2_ = ((self->_centerRegistration && (self->_fitHeight > 0)) ? ((Number)self->_fitHeight / (-2)) : 0);
+	Graphics_clear((Graphics *)(Sprite_get_graphics((Sprite *)self)));
+	if ((self->_fitWidth > 0) && (self->_fitHeight > 0)) {
+		Graphics_beginFill((Graphics *)(Sprite_get_graphics((Sprite *)self)), self->_bgColor, self->_bgAlpha);
+		Graphics_drawRect((Graphics *)(Sprite_get_graphics((Sprite *)self)), _loc1_, _loc2_, self->_fitWidth, self->_fitHeight);
+		Graphics_endFill((Graphics *)(Sprite_get_graphics((Sprite *)self)));
+	}
+	if (self->_rawContent == NULL) {
+		return;
+	}
+	_loc3_ = self->_rawContent;
+	_loc4_ = Transform_get_matrix(DisplayObject_get_transform(_loc3_));
+	if (as3_is((void *)_loc3_, &Video_class)) {
+		_loc5_ = any_rect(self->_nativeRect);
+		_loc6_ = V_DisplayObject_get_width(_loc3_);
+		_loc7_ = V_DisplayObject_get_height(_loc3_);
+	} else {
+		if (as3_is((void *)_loc3_, &Loader_class)) {
+			_loc5_ = any_obj(Loader_get_contentLoaderInfo(((Loader *)as3_cast((void *)_loc3_, &Loader_class))));
+		} else if ((self->_loader != NULL) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->_loader), any_str("getClass"))) {
+			_loc5_ = any_obj(DisplayObject_get_loaderInfo(_loc3_));
+		} else {
+			_loc5_ = any_rect(DisplayObject_getBounds((DisplayObject *)_loc3_, _loc3_));
+		}
+		_loc6_ = (_t1 = (any_to_num(dyn_get_site(&_ds1, NULL, _loc5_, "width")) * Math_abs(_loc4_->a)), (_t1 + (any_to_num(dyn_get_site(&_ds2, NULL, _loc5_, "height")) * Math_abs(_loc4_->b))));
+		_loc7_ = (_t2 = (any_to_num(dyn_get_site(&_ds3, NULL, _loc5_, "width")) * Math_abs(_loc4_->c)), (_t2 + (any_to_num(dyn_get_site(&_ds4, NULL, _loc5_, "height")) * Math_abs(_loc4_->d))));
+	}
+	if ((self->_fitWidth > 0) && (self->_fitHeight > 0)) {
+		_loc8_ = self->_fitWidth;
+		_loc9_ = self->_fitHeight;
+		_loc10_ = (_loc8_ - _loc6_);
+		_loc11_ = (_loc9_ - _loc7_);
+		if (!as3_streq(self->_scaleMode, "none")) {
+			_loc12_ = ((Number)_loc8_ / _loc9_);
+			_loc13_ = ((Number)(any_to_num(dyn_get_site(&_ds5, NULL, _loc5_, "width"))) / (any_to_num(dyn_get_site(&_ds6, NULL, _loc5_, "height"))));
+			if (((_loc13_ < _loc12_) && as3_streq(self->_scaleMode, "proportionalInside")) || ((_loc13_ > _loc12_) && as3_streq(self->_scaleMode, "proportionalOutside"))) {
+				_loc8_ = (_loc9_ * _loc13_);
+			}
+			if (((_loc13_ > _loc12_) && as3_streq(self->_scaleMode, "proportionalInside")) || ((_loc13_ < _loc12_) && as3_streq(self->_scaleMode, "proportionalOutside"))) {
+				_loc9_ = ((Number)_loc8_ / _loc13_);
+			}
+			if (!as3_streq(self->_scaleMode, "heightOnly")) {
+				V_DisplayObject_set_width(_loc3_, (V_DisplayObject_get_width(_loc3_) * ((Number)_loc8_ / _loc6_)));
+				_loc10_ = (self->_fitWidth - _loc8_);
+			}
+			if (!as3_streq(self->_scaleMode, "widthOnly")) {
+				V_DisplayObject_set_height(_loc3_, (V_DisplayObject_get_height(_loc3_) * ((Number)_loc9_ / _loc7_)));
+				_loc11_ = (self->_fitHeight - _loc9_);
+			}
+		}
+		if (as3_streq(self->_hAlign, "left")) {
+			_loc10_ = 0;
+		} else if (!as3_streq(self->_hAlign, "right")) {
+			_loc10_ /= 2;
+		}
+		if (as3_streq(self->_vAlign, "top")) {
+			_loc11_ = 0;
+		} else if (!as3_streq(self->_vAlign, "bottom")) {
+			_loc11_ /= 2;
+		}
+		if (self->_crop) {
+			if ((self->_cropContainer == NULL) || ((void *)DisplayObject_get_parent(_loc3_) != (void *)self->_cropContainer)) {
+				AS3_STORE_WB(Sprite *, self->_cropContainer, Sprite_new());
+				_t3 = (DisplayObject *)self->_cropContainer, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t3, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, _loc3_));
+				DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_cropContainer, _loc3_);
+			}
+			AS3_NN(Sprite *, self->_cropContainer)->x = _loc1_;
+			AS3_NN(Sprite *, self->_cropContainer)->y = _loc2_;
+			AS3_STORE_WB(Rectangle *, AS3_NN(Sprite *, self->_cropContainer)->scrollRect, Rectangle_alloc(0, 0, self->_fitWidth, self->_fitHeight));
+			AS3_NN(DisplayObject *, _loc3_)->x = _loc10_;
+			AS3_NN(DisplayObject *, _loc3_)->y = _loc11_;
+		} else {
+			if (self->_cropContainer != NULL) {
+				_t4 = _loc3_, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t4, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, (DisplayObject *)self->_cropContainer));
+				AS3_STORE_WB(Sprite *, self->_cropContainer, NULL);
+			}
+			AS3_NN(DisplayObject *, _loc3_)->x = (_loc1_ + _loc10_);
+			AS3_NN(DisplayObject *, _loc3_)->y = (_loc2_ + _loc11_);
+		}
+	} else {
+		AS3_NN(DisplayObject *, _loc3_)->x = (self->_centerRegistration ? ((Number)_loc6_ / (-2)) : 0);
+		AS3_NN(DisplayObject *, _loc3_)->y = (self->_centerRegistration ? ((Number)_loc7_ / (-2)) : 0);
+	}
+}
+
+Number ContentDisplay_get_fitWidth(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_fitWidth;
+	return NAN;
+}
+
+void ContentDisplay_set_fitWidth(ContentDisplay *self, Number param1)
+{
+	AS3_SELF(self);
+	self->_fitWidth = param1;
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+Number ContentDisplay_get_fitHeight(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_fitHeight;
+	return NAN;
+}
+
+void ContentDisplay_set_fitHeight(ContentDisplay *self, Number param1)
+{
+	AS3_SELF(self);
+	self->_fitHeight = param1;
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+const char *ContentDisplay_get_scaleMode(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_scaleMode;
+	return NULL;
+}
+
+void ContentDisplay_set_scaleMode(ContentDisplay *self, const char *param1)
+{
+	AS3_SELF(self);
+	if (self->_rawContent != NULL) {
+		AS3_NN(DisplayObject *, self->_rawContent)->scaleX = (AS3_NN(DisplayObject *, self->_rawContent)->scaleY = 1);
+	}
+	AS3_STORE_WB(const char *, self->_scaleMode, param1);
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+bool ContentDisplay_get_centerRegistration(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_centerRegistration;
+	return false;
+}
+
+void ContentDisplay_set_centerRegistration(ContentDisplay *self, bool param1)
+{
+	AS3_SELF(self);
+	self->_centerRegistration = param1;
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+bool ContentDisplay_get_crop(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_crop;
+	return false;
+}
+
+void ContentDisplay_set_crop(ContentDisplay *self, bool param1)
+{
+	AS3_SELF(self);
+	self->_crop = param1;
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+const char *ContentDisplay_get_hAlign(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_hAlign;
+	return NULL;
+}
+
+void ContentDisplay_set_hAlign(ContentDisplay *self, const char *param1)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(const char *, self->_hAlign, param1);
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+const char *ContentDisplay_get_vAlign(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_vAlign;
+	return NULL;
+}
+
+void ContentDisplay_set_vAlign(ContentDisplay *self, const char *param1)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(const char *, self->_vAlign, param1);
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+uint32_t ContentDisplay_get_bgColor(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_bgColor;
+	return 0;
+}
+
+void ContentDisplay_set_bgColor(ContentDisplay *self, uint32_t param1)
+{
+	AS3_SELF(self);
+	self->_bgColor = param1;
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+Number ContentDisplay_get_bgAlpha(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_bgAlpha;
+	return NAN;
+}
+
+void ContentDisplay_set_bgAlpha(ContentDisplay *self, Number param1)
+{
+	AS3_SELF(self);
+	self->_bgAlpha = param1;
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+Any ContentDisplay_get_rawContent(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return any_obj(self->_rawContent);
+	return ANY_UNDEF;
+}
+
+void ContentDisplay_set_rawContent(ContentDisplay *self, Any param1)
+{
+	AS3_SELF(self);
+	if ((self->_rawContent != NULL) && !any_eq(any_obj(self->_rawContent), param1)) {
+		if ((void *)DisplayObject_get_parent(self->_rawContent) == (void *)self) {
+			DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, self->_rawContent);
+		} else if ((self->_cropContainer != NULL) && ((void *)DisplayObject_get_parent(self->_rawContent) == (void *)self->_cropContainer)) {
+			DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_cropContainer, self->_rawContent);
+			DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_cropContainer);
+			AS3_STORE_WB(Sprite *, self->_cropContainer, NULL);
+		}
+	}
+	AS3_STORE_WB(DisplayObject *, self->_rawContent, AS3_AS(any_to_inst(param1), DisplayObject));
+	if (self->_rawContent == NULL) {
+		return;
+	}
+	if ((DisplayObject_get_parent(self->_rawContent) == NULL) || (((void *)DisplayObject_get_parent(self->_rawContent) != (void *)self) && ((void *)DisplayObject_get_parent(self->_rawContent) != (void *)self->_cropContainer))) {
+		DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, AS3_AS((void *)self->_rawContent, DisplayObject), 0);
+	}
+	AS3_STORE_WB(Rectangle *, self->_nativeRect, Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_rawContent), V_DisplayObject_get_height(self->_rawContent)));
+	ContentDisplay__update((ContentDisplay *)self);
+}
+
+LoaderItem *ContentDisplay_get_loader(ContentDisplay *self)
+{
+	AS3_SELF(self);
+	return self->_loader;
+	return NULL;
+}
+
+void ContentDisplay_set_loader(ContentDisplay *self, LoaderItem *param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	static As3DynSite _ds7;
+	static As3DynSite _ds8;
+	static As3DynSite _ds9;
+	static As3DynSite _ds10;
+	const char *_loc2_ = NULL;
+	const char *_loc3_ = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	const char *_t2;
+	Any _t3;
+	AS3_SELF(self);
+	_loc2_ = NULL;
+	_loc3_ = NULL;
+	AS3_STORE_WB(LoaderItem *, self->_loader, param1);
+	if (self->_loader == NULL) {
+		return;
+	}
+	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->_loader), any_str("setContentDisplay")))) {
+		as3_throw(any_obj(Error_new("Incompatible loader used for a ContentDisplay", 0)));
+	}
+	AS3_STORE_WB(const char *, self->name, AS3_NN(LoaderItem *, self->_loader)->name);
+	for (_l1 = any_keys(ContentDisplay__transformProps), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		_loc3_ = any_coerce_str(List_get(_l1, _i1));
+		if (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_))) {
+			_loc2_ = any_typeof(dyn_index_in(NULL, ContentDisplay__transformProps, any_str(_loc3_)));
+			_t2 = _loc3_, _t3 = (as3_streq(_loc2_, "number") ? any_num(any_to_num(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_)))) : ((as3_streq(_loc2_, "string") ? any_str(any_String(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_)))) : any_bool(any_to_bool(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_))))))), dyn_index_set_in(NULL, any_obj(self), any_str(_t2), _t3);
+		}
+	}
+	self->_bgColor = AS3_UINT(any_to_num(dyn_get_site(&_ds1, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgColor")));
+	self->_bgAlpha = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgAlpha")) ? any_to_num(dyn_get_site(&_ds2, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgAlpha")) : ((dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgColor")) ? 1 : 0)));
+	self->_fitWidth = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitWidth")) ? any_to_num(dyn_get_site(&_ds3, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitWidth")) : any_to_num(dyn_get_site(&_ds4, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "width")));
+	self->_fitHeight = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitHeight")) ? any_to_num(dyn_get_site(&_ds5, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitHeight")) : any_to_num(dyn_get_site(&_ds6, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "height")));
+	ContentDisplay__update((ContentDisplay *)self);
+	if (as3_is(any_to_inst(dyn_get_site(&_ds7, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), &DisplayObjectContainer_class)) {
+		DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_AS(any_to_inst(dyn_get_site(&_ds8, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), DisplayObjectContainer)), (DisplayObject *)self);
+	}
+	if (!any_eq(V_LoaderCore_get_content(self->_loader), any_obj(self))) {
+		dyn_callv_site(&_ds9, NULL, (any_obj(self->_loader)), "setContentDisplay", 1, (Any[]){any_obj(self)});
+	}
+	ContentDisplay_set_rawContent(self, dyn_get_site(&_ds10, NULL, (any_obj(self->_loader)), "rawContent"));
+}
+
+bool ContentDisplay_inited;
+void ContentDisplay_static_init(void)
+{
+	if (ContentDisplay_inited)
+		return;
+	ContentDisplay_inited = true;
+	Sprite_static_init();
+	ContentDisplay__transformProps = any_obj(Dict_of(17, "x", any_num(1), "y", any_num(1), "z", any_num(1), "rotationX", any_num(1), "rotationY", any_num(1), "rotationZ", any_num(1), "scaleX", any_num(1), "scaleY", any_num(1), "rotation", any_num(1), "alpha", any_num(1), "visible", any_bool(true), "blendMode", any_str("normal"), "centerRegistration", any_bool(false), "crop", any_bool(false), "scaleMode", any_str("stretch"), "hAlign", any_str("center"), "vAlign", any_str("center")));
+}
+
+static Number ContentDisplay__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number ContentDisplay__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number ContentDisplay__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number ContentDisplay__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number ContentDisplay__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number ContentDisplay__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number ContentDisplay__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number ContentDisplay__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number ContentDisplay__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}

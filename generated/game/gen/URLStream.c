@@ -1,0 +1,137 @@
+/* flash/net/URLStream.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+typedef struct URLStream_load_env URLStream_load_env;
+struct URLStream_load_env {
+	void *up;
+	URLStream *self;
+	URLRequest *request;
+	const char *text;
+	URLStream *self_;
+};
+static void URLStream_fn1(URLStream_load_env *_penv);
+static Any URLStream_fn1_thunk(void *_penv, int argc, const Any *argv);
+
+static const GameVT URLStream_gvt = {
+	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class URLStream_class = {
+	"URLStream", &EventDispatcher_class, (void *(*)(void))URLStream_new,
+	.gvt = &URLStream_gvt,
+};
+
+URLStream *URLStream_new(void)
+{
+	URLStream *self = as3_alloc_obj(sizeof *self);
+	self->klass = &URLStream_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	URLStream_fields((URLStream *)self);
+	URLStream_ctor(self);
+	return self;
+}
+
+void URLStream_ctor(URLStream *self)
+{
+	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
+}
+
+void URLStream_load(URLStream *self, URLRequest *request)
+{
+	AS3_SELF(self);
+	URLStream_load_env *_env = as3_alloc_obj(sizeof *_env);
+	_env->up = NULL;
+	_env->self = self;
+	_env->request = request;
+	_env->text = NULL;
+	_env->self_ = NULL;
+	AS3_STORE_WB(const char *, _env->text, (URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url) ? NativeFile_read(AS3_NN(URLRequest *, _env->request)->url) : NULL));
+	AS3_STORE_WB(URLStream *, _env->self_, self);
+	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLStream_fn1, URLStream_fn1_thunk, 0), 0, List_new(), false);
+}
+
+uint32_t URLStream_get_bytesAvailable(URLStream *self)
+{
+	AS3_SELF(self);
+	return As3Bytes_get_bytesAvailable(self->_bytes);
+	return 0;
+}
+
+void URLStream_readBytes(URLStream *self, As3Bytes *bytes, uint32_t offset, uint32_t length)
+{
+	AS3_SELF(self);
+	As3Bytes_readBytes(self->_bytes, bytes, offset, length);
+}
+
+const char *URLStream_readUTFBytes(URLStream *self, uint32_t length)
+{
+	AS3_SELF(self);
+	return As3Bytes_readUTFBytes(self->_bytes, length);
+	return NULL;
+}
+
+uint32_t URLStream_readUnsignedByte(URLStream *self)
+{
+	AS3_SELF(self);
+	return As3Bytes_readUnsignedByte(self->_bytes);
+	return 0;
+}
+
+int32_t URLStream_readInt(URLStream *self)
+{
+	AS3_SELF(self);
+	return As3Bytes_readInt(self->_bytes);
+	return 0;
+}
+
+void URLStream_close(URLStream *self)
+{
+	AS3_SELF(self);
+	self->connected = false;
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void URLStream_fields(URLStream *self)
+{
+	AS3_STORE_WB(As3Bytes *, self->_bytes, As3Bytes_new());
+	self->connected = false;
+	AS3_STORE_WB(const char *, self->endian, "bigEndian");
+	self->objectEncoding = 3;
+}
+
+void URLStream_static_init(void)
+{
+}
+
+static void URLStream_fn1(URLStream_load_env *_penv)
+{
+	(void)_penv;
+	URLStream *self = _penv->self;
+	(void)self;
+	if (_penv->text == NULL) {
+		V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", AS3_NN(URLRequest *, _penv->request)->url), 2032));
+		return;
+	}
+	AS3_STORE_WB(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes, As3Bytes_new());
+	As3Bytes_writeUTFBytes(AS3_NN(URLStream *, _penv->self_)->_bytes, _penv->text);
+	AS3_NN(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes)->position = 0;
+	AS3_NN(URLStream *, _penv->self_)->connected = true;
+	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_OPEN, false, false));
+	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_COMPLETE, false, false));
+}
+
+static Any URLStream_fn1_thunk(void *_penv, int argc, const Any *argv)
+{
+	(void)argc, (void)argv;
+	URLStream_fn1(_penv);
+	return ANY_UNDEF;
+}
+

@@ -1,0 +1,9 @@
+# Fear Less: open the UPGRADES page
+10 touch 246 157
+12 touch up
+60 touch 246 157
+62 touch up
+120 touch 246 157
+122 touch up
+180 touch 246 157
+182 touch up

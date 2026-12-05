@@ -1,0 +1,1 @@
+o16:s5:Coinsd14;s8:Upgradesa5:d0;d0;d0;d0;d0;s6:Medalsa27:ffftffffftfffffffffffffffffs5:vDistd37;s5:vTimed15;s9:totalDistd71;s9:firstDistd37;s11:totalDeathsd2;s8:totalFoxd5;s9:totalWolfd0;s9:totalBeard0;s10:totalFiresd0;s9:totalMushd10;s8:totalObsd12;s7:WonGamefs7:Optionsa5:d1;td90;d88;f

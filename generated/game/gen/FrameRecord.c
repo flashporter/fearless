@@ -1,0 +1,127 @@
+/* org/flixel/system/replay/FrameRecord.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const As3Class FrameRecord_class = {
+	"FrameRecord", NULL, (void *(*)(void))FrameRecord_new,
+};
+
+FrameRecord *FrameRecord_new(void)
+{
+	FrameRecord *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FrameRecord_class;
+	FrameRecord_ctor(self);
+	return self;
+}
+
+void FrameRecord_ctor(FrameRecord *self)
+{
+	/* super() */ (void)0;
+	self->frame = 0;
+	AS3_STORE_WB(As3List *, self->keys, NULL);
+	AS3_STORE_WB(MouseRecord *, self->mouse, NULL);
+}
+
+FrameRecord *FrameRecord_create(FrameRecord *self, Number param1, As3List *param2, MouseRecord *param3)
+{
+	AS3_SELF(self);
+	self->frame = AS3_INT(param1);
+	AS3_STORE_WB(As3List *, self->keys, param2);
+	AS3_STORE_WB(MouseRecord *, self->mouse, param3);
+	return self;
+	return NULL;
+}
+
+void FrameRecord_destroy(FrameRecord *self)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(As3List *, self->keys, NULL);
+	AS3_STORE_WB(MouseRecord *, self->mouse, NULL);
+}
+
+const char *FrameRecord_save(FrameRecord *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	Any _loc2_ = ANY_NULL;
+	uint32_t _loc3_ = 0;
+	uint32_t _loc4_ = 0;
+	const char *_loc1_ = NULL;
+	As3StrOwn _loc1__own = {0};
+	As3List *_t1;
+	uint32_t _t2;
+	AS3_SELF(self);
+	_loc2_ = any_obj(NULL);
+	_loc3_ = 0;
+	_loc4_ = 0;
+	_loc1_ = AS3_CAT(as3_num_str(self->frame), "k");
+	if (self->keys != NULL) {
+		_loc3_ = 0;
+		_loc4_ = AS3_NN(As3List *, self->keys)->length;
+		while (_loc3_ < _loc4_) {
+			if ((int64_t)_loc3_ > (int64_t)0) {
+				_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, ",");
+			}
+			_loc2_ = (_t1 = self->keys, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)));
+			_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT(any_to_str(dyn_get_site(&_ds1, NULL, _loc2_, "code")), ":", any_to_str(dyn_get_site(&_ds2, NULL, _loc2_, "value"))));
+		}
+	}
+	_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, "m");
+	if (self->mouse != NULL) {
+		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT(as3_num_str(AS3_NN(MouseRecord *, self->mouse)->x), ",", as3_num_str(AS3_NN(MouseRecord *, self->mouse)->y), ",", as3_num_str(AS3_NN(MouseRecord *, self->mouse)->button), ",", as3_num_str(AS3_NN(MouseRecord *, self->mouse)->wheel)));
+	}
+	return _loc1_;
+	return NULL;
+}
+
+FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	uint32_t _loc2_ = 0;
+	uint32_t _loc3_ = 0;
+	As3List *_loc7_ = NULL;
+	As3List *_loc4_ = NULL;
+	const char *_loc5_ = NULL;
+	const char *_loc6_ = NULL;
+	As3List *_t1;
+	uint32_t _t2;
+	Any _t3;
+	int32_t _t4;
+	int32_t _t5;
+	int32_t _t6;
+	AS3_SELF(self);
+	_loc2_ = 0;
+	_loc3_ = 0;
+	_loc7_ = NULL;
+	_loc4_ = as3_str_split(AS3_NN(const char *, param1), "k", 0x7fffffff);
+	self->frame = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's')));
+	_loc4_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, NULL, (any_as_prim(List_get(_loc4_, 1), 's')), "split", 1, (Any[]){any_str("m")})));
+	_loc5_ = any_coerce_str(List_get(_loc4_, 0));
+	_loc6_ = any_coerce_str(List_get(_loc4_, 1));
+	if (as3_strlen(AS3_NN(const char *, _loc5_)) > 0) {
+		_loc4_ = as3_str_split(AS3_NN(const char *, _loc5_), ",", 0x7fffffff);
+		_loc2_ = 0;
+		_loc3_ = AS3_NN(As3List *, _loc4_)->length;
+		while (_loc2_ < _loc3_) {
+			_loc7_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds2, NULL, (any_as_prim((_t1 = _loc4_, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), 's')), "split", 1, (Any[]){any_str(":")})));
+			if ((int64_t)(AS3_NN(As3List *, _loc7_)->length) == (int64_t)2) {
+				if (self->keys == NULL) {
+					AS3_STORE_WB(As3List *, self->keys, List_new());
+				}
+				List_push(AS3_NN(As3List *, self->keys), (_t3 = any_num(AS3_INT(any_to_num(any_as_prim(List_get(_loc7_, 0), 's')))), any_obj(Dict_of(2, "code", _t3, "value", any_num(AS3_INT(any_to_num(any_as_prim(List_get(_loc7_, 1), 's'))))))));
+			}
+		}
+	}
+	if (as3_strlen(AS3_NN(const char *, _loc6_)) > 0) {
+		_loc4_ = as3_str_split(AS3_NN(const char *, _loc6_), ",", 0x7fffffff);
+		if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) >= (int64_t)4) {
+			AS3_STORE_WB(MouseRecord *, self->mouse, (_t4 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's'))), _t5 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 1), 's'))), _t6 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 2), 's'))), MouseRecord_new(_t4, _t5, _t6, AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 3), 's'))))));
+		}
+	}
+	return self;
+	return NULL;
+}
+
+void FrameRecord_static_init(void)
+{
+}

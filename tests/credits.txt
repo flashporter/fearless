@@ -1,0 +1,9 @@
+# Fear Less: open the CREDITS page
+10 touch 246 184
+12 touch up
+60 touch 246 184
+62 touch up
+120 touch 246 184
+122 touch up
+180 touch 246 184
+182 touch up

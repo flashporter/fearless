@@ -1,0 +1,372 @@
+/* org/flixel/system/FlxPreloader.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number FlxPreloader__DisplayObject_get_x(void *self);
+static Number FlxPreloader__DisplayObject_get_y(void *self);
+static Number FlxPreloader__DisplayObject_get_z(void *self);
+static Number FlxPreloader__DisplayObject_get_rotationX(void *self);
+static Number FlxPreloader__DisplayObject_get_rotationY(void *self);
+static Number FlxPreloader__DisplayObject_get_rotationZ(void *self);
+static Number FlxPreloader__DisplayObject_get_scaleX(void *self);
+static Number FlxPreloader__DisplayObject_get_scaleY(void *self);
+static Number FlxPreloader__DisplayObject_get_scaleZ(void *self);
+
+static const GameVT FlxPreloader_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)FlxPreloader__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)FlxPreloader__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)FlxPreloader__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)FlxPreloader__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)FlxPreloader__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)FlxPreloader__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)FlxPreloader__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)FlxPreloader__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)FlxPreloader__DisplayObject_get_scaleZ,
+};
+const As3Class FlxPreloader_class = {
+	"FlxPreloader", &MovieClip_class, (void *(*)(void))FlxPreloader_new,
+	.gvt = &FlxPreloader_gvt,
+};
+
+FlxPreloader *FlxPreloader_new(void)
+{
+	if (!FlxPreloader_inited)
+		FlxPreloader_static_init();
+	FlxPreloader *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FlxPreloader_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	MovieClip_fields((MovieClip *)self);
+	self->ldpercent = NAN;
+	self->minDisplayTime = NAN;
+	self->mochiWait = false;
+	self->mochiPercent = 0;
+	self->startTime = 0;
+	AS3_STORE_WB_ANY(self->extobj, ANY_NULL);
+	AS3_STORE_WB(LoaderMax *, self->extqueue, NULL);
+	self->extdone = true;
+	self->fct = 0;
+	FlxPreloader_ctor(self);
+	return self;
+}
+
+void FlxPreloader_ctor(FlxPreloader *self)
+{
+	Bitmap *volatile tmp = NULL;
+	RegExp *volatile re = NULL;
+	TextFormat *volatile format = NULL;
+	TextField *volatile textField = NULL;
+	tmp = NULL;
+	re = NULL;
+	format = NULL;
+	textField = NULL;
+	AS3_STORE_WB(const void *, self->ImgInnomin, &FlxPreloader_ImgInnomin_class);
+	AS3_STORE_WB(const void *, self->ImgAnna, &FlxPreloader_ImgAnna_class);
+	AS3_STORE_WB(const void *, self->ImgPBKG, &FlxPreloader_ImgPBKG_class);
+	SUPER(MovieClip_ctor((MovieClip *)self));
+	self->minDisplayTime = 0;
+	AS3_STORE_WB_ANY(self->extobj, any_obj(NULL));
+	MovieClip_stop((MovieClip *)self);
+	AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->scaleMode, StageScaleMode_NO_SCALE);
+	AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->align, StageAlign_TOP_LEFT);
+	{
+		As3Try _try1;
+		bool _try1_pass = false;
+		as3_try_enter(&_try1);
+		if (setjmp(_try1.jb) == 0) {
+			as3_throw(any_obj(Error_new("Setting global debug flag...", 0)));
+			as3_try_leave();
+		}
+		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
+			Error *E = ((Error *)any_to_obj(_try1.error));
+			(void)E;
+			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
+			FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)E));
+		}
+		else
+			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try1_pass)
+			as3_throw(_try1.error);
+	}
+	if (((!FlxG_debug && (self->myURL != NULL)) && (as3_str_indexOf(AS3_NN(const char *, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->url), self->myURL, 0) < 0)) && (as3_str_indexOf(AS3_NN(const char *, AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->url), "file://", 0) < 0)) {
+		tmp = Bitmap_new(BitmapData_new(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight, true, 4294967295u), "auto", false);
+		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)tmp);
+		format = TextFormat_new(NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
+		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, format)->color, any_num(0));
+		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, format)->size, any_num(16));
+		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, format)->align, "center");
+		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, format)->bold, any_bool(true));
+		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, format)->font, "system");
+		textField = TextField_new();
+		V_DisplayObject_set_width(textField, (V_DisplayObject_get_width(tmp) - 16));
+		V_DisplayObject_set_height(textField, (V_DisplayObject_get_height(tmp) - 16));
+		AS3_NN(TextField *, textField)->y = 8;
+		TextField_set_multiline(textField, true);
+		TextField_set_wordWrap(textField, true);
+		AS3_NN(TextField *, textField)->embedFonts = true;
+		TextField_set_defaultTextFormat(textField, format);
+		TextField_set_text(textField, AS3_CAT("\n\n\n\n\n\nPlease play Fear Less on Newgrounds.\n\n", self->fullURL, "\n\nThanks, and have fun!"));
+		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)textField);
+		V_EventDispatcher_addEventListener(textField, MouseEvent_CLICK, any_fn(self, (void *)FlxPreloader_goToMyURL), false, 0, false);
+		V_EventDispatcher_addEventListener(tmp, MouseEvent_CLICK, any_fn(self, (void *)FlxPreloader_goToMyURL), false, 0, false);
+		return;
+	}
+	self->_init = false;
+	V_EventDispatcher_addEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxPreloader_onEnterFrame), false, 0, false);
+}
+
+void FlxPreloader_loadExternals(FlxPreloader *self, Any param1, As3List *param2, As3List *param3)
+{
+	uint32_t _loc4_ = 0;
+	AS3_SELF(self);
+	_loc4_ = 0;
+	self->extdone = false;
+	AS3_STORE_WB_ANY(self->extobj, param1);
+	AS3_STORE_WB(As3List *, self->extvars, param2);
+	AS3_STORE_WB(As3List *, self->extload, List_new());
+	AS3_STORE_WB(LoaderMax *, self->extqueue, LoaderMax_new(any_obj(Dict_of(1, "onComplete", any_fn(self, (void *)FlxPreloader__extloaded)))));
+	_loc4_ = 0;
+	while (_loc4_ < AS3_NN(As3List *, self->extvars)->length) {
+		List_push(AS3_NN(As3List *, self->extload), any_obj(ImageLoader_new(List_get(param3, (int32_t)(_loc4_)), any_obj(NULL))));
+		LoaderMax_append((LoaderMax *)self->extqueue, ((LoaderCore *)List_getObj(self->extload, (int32_t)(_loc4_))));
+		_loc4_++;
+	}
+	LoaderCore_load((LoaderCore *)self->extqueue, false);
+}
+
+void FlxPreloader__extloaded(FlxPreloader *self, LoaderEvent *param1)
+{
+	static As3DynSite _ds1;
+	uint32_t _loc2_ = 0;
+	AS3_SELF(self);
+	_loc2_ = 0;
+	_loc2_ = 0;
+	while (_loc2_ < AS3_NN(As3List *, self->extvars)->length) {
+		dyn_index_set_in(&FlxPreloader_class, self->extobj, List_get(self->extvars, (int32_t)(_loc2_)), dyn_get_site(&_ds1, &FlxPreloader_class, List_get(self->extload, (int32_t)(_loc2_)), "rawContent"));
+		_loc2_++;
+	}
+	AS3_STORE_WB_ANY(self->extobj, any_obj(NULL));
+	AS3_STORE_WB(As3List *, self->extload, NULL);
+	AS3_STORE_WB(As3List *, self->extvars, NULL);
+	AS3_STORE_WB(LoaderMax *, self->extqueue, NULL);
+	self->extdone = true;
+}
+
+void FlxPreloader_goToMyURL(FlxPreloader *self, MouseEvent *param1)
+{
+	AS3_SELF(self);
+	pkgfn_navigateToURL_call(URLRequest_new(self->fullURL), NULL);
+}
+
+void FlxPreloader_onEnterFrame(FlxPreloader *self, Event *param1)
+{
+	const void *_loc3_ = NULL;
+	Any _loc4_ = ANY_NULL;
+	Number _loc5_ = NAN;
+	uint32_t _loc2_ = 0;
+	AS3_SELF(self);
+	_loc3_ = NULL;
+	_loc4_ = any_obj(NULL);
+	_loc5_ = NAN;
+	if (!self->_init) {
+		if ((AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth <= 0) || (AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight <= 0)) {
+			return;
+		}
+		FlxPreloader_create((FlxPreloader *)self);
+		self->_init = true;
+	}
+	Graphics_clear((Graphics *)(Sprite_get_graphics((Sprite *)self)));
+	_loc2_ = (uint32_t)(((int64_t)(as3_getTimer()) - self->startTime));
+	if ((((MovieClip_get_framesLoaded((MovieClip *)self) >= MovieClip_get_totalFrames((MovieClip *)self)) && !self->mochiWait) && (_loc2_ > self->_min)) && self->extdone) {
+		V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxPreloader_onEnterFrame), false);
+		MovieClip_nextFrame((MovieClip *)self);
+		_loc3_ = (const void *)as3_getDefinitionByName(self->className);
+		if (_loc3_ != NULL) {
+			_loc4_ = as3_newv(_loc3_, 0, NULL);
+			DisplayObjectContainer_addChild((DisplayObjectContainer *)self, AS3_AS(any_to_inst(_loc4_), DisplayObject));
+		}
+		FlxPreloader_destroy((FlxPreloader *)self);
+	} else {
+		_loc5_ = (self->ldpercent = ((Number)(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesLoaded) / (AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesTotal)));
+		if (!self->extdone) {
+			_loc5_ = FlxU_min(_loc5_, LoaderCore_get_progress((LoaderCore *)self->extqueue));
+		}
+		if (self->mochiWait) {
+			_loc5_ = FlxU_min(_loc5_, self->mochiPercent);
+		}
+		if (((int64_t)self->_min > (int64_t)0) && (_loc5_ > ((Number)_loc2_ / self->_min))) {
+			_loc5_ = ((Number)_loc2_ / self->_min);
+		}
+		FlxPreloader_update((FlxPreloader *)self, _loc5_);
+	}
+}
+
+void FlxPreloader_create(FlxPreloader *self)
+{
+	Bitmap *_loc1_ = NULL;
+	Number _loc2_ = NAN;
+	Bitmap *_loc3_ = NULL;
+	AS3_SELF(self);
+	self->_min = 0;
+	if (!FlxG_debug) {
+		self->_min = AS3_UINT((self->minDisplayTime * 1000));
+	}
+	AS3_STORE_WB(Sprite *, self->_buffer, Sprite_new());
+	AS3_NN(Sprite *, self->_buffer)->scaleX = 2;
+	AS3_NN(Sprite *, self->_buffer)->scaleY = 2;
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_buffer);
+	self->_width = AS3_UINT(((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth) / (AS3_NN(Sprite *, self->_buffer)->scaleX)));
+	self->_height = AS3_UINT(((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight) / (AS3_NN(Sprite *, self->_buffer)->scaleY)));
+	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->ImgPBKG, 0, NULL)));
+	_loc2_ = ((Number)self->_width / 350);
+	AS3_NN(Bitmap *, _loc1_)->scaleX = _loc2_;
+	AS3_NN(Bitmap *, _loc1_)->scaleY = _loc2_;
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc1_);
+	AS3_STORE_WB(Bitmap *, self->_bmpBar, Bitmap_new(BitmapData_new(1, AS3_INT((4 * _loc2_)), false, 16052955), "auto", false));
+	AS3_NN(Bitmap *, self->_bmpBar)->x = (4 * _loc2_);
+	AS3_NN(Bitmap *, self->_bmpBar)->y = (self->_height - (8 * _loc2_));
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_bmpBar);
+	AS3_STORE_WB(TextField *, self->_text, TextField_new());
+	TextField_set_defaultTextFormat(self->_text, TextFormat_new("system", any_num(8), any_num(16052955), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	AS3_NN(TextField *, self->_text)->embedFonts = true;
+	AS3_NN(TextField *, self->_text)->selectable = false;
+	TextField_set_multiline(self->_text, false);
+	AS3_NN(TextField *, self->_text)->scaleX = (AS3_NN(TextField *, self->_text)->scaleY = _loc2_);
+	AS3_NN(TextField *, self->_text)->x = ((-1) * _loc2_);
+	AS3_NN(TextField *, self->_text)->y = (AS3_NN(Bitmap *, self->_bmpBar)->y - (13 * _loc2_));
+	V_DisplayObject_set_width(self->_text, 160);
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_text);
+	AS3_STORE_WB(Bitmap *, self->_tinno, ((Bitmap *)any_to_obj(as3_newv(self->ImgAnna, 0, NULL))));
+	AS3_STORE_WB(BitmapData *, self->_inno, BitmapData_new(60, 60, true, 4294967295));
+	AS3_STORE_WB(Rectangle *, self->rinno, Rectangle_alloc(0, 0, 60, 60));
+	AS3_STORE_WB(Point *, self->pzero, Point_alloc(0, 0));
+	BitmapData_copyPixels((BitmapData *)self->_inno, (const BitmapData *)AS3_NN(Bitmap *, self->_tinno)->bitmapData, (*self->rinno), (*self->pzero), false);
+	_loc3_ = Bitmap_new(self->_inno, "auto", false);
+	AS3_NN(Bitmap *, _loc3_)->x = (((Number)((self->_width - V_DisplayObject_get_width(_loc3_))) / 4) - 32);
+	AS3_NN(Bitmap *, _loc3_)->y = (((Number)((self->_height - V_DisplayObject_get_height(_loc3_))) / 2) - 20);
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc3_);
+	AS3_STORE_WB(Bitmap *, self->_tanna, ((Bitmap *)any_to_obj(as3_newv(self->ImgInnomin, 0, NULL))));
+	AS3_STORE_WB(BitmapData *, self->_anna, BitmapData_new(32, 64, true, 4294967295));
+	self->rinno->x = 320;
+	BitmapData_copyPixels((BitmapData *)self->_anna, (const BitmapData *)AS3_NN(Bitmap *, self->_tanna)->bitmapData, (*self->rinno), (*self->pzero), false);
+	_loc3_ = Bitmap_new(self->_anna, "auto", false);
+	AS3_NN(Bitmap *, _loc3_)->x = ((((self->_width - V_DisplayObject_get_width(_loc3_))) * 0.75) + 32);
+	AS3_NN(Bitmap *, _loc3_)->y = (((Number)((self->_height - V_DisplayObject_get_height(_loc3_))) / 2) - 20);
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc3_);
+}
+
+void FlxPreloader_destroy(FlxPreloader *self)
+{
+	AS3_SELF(self);
+	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_buffer);
+	AS3_STORE_WB(Sprite *, self->_buffer, NULL);
+	AS3_STORE_WB(Bitmap *, self->_bmpBar, NULL);
+	AS3_STORE_WB(TextField *, self->_text, NULL);
+	AS3_STORE_WB(Bitmap *, self->_logo, NULL);
+	AS3_STORE_WB(Bitmap *, self->_logoGlow, NULL);
+}
+
+void FlxPreloader_update(FlxPreloader *self, Number param1)
+{
+	uint32_t _loc2_ = 0;
+	Number _t1;
+	AS3_SELF(self);
+	_loc2_ = 0;
+	_t1 = ((int64_t)self->fct + 1), self->fct = AS3_UINT(_t1), _t1;
+	if (as3_mod(self->fct, 3) == 0) {
+		_loc2_ = AS3_UINT(((Number)self->fct / 3));
+		self->rinno->x = (60 * (as3_mod(_loc2_, 8)));
+		self->rinno->height = 60;
+		BitmapData_copyPixels((BitmapData *)self->_inno, (const BitmapData *)AS3_NN(Bitmap *, self->_tinno)->bitmapData, (*self->rinno), (*self->pzero), false);
+	}
+	if (as3_mod(self->fct, 3) == 0) {
+		_loc2_ = AS3_UINT(((Number)self->fct / 3));
+		self->rinno->x = (32 * (as3_mod(((as3_mod((((int64_t)10 - _loc2_)), 12) + 12)), 12)));
+		self->rinno->height = 64;
+		BitmapData_copyPixels((BitmapData *)self->_anna, (const BitmapData *)AS3_NN(Bitmap *, self->_tanna)->bitmapData, (*self->rinno), (*self->pzero), false);
+	}
+	AS3_NN(Bitmap *, self->_bmpBar)->scaleX = (param1 * (((int64_t)self->_width - 8)));
+	if (self->mochiWait) {
+		TextField_set_text(self->_text, "loading ng ad...");
+	} else if (self->ldpercent >= 1) {
+		TextField_set_text(self->_text, "loaded 100% - please wait.");
+	} else {
+		TextField_set_text(self->_text, AS3_CAT("loading... ", as3_num_str(floor((self->ldpercent * 100))), "%"));
+	}
+	TextField_setTextFormat((TextField *)self->_text, TextField_get_defaultTextFormat(self->_text), (-1), (-1));
+	if (!self->mochiWait && (param1 > 0.9)) {
+		AS3_NN(Sprite *, self->_buffer)->alpha = (1 - ((Number)((param1 - 0.9)) / 0.1));
+	}
+}
+
+bool FlxPreloader_inited;
+void FlxPreloader_static_init(void)
+{
+	if (FlxPreloader_inited)
+		return;
+	FlxPreloader_inited = true;
+	MovieClip_static_init();
+}
+
+static Number FlxPreloader__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number FlxPreloader__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number FlxPreloader__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number FlxPreloader__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number FlxPreloader__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number FlxPreloader__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number FlxPreloader__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number FlxPreloader__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number FlxPreloader__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}

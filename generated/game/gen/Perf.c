@@ -1,0 +1,294 @@
+/* org/flixel/system/debug/Perf.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number Perf__DisplayObject_get_x(void *self);
+static Number Perf__DisplayObject_get_y(void *self);
+static Number Perf__DisplayObject_get_z(void *self);
+static Number Perf__DisplayObject_get_rotationX(void *self);
+static Number Perf__DisplayObject_get_rotationY(void *self);
+static Number Perf__DisplayObject_get_rotationZ(void *self);
+static Number Perf__DisplayObject_get_scaleX(void *self);
+static Number Perf__DisplayObject_get_scaleY(void *self);
+static Number Perf__DisplayObject_get_scaleZ(void *self);
+
+static const GameVT Perf_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.FlxWindow_destroy = (void *)Perf_destroy,
+	.FlxWindow_updateSize = (void *)FlxWindow_updateSize,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)Perf__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)Perf__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)Perf__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)Perf__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)Perf__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)Perf__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)Perf__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)Perf__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)Perf__DisplayObject_get_scaleZ,
+};
+const As3Class Perf_class = {
+	"Perf", &FlxWindow_class, NULL,
+	.gvt = &Perf_gvt,
+};
+
+Perf *Perf_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
+{
+	if (!Perf_inited)
+		Perf_static_init();
+	Perf *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Perf_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	Perf_ctor(self, param1, param2, param3, param4, param5, param6, param7);
+	return self;
+}
+
+void Perf_ctor(Perf *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
+{
+	SUPER(FlxWindow_ctor((FlxWindow *)self, param1, param2, param3, param4, param5, param6, param7));
+	FlxWindow_resize((FlxWindow *)self, 90, 66);
+	self->_lastTime = 0;
+	self->_updateTimer = 0;
+	AS3_STORE_WB(TextField *, self->_text, TextField_new());
+	V_DisplayObject_set_width(self->_text, (Number)(self->_width));
+	AS3_NN(TextField *, self->_text)->x = 2;
+	AS3_NN(TextField *, self->_text)->y = 15;
+	TextField_set_multiline(self->_text, true);
+	TextField_set_wordWrap(self->_text, true);
+	AS3_NN(TextField *, self->_text)->selectable = true;
+	TextField_set_defaultTextFormat(self->_text, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
+	AS3_STORE_WB(As3List *, self->_flixelUpdate, List_newLength(32));
+	self->_flixelUpdateMarker = 0;
+	AS3_STORE_WB(As3List *, self->_flixelDraw, List_newLength(32));
+	self->_flixelDrawMarker = 0;
+	AS3_STORE_WB(As3List *, self->_flash, List_newLength(32));
+	self->_flashMarker = 0;
+	AS3_STORE_WB(As3List *, self->_activeObject, List_newLength(32));
+	self->_objectMarker = 0;
+	AS3_STORE_WB(As3List *, self->_visibleObject, List_newLength(32));
+	self->_visibleObjectMarker = 0;
+}
+
+void Perf_destroy(Perf *self)
+{
+	AS3_SELF(self);
+	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
+	AS3_STORE_WB(TextField *, self->_text, NULL);
+	AS3_STORE_WB(As3List *, self->_flixelUpdate, NULL);
+	AS3_STORE_WB(As3List *, self->_flixelDraw, NULL);
+	AS3_STORE_WB(As3List *, self->_flash, NULL);
+	AS3_STORE_WB(As3List *, self->_activeObject, NULL);
+	AS3_STORE_WB(As3List *, self->_visibleObject, NULL);
+	SUPER(FlxWindow_destroy((FlxWindow *)self));
+}
+
+void Perf_update(Perf *self)
+{
+	uint32_t _loc4_ = 0;
+	const char *_loc5_ = NULL;
+	Number _loc6_ = NAN;
+	uint32_t _loc7_ = 0;
+	uint32_t _loc8_ = 0;
+	uint32_t _loc9_ = 0;
+	uint32_t _loc10_ = 0;
+	uint32_t _loc11_ = 0;
+	int32_t _loc1_ = 0;
+	int32_t _loc2_ = 0;
+	uint32_t _loc3_ = 0;
+	As3List *_t1;
+	uint32_t _t2;
+	Number _t3;
+	As3List *_t4;
+	uint32_t _t5;
+	uint32_t _t6;
+	As3List *_t7;
+	uint32_t _t8;
+	uint32_t _t9;
+	Number _t10;
+	As3List *_t11;
+	uint32_t _t12;
+	uint32_t _t13;
+	As3List *_t14;
+	uint32_t _t15;
+	uint32_t _t16;
+	Number _t17;
+	Number _t18;
+	AS3_SELF(self);
+	_loc4_ = 0;
+	_loc5_ = NULL;
+	_loc6_ = NAN;
+	_loc7_ = 0;
+	_loc8_ = 0;
+	_loc9_ = 0;
+	_loc10_ = 0;
+	_loc11_ = 0;
+	_loc1_ = as3_getTimer();
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)_loc1_ - self->_lastTime));
+	_loc3_ = 500;
+	if ((int64_t)_loc2_ > (int64_t)_loc3_) {
+		_loc2_ = (int32_t)(_loc3_);
+	}
+	self->_lastTime = _loc1_;
+	self->_updateTimer += _loc2_;
+	if ((int64_t)self->_updateTimer > (int64_t)_loc3_) {
+		_loc5_ = "";
+		_loc6_ = 0;
+		_loc4_ = 0;
+		while (_loc4_ < self->_flashMarker) {
+			_loc6_ = any_to_num((_t3 = _loc6_, any_add(any_num(_t3), (_t1 = self->_flash, _t2 = _loc4_++, List_get(_t1, (int32_t)(_t2))))));
+		}
+		_loc6_ /= self->_flashMarker;
+		_loc5_ = AS3_CAT(_loc5_, AS3_CAT(as3_num_str(AS3_UINT(((Number)1 / (((Number)_loc6_ / 1000))))), "/", as3_num_str(FlxG_get_flashFramerate()), "fps\n"));
+		_loc5_ = AS3_CAT(_loc5_, (AS3_CAT(as3_num_str(as3_str_num(as3_num_toFixed(((System_get_totalMemory() * 9.54e-7)), 2))), "MB\n")));
+		_loc7_ = 0;
+		_loc4_ = 0;
+		while (_loc4_ < self->_flixelUpdateMarker) {
+			_loc7_ = AS3_UINT(any_to_num((_t6 = _loc7_, any_add(any_num(_t6), (_t4 = self->_flixelUpdate, _t5 = _loc4_++, List_get(_t4, (int32_t)(_t5)))))));
+		}
+		_loc8_ = 0;
+		_loc9_ = 0;
+		_loc4_ = 0;
+		while (_loc4_ < self->_objectMarker) {
+			_loc8_ = AS3_UINT(any_to_num(any_add(any_num(_loc8_), List_get(self->_activeObject, (int32_t)(_loc4_)))));
+			_loc11_ = AS3_UINT(any_to_num((_t9 = _loc11_, any_add(any_num(_t9), (_t7 = self->_visibleObject, _t8 = _loc4_++, List_get(_t7, (int32_t)(_t8)))))));
+		}
+		_t10 = ((Number)_loc8_ / self->_objectMarker), _loc8_ = AS3_UINT(_t10), _t10;
+		_loc5_ = AS3_CAT(_loc5_, AS3_CAT("U:", as3_num_str(_loc8_), " ", as3_num_str(AS3_UINT(((Number)_loc7_ / self->_flixelDrawMarker))), "ms\n"));
+		_loc10_ = 0;
+		_loc4_ = 0;
+		while (_loc4_ < self->_flixelDrawMarker) {
+			_loc10_ = AS3_UINT(any_to_num((_t13 = _loc10_, any_add(any_num(_t13), (_t11 = self->_flixelDraw, _t12 = _loc4_++, List_get(_t11, (int32_t)(_t12)))))));
+		}
+		_loc11_ = 0;
+		_loc4_ = 0;
+		while (_loc4_ < self->_visibleObjectMarker) {
+			_loc11_ = AS3_UINT(any_to_num((_t16 = _loc11_, any_add(any_num(_t16), (_t14 = self->_visibleObject, _t15 = _loc4_++, List_get(_t14, (int32_t)(_t15)))))));
+		}
+		_t17 = ((Number)_loc11_ / self->_visibleObjectMarker), _loc11_ = AS3_UINT(_t17), _t17;
+		_loc5_ = AS3_CAT(_loc5_, AS3_CAT("D:", as3_num_str(_loc11_), " ", as3_num_str(AS3_UINT(((Number)_loc10_ / self->_flixelDrawMarker))), "ms"));
+		TextField_set_text(self->_text, _loc5_);
+		self->_flixelUpdateMarker = 0;
+		self->_flixelDrawMarker = 0;
+		self->_flashMarker = 0;
+		self->_objectMarker = 0;
+		self->_visibleObjectMarker = 0;
+		_t18 = ((int64_t)self->_updateTimer - _loc3_), self->_updateTimer = AS3_INT(_t18), _t18;
+	}
+}
+
+void Perf_flixelUpdate(Perf *self, int32_t param1)
+{
+	As3List *_t1;
+	uint32_t _t2;
+	int32_t _t3;
+	AS3_SELF(self);
+	_t1 = self->_flixelUpdate, _t2 = self->_flixelUpdateMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+}
+
+void Perf_flixelDraw(Perf *self, int32_t param1)
+{
+	As3List *_t1;
+	uint32_t _t2;
+	int32_t _t3;
+	AS3_SELF(self);
+	_t1 = self->_flixelDraw, _t2 = self->_flixelDrawMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+}
+
+void Perf_flash(Perf *self, int32_t param1)
+{
+	As3List *_t1;
+	uint32_t _t2;
+	int32_t _t3;
+	AS3_SELF(self);
+	_t1 = self->_flash, _t2 = self->_flashMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+}
+
+void Perf_activeObjects(Perf *self, int32_t param1)
+{
+	As3List *_t1;
+	uint32_t _t2;
+	int32_t _t3;
+	AS3_SELF(self);
+	_t1 = self->_activeObject, _t2 = self->_objectMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+}
+
+void Perf_visibleObjects(Perf *self, int32_t param1)
+{
+	As3List *_t1;
+	uint32_t _t2;
+	int32_t _t3;
+	AS3_SELF(self);
+	_t1 = self->_visibleObject, _t2 = self->_visibleObjectMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+}
+
+bool Perf_inited;
+void Perf_static_init(void)
+{
+	if (Perf_inited)
+		return;
+	Perf_inited = true;
+	FlxWindow_static_init();
+}
+
+static Number Perf__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number Perf__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number Perf__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number Perf__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number Perf__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number Perf__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number Perf__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number Perf__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number Perf__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}

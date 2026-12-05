@@ -1,0 +1,9 @@
+# Fear Less: open the OPTIONS page
+10 touch 246 171
+12 touch up
+60 touch 246 171
+62 touch up
+120 touch 246 171
+122 touch up
+180 touch 246 171
+182 touch up

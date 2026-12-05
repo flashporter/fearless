@@ -1,0 +1,40 @@
+# sweep the menu area: one of these is START
+10 touch 220 100
+12 touch up
+20 touch 240 100
+22 touch up
+30 touch 260 100
+32 touch up
+40 touch 220 120
+42 touch up
+50 touch 240 120
+52 touch up
+60 touch 260 120
+62 touch up
+70 touch 240 140
+72 touch up
+80 touch 260 145
+82 touch up
+100 touch 250 110
+102 touch up
+120 touch 270 120
+122 touch up
+140 touch 250 130
+142 touch up
+160 touch 270 140
+162 touch up
+180 touch 250 90
+182 touch up
+200 touch 270 90
+202 touch up
+220 touch 250 150
+222 touch up
+240 touch 270 150
+242 touch up
+300 btn A down
+304 btn A up
+400 btn B down
+404 btn B up
+500 btn A down
+504 btn A up
+599 btn B down

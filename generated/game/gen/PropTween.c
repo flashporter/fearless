@@ -1,0 +1,37 @@
+/* com/greensock/core/PropTween.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const As3Class PropTween_class = {
+	"PropTween", NULL, NULL,
+};
+
+PropTween *PropTween_new(Any param1, const char *param2, Number param3, Number param4, const char *param5, bool param6, PropTween *param7, int32_t param8)
+{
+	PropTween *self = as3_alloc_obj(sizeof *self);
+	self->klass = &PropTween_class;
+	AS3_STORE_WB_ANY(self->target, ANY_NULL);
+	self->start = NAN;
+	self->change = NAN;
+	PropTween_ctor(self, param1, param2, param3, param4, param5, param6, param7, param8);
+	return self;
+}
+
+void PropTween_ctor(PropTween *self, Any param1, const char *param2, Number param3, Number param4, const char *param5, bool param6, PropTween *param7, int32_t param8)
+{
+	/* super() */ (void)0;
+	AS3_STORE_WB_ANY(self->target, param1);
+	AS3_STORE_WB(const char *, self->property, param2);
+	self->start = param3;
+	self->change = param4;
+	AS3_STORE_WB(const char *, self->name, param5);
+	self->isPlugin = param6;
+	if (param7 != NULL) {
+		AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, param7)->prevNode, self);
+		AS3_STORE_WB(PropTween *, self->nextNode, param7);
+	}
+	self->priority = param8;
+}
+
+void PropTween_static_init(void)
+{
+}

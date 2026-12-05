@@ -1,0 +1,10 @@
+{
+  "why": "the game's texts name the mouse and keyboard keys; on the console they name its buttons and the touch screen (port.json keys: A is Z, B is X, a touch is the mouse). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {"was": "Click to Spend", "now": "Tap to Spend", "in": "EscapeState", "why": "the upgrades are bought by touching them"}
+  ],
+  "screen": [
+    {"was": " Jump: Z", "now": " Jump: A", "why": "the options name the jump key; Z is A (made at run time: FlxG.keys.strAtIx)"},
+    {"was": "Sword: X", "now": "Sword: B", "why": "X is B"}
+  ]
+}

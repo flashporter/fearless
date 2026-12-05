@@ -1,0 +1,110 @@
+/* com/newgrounds/APIEventDispatcher.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+EventDispatcher *APIEventDispatcher__globalDispatcher;
+Sprite *APIEventDispatcher__ticker;
+As3List *APIEventDispatcher__eventQueue;
+
+static const GameVT APIEventDispatcher_gvt = {
+	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class APIEventDispatcher_class = {
+	"APIEventDispatcher", &EventDispatcher_class, (void *(*)(void))APIEventDispatcher_new,
+	.gvt = &APIEventDispatcher_gvt,
+};
+
+APIEventDispatcher *APIEventDispatcher_new(void)
+{
+	if (!APIEventDispatcher_inited)
+		APIEventDispatcher_static_init();
+	APIEventDispatcher *self = as3_alloc_obj(sizeof *self);
+	self->klass = &APIEventDispatcher_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	APIEventDispatcher_ctor(self);
+	return self;
+}
+
+void APIEventDispatcher_ctor(APIEventDispatcher *self)
+{
+	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
+}
+
+EventDispatcher *APIEventDispatcher_get_globalDispatcher(void)
+{
+	return APIEventDispatcher__globalDispatcher;
+	return NULL;
+}
+
+void APIEventDispatcher_set_globalDispatcher(EventDispatcher *param1)
+{
+	APIEventDispatcher__globalDispatcher = param1;
+}
+
+As3List *APIEventDispatcher_initEventQueue(void)
+{
+	APIEventDispatcher__ticker = Sprite_new();
+	V_EventDispatcher_addEventListener(APIEventDispatcher__ticker, Event_ENTER_FRAME, any_fn(NULL, (void *)APIEventDispatcher_runEventQueue), false, 0, false);
+	return List_new();
+	return NULL;
+}
+
+void APIEventDispatcher_runEventQueue(Any param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	As3List *_loc3_ = NULL;
+	uint32_t _loc4_ = 0;
+	Any _loc5_ = ANY_NULL;
+	uint32_t _loc2_ = 0;
+	_loc3_ = NULL;
+	_loc4_ = 0;
+	_loc5_ = any_obj(NULL);
+	_loc2_ = AS3_NN(As3List *, APIEventDispatcher__eventQueue)->length;
+	if (_loc2_ != 0) {
+		_loc3_ = APIEventDispatcher__eventQueue;
+		APIEventDispatcher__eventQueue = List_new();
+		_loc4_ = 0;
+		while (_loc4_ < _loc2_) {
+			_loc5_ = List_get(_loc3_, (int32_t)(_loc4_));
+			dyn_callv_site(&_ds1, &APIEventDispatcher_class, dyn_get_site(&_ds2, &APIEventDispatcher_class, _loc5_, "dispatcher"), "actualDispatchEvent", 1, (Any[]){dyn_get_site(&_ds3, &APIEventDispatcher_class, _loc5_, "event")});
+			_loc4_++;
+		}
+	}
+}
+
+bool APIEventDispatcher_dispatchEvent(APIEventDispatcher *self, Event *param1)
+{
+	AS3_SELF(self);
+	List_push(AS3_NN(As3List *, APIEventDispatcher__eventQueue), any_obj(Dict_of(2, "dispatcher", any_obj(self), "event", any_obj(param1))));
+	return true;
+	return false;
+}
+
+void APIEventDispatcher_actualDispatchEvent(APIEventDispatcher *self, Event *param1)
+{
+	bool _loc2_ = false;
+	AS3_SELF(self);
+	_loc2_ = SUPER(EventDispatcher_dispatchEvent((EventDispatcher *)self, param1));
+	if ((APIEventDispatcher__globalDispatcher != NULL) && ((void *)self != (void *)APIEventDispatcher__globalDispatcher)) {
+		V_EventDispatcher_dispatchEvent(APIEventDispatcher__globalDispatcher, param1);
+	}
+}
+
+bool APIEventDispatcher_inited;
+void APIEventDispatcher_static_init(void)
+{
+	if (APIEventDispatcher_inited)
+		return;
+	APIEventDispatcher_inited = true;
+	APIEventDispatcher__eventQueue = APIEventDispatcher_initEventQueue();
+}

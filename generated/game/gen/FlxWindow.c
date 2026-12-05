@@ -1,0 +1,284 @@
+/* org/flixel/system/FlxWindow.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number FlxWindow__DisplayObject_get_x(void *self);
+static Number FlxWindow__DisplayObject_get_y(void *self);
+static Number FlxWindow__DisplayObject_get_z(void *self);
+static Number FlxWindow__DisplayObject_get_rotationX(void *self);
+static Number FlxWindow__DisplayObject_get_rotationY(void *self);
+static Number FlxWindow__DisplayObject_get_rotationZ(void *self);
+static Number FlxWindow__DisplayObject_get_scaleX(void *self);
+static Number FlxWindow__DisplayObject_get_scaleY(void *self);
+static Number FlxWindow__DisplayObject_get_scaleZ(void *self);
+
+static const GameVT FlxWindow_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.FlxWindow_destroy = (void *)FlxWindow_destroy,
+	.FlxWindow_updateSize = (void *)FlxWindow_updateSize,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)FlxWindow__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)FlxWindow__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)FlxWindow__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)FlxWindow__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)FlxWindow__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)FlxWindow__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)FlxWindow__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)FlxWindow__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)FlxWindow__DisplayObject_get_scaleZ,
+};
+const As3Class FlxWindow_class = {
+	"FlxWindow", &Sprite_class, NULL,
+	.gvt = &FlxWindow_gvt,
+};
+
+FlxWindow *FlxWindow_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
+{
+	if (!FlxWindow_inited)
+		FlxWindow_static_init();
+	FlxWindow *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FlxWindow_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	FlxWindow_ctor(self, param1, param2, param3, param4, param5, param6, param7);
+	return self;
+}
+
+void FlxWindow_ctor(FlxWindow *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
+{
+	AS3_STORE_WB(const void *, self->ImgHandle, &FlxWindow_ImgHandle_class);
+	SUPER(Sprite_ctor((Sprite *)self));
+	self->_width = AS3_UINT(param2);
+	self->_height = AS3_UINT(param3);
+	AS3_STORE_WB(Rectangle *, self->_bounds, param5);
+	AS3_STORE_WB(Point *, self->minSize, Point_alloc(50, 30));
+	if (self->_bounds != NULL) {
+		AS3_STORE_WB(Point *, self->maxSize, Point_alloc(self->_bounds->width, self->_bounds->height));
+	} else {
+		AS3_STORE_WB(Point *, self->maxSize, Point_alloc(1.7976931348623157e+308, 1.7976931348623157e+308));
+	}
+	AS3_STORE_WB(Point *, self->_drag, Point_alloc(0, 0));
+	self->_resizable = param4;
+	AS3_STORE_WB(Bitmap *, self->_shadow, Bitmap_new(BitmapData_new(1, 2, true, 4278190080u), "auto", false));
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_shadow);
+	AS3_STORE_WB(Bitmap *, self->_background, Bitmap_new(BitmapData_new(1, 1, true, param6), "auto", false));
+	AS3_NN(Bitmap *, self->_background)->y = 15;
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_background);
+	AS3_STORE_WB(Bitmap *, self->_header, Bitmap_new(BitmapData_new(1, 15, true, param7), "auto", false));
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_header);
+	AS3_STORE_WB(TextField *, self->_title, TextField_new());
+	AS3_NN(TextField *, self->_title)->x = 2;
+	V_DisplayObject_set_height(self->_title, 16);
+	AS3_NN(TextField *, self->_title)->selectable = false;
+	TextField_set_multiline(self->_title, false);
+	TextField_set_defaultTextFormat(self->_title, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	TextField_set_text(self->_title, param1);
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_title);
+	if (self->_resizable) {
+		AS3_STORE_WB(Bitmap *, self->_handle, ((Bitmap *)any_to_obj(as3_newv(self->ImgHandle, 0, NULL))));
+		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_handle);
+	}
+	if (((int64_t)self->_width != (int64_t)0) || ((int64_t)self->_height != (int64_t)0)) {
+		V_FlxWindow_updateSize(self);
+	}
+	FlxWindow_bound((FlxWindow *)self);
+	V_EventDispatcher_addEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxWindow_init), false, 0, false);
+}
+
+void FlxWindow_destroy(FlxWindow *self)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(Point *, self->minSize, NULL);
+	AS3_STORE_WB(Point *, self->maxSize, NULL);
+	AS3_STORE_WB(Rectangle *, self->_bounds, NULL);
+	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_shadow);
+	AS3_STORE_WB(Bitmap *, self->_shadow, NULL);
+	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_background);
+	AS3_STORE_WB(Bitmap *, self->_background, NULL);
+	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_header);
+	AS3_STORE_WB(Bitmap *, self->_header, NULL);
+	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_title);
+	AS3_STORE_WB(TextField *, self->_title, NULL);
+	if (self->_handle != NULL) {
+		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_handle);
+	}
+	AS3_STORE_WB(Bitmap *, self->_handle, NULL);
+	AS3_STORE_WB(Point *, self->_drag, NULL);
+}
+
+void FlxWindow_resize(FlxWindow *self, Number param1, Number param2)
+{
+	AS3_SELF(self);
+	self->_width = AS3_UINT(param1);
+	self->_height = AS3_UINT(param2);
+	V_FlxWindow_updateSize(self);
+}
+
+void FlxWindow_reposition(FlxWindow *self, Number param1, Number param2)
+{
+	AS3_SELF(self);
+	self->x = param1;
+	self->y = param2;
+	FlxWindow_bound((FlxWindow *)self);
+}
+
+void FlxWindow_init(FlxWindow *self, Event *param1)
+{
+	AS3_SELF(self);
+	if (DisplayObject_get_root((DisplayObject *)self) == NULL) {
+		return;
+	}
+	V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxWindow_init), false);
+	V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_MOVE, any_fn(self, (void *)FlxWindow_onMouseMove), false, 0, false);
+	V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_DOWN, any_fn(self, (void *)FlxWindow_onMouseDown), false, 0, false);
+	V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_UP, any_fn(self, (void *)FlxWindow_onMouseUp), false, 0, false);
+}
+
+void FlxWindow_onMouseMove(FlxWindow *self, MouseEvent *param1)
+{
+	AS3_SELF(self);
+	if (self->_dragging) {
+		self->_overHeader = true;
+		FlxWindow_reposition((FlxWindow *)self, (DisplayObject_get_mouseX((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self)) - self->_drag->x), (DisplayObject_get_mouseY((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self)) - self->_drag->y));
+	} else if (self->_resizing) {
+		self->_overHandle = true;
+		FlxWindow_resize((FlxWindow *)self, (DisplayObject_get_mouseX((DisplayObject *)self) - self->_drag->x), (DisplayObject_get_mouseY((DisplayObject *)self) - self->_drag->y));
+	} else if ((((DisplayObject_get_mouseX((DisplayObject *)self) >= 0) && (DisplayObject_get_mouseX((DisplayObject *)self) <= self->_width)) && (DisplayObject_get_mouseY((DisplayObject *)self) >= 0)) && (DisplayObject_get_mouseY((DisplayObject *)self) <= self->_height)) {
+		self->_overHeader = ((DisplayObject_get_mouseX((DisplayObject *)self) <= V_DisplayObject_get_width(self->_header)) && (DisplayObject_get_mouseY((DisplayObject *)self) <= V_DisplayObject_get_height(self->_header)));
+		if (self->_resizable) {
+			self->_overHandle = ((DisplayObject_get_mouseX((DisplayObject *)self) >= (self->_width - V_DisplayObject_get_width(self->_handle))) && (DisplayObject_get_mouseY((DisplayObject *)self) >= (self->_height - V_DisplayObject_get_height(self->_handle))));
+		}
+	} else {
+		self->_overHandle = (self->_overHeader = false);
+	}
+	FlxWindow_updateGUI((FlxWindow *)self);
+}
+
+void FlxWindow_onMouseDown(FlxWindow *self, MouseEvent *param1)
+{
+	AS3_SELF(self);
+	if (self->_overHeader) {
+		self->_dragging = true;
+		self->_drag->x = DisplayObject_get_mouseX((DisplayObject *)self);
+		self->_drag->y = DisplayObject_get_mouseY((DisplayObject *)self);
+	} else if (self->_overHandle) {
+		self->_resizing = true;
+		self->_drag->x = (self->_width - DisplayObject_get_mouseX((DisplayObject *)self));
+		self->_drag->y = (self->_height - DisplayObject_get_mouseY((DisplayObject *)self));
+	}
+}
+
+void FlxWindow_onMouseUp(FlxWindow *self, MouseEvent *param1)
+{
+	AS3_SELF(self);
+	self->_dragging = false;
+	self->_resizing = false;
+}
+
+void FlxWindow_bound(FlxWindow *self)
+{
+	AS3_SELF(self);
+	if (self->_bounds != NULL) {
+		self->x = FlxU_bound(self->x, Rectangle_get_left(self->_bounds), (Rectangle_get_right(self->_bounds) - self->_width));
+		self->y = FlxU_bound(self->y, Rectangle_get_top(self->_bounds), (Rectangle_get_bottom(self->_bounds) - self->_height));
+	}
+}
+
+void FlxWindow_updateSize(FlxWindow *self)
+{
+	AS3_SELF(self);
+	self->_width = AS3_UINT(FlxU_bound((Number)(self->_width), self->minSize->x, self->maxSize->x));
+	self->_height = AS3_UINT(FlxU_bound((Number)(self->_height), self->minSize->y, self->maxSize->y));
+	AS3_NN(Bitmap *, self->_header)->scaleX = (Number)(self->_width);
+	AS3_NN(Bitmap *, self->_background)->scaleX = (Number)(self->_width);
+	AS3_NN(Bitmap *, self->_background)->scaleY = (Number)(((int64_t)self->_height - 15));
+	AS3_NN(Bitmap *, self->_shadow)->scaleX = (Number)(self->_width);
+	AS3_NN(Bitmap *, self->_shadow)->y = (Number)(self->_height);
+	V_DisplayObject_set_width(self->_title, (Number)(((int64_t)self->_width - 4)));
+	if (self->_resizable) {
+		AS3_NN(Bitmap *, self->_handle)->x = (self->_width - V_DisplayObject_get_width(self->_handle));
+		AS3_NN(Bitmap *, self->_handle)->y = (self->_height - V_DisplayObject_get_height(self->_handle));
+	}
+}
+
+void FlxWindow_updateGUI(FlxWindow *self)
+{
+	AS3_SELF(self);
+	if (self->_overHeader || self->_overHandle) {
+		if (AS3_NN(TextField *, self->_title)->alpha != 1) {
+			AS3_NN(TextField *, self->_title)->alpha = 1;
+		}
+	} else if (AS3_NN(TextField *, self->_title)->alpha != 0.65) {
+		AS3_NN(TextField *, self->_title)->alpha = 0.65;
+	}
+}
+
+bool FlxWindow_inited;
+void FlxWindow_static_init(void)
+{
+	if (FlxWindow_inited)
+		return;
+	FlxWindow_inited = true;
+	Sprite_static_init();
+}
+
+static Number FlxWindow__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number FlxWindow__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number FlxWindow__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number FlxWindow__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number FlxWindow__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number FlxWindow__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number FlxWindow__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number FlxWindow__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number FlxWindow__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}

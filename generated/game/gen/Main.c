@@ -1,0 +1,132 @@
+/* Main.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number Main__DisplayObject_get_x(void *self);
+static Number Main__DisplayObject_get_y(void *self);
+static Number Main__DisplayObject_get_z(void *self);
+static Number Main__DisplayObject_get_rotationX(void *self);
+static Number Main__DisplayObject_get_rotationY(void *self);
+static Number Main__DisplayObject_get_rotationZ(void *self);
+static Number Main__DisplayObject_get_scaleX(void *self);
+static Number Main__DisplayObject_get_scaleY(void *self);
+static Number Main__DisplayObject_get_scaleZ(void *self);
+
+static const GameVT Main_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)Main__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)Main__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)Main__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)Main__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)Main__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)Main__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)Main__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)Main__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)Main__DisplayObject_get_scaleZ,
+};
+const As3Class Main_class = {
+	"Main", &Sprite_class, (void *(*)(void))Main_new,
+	.gvt = &Main_gvt,
+};
+
+Main *Main_new(void)
+{
+	if (!Main_inited)
+		Main_static_init();
+	Main *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Main_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	Main_ctor(self);
+	return self;
+}
+
+void Main_ctor(Main *self)
+{
+	SUPER(Sprite_ctor((Sprite *)self));
+	if (DisplayObject_get_stage((DisplayObject *)self) != NULL) {
+		Main_init((Main *)self, NULL);
+	} else {
+		V_EventDispatcher_addEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)Main_init), false, 0, false);
+	}
+}
+
+void Main_init(Main *self, Event *param1)
+{
+	Core *_loc2_ = NULL;
+	AS3_SELF(self);
+	V_EventDispatcher_removeEventListener(self, Event_ADDED_TO_STAGE, any_fn(self, (void *)Main_init), false);
+	_loc2_ = Core_new();
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)_loc2_);
+}
+
+bool Main_inited;
+void Main_static_init(void)
+{
+	if (Main_inited)
+		return;
+	Main_inited = true;
+	Sprite_static_init();
+}
+
+static Number Main__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number Main__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number Main__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number Main__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number Main__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number Main__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number Main__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number Main__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number Main__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}

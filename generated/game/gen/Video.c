@@ -1,0 +1,144 @@
+/* flash/media/Video.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number Video__DisplayObject_get_x(void *self);
+static Number Video__DisplayObject_get_y(void *self);
+static Number Video__DisplayObject_get_z(void *self);
+static Number Video__DisplayObject_get_rotationX(void *self);
+static Number Video__DisplayObject_get_rotationY(void *self);
+static Number Video__DisplayObject_get_rotationZ(void *self);
+static Number Video__DisplayObject_get_scaleX(void *self);
+static Number Video__DisplayObject_get_scaleY(void *self);
+static Number Video__DisplayObject_get_scaleZ(void *self);
+
+static const GameVT Video_gvt = {
+	.DisplayObject_contentRect = (void *)DisplayObject_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)DisplayObject_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
+	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
+	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)Video__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)Video__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)Video__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)Video__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)Video__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)Video__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)Video__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)Video__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)Video__DisplayObject_get_scaleZ,
+};
+const As3Class Video_class = {
+	"Video", &DisplayObject_class, NULL,
+	.gvt = &Video_gvt,
+};
+
+Video *Video_new(int32_t width, int32_t height)
+{
+	if (!Video_inited)
+		Video_static_init();
+	Video *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Video_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	Video_fields((Video *)self);
+	Video_ctor(self, width, height);
+	return self;
+}
+
+void Video_ctor(Video *self, int32_t width, int32_t height)
+{
+	SUPER(DisplayObject_ctor((DisplayObject *)self));
+	self->w = width;
+	self->h = height;
+}
+
+void Video_attachNetStream(Video *self, Any netStream)
+{
+	AS3_SELF(self);
+}
+
+void Video_attachCamera(Video *self, Any camera)
+{
+	AS3_SELF(self);
+}
+
+void Video_clear(Video *self)
+{
+	AS3_SELF(self);
+}
+
+/* the field initialisers of a library class: run by every X_new before the constructors */
+void Video_fields(Video *self)
+{
+	self->deblocking = 0;
+	self->smoothing = false;
+	self->videoWidth = 0;
+	self->videoHeight = 0;
+	self->w = NAN;
+	self->h = NAN;
+}
+
+bool Video_inited;
+void Video_static_init(void)
+{
+	if (Video_inited)
+		return;
+	Video_inited = true;
+	DisplayObject_static_init();
+}
+
+static Number Video__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number Video__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number Video__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number Video__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number Video__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number Video__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number Video__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number Video__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number Video__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}

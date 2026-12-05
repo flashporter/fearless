@@ -1,0 +1,62 @@
+/* com/greensock/plugins/VolumePlugin.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+Number VolumePlugin_API = 1;
+
+static const GameVT VolumePlugin_gvt = {
+	.TweenPlugin_onInitTween = (void *)VolumePlugin_onInitTween,
+	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
+	.TweenPlugin_set_changeFactor = (void *)VolumePlugin_set_changeFactor,
+};
+const As3Class VolumePlugin_class = {
+	"VolumePlugin", &TweenPlugin_class, (void *(*)(void))VolumePlugin_new,
+	.gvt = &VolumePlugin_gvt,
+};
+
+VolumePlugin *VolumePlugin_new(void)
+{
+	VolumePlugin *self = as3_alloc_obj(sizeof *self);
+	self->klass = &VolumePlugin_class;
+	self->priority = 0;
+	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);
+	AS3_STORE_WB_ANY(self->onComplete, ANY_NULL);
+	AS3_STORE_WB_ANY(self->onEnable, ANY_NULL);
+	AS3_STORE_WB_ANY(self->onDisable, ANY_NULL);
+	self->_changeFactor = 0;
+	AS3_STORE_WB_ANY(self->_target, ANY_NULL);
+	VolumePlugin_ctor(self);
+	return self;
+}
+
+void VolumePlugin_ctor(VolumePlugin *self)
+{
+	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
+	AS3_STORE_WB(const char *, self->propName, "volume");
+	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("volume")));
+}
+
+bool VolumePlugin_onInitTween(VolumePlugin *self, Any param1, Any param2, TweenLite *param3)
+{
+	static As3DynSite _ds1;
+	AS3_SELF(self);
+	if ((isnan(any_to_num(param2)) || dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("volume"))) || !(dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("soundTransform")))) {
+		return false;
+	}
+	AS3_STORE_WB_ANY(self->_target, param1);
+	AS3_STORE_WB(SoundTransform *, self->_st, ((SoundTransform *)any_to_obj(dyn_get_site(&_ds1, NULL, self->_target, "soundTransform"))));
+	TweenPlugin_addTween((TweenPlugin *)self, any_obj(self->_st), "volume", AS3_NN(SoundTransform *, self->_st)->volume, param2, "volume");
+	return true;
+	return false;
+}
+
+void VolumePlugin_set_changeFactor(VolumePlugin *self, Number param1)
+{
+	static As3DynSite _ds1;
+	AS3_SELF(self);
+	TweenPlugin_updateTweens((TweenPlugin *)self, param1);
+	dyn_set_site(&_ds1, NULL, self->_target, "soundTransform", any_obj(self->_st));
+}
+
+void VolumePlugin_static_init(void)
+{
+}

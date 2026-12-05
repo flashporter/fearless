@@ -1,0 +1,377 @@
+/* Girl.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const Number _table1[54] = {
+	8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13,
+	13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18,
+	18, 19, 19, 19, 20, 20, 20, 21, 21, 21, 22, 22, 22, 23, 23, 23,
+	24, 24, 25, 25, 26, 26,
+};
+static const Number _table2[33] = {
+	27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
+	43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
+	59,
+};
+
+static const GameVT Girl_gvt = {
+	.FlxBasic_destroy = (void *)FlxGroup_destroy,
+	.FlxBasic_preUpdate = (void *)FlxGroup_preUpdate,
+	.FlxBasic_update = (void *)Girl_update,
+	.FlxBasic_postUpdate = (void *)Girl_postUpdate,
+	.FlxBasic_draw = (void *)FlxGroup_draw,
+	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
+	.FlxBasic_kill = (void *)FlxGroup_kill,
+};
+const As3Class Girl_class = {
+	"Girl", &FlxGroup_class, (void *(*)(void))Girl_new,
+	.gvt = &Girl_gvt,
+};
+
+Girl *Girl_new(void)
+{
+	Girl *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Girl_class;
+	self->length = NAN;
+	self->sx = 156;
+	self->sy = 100;
+	Girl_ctor(self);
+	return self;
+}
+
+void Girl_ctor(Girl *self)
+{
+	AS3_STORE_WB(As3List *, self->hurtspd, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(4)));
+	SUPER(FlxGroup_ctor((FlxGroup *)self, 5));
+	Core_girl = self;
+	AS3_STORE_WB(FlxSprite *, self->girl, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirl_)), true, false, 54, 72, false));
+	FlxSprite_setOriginToCorner((FlxSprite *)self->girl);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "run", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "jump", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "land", LIST(any_num(23)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "trip", LIST(any_num(24), any_num(25)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "tripair", LIST(any_num(30), any_num(31)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "dizzy", LIST(any_num(26), any_num(27), any_num(28), any_num(29)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "attack", LIST(any_num(36), any_num(37), any_num(38), any_num(39), any_num(40), any_num(41), any_num(42)), 15, false);
+	FlxSprite_addAnimationCallback((FlxSprite *)self->girl, any_fn(self, (void *)Girl_AnimFix));
+	AS3_STORE_WB(FlxRect *, self->rect, FlxRect_new(0, 0, 10, 37));
+	AS3_STORE_WB(FlxSprite *, self->ears, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlEars_)), true, false, 54, 72, false));
+	FlxSprite_setOriginToCorner((FlxSprite *)self->ears);
+	AS3_STORE_WB(FlxSprite *, self->sword, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlSword_)), true, false, 54, 72, false));
+	FlxSprite_setOriginToCorner((FlxSprite *)self->sword);
+	AS3_STORE_WB(FlxSprite *, self->fight, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlFight_)), true, false, 58, 76, false));
+	FlxSprite_setOriginToCorner((FlxSprite *)self->fight);
+	AS3_NN(FlxSprite *, self->fight)->visible = false;
+	AS3_STORE_WB(AttackHUD *, self->atkhud, AttackHUD_new());
+	AS3_STORE_WB(HPBar *, self->hpbar, HPBar_new(20, 10, (1.5 + (0.5 * any_to_num(List_get(Core_Upgrades, 1))))));
+	AS3_STORE_WB(FlxSprite *, self->death, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gDeath_)), true, false, 101, 110, false));
+	FlxSprite_addAnimation((FlxSprite *)self->death, "run", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->death, "kill", List_ofNums(_table1, 54), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self->death, "raise", LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 5, false);
+	FlxSprite_addAnimation((FlxSprite *)self->death, "win", List_ofNums(_table2, 33), 15, false);
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->girl);
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->fight);
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->ears);
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->sword);
+	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->death);
+}
+
+void Girl_Reset(Girl *self)
+{
+	Number _t1;
+	Number _t2;
+	Number _t3;
+	Number _t4;
+	Number _t5;
+	Number _t6;
+	Number _t7;
+	AS3_SELF(self);
+	AS3_STORE_WB(const char *, self->curanim, NULL);
+	self->hurt = false;
+	self->Coins = 0;
+	AS3_NN(FlxSprite *, self->girl)->x = (AS3_NN(FlxSprite *, self->ears)->x = (AS3_NN(FlxSprite *, self->sword)->x = self->sx));
+	AS3_NN(FlxSprite *, self->girl)->y = (AS3_NN(FlxSprite *, self->ears)->y = (AS3_NN(FlxSprite *, self->sword)->y = self->sy));
+	AS3_NN(FlxSprite *, self->girl)->visible = true;
+	AS3_NN(FlxSprite *, self->ears)->visible = (any_to_num(List_get(Core_Upgrades, 4)) >= 1);
+	AS3_NN(FlxSprite *, self->sword)->visible = true;
+	FlxSprite_set_tint(self->sword, 0);
+	FlxSprite_play((FlxSprite *)self->girl, "run", false, 0);
+	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->velocity)->y = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->acceleration)->y = 0);
+	self->onground = true;
+	self->jumpct = AS3_UINT(((Core_inited ? (void)0 : Core_static_init()), Core_Jumps()));
+	self->hurtix = 0;
+	AttackHUD_Reset((AttackHUD *)self->atkhud);
+	HPBar_Reset((HPBar *)self->hpbar, (1.5 + (0.5 * any_to_num(List_get(Core_Upgrades, 1)))));
+	AS3_NN(FlxSprite *, self->death)->x = 5;
+	AS3_NN(FlxSprite *, self->death)->y = 63;
+	FlxSprite_play((FlxSprite *)self->death, "run", false, 0);
+	self->slice = false;
+	self->ctime = AS3_UINT((_t4 = (_t3 = (_t2 = (_t1 = 0, self->vbear = AS3_UINT(_t1), _t1), self->vwolf = AS3_UINT(_t2), _t2), self->vfox = AS3_UINT(_t3), _t3), self->vtime = AS3_UINT(_t4), _t4));
+	self->mushonly = true;
+	self->jMushroom = AS3_UINT((_t7 = (_t6 = (_t5 = 0, self->jAnimal = AS3_UINT(_t5), _t5), self->jFire = AS3_UINT(_t6), _t6), self->jObstacle = AS3_UINT(_t7), _t7));
+}
+
+void Girl_AnimFix(Girl *self, const char *param1, uint32_t param2, uint32_t param3)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(const char *, self->curanim, param1);
+}
+
+void Girl_update(Girl *self)
+{
+	uint32_t _loc1_ = 0;
+	uint32_t _loc2_ = 0;
+	bool _loc3_ = false;
+	bool _loc4_ = false;
+	uint32_t _t1;
+	Number _t2;
+	AS3_SELF(self);
+	_loc1_ = 0;
+	_loc2_ = 0;
+	_loc3_ = false;
+	_loc4_ = false;
+	if (!self->visible) {
+		return;
+	}
+	Gen_Handle((Gen *)Core_gen);
+	if (!Core_TutorialON && AS3_NN(FlxSprite *, self->girl)->visible) {
+		if (_t1 = self->vtime, (_t1 < ++self->ctime)) {
+			self->vtime = self->ctime;
+		}
+	}
+	AttackHUD_setpos((AttackHUD *)self->atkhud, AS3_UINT((AS3_NN(FlxSprite *, self->girl)->x + 50)), 80);
+	if (self->hurt) {
+		if (!self->onground) {
+			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->acceleration)->y = 500;
+		}
+		_loc1_ = 0;
+		_loc2_ = 0;
+		while (_loc2_ <= self->hurtix) {
+			_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), List_get(self->hurtspd, (int32_t)(_loc2_)))));
+			_loc2_++;
+		}
+		if (_t2 = (AS3_NN(FlxSprite *, self->girl)->x - _loc1_), (_t2 <= HPBar_gposfuture((HPBar *)self->hpbar, self->hurtix))) {
+			self->hurt = false;
+			FlxSprite_play((FlxSprite *)self->girl, "run", false, 0);
+		} else if ((int64_t)self->hurtix < (int64_t)((int64_t)(AS3_NN(As3List *, self->hurtspd)->length) - 1)) {
+			++self->hurtix;
+			AS3_NN(FlxSprite *, self->girl)->x -= any_to_num(List_get(self->hurtspd, (int32_t)(self->hurtix)));
+		} else {
+			AS3_NN(FlxSprite *, self->girl)->x -= Core_Speed;
+		}
+	}
+	if (!self->hurt) {
+		if ((int64_t)self->hurtix > (int64_t)0) {
+			--self->hurtix;
+			AS3_NN(FlxSprite *, self->girl)->x -= any_to_num(List_get(self->hurtspd, (int32_t)(self->hurtix)));
+		} else {
+			AS3_NN(FlxSprite *, self->girl)->x = HPBar_gpos((HPBar *)self->hpbar);
+		}
+		_loc3_ = false;
+		_loc4_ = false;
+		if ((int64_t)Core_GameState == (int64_t)10) {
+			_loc3_ = (Input_justPressed((Input *)FlxG_keys, Core_kJump) || (self->onground && Input_pressed((Input *)FlxG_keys, Core_kJump)));
+			_loc4_ = Input_justPressed((Input *)FlxG_keys, Core_kAtk);
+		}
+		if (((int64_t)self->jumpct > (int64_t)0) && _loc3_) {
+			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->velocity)->y = ((Core_inited ? (void)0 : Core_static_init()), Core_JumpHt());
+			(Core_inited ? (void)0 : Core_static_init()), Core_Play((uint32_t)(((int64_t)6 + self->jumpct)), true);
+			--self->jumpct;
+			self->onground = false;
+			FlxSprite_play((FlxSprite *)self->girl, "jump", true, ((Core_inited ? (void)0 : Core_static_init()), Core_JumpRate()));
+		}
+		if (!self->onground) {
+			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->acceleration)->y = 500;
+		}
+		if ((AS3_NN(AttackHUD *, self->atkhud)->open && ((int64_t)(FlxSprite_get_frame(AS3_NN(AttackHUD *, self->atkhud)->cursor)) == (int64_t)0)) && _loc4_) {
+			FlxSprite_set_frame(AS3_NN(AttackHUD *, self->atkhud)->cursor, 1);
+			TweenCore_pause((TweenCore *)(AS3_NN(AttackHUD *, self->atkhud)->curve));
+			self->slice = AttackHUD_checkhit((AttackHUD *)self->atkhud);
+		}
+	}
+	if (self->slice && AS3_NN(FlxSprite *, self->sword)->visible) {
+		if ((int64_t)(FlxSprite_get_tint(self->sword)) == (int64_t)0) {
+			FlxSprite_set_tint(self->sword, 4294967295u);
+		} else {
+			FlxSprite_set_tint(self->sword, 0);
+		}
+	} else if (_loc4_) {
+		FlxSprite_set_tint(self->sword, 4293674561u);
+	} else {
+		FlxSprite_set_tint(self->sword, 0);
+	}
+	SUPER(FlxGroup_update((FlxGroup *)self));
+}
+
+void Girl_Hurt(Girl *self, bool param1)
+{
+	AS3_SELF(self);
+	if (self->mushonly && !param1) {
+		self->mushonly = false;
+	}
+	self->ctime = 0;
+	--AS3_NN(HPBar *, self->hpbar)->hp;
+	FlxSprite_play((FlxSprite *)self->girl, (self->onground ? "trip" : "tripair"), false, 0);
+	if (!self->onground) {
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->velocity)->y += 500;
+	}
+	self->hurt = true;
+	(Core_inited ? (void)0 : Core_static_init()), Core_Play(1, true);
+}
+
+void Girl_Get(Girl *self, uint32_t param1)
+{
+	Number _t1;
+	AS3_SELF(self);
+	_t1 = ((int64_t)self->Coins + param1), self->Coins = AS3_UINT(_t1), _t1;
+	(Core_inited ? (void)0 : Core_static_init()), Core_Play(6, true);
+}
+
+void Girl_CountJump(Girl *self, bool param1, uint32_t param2)
+{
+	Number _t1;
+	Number _t2;
+	AS3_SELF(self);
+	if (!(AS3_NN(FlxSprite *, self->girl)->visible)) {
+		return;
+	}
+	if (param1) {
+		_t1 = ((int32_t)(self->jAnimal) | ((int32_t)((uint32_t)1 << ((int32_t)(param2) & 31)))), self->jAnimal = AS3_UINT(_t1), _t1;
+		if (!(any_to_bool(List_get(Core_Medals, 21)))) {
+			(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(21);
+		}
+	} else {
+		switch (param2) {
+		case 0:
+			++self->jMushroom;
+			if (!(any_to_bool(List_get(Core_Medals, 10))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 10)) <= ((int64_t)self->jMushroom + Core_totalMush))) {
+				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(10);
+			}
+			break;
+		case 2:
+		case 4:
+			++self->jFire;
+			if (!(any_to_bool(List_get(Core_Medals, 16))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 16)) <= ((int64_t)self->jFire + Core_totalFires))) {
+				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(16);
+			}
+			;
+		}
+		if ((int64_t)param2 == (int64_t)0) {
+		}
+		if ((int64_t)param2 == (int64_t)3) {
+			_t2 = ((int32_t)(self->jAnimal) | 8), self->jAnimal = AS3_UINT(_t2), _t2;
+		}
+		++self->jObstacle;
+		if (!(any_to_bool(List_get(Core_Medals, 11))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 11)) <= ((int64_t)self->jObstacle + Core_totalObs))) {
+			(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(11);
+		}
+	}
+	if (((int64_t)self->jAnimal == (int64_t)15) && !(any_to_bool(List_get(Core_Medals, 22)))) {
+		(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(22);
+	}
+}
+
+void Girl_postUpdate(Girl *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	uint32_t _loc3_ = 0;
+	As3List *_loc1_ = NULL;
+	As3List *_loc2_ = NULL;
+	Enemy *_loc4_ = NULL;
+	int _s1;
+	const char *_t2;
+	AS3_SELF(self);
+	_loc3_ = 0;
+	SUPER(FlxBasic_postUpdate((FlxBasic *)self));
+	_loc1_ = AS3_NN(FlxGroup *, AS3_NN(Gen *, Core_gen)->jset)->members;
+	_loc2_ = AS3_NN(FlxGroup *, AS3_NN(Gen *, Core_gen)->cset)->members;
+	_loc4_ = NULL;
+	if (AS3_NN(FlxSprite *, self->girl)->visible) {
+		_loc4_ = Gen_CurrentEnemy((Gen *)Core_gen);
+		_loc3_ = 0;
+		while (_loc3_ < AS3_NN(As3List *, _loc2_)->length) {
+			dyn_callv_site(&_ds1, &Girl_class, List_get(_loc2_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)});
+			_loc3_++;
+		}
+		if (!self->hurt) {
+			_loc3_ = 0;
+			while (_loc3_ < AS3_NN(As3List *, _loc1_)->length) {
+				if (any_to_bool(dyn_callv_site(&_ds2, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)}))) {
+					Girl_Hurt((Girl *)self, any_eq(dyn_get_site(&_ds3, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "type"), any_num(0)));
+				}
+				_loc3_++;
+			}
+			if (_loc4_ != NULL) {
+				if (!(AS3_NN(AttackHUD *, self->atkhud)->open)) {
+					self->slice = false;
+					AttackHUD_Show((AttackHUD *)self->atkhud, AS3_NN(Enemy *, _loc4_)->type);
+				}
+				if (Enemy_Hit((Enemy *)_loc4_, self->rect)) {
+					if (self->slice) {
+						self->slice = false;
+						FlxSprite_play((FlxSprite *)self->girl, "attack", false, 0);
+						if ((int64_t)(AS3_NN(Enemy *, _loc4_)->type) == (int64_t)0) {
+							++self->vfox;
+						} else if ((int64_t)(AS3_NN(Enemy *, _loc4_)->type) == (int64_t)1) {
+							++self->vwolf;
+						} else if ((int64_t)(AS3_NN(Enemy *, _loc4_)->type) == (int64_t)2) {
+							++self->vbear;
+						}
+					} else {
+						Girl_Hurt((Girl *)self, false);
+						AttackHUD_Hide((AttackHUD *)self->atkhud, 0.5);
+					}
+				}
+			}
+		}
+	}
+	if (AS3_NN(AttackHUD *, self->atkhud)->open && (_loc4_ == NULL)) {
+		self->slice = false;
+		AttackHUD_Hide((AttackHUD *)self->atkhud, 0);
+	}
+	if (AS3_NN(FlxSprite *, self->girl)->finished && (self->curanim != NULL)) {
+		_t2 = as3_str_charAt(AS3_NN(const char *, self->curanim), 0);
+		_s1 = as3_streq(_t2, "j") ? 0 : as3_streq(_t2, "l") ? 1 : as3_streq(_t2, "a") ? 2 : as3_streq(_t2, "t") ? 3 : -1;
+		switch (_s1) {
+		case 0:
+			FlxSprite_set_frame(self->girl, 22);
+			break;
+		case 1:
+		case 2:
+			FlxSprite_play((FlxSprite *)self->girl, (self->hurt ? "dizzy" : "run"), false, 0);
+			break;
+		case 3:
+			FlxSprite_play((FlxSprite *)self->girl, "dizzy", false, 0);
+			;
+		}
+	}
+	if (!self->onground && (AS3_NN(FlxSprite *, self->girl)->y >= 100)) {
+		AS3_NN(FlxSprite *, self->girl)->y = 100;
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->velocity)->y = 0;
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->girl)->acceleration)->y = 0;
+		self->onground = true;
+		self->jumpct = AS3_UINT(((Core_inited ? (void)0 : Core_static_init()), Core_Jumps()));
+		if ((((int64_t)(FlxSprite_get_frame(self->girl)) >= (int64_t)12) && ((int64_t)(FlxSprite_get_frame(self->girl)) <= (int64_t)23)) || ((int64_t)(FlxSprite_get_frame(self->girl)) >= (int64_t)36)) {
+			FlxSprite_play((FlxSprite *)self->girl, "land", false, 0);
+		}
+	}
+	AS3_NN(FlxRect *, self->rect)->x = (AS3_NN(FlxSprite *, self->girl)->x + 21);
+	AS3_NN(FlxRect *, self->rect)->y = (AS3_NN(FlxSprite *, self->girl)->y + 17);
+	AS3_NN(FlxSprite *, self->ears)->x = AS3_NN(FlxSprite *, self->girl)->x;
+	AS3_NN(FlxSprite *, self->ears)->y = AS3_NN(FlxSprite *, self->girl)->y;
+	FlxSprite_set_frame(self->ears, FlxSprite_get_frame(self->girl));
+	AS3_NN(FlxSprite *, self->sword)->x = AS3_NN(FlxSprite *, self->girl)->x;
+	AS3_NN(FlxSprite *, self->sword)->y = AS3_NN(FlxSprite *, self->girl)->y;
+	FlxSprite_set_frame(self->sword, FlxSprite_get_frame(self->girl));
+	if (AS3_NN(FlxSprite *, self->fight)->visible = (((int64_t)(FlxSprite_get_frame(self->girl)) >= (int64_t)36) && ((int64_t)(FlxSprite_get_frame(self->girl)) <= (int64_t)42))) {
+		AS3_NN(FlxSprite *, self->fight)->x = AS3_NN(FlxSprite *, self->girl)->x;
+		AS3_NN(FlxSprite *, self->fight)->y = (AS3_NN(FlxSprite *, self->girl)->y - 4);
+		FlxSprite_set_frame(self->fight, (uint32_t)(((int64_t)(FlxSprite_get_frame(self->girl)) - 36)));
+	}
+}
+
+void Girl_static_init(void)
+{
+}
+

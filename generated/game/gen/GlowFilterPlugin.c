@@ -1,0 +1,68 @@
+/* com/greensock/plugins/GlowFilterPlugin.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+Number GlowFilterPlugin_API = 1;
+As3List *GlowFilterPlugin__propNames;
+
+static const GameVT GlowFilterPlugin_gvt = {
+	.TweenPlugin_onInitTween = (void *)GlowFilterPlugin_onInitTween,
+	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
+	.TweenPlugin_set_changeFactor = (void *)FilterPlugin_set_changeFactor,
+};
+const As3Class GlowFilterPlugin_class = {
+	"GlowFilterPlugin", &FilterPlugin_class, (void *(*)(void))GlowFilterPlugin_new,
+	.gvt = &GlowFilterPlugin_gvt,
+};
+
+GlowFilterPlugin *GlowFilterPlugin_new(void)
+{
+	if (!GlowFilterPlugin_inited)
+		GlowFilterPlugin_static_init();
+	GlowFilterPlugin *self = as3_alloc_obj(sizeof *self);
+	self->klass = &GlowFilterPlugin_class;
+	self->priority = 0;
+	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);
+	AS3_STORE_WB_ANY(self->onComplete, ANY_NULL);
+	AS3_STORE_WB_ANY(self->onEnable, ANY_NULL);
+	AS3_STORE_WB_ANY(self->onDisable, ANY_NULL);
+	self->_changeFactor = 0;
+	AS3_STORE_WB_ANY(self->_target, ANY_NULL);
+	GlowFilterPlugin_ctor(self);
+	return self;
+}
+
+void GlowFilterPlugin_ctor(GlowFilterPlugin *self)
+{
+	SUPER(FilterPlugin_ctor((FilterPlugin *)self));
+	AS3_STORE_WB(const char *, self->propName, "glowFilter");
+	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("glowFilter")));
+}
+
+bool GlowFilterPlugin_onInitTween(GlowFilterPlugin *self, Any param1, Any param2, TweenLite *param3)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	Any _t1;
+	Number _t2;
+	Number _t3;
+	int32_t _t4;
+	int32_t _t5;
+	BitmapFilter *_t6;
+	AS3_SELF(self);
+	AS3_STORE_WB_ANY(self->_target, param1);
+	AS3_STORE_WB(const void *, self->_type, &GlowFilter_class);
+	_t1 = param2, _t6 = (BitmapFilter *)(_t3 = ((_t2 = any_to_num(dyn_get_site(&_ds1, &GlowFilterPlugin_class, param2, "strength"))), as3_truthy(_t2) ? _t2 : 1), _t5 = ((_t4 = AS3_INT(any_to_num(dyn_get_site(&_ds2, &GlowFilterPlugin_class, param2, "quality")))), (_t4 != 0) ? _t4 : 2), GlowFilter_new(16777215, 0, 0, 0, _t3, _t5, dyn_bool_site(&_ds3, &GlowFilterPlugin_class, param2, "inner"), dyn_bool_site(&_ds4, &GlowFilterPlugin_class, param2, "knockout"))), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t6, GlowFilterPlugin__propNames);
+	return true;
+	return false;
+}
+
+bool GlowFilterPlugin_inited;
+void GlowFilterPlugin_static_init(void)
+{
+	if (GlowFilterPlugin_inited)
+		return;
+	GlowFilterPlugin_inited = true;
+	GlowFilterPlugin__propNames = LIST(any_str("color"), any_str("alpha"), any_str("blurX"), any_str("blurY"), any_str("strength"), any_str("quality"), any_str("inner"), any_str("knockout"));
+}

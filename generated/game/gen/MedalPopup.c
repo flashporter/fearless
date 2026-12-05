@@ -1,0 +1,258 @@
+/* com/newgrounds/components/MedalPopup.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static Number MedalPopup__DisplayObject_get_x(void *self);
+static Number MedalPopup__DisplayObject_get_y(void *self);
+static Number MedalPopup__DisplayObject_get_z(void *self);
+static Number MedalPopup__DisplayObject_get_rotationX(void *self);
+static Number MedalPopup__DisplayObject_get_rotationY(void *self);
+static Number MedalPopup__DisplayObject_get_rotationZ(void *self);
+static Number MedalPopup__DisplayObject_get_scaleX(void *self);
+static Number MedalPopup__DisplayObject_get_scaleY(void *self);
+static Number MedalPopup__DisplayObject_get_scaleZ(void *self);
+
+static const GameVT MedalPopup_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
+	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+	.DisplayObject_get_x = (void *)MedalPopup__DisplayObject_get_x,
+	.DisplayObject_get_y = (void *)MedalPopup__DisplayObject_get_y,
+	.DisplayObject_get_z = (void *)MedalPopup__DisplayObject_get_z,
+	.DisplayObject_get_rotationX = (void *)MedalPopup__DisplayObject_get_rotationX,
+	.DisplayObject_get_rotationY = (void *)MedalPopup__DisplayObject_get_rotationY,
+	.DisplayObject_get_rotationZ = (void *)MedalPopup__DisplayObject_get_rotationZ,
+	.DisplayObject_get_scaleX = (void *)MedalPopup__DisplayObject_get_scaleX,
+	.DisplayObject_get_scaleY = (void *)MedalPopup__DisplayObject_get_scaleY,
+	.DisplayObject_get_scaleZ = (void *)MedalPopup__DisplayObject_get_scaleZ,
+};
+const As3Class MedalPopup_class = {
+	"MedalPopup", &MovieClip_class, (void *(*)(void))MedalPopup_new,
+	.gvt = &MedalPopup_gvt,
+};
+
+MedalPopup *MedalPopup_new(void)
+{
+	if (!MedalPopup_inited)
+		MedalPopup_static_init();
+	MedalPopup *self = as3_alloc_obj(sizeof *self);
+	self->klass = &MedalPopup_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	MovieClip_fields((MovieClip *)self);
+	MedalPopup_ctor(self);
+	return self;
+}
+
+void MedalPopup_ctor(MedalPopup *self)
+{
+	SUPER(MovieClip_ctor((MovieClip *)self));
+	MovieClip_addFrameScript((MovieClip *)self, LIST(any_num(0), any_fn(self, (void *)MedalPopup_frame1), any_num(14), any_fn(self, (void *)MedalPopup_frame15), any_num(22), any_fn(self, (void *)MedalPopup_frame23), any_num(83), any_fn(self, (void *)MedalPopup_frame84), any_num(104), any_fn(self, (void *)MedalPopup_frame105)));
+	/* embedded movie _assets/assets.swf: an empty MovieClip on the console */
+}
+
+void MedalPopup_medalPopupEnterFrame(MedalPopup *self, Event *volatile param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	uint32_t volatile topIndex = 0;
+	Event *volatile event = NULL;
+	AS3_SELF(self);
+	topIndex = 0;
+	event = param1;
+	if (self->_alwaysOnTop) {
+		{
+			As3Try _try1;
+			bool _try1_pass = false;
+			as3_try_enter(&_try1);
+			if (setjmp(_try1.jb) == 0) {
+				if (DisplayObject_get_parent((DisplayObject *)self) != NULL) {
+					topIndex = (uint32_t)(((int64_t)(DisplayObjectContainer_get_numChildren(DisplayObject_get_parent((DisplayObject *)self))) - 1));
+					if ((int64_t)(DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self)), (DisplayObject *)self)) != (int64_t)topIndex) {
+						DisplayObjectContainer_setChildIndex((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self)), (DisplayObject *)self, (int32_t)(topIndex));
+					}
+				}
+				as3_try_leave();
+			}
+			else if (true) {
+				Any error = _try1.error;
+				(void)error;
+				V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)MedalPopup_medalPopupEnterFrame), false);
+			}
+			else
+				_try1_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try1_pass)
+				as3_throw(_try1.error);
+		}
+	}
+	if (self->_medalScrollRect != NULL) {
+		Rectangle_offset((Rectangle *)self->_medalScrollRect, 2, 0);
+		AS3_STORE_WB(Rectangle *, AS3_NN(MovieClip *, self->medalNameClip)->scrollRect, self->_medalScrollRect);
+		if (Rectangle_get_left(self->_medalScrollRect) >= any_to_num(any_add(dyn_get_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, any_obj(self->medalNameClip), "textField"), "textWidth"), any_num(10)))) {
+			AS3_STORE_WB(Rectangle *, self->_medalScrollRect, NULL);
+			MovieClip_play((MovieClip *)self);
+		}
+	}
+}
+
+Any MedalPopup_frame15(MedalPopup *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	static As3DynSite _ds7;
+	AS3_SELF(self);
+	if (self->_unlockedMedal != NULL) {
+		if ((self->medalNameClip != NULL) && dyn_bool_site(&_ds1, NULL, any_obj(self->medalNameClip), "textField")) {
+			dyn_set_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, any_obj(self->medalNameClip), "textField"), "text", any_str(Medal_get_name(self->_unlockedMedal)));
+		}
+		if (self->medalPointsText != NULL) {
+			TextField_set_text(self->medalPointsText, as3_num_toString(Medal_get_value(self->_unlockedMedal), 10));
+		}
+		if (any_to_num(dyn_get_site(&_ds4, NULL, dyn_get_site(&_ds5, NULL, any_obj(self->medalNameClip), "textField"), "textWidth")) > V_DisplayObject_get_width(self->medalNameClip)) {
+			AS3_STORE_WB(Rectangle *, self->_medalScrollRect, Rectangle_alloc((-(V_DisplayObject_get_width(self->medalNameClip))), 0, V_DisplayObject_get_width(self->medalNameClip), V_DisplayObject_get_height(self->medalNameClip)));
+			dyn_set_site(&_ds6, NULL, dyn_get_site(&_ds7, NULL, any_obj(self->medalNameClip), "textField"), "width", any_num(1000));
+			AS3_STORE_WB(Rectangle *, AS3_NN(MovieClip *, self->medalNameClip)->scrollRect, self->_medalScrollRect);
+		}
+		V_EventDispatcher_addEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)MedalPopup_medalPopupEnterFrame), false, 0, false);
+	}
+	return ANY_UNDEF;
+}
+
+void MedalPopup_onMedalUnlocked(MedalPopup *self, APIEvent *param1)
+{
+	AS3_SELF(self);
+	if (APIEvent_get_success(param1)) {
+		List_push(AS3_NN(As3List *, self->_medalQueue), APIEvent_get_data(param1));
+		MedalPopup_showNextUnlock((MedalPopup *)self);
+	}
+}
+
+Any MedalPopup_frame84(MedalPopup *self)
+{
+	AS3_SELF(self);
+	if (self->_medalScrollRect != NULL) {
+		MovieClip_stop((MovieClip *)self);
+	}
+	return ANY_UNDEF;
+}
+
+Any MedalPopup_frame1(MedalPopup *self)
+{
+	AS3_SELF(self);
+	MovieClip_gotoAndStop((MovieClip *)self, any_str("hidden"), NULL);
+	(API_inited ? (void)0 : API_static_init()), API_addEventListener(APIEvent_MEDAL_UNLOCKED, any_fn(self, (void *)MedalPopup_onMedalUnlocked), 0, true);
+	self->x = AS3_INT(self->x);
+	self->y = AS3_INT(self->y);
+	AS3_STORE_WB(As3List *, self->_medalQueue, List_new());
+	self->_alwaysOnTop = true;
+	if (as3_str_truthy(self->alwaysOnTop)) {
+		self->_alwaysOnTop = as3_streq(self->alwaysOnTop, "true");
+	}
+	return ANY_UNDEF;
+}
+
+Any MedalPopup_frame23(MedalPopup *self)
+{
+	AS3_SELF(self);
+	if ((self->_unlockedMedal != NULL) && (self->medalIcon != NULL)) {
+		Medal_attachIcon((Medal *)self->_unlockedMedal, (DisplayObjectContainer *)self->medalIcon);
+	}
+	return ANY_UNDEF;
+}
+
+void MedalPopup_showNextUnlock(MedalPopup *self)
+{
+	AS3_SELF(self);
+	if (self->_unlockedMedal != NULL) {
+		return;
+	}
+	if (!(AS3_NN(As3List *, self->_medalQueue)->length != 0)) {
+		MovieClip_gotoAndStop((MovieClip *)self, any_str("hidden"), NULL);
+		V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)MedalPopup_medalPopupEnterFrame), false);
+		return;
+	}
+	AS3_STORE_WB(Medal *, self->_unlockedMedal, ((Medal *)any_cast(List_shift(AS3_NN(As3List *, self->_medalQueue)), &Medal_class)));
+	MovieClip_gotoAndPlay((MovieClip *)self, any_str("medalUnlocked"), NULL);
+}
+
+Any MedalPopup_frame105(MedalPopup *self)
+{
+	AS3_SELF(self);
+	MovieClip_stop((MovieClip *)self);
+	AS3_STORE_WB(Medal *, self->_unlockedMedal, NULL);
+	MedalPopup_showNextUnlock((MedalPopup *)self);
+	return ANY_UNDEF;
+}
+
+bool MedalPopup_inited;
+void MedalPopup_static_init(void)
+{
+	if (MedalPopup_inited)
+		return;
+	MedalPopup_inited = true;
+	MovieClip_static_init();
+}
+
+static Number MedalPopup__DisplayObject_get_x(void *self)
+{
+	return ((DisplayObject *)self)->x;
+}
+static Number MedalPopup__DisplayObject_get_y(void *self)
+{
+	return ((DisplayObject *)self)->y;
+}
+static Number MedalPopup__DisplayObject_get_z(void *self)
+{
+	return ((DisplayObject *)self)->z;
+}
+static Number MedalPopup__DisplayObject_get_rotationX(void *self)
+{
+	return ((DisplayObject *)self)->rotationX;
+}
+static Number MedalPopup__DisplayObject_get_rotationY(void *self)
+{
+	return ((DisplayObject *)self)->rotationY;
+}
+static Number MedalPopup__DisplayObject_get_rotationZ(void *self)
+{
+	return ((DisplayObject *)self)->rotationZ;
+}
+static Number MedalPopup__DisplayObject_get_scaleX(void *self)
+{
+	return ((DisplayObject *)self)->scaleX;
+}
+static Number MedalPopup__DisplayObject_get_scaleY(void *self)
+{
+	return ((DisplayObject *)self)->scaleY;
+}
+static Number MedalPopup__DisplayObject_get_scaleZ(void *self)
+{
+	return ((DisplayObject *)self)->scaleZ;
+}
