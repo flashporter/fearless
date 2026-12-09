@@ -1,6 +1,33 @@
 /* com/greensock/loading/core/LoaderCore.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+
 bool LoaderCore__isLocal;
 LoaderMax *LoaderCore__globalRootLoader;
 Number LoaderCore_version = 1.87;
@@ -14,8 +41,8 @@ static const GameVT LoaderCore_gvt = {
 	.EventDispatcher_addEventListener = (void *)LoaderCore_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)LoaderCore_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -50,26 +77,6 @@ LoaderCore *LoaderCore_new(Any param1)
 
 void LoaderCore_ctor(LoaderCore *self, Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
 	const char *_loc2_ = NULL;
 	As3Dict *_t1;
 	Any _t2;
@@ -79,26 +86,26 @@ void LoaderCore_ctor(LoaderCore *self, Any param1)
 	_loc2_ = NULL;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
 	AS3_STORE_WB_ANY(self->vars, (!any_is_null(param1) ? param1 : any_obj(Dict_new())));
-	if (dyn_bool_site(&_ds1, NULL, self->vars, "isGSVars")) {
-		AS3_STORE_WB_ANY(self->vars, dyn_get_site(&_ds2, NULL, self->vars, "vars"));
+	if (dyn_bool_site(&_dx1, NULL, self->vars, "isGSVars")) {
+		AS3_STORE_WB_ANY(self->vars, dyn_get_site(&_dx2, NULL, self->vars, "vars"));
 	}
-	AS3_STORE_WB(const char *, self->name, any_coerce_str(((!any_eq(dyn_get_site(&_ds3, NULL, self->vars, "name"), ANY_UNDEF) && !as3_streq(any_String(dyn_get_site(&_ds4, NULL, self->vars, "name")), "")) ? dyn_get_site(&_ds5, NULL, self->vars, "name") : any_str(AS3_CAT("loader", as3_num_str(LoaderCore__loaderCount++))))));
+	AS3_STORE_WB(const char *, self->name, any_coerce_str(((!any_eq(dyn_get_site(&_dx4, NULL, self->vars, "name"), ANY_UNDEF) && !as3_streq(any_String(dyn_get_site(&_dx5, NULL, self->vars, "name")), "")) ? dyn_get_site(&_dx3, NULL, self->vars, "name") : any_str(AS3_CAT("loader", as3_num_str(LoaderCore__loaderCount++))))));
 	self->_cachedBytesLoaded = 0;
-	self->_cachedBytesTotal = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_ds6, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) ? AS3_UINT(any_to_num(dyn_get_site(&_ds7, NULL, self->vars, "estimatedBytes"))) : LoaderMax_defaultEstimatedBytes);
-	self->autoDispose = any_eq(dyn_get_site(&_ds8, NULL, self->vars, "autoDispose"), any_bool(true));
-	self->_status = (any_eq(dyn_get_site(&_ds9, NULL, self->vars, "paused"), any_bool(true)) ? LoaderStatus_PAUSED : LoaderStatus_READY);
-	self->_auditedSize = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_ds10, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) && !any_eq(dyn_get_site(&_ds11, NULL, self->vars, "auditSize"), any_bool(true)));
+	self->_cachedBytesTotal = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx7, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) ? AS3_UINT(any_to_num(dyn_get_site(&_dx6, NULL, self->vars, "estimatedBytes"))) : LoaderMax_defaultEstimatedBytes);
+	self->autoDispose = any_eq(dyn_get_site(&_dx8, NULL, self->vars, "autoDispose"), any_bool(true));
+	self->_status = (any_eq(dyn_get_site(&_dx9, NULL, self->vars, "paused"), any_bool(true)) ? LoaderStatus_PAUSED : LoaderStatus_READY);
+	self->_auditedSize = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx10, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) && !any_eq(dyn_get_site(&_dx11, NULL, self->vars, "auditSize"), any_bool(true)));
 	if (LoaderCore__globalRootLoader == NULL) {
-		if (any_eq(dyn_get_site(&_ds12, NULL, self->vars, "__isRoot"), any_bool(true))) {
+		if (any_eq(dyn_get_site(&_dx12, NULL, self->vars, "__isRoot"), any_bool(true))) {
 			return;
 		}
 		LoaderCore__globalRootLoader = LoaderMax_new(any_obj(Dict_of(2, "name", any_str("root"), "__isRoot", any_bool(true))));
 		LoaderCore__isLocal = (as3_streq(Capabilities_playerType, "Desktop") || as3_streq(LocalConnection_get_domain(LocalConnection_new()), "localhost"));
 	}
-	AS3_STORE_WB(LoaderMax *, self->_rootLoader, ((LoaderMax *)any_to_obj((as3_is(any_to_inst(dyn_get_site(&_ds13, NULL, self->vars, "requireWithRoot")), &DisplayObject_class) ? Dict_get(LoaderCore__rootLookup, dyn_get_site(&_ds14, NULL, self->vars, "requireWithRoot")) : any_obj(LoaderCore__globalRootLoader)))));
+	AS3_STORE_WB(LoaderMax *, self->_rootLoader, ((LoaderMax *)any_to_obj((as3_is(any_to_inst(dyn_get_site(&_dx14, NULL, self->vars, "requireWithRoot")), &DisplayObject_class) ? Dict_get(LoaderCore__rootLookup, dyn_get_site(&_dx13, NULL, self->vars, "requireWithRoot")) : any_obj(LoaderCore__globalRootLoader)))));
 	if (self->_rootLoader == NULL) {
-		_t1 = LoaderCore__rootLookup, _t2 = dyn_get_site(&_ds15, NULL, self->vars, "requireWithRoot"), _t3 = AS3_STORE_WB(LoaderMax *, self->_rootLoader, LoaderMax_new(any_obj(NULL))), Dict_set(_t1, _t2, any_obj(_t3));
-		AS3_STORE_WB(const char *, AS3_NN(LoaderMax *, self->_rootLoader)->name, AS3_CAT("subloaded_swf_", any_to_str(((!any_is_null(dyn_get_site(&_ds16, NULL, dyn_get_site(&_ds17, NULL, self->vars, "requireWithRoot"), "loaderInfo")) ? dyn_get_site(&_ds18, NULL, dyn_get_site(&_ds19, NULL, dyn_get_site(&_ds20, NULL, self->vars, "requireWithRoot"), "loaderInfo"), "url") : any_str(as3_num_str(LoaderCore__loaderCount)))))));
+		_t1 = LoaderCore__rootLookup, _t2 = dyn_get_site(&_dx15, NULL, self->vars, "requireWithRoot"), _t3 = AS3_STORE_WB(LoaderMax *, self->_rootLoader, LoaderMax_new(any_obj(NULL))), Dict_set(_t1, _t2, any_obj(_t3));
+		AS3_STORE_WB(const char *, AS3_NN(LoaderMax *, self->_rootLoader)->name, AS3_CAT("subloaded_swf_", any_to_str(((!any_is_null(dyn_get_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, self->vars, "requireWithRoot"), "loaderInfo")) ? dyn_get_site(&_dx18, NULL, dyn_get_site(&_dx17, NULL, dyn_get_site(&_dx16, NULL, self->vars, "requireWithRoot"), "loaderInfo"), "url") : any_str(as3_num_str(LoaderCore__loaderCount)))))));
 		AS3_NN(LoaderMax *, self->_rootLoader)->skipFailed = false;
 	}
 	for (_l4 = any_keys(LoaderCore__listenerTypes), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
@@ -312,10 +319,6 @@ void LoaderCore__completeHandler(LoaderCore *self, Event *param1)
 
 void LoaderCore__errorHandler(LoaderCore *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc2_ = ANY_NULL;
 	const char *_loc3_ = NULL;
 	const char *_t1;
@@ -325,10 +328,10 @@ void LoaderCore__errorHandler(LoaderCore *self, Event *param1)
 	_loc2_ = AS3_NN(Event *, param1)->target;
 	_loc2_ = ((as3_is((void *)param1, &LoaderEvent_class) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self), any_str("getChildren"))) ? AS3_NN(Event *, param1)->target : any_obj(self));
 	_loc3_ = "";
-	if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("error")) && as3_is(any_to_inst(dyn_get_site(&_ds1, NULL, any_obj(param1), "error")), &Error_class)) {
-		_loc3_ = any_coerce_str(dyn_get_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, any_obj(param1), "error"), "message"));
+	if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("error")) && as3_is(any_to_inst(dyn_get_site(&_dx21, NULL, any_obj(param1), "error")), &Error_class)) {
+		_loc3_ = any_coerce_str(dyn_get_site(&_dx23, NULL, dyn_get_site(&_dx22, NULL, any_obj(param1), "error"), "message"));
 	} else if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("text"))) {
-		_loc3_ = any_coerce_str(dyn_get_site(&_ds4, NULL, any_obj(param1), "text"));
+		_loc3_ = any_coerce_str(dyn_get_site(&_dx24, NULL, any_obj(param1), "text"));
 	}
 	if ((!as3_streq(AS3_NN(Event *, param1)->type, LoaderEvent_ERROR) && !as3_streq(AS3_NN(Event *, param1)->type, LoaderEvent_FAIL)) && EventDispatcher_hasEventListener((EventDispatcher *)self, AS3_NN(Event *, param1)->type)) {
 		V_EventDispatcher_dispatchEvent(self, (Event *)LoaderEvent_new(AS3_NN(Event *, param1)->type, _loc2_, _loc3_, any_obj(param1)));
@@ -342,7 +345,6 @@ void LoaderCore__errorHandler(LoaderCore *self, Event *param1)
 
 void LoaderCore__failHandler(LoaderCore *self, Event *param1, bool param2)
 {
-	static As3DynSite _ds1;
 	Any _loc3_ = ANY_NULL;
 	const char *_t1;
 	Any _t2;
@@ -355,12 +357,11 @@ void LoaderCore__failHandler(LoaderCore *self, Event *param1, bool param2)
 	} else {
 		_loc3_ = AS3_NN(Event *, param1)->target;
 	}
-	V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = LoaderEvent_FAIL, _t2 = ((as3_is((void *)param1, &LoaderEvent_class) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self), any_str("getChildren"))) ? AS3_NN(Event *, param1)->target : any_obj(self)), _t3 = AS3_CAT(LoaderCore_toString((LoaderCore *)self), " > ", any_to_str(dyn_get_site(&_ds1, NULL, (any_obj(param1)), "text"))), LoaderEvent_new(_t1, _t2, _t3, any_obj(param1))));
+	V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = LoaderEvent_FAIL, _t2 = ((as3_is((void *)param1, &LoaderEvent_class) && dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self), any_str("getChildren"))) ? AS3_NN(Event *, param1)->target : any_obj(self)), _t3 = AS3_CAT(LoaderCore_toString((LoaderCore *)self), " > ", any_to_str(dyn_get_site(&_dx25, NULL, (any_obj(param1)), "text"))), LoaderEvent_new(_t1, _t2, _t3, any_obj(param1))));
 }
 
 void LoaderCore__passThroughEvent(LoaderCore *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	const char *_loc2_ = NULL;
 	Any _loc3_ = ANY_NULL;
 	const char *_t1;
@@ -384,7 +385,7 @@ void LoaderCore__passThroughEvent(LoaderCore *self, Event *param1)
 		}
 	}
 	if (EventDispatcher_hasEventListener((EventDispatcher *)self, _loc2_)) {
-		V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = _loc2_, _t2 = _loc3_, _t3 = any_coerce_str((dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("text")) ? dyn_get_site(&_ds1, NULL, any_obj(param1), "text") : any_str(""))), LoaderEvent_new(_t1, _t2, _t3, ((as3_is((void *)param1, &LoaderEvent_class) && !any_is_null(AS3_NN(LoaderEvent *, ((LoaderEvent *)as3_cast((void *)param1, &LoaderEvent_class)))->data)) ? AS3_NN(LoaderEvent *, ((LoaderEvent *)as3_cast((void *)param1, &LoaderEvent_class)))->data : any_obj(param1)))));
+		V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = _loc2_, _t2 = _loc3_, _t3 = any_coerce_str((dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(param1), any_str("text")) ? dyn_get_site(&_dx26, NULL, any_obj(param1), "text") : any_str(""))), LoaderEvent_new(_t1, _t2, _t3, ((as3_is((void *)param1, &LoaderEvent_class) && !any_is_null(AS3_NN(LoaderEvent *, ((LoaderEvent *)as3_cast((void *)param1, &LoaderEvent_class)))->data)) ? AS3_NN(LoaderEvent *, ((LoaderEvent *)as3_cast((void *)param1, &LoaderEvent_class)))->data : any_obj(param1)))));
 	}
 }
 

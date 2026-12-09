@@ -1,6 +1,15 @@
 /* com/greensock/plugins/ColorTransformPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 Number ColorTransformPlugin_API = 1;
 
 static const GameVT ColorTransformPlugin_gvt = {
@@ -37,14 +46,6 @@ void ColorTransformPlugin_ctor(ColorTransformPlugin *self)
 
 bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	ColorTransform *_loc4_ = NULL;
 	const char *_loc6_ = NULL;
 	Number _loc7_ = NAN;
@@ -76,18 +77,18 @@ bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, An
 			dyn_index_set_in(NULL, any_raw(_loc5_), any_str(_loc6_), dyn_index_in(NULL, param2, any_str(_loc6_)));
 		}
 	}
-	if (!(isnan(any_to_num(dyn_get_site(&_ds1, NULL, param2, "tintAmount"))))) {
-		_loc7_ = ((Number)(any_to_num(dyn_get_site(&_ds2, NULL, param2, "tintAmount"))) / ((1 - ((Number)(((_loc5_->redMultiplier + _loc5_->greenMultiplier) + _loc5_->blueMultiplier)) / 3))));
+	if (!(isnan(any_to_num(dyn_get_site(&_dx1, NULL, param2, "tintAmount"))))) {
+		_loc7_ = ((Number)(any_to_num(dyn_get_site(&_dx2, NULL, param2, "tintAmount"))) / ((1 - ((Number)(((_loc5_->redMultiplier + _loc5_->greenMultiplier) + _loc5_->blueMultiplier)) / 3))));
 		_loc5_->redOffset *= _loc7_;
 		_loc5_->greenOffset *= _loc7_;
 		_loc5_->blueOffset *= _loc7_;
-		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = (1 - any_to_num(dyn_get_site(&_ds3, NULL, param2, "tintAmount")))));
-	} else if (!(isnan(any_to_num(dyn_get_site(&_ds4, NULL, param2, "exposure"))))) {
-		_loc5_->redOffset = (_loc5_->greenOffset = (_loc5_->blueOffset = (255 * ((any_to_num(dyn_get_site(&_ds5, NULL, param2, "exposure")) - 1)))));
+		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = (1 - any_to_num(dyn_get_site(&_dx3, NULL, param2, "tintAmount")))));
+	} else if (!(isnan(any_to_num(dyn_get_site(&_dx4, NULL, param2, "exposure"))))) {
+		_loc5_->redOffset = (_loc5_->greenOffset = (_loc5_->blueOffset = (255 * ((any_to_num(dyn_get_site(&_dx5, NULL, param2, "exposure")) - 1)))));
 		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = 1));
-	} else if (!(isnan(any_to_num(dyn_get_site(&_ds6, NULL, param2, "brightness"))))) {
-		_loc5_->redOffset = (_loc5_->greenOffset = (_loc5_->blueOffset = Math_max(0, (((any_to_num(dyn_get_site(&_ds7, NULL, param2, "brightness")) - 1)) * 255))));
-		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = (1 - Math_abs((any_to_num(dyn_get_site(&_ds8, NULL, param2, "brightness")) - 1)))));
+	} else if (!(isnan(any_to_num(dyn_get_site(&_dx6, NULL, param2, "brightness"))))) {
+		_loc5_->redOffset = (_loc5_->greenOffset = (_loc5_->blueOffset = Math_max(0, (((any_to_num(dyn_get_site(&_dx7, NULL, param2, "brightness")) - 1)) * 255))));
+		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = (1 - Math_abs((any_to_num(dyn_get_site(&_dx8, NULL, param2, "brightness")) - 1)))));
 	}
 	TintPlugin_init((TintPlugin *)self, _loc4_, _loc5_);
 	return true;

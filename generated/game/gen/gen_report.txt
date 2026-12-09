@@ -1,8 +1,8 @@
 as2c report
-classes written: 334
+classes written: 370
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 78
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 86
   Accessibility
   AsyncErrorEvent
   AudioPlaybackMode
@@ -11,11 +11,14 @@ classes not linked (nothing the document classes reach names them; the Flash com
   BitmapFilterType
   BlendMode
   CapsStyle
+  Context3DCompareMode
+  Context3DTextureFormat
   ContextMenu
   ContextMenuBuiltInItems
   ContextMenuEvent
   ContextMenuItem
   ConvolutionFilter
+  DatagramSocket
   DefinitionError
   DisplacementMapFilter
   EOFError
@@ -32,7 +35,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontStyle
   FontType
   FontWeight
+  GameInput
   GradientType
+  GraphicsTrianglePath
   IllegalOperationError
   InterpolationMethod
   InvalidSWFError
@@ -40,6 +45,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   LineScaleMode
   MemoryError
   MouseCursor
+  MouseCursorData
   Multitouch
   MultitouchInputMode
   NativeApplication
@@ -47,6 +53,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   NativeProcessExitEvent
   NativeProcessStartupInfo
   ObjectEncoding
+  Orientation3D
   PixelSnapping
   QName
   ScriptTimeoutError
@@ -71,6 +78,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   Timeline_32
   TouchEvent
   TransformGestureEvent
+  TriangleCulling
   URLRequestHeader
   Utils3D
   VerifyError
@@ -101,5 +109,5 @@ texts changed by port/texts.json "code": 1 of 1
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 443
-  ALT ANY API B BACKSLASH BACKSPACE CAPSLOCK COMMA CONTROL Coins D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR GET HEAD HOME Hit INSERT L LBRACKET LEFT MINUS Medals NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat OFF ONE OPTIONS Options P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT Reset SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB THREE TWO UP Upgrades WonGame X Z ZERO __isRoot _data _encodedData a activate activeDisable actualDispatchEvent ad_status ad_url addEventListener addFilter allowMalformedURL alpha already_voted alternateURL amount angle apply artist as_version auditSize auditedSize authorId authorName auto autoDispose autoForceGC autoLoad bear bgAlpha bgColor bitmapData blurX blurY bottom brightness bunny c call cancel change changeFactor clear close code color colorTransform colorize command command_id complete connect connected connection container contentType context contrast created current currentLabels data dataField debug delay deny_host description dispatcher dispose distance draft e ease easeParams enabled endian enterFrame error estimatedBytes event exposedVars exposure f fail file fileName file_conditions file_size file_url filename files filters firstDist first_result fitHeight fitWidth float fox frame g getChildren getClass getLoader getPixels get_contents go grave group group_id group_name group_type height hidden hideList hideObject highlightAlpha highlightColor httpStatus hue i iconLoaded id id3 image_file_path immediateRender index init inner isGSVars isTV j join key_conditions keys kill killProps knockout last last_update left length loadCustomLink loadMySite loadNewgrounds loadOfficialVersion loadSaveFile loadScores loader loaderInfo loaders log logCustomEvent lookup_keys lookup_ratings m manageOverwrites matrix max maxConnections medal_description medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals message min mode movieName movie_name movie_url movie_version mushroom mute name noCache num_results number numeric_value object onComplete onCompleteListener onCompleteParams onDisable onEnable onInit onInitAllProps onInitListener onInitParams onInitTween onRepeat onRepeatListener onRepeatParams onReverseComplete onReverseCompleteListener onReverseCompleteParams onStart onStartListener onStartParams onUpdate onUpdateListener onUpdateParams open orientToBezier overwrite overwriteProps p page parent paused pit play position postScore prioritize priority progress propName property proxiedEase publisher_id push quality randomize rankText rating_conditions rating_id ratings rawContent readUTFBytes rect relative remove removeEventListener removeTint render repeat repeatDelay request_portal_url requireWithRoot resize reversed right root rotation round roundProps run runBackwards s saturation save save_file_path save_groups save_id score score0 scoreBoard scoreText score_boards scores scriptAccessDenied scroll secret secure seed send sendEvent session_id setContentDisplay setEnabled setListItems setPixels setSelectedItem shadowAlpha shadowColor skipFailed skipPaused skull slice smoothing solid songName sort_conditions sound soundTransform split start startAt stats status strength string success t tag target text textField textWidth threshold thumb time timeScale timeline tint tintAmount toJSON toXMLString tombstone top totalBear totalDeaths totalDist totalFires totalFox totalMush totalObs totalWolf tracker_id transparent type uncaughtErrorEvents unload unloadAndStop unlockMedal url useFrames useRadians user user_email user_id user_name username usernameText vDist vTime value vars views visible volume votes w watch width wolf writeByte writeBytes writeShort writeUTFBytes writeUnsignedInt x y yoyo
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 449
+  A ALT ANY API B BACKSLASH BACKSPACE CAPSLOCK COMMA CONTROL Coins D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR GET HEAD HOME Hit INSERT L LBRACKET LEFT MINUS Medals NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat OFF ONE OPTIONS Options P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT Reset SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB THREE TWO UP Upgrades WonGame X Z ZERO __isRoot _data _encodedData a activate activeDisable actualDispatchEvent ad_status ad_url addEventListener addFilter allowMalformedURL alpha already_voted alternateURL amount angle apply artist as_version auditSize auditedSize authorId authorName auto autoDispose autoForceGC autoLoad bear bgAlpha bgColor bitmapData blurX blurY bottom brightness bunny c call cancel change changeFactor clear close code color colorTransform colorize command command_id complete connect connected connection container contentType context contrast created current currentLabels data dataField debug delay deny_host description dispatcher dispose distance draft e ease easeParams enabled endian enterFrame error estimatedBytes event exposedVars exposure f fail file fileName file_conditions file_size file_url filename files filters firstDist first_result fitHeight fitWidth float fox frame g getChildren getClass getLoader getPixels get_contents go grave group group_id group_name group_type height hidden hideList hideObject highlightAlpha highlightColor httpStatus hue i iconLoaded id id3 image_file_path immediateRender index init inner input isGSVars isTV j join keyDown key_conditions keys kill killProps knockout last last_update left length loadCustomLink loadMySite loadNewgrounds loadOfficialVersion loadSaveFile loadScores loader loaderInfo loaders log logCustomEvent lookup_keys lookup_ratings m manageOverwrites matrix max maxConnections medal_description medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals message min mode mouseDown mouseMove mouseUp movieName movie_name movie_url movie_version mushroom mute name noCache num_results number numeric_value object onComplete onCompleteListener onCompleteParams onDisable onEnable onInit onInitAllProps onInitListener onInitParams onInitTween onRepeat onRepeatListener onRepeatParams onReverseComplete onReverseCompleteListener onReverseCompleteParams onStart onStartListener onStartParams onUpdate onUpdateListener onUpdateParams open orientToBezier overwrite overwriteProps p page parent paused pit play position postScore prioritize priority progress propName property proxiedEase publisher_id push quality randomize rankText rating_conditions rating_id ratings rawContent readUTFBytes rect relative remove removeEventListener removeTint render repeat repeatDelay request_portal_url requireWithRoot resize reversed right root rotation round roundProps run runBackwards s saturation save save_file_path save_groups save_id score score0 scoreBoard scoreText score_boards scores scriptAccessDenied scroll secret secure seed send sendEvent session_id setContentDisplay setEnabled setListItems setPixels setSelectedItem shadowAlpha shadowColor skipFailed skipPaused skull slice smoothing solid songName sort_conditions sound soundTransform split start startAt stats status strength string success t tag target text textField textWidth threshold thumb time timeScale timeline tint tintAmount toJSON toXMLString tombstone top totalBear totalDeaths totalDist totalFires totalFox totalMush totalObs totalWolf tracker_id transparent type uncaughtErrorEvents unload unloadAndStop unlockMedal url useFrames useRadians user user_email user_id user_name username usernameText vDist vTime value vars views visible volume votes w watch width wolf writeByte writeBytes writeShort writeUTFBytes writeUnsignedInt x y yoyo

@@ -1,6 +1,9 @@
 /* com/greensock/plugins/VolumePlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 Number VolumePlugin_API = 1;
 
 static const GameVT VolumePlugin_gvt = {
@@ -37,13 +40,12 @@ void VolumePlugin_ctor(VolumePlugin *self)
 
 bool VolumePlugin_onInitTween(VolumePlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if ((isnan(any_to_num(param2)) || dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("volume"))) || !(dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("soundTransform")))) {
 		return false;
 	}
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_WB(SoundTransform *, self->_st, ((SoundTransform *)any_to_obj(dyn_get_site(&_ds1, NULL, self->_target, "soundTransform"))));
+	AS3_STORE_WB(SoundTransform *, self->_st, ((SoundTransform *)any_to_obj(dyn_get_site(&_dx1, NULL, self->_target, "soundTransform"))));
 	TweenPlugin_addTween((TweenPlugin *)self, any_obj(self->_st), "volume", AS3_NN(SoundTransform *, self->_st)->volume, param2, "volume");
 	return true;
 	return false;
@@ -51,10 +53,9 @@ bool VolumePlugin_onInitTween(VolumePlugin *self, Any param1, Any param2, TweenL
 
 void VolumePlugin_set_changeFactor(VolumePlugin *self, Number param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	TweenPlugin_updateTweens((TweenPlugin *)self, param1);
-	dyn_set_site(&_ds1, NULL, self->_target, "soundTransform", any_obj(self->_st));
+	dyn_set_site(&_dx2, NULL, self->_target, "soundTransform", any_obj(self->_st));
 }
 
 void VolumePlugin_static_init(void)

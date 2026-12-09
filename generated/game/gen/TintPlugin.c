@@ -1,6 +1,8 @@
 /* com/greensock/plugins/TintPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 Number TintPlugin_API = 1;
 As3List *TintPlugin__props;
 
@@ -39,7 +41,6 @@ void TintPlugin_ctor(TintPlugin *self)
 
 bool TintPlugin_onInitTween(TintPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
 	ColorTransform *_loc4_ = NULL;
 	ColorTransform *_loc5_ = NULL;
 	AS3_SELF(self);
@@ -47,7 +48,7 @@ bool TintPlugin_onInitTween(TintPlugin *self, Any param1, Any param2, TweenLite 
 		return false;
 	}
 	_loc4_ = as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform));
-	if (!any_is_null(param2) && !any_eq(dyn_get_site(&_ds1, NULL, AS3_NN(TweenLite *, param3)->vars, "removeTint"), any_bool(true))) {
+	if (!any_is_null(param2) && !any_eq(dyn_get_site(&_dx1, NULL, AS3_NN(TweenLite *, param3)->vars, "removeTint"), any_bool(true))) {
 		ColorTransform_set_color(_loc4_, AS3_UINT(any_to_num(param2)));
 	}
 	AS3_STORE_WB(Transform *, self->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));

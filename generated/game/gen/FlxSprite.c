@@ -1,6 +1,8 @@
 /* org/flixel/FlxSprite.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT FlxSprite_gvt = {
 	.FlxBasic_destroy = (void *)FlxSprite_destroy,
 	.FlxBasic_preUpdate = (void *)FlxObject_preUpdate,
@@ -501,8 +503,6 @@ void FlxSprite_addAnimationCallback(FlxSprite *self, Any param1)
 
 void FlxSprite_play(FlxSprite *self, const char *param1, bool param2, Number param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
 	AS3_SELF(self);
@@ -515,10 +515,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2, Number par
 	_loc4_ = 0;
 	_loc5_ = AS3_NN(As3List *, self->_animations)->length;
 	while (_loc4_ < _loc5_) {
-		_loc4_ = List_seek_site(&_ds1, &FlxSprite_class, self->_animations, _loc4_, _loc5_, "name", param1);
-		if (!(_loc4_ < _loc5_))
-			break;
-		if (as3_streq(any_to_str(dyn_get_site(&_ds2, &FlxSprite_class, List_get(self->_animations, (int32_t)(_loc4_)), "name")), param1)) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_get(self->_animations, (int32_t)(_loc4_)), "name")), param1)) {
 			AS3_STORE_WB(FlxAnim *, self->_curAnim, ((FlxAnim *)List_getObj(self->_animations, (int32_t)(_loc4_))));
 			if (param3 > 0) {
 				AS3_NN(FlxAnim *, self->_curAnim)->delay = param3;

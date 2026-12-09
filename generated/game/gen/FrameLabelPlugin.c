@@ -1,6 +1,10 @@
 /* com/greensock/plugins/FrameLabelPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 Number FrameLabelPlugin_API = 1;
 
 static const GameVT FrameLabelPlugin_gvt = {
@@ -35,9 +39,6 @@ void FrameLabelPlugin_ctor(FrameLabelPlugin *self)
 
 bool FrameLabelPlugin_onInitTween(FrameLabelPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	As3List *_loc4_ = NULL;
 	const char *_loc5_ = NULL;
 	int32_t _loc6_ = 0;
@@ -48,13 +49,13 @@ bool FrameLabelPlugin_onInitTween(FrameLabelPlugin *self, Any param1, Any param2
 	}
 	AS3_STORE_WB(MovieClip *, self->_target, AS3_AS(any_to_inst(param1), MovieClip));
 	self->frame = MovieClip_get_currentFrame(self->_target);
-	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_ds1, NULL, any_obj(self->_target), "currentLabels")));
+	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->_target), "currentLabels")));
 	_loc5_ = any_coerce_str(param2);
 	_loc6_ = MovieClip_get_currentFrame(self->_target);
 	_loc7_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
 	while (as3_truthy(_loc7_--)) {
-		if (as3_streq(any_to_str(dyn_get_site(&_ds2, NULL, List_get(_loc4_, AS3_INT(_loc7_)), "name")), _loc5_)) {
-			_loc6_ = AS3_INT(any_to_num(dyn_get_site(&_ds3, NULL, List_get(_loc4_, AS3_INT(_loc7_)), "frame")));
+		if (as3_streq(any_to_str(dyn_get_site(&_dx2, NULL, List_get(_loc4_, AS3_INT(_loc7_)), "name")), _loc5_)) {
+			_loc6_ = AS3_INT(any_to_num(dyn_get_site(&_dx3, NULL, List_get(_loc4_, AS3_INT(_loc7_)), "frame")));
 			break;
 		}
 	}

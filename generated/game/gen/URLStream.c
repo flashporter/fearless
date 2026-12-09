@@ -6,7 +6,7 @@ struct URLStream_load_env {
 	void *up;
 	URLStream *self;
 	URLRequest *request;
-	const char *text;
+	As3Bytes *data;
 	URLStream *self_;
 };
 static void URLStream_fn1(URLStream_load_env *_penv);
@@ -16,8 +16,8 @@ static const GameVT URLStream_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -51,9 +51,10 @@ void URLStream_load(URLStream *self, URLRequest *request)
 	_env->up = NULL;
 	_env->self = self;
 	_env->request = request;
-	_env->text = NULL;
+	_env->data = NULL;
 	_env->self_ = NULL;
-	AS3_STORE_WB(const char *, _env->text, (URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url) ? NativeFile_read(AS3_NN(URLRequest *, _env->request)->url) : NULL));
+	/* the file whole and binary: a text read stops at a NUL byte and changes what is not UTF-8 */
+	AS3_STORE_WB(As3Bytes *, _env->data, (URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url) ? NativeFile_readBytes(AS3_NN(URLRequest *, _env->request)->url) : NULL));
 	AS3_STORE_WB(URLStream *, _env->self_, self);
 	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLStream_fn1, URLStream_fn1_thunk, 0), 0, List_new(), false);
 }
@@ -116,12 +117,11 @@ static void URLStream_fn1(URLStream_load_env *_penv)
 	(void)_penv;
 	URLStream *self = _penv->self;
 	(void)self;
-	if (_penv->text == NULL) {
+	if (_penv->data == NULL) {
 		V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", AS3_NN(URLRequest *, _penv->request)->url), 2032));
 		return;
 	}
-	AS3_STORE_WB(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes, As3Bytes_new());
-	As3Bytes_writeUTFBytes(AS3_NN(URLStream *, _penv->self_)->_bytes, _penv->text);
+	AS3_STORE_WB(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes, _penv->data);
 	AS3_NN(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes)->position = 0;
 	AS3_NN(URLStream *, _penv->self_)->connected = true;
 	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_OPEN, false, false));

@@ -1,6 +1,39 @@
 /* com/newgrounds/encoders/json/encodeJson.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+
 typedef struct pkgfn_initDecodeJson_call_env pkgfn_initDecodeJson_call_env;
 struct pkgfn_initDecodeJson_call_env {
 	void *up;
@@ -125,18 +158,18 @@ static void pkgfn_initDecodeJson_fn1(pkgfn_initDecodeJson_call_env *_penv, As3Li
 	(void)_penv;
 	Number _loc2_ = NAN;
 	int32_t _loc3_ = 0;
-	dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(91)});
+	dyn_callv_site(&_dx1, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(91)});
 	_loc2_ = 0;
 	_loc3_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, param1)->length) - 1));
 	if (_loc3_ >= 0) {
 		while (_loc2_ < _loc3_) {
 			dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(List_get(param1, AS3_INT(_loc2_)))), 1, (Any[]){List_get(param1, AS3_INT(_loc2_))});
-			dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(44)});
+			dyn_callv_site(&_dx2, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(44)});
 			_loc2_++;
 		}
 		dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(List_get(param1, AS3_INT(_loc2_)))), 1, (Any[]){List_get(param1, AS3_INT(_loc2_))});
 	}
-	dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(93)});
+	dyn_callv_site(&_dx3, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(93)});
 }
 
 static Any pkgfn_initDecodeJson_fn1_thunk(void *_penv, int argc, const Any *argv)
@@ -153,7 +186,7 @@ static void pkgfn_initDecodeJson_fn2(pkgfn_initDecodeJson_call_env *_penv, const
 	As3Bytes *_t2;
 	int32_t _t3;
 	int32_t _t4;
-	dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(34)});
+	dyn_callv_site(&_dx4, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(34)});
 	AS3_NN(As3Bytes *, _penv->tempBytes)->position = 0;
 	As3Bytes_set_length(_penv->tempBytes, 0);
 	As3Bytes_writeUTFBytes(_penv->tempBytes, param1);
@@ -164,21 +197,21 @@ static void pkgfn_initDecodeJson_fn2(pkgfn_initDecodeJson_call_env *_penv, const
 		_penv->char_ = AS3_INT(any_to_num((_t1 = _penv->charConvert, _t4 = (_t2 = _penv->tempBytes, _t3 = _penv->j++, As3Bytes_get(_t2, _t3)), List_get(_t1, _t4))));
 		if (_penv->char_ > 256) {
 			if (((int64_t)_penv->j - 1) > _penv->i) {
-				dyn_callv_in(NULL, _penv->result, "writeBytes", 3, (Any[]){any_obj(_penv->tempBytes), any_num(_penv->i), any_num(((int64_t)((int64_t)_penv->j - 1) - _penv->i))});
+				dyn_callv_site(&_dx5, NULL, _penv->result, "writeBytes", 3, (Any[]){any_obj(_penv->tempBytes), any_num(_penv->i), any_num(((int64_t)((int64_t)_penv->j - 1) - _penv->i))});
 			}
 			if (_penv->char_ > 65536) {
-				dyn_callv_in(NULL, _penv->result, "writeShort", 1, (Any[]){any_num(23669)});
-				dyn_callv_in(NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(_penv->char_)});
+				dyn_callv_site(&_dx6, NULL, _penv->result, "writeShort", 1, (Any[]){any_num(23669)});
+				dyn_callv_site(&_dx7, NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(_penv->char_)});
 			} else {
-				dyn_callv_in(NULL, _penv->result, "writeShort", 1, (Any[]){any_num(_penv->char_)});
+				dyn_callv_site(&_dx8, NULL, _penv->result, "writeShort", 1, (Any[]){any_num(_penv->char_)});
 			}
 			_penv->i = _penv->j;
 		}
 	}
 	if (_penv->strLen > _penv->i) {
-		dyn_callv_in(NULL, _penv->result, "writeBytes", 3, (Any[]){any_obj(_penv->tempBytes), any_num(_penv->i), any_num(((int64_t)_penv->strLen - _penv->i))});
+		dyn_callv_site(&_dx9, NULL, _penv->result, "writeBytes", 3, (Any[]){any_obj(_penv->tempBytes), any_num(_penv->i), any_num(((int64_t)_penv->strLen - _penv->i))});
 	}
-	dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(34)});
+	dyn_callv_site(&_dx10, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(34)});
 }
 
 static Any pkgfn_initDecodeJson_fn2_thunk(void *_penv, int argc, const Any *argv)
@@ -199,23 +232,23 @@ static void pkgfn_initDecodeJson_fn3(pkgfn_initDecodeJson_call_env *_penv, Any p
 		if (as3_is(any_to_inst(param1), &As3List_class)) {
 			any_callv(_penv->parseArray, 1, (Any[]){param1});
 		} else {
-			dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(123)});
+			dyn_callv_site(&_dx11, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(123)});
 			_loc2_ = any_bool(true);
 			for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 				AS3_STORE_WB(const char *, _penv->str, any_coerce_str(List_get(_l1, _i1)));
 				if (any_to_bool(_loc2_)) {
 					_loc2_ = any_bool(false);
 				} else {
-					dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(44)});
+					dyn_callv_site(&_dx12, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(44)});
 				}
 				any_callv(_penv->parseString, 1, (Any[]){any_str(_penv->str)});
-				dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(58)});
+				dyn_callv_site(&_dx13, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(58)});
 				dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(dyn_index_in(NULL, param1, any_str(_penv->str)))), 1, (Any[]){dyn_index_in(NULL, param1, any_str(_penv->str))});
 			}
-			dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(125)});
+			dyn_callv_site(&_dx14, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(125)});
 		}
 	} else {
-		dyn_callv_in(NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1853189228)});
+		dyn_callv_site(&_dx15, NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1853189228)});
 	}
 }
 
@@ -232,7 +265,7 @@ static void pkgfn_initDecodeJson_fn4(pkgfn_initDecodeJson_call_env *_penv, Numbe
 	if (_penv->blockNonFiniteNumbers && !(isfinite(param1))) {
 		as3_throw(any_obj(Error_new(AS3_CAT("Number ", as3_num_str(param1), " is not encodable"), 0)));
 	}
-	dyn_callv_in(NULL, _penv->result, "writeUTFBytes", 1, (Any[]){any_str(as3_num_str(param1))});
+	dyn_callv_site(&_dx16, NULL, _penv->result, "writeUTFBytes", 1, (Any[]){any_str(as3_num_str(param1))});
 }
 
 static Any pkgfn_initDecodeJson_fn4_thunk(void *_penv, int argc, const Any *argv)
@@ -246,10 +279,10 @@ static void pkgfn_initDecodeJson_fn5(pkgfn_initDecodeJson_call_env *_penv, bool 
 {
 	(void)_penv;
 	if (param1) {
-		dyn_callv_in(NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1953658213)});
+		dyn_callv_site(&_dx17, NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1953658213)});
 	} else {
-		dyn_callv_in(NULL, _penv->result, "writeByte", 1, (Any[]){any_num(102)});
-		dyn_callv_in(NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1634497381)});
+		dyn_callv_site(&_dx18, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(102)});
+		dyn_callv_site(&_dx19, NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1634497381)});
 	}
 }
 
@@ -263,7 +296,7 @@ static Any pkgfn_initDecodeJson_fn5_thunk(void *_penv, int argc, const Any *argv
 static void pkgfn_initDecodeJson_fn6(pkgfn_initDecodeJson_call_env *_penv, Any param1)
 {
 	(void)_penv;
-	if (as3_is((void *)(intptr_t)(!(any_to_bool(dyn_get_in(NULL, param1, "toXMLString")))), &As3Closure_class) || any_is_null(((param1 = any_as_prim(dyn_callv_in(NULL, param1, "toXMLString", 0, NULL), 's'))))) {
+	if (as3_is((void *)(intptr_t)(!(any_to_bool(dyn_get_site(&_dx20, NULL, param1, "toXMLString")))), &As3Closure_class) || any_is_null(((param1 = any_as_prim(dyn_callv_site(&_dx21, NULL, param1, "toXMLString", 0, NULL), 's'))))) {
 		as3_throw(any_obj(Error_new("unserializable XML object encountered", 0)));
 	}
 	any_callv(_penv->parseString, 1, (Any[]){param1});
@@ -279,7 +312,7 @@ static Any pkgfn_initDecodeJson_fn6_thunk(void *_penv, int argc, const Any *argv
 static void pkgfn_initDecodeJson_fn7(pkgfn_initDecodeJson_call_env *_penv, bool param1)
 {
 	(void)_penv;
-	dyn_callv_in(NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1853189228)});
+	dyn_callv_site(&_dx22, NULL, _penv->result, "writeUnsignedInt", 1, (Any[]){any_num(1853189228)});
 }
 
 static Any pkgfn_initDecodeJson_fn7_thunk(void *_penv, int argc, const Any *argv)
@@ -310,10 +343,10 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 		if (setjmp(_try1.jb) == 0) {
 			if (any_to_bool(writeTo)) {
 				AS3_STORE_WB_ANY(_penv->result, writeTo);
-				dyn_set_in(NULL, _penv->result, "endian", any_str("bigEndian"));
+				dyn_set_site(&_dx23, NULL, _penv->result, "endian", any_str("bigEndian"));
 				dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(input)), 1, (Any[]){input});
-				dyn_set_in(NULL, byteOutput, "position", any_num(0));
-				{ const char *_ret = any_coerce_str(dyn_callv_in(NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_get_in(NULL, byteOutput, "length")}));
+				dyn_set_site(&_dx24, NULL, byteOutput, "position", any_num(0));
+				{ const char *_ret = any_coerce_str(dyn_callv_site(&_dx25, NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_get_site(&_dx26, NULL, byteOutput, "length")}));
 				as3_try_leave();
 				return _ret; }
 			}
@@ -321,7 +354,7 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 			_s2 = as3_streq(_t3, "xml") ? 0 : as3_streq(_t3, "object") ? 1 : as3_streq(_t3, "string") ? 2 : as3_streq(_t3, "number") ? 3 : as3_streq(_t3, "boolean") ? 4 : as3_streq(_t3, "undefined") ? 5 : 6;
 			switch (_s2) {
 			case 0:
-				if (as3_is((void *)(intptr_t)(!(any_to_bool(dyn_get_in(NULL, input, "toXMLString")))), &As3Closure_class) || any_is_null(((input = any_as_prim(dyn_callv_in(NULL, input, "toXMLString", 0, NULL), 's'))))) {
+				if (as3_is((void *)(intptr_t)(!(any_to_bool(dyn_get_site(&_dx27, NULL, input, "toXMLString")))), &As3Closure_class) || any_is_null(((input = any_as_prim(dyn_callv_site(&_dx28, NULL, input, "toXMLString", 0, NULL), 's'))))) {
 					as3_throw(any_obj(Error_new("unserializable XML object encountered", 0)));
 				}
 				break;
@@ -349,10 +382,10 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 				;
 			}
 			AS3_STORE_WB_ANY(_penv->result, (byteOutput = any_obj(As3Bytes_new())));
-			dyn_set_in(NULL, _penv->result, "endian", any_str("bigEndian"));
+			dyn_set_site(&_dx29, NULL, _penv->result, "endian", any_str("bigEndian"));
 			dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(input)), 1, (Any[]){input});
-			dyn_set_in(NULL, byteOutput, "position", any_num(0));
-			{ const char *_ret = any_coerce_str(dyn_callv_in(NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_get_in(NULL, byteOutput, "length")}));
+			dyn_set_site(&_dx30, NULL, byteOutput, "position", any_num(0));
+			{ const char *_ret = any_coerce_str(dyn_callv_site(&_dx31, NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_get_site(&_dx32, NULL, byteOutput, "length")}));
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();

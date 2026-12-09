@@ -10,18 +10,15 @@ static Number Loader__DisplayObject_get_rotationZ(void *self);
 static Number Loader__DisplayObject_get_scaleX(void *self);
 static Number Loader__DisplayObject_get_scaleY(void *self);
 static Number Loader__DisplayObject_get_scaleZ(void *self);
-typedef struct Loader_load_env Loader_load_env;
-struct Loader_load_env {
+typedef struct Loader_failSoon_env Loader_failSoon_env;
+struct Loader_failSoon_env {
 	void *up;
 	Loader *self;
 	const char *url;
 	Loader *self_;
-	Loader *me;
 };
-static void Loader_fn1(Loader_load_env *_penv);
+static void Loader_fn1(Loader_failSoon_env *_penv);
 static Any Loader_fn1_thunk(void *_penv, int argc, const Any *argv);
-static void Loader_fn2(Loader_load_env *_penv);
-static Any Loader_fn2_thunk(void *_penv, int argc, const Any *argv);
 typedef struct Loader_finish_env Loader_finish_env;
 struct Loader_finish_env {
 	void *up;
@@ -31,8 +28,8 @@ struct Loader_finish_env {
 	Loader *self_;
 	uint32_t gen;
 };
-static void Loader_fn3(Loader_finish_env *_penv);
-static Any Loader_fn3_thunk(void *_penv, int argc, const Any *argv);
+static void Loader_fn2(Loader_finish_env *_penv);
+static Any Loader_fn2_thunk(void *_penv, int argc, const Any *argv);
 
 static const GameVT Loader_gvt = {
 	.DisplayObject_contentRect = (void *)DisplayObject_contentRect,
@@ -48,12 +45,14 @@ static const GameVT Loader_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -135,37 +134,43 @@ bool Loader_endsWith(const char *u, const char *x)
 	return false;
 }
 
-void Loader_load(Loader *self, URLRequest *request, Any context)
+/* the IOErrorEvent #2035 of a URL that cannot be loaded, once after the current frame */
+void Loader_failSoon(Loader *self, const char *url)
 {
 	AS3_SELF(self);
-	Loader_load_env *_env = as3_alloc_obj(sizeof *_env);
+	Loader_failSoon_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
 	_env->self = self;
-	_env->url = NULL;
+	_env->url = url;
 	_env->self_ = NULL;
-	_env->me = NULL;
-	AS3_STORE_WB(const char *, _env->url, ((request == NULL) ? NULL : AS3_NN(URLRequest *, request)->url));
+	AS3_STORE_WB(Loader *, _env->self_, self);
+	self->_pending = ((TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)Loader_fn1, Loader_fn1_thunk, 0), 0, List_new(), false));
+}
+
+void Loader_load(Loader *self, URLRequest *request, Any context)
+{
+	const char *url = NULL;
+	AS3_SELF(self);
+	url = ((request == NULL) ? NULL : AS3_NN(URLRequest *, request)->url);
 	Loader_cancel((Loader *)self);
-	AS3_STORE_WB(const char *, AS3_NN(LoaderInfo *, self->_info)->url, _env->url);
-	if ((KongregateOffline_inited ? (void)0 : KongregateOffline_static_init()), KongregateOffline_isApiUrl(_env->url)) {
+	AS3_STORE_WB(const char *, AS3_NN(LoaderInfo *, self->_info)->url, url);
+	if ((KongregateOffline_inited ? (void)0 : KongregateOffline_static_init()), KongregateOffline_isApiUrl(url)) {
 		Loader_finish((Loader *)self, (DisplayObject *)KongregateOffline_new(), NULL);
 		/* ADAPTATION: KongregateOffline.as */
 		return;
 	}
-	if ((_env->url != NULL) && (as3_str_indexOf(AS3_NN(const char *, _env->url), "://", 0) > 0)) {
-		AS3_STORE_WB(Loader *, _env->self_, self);
-		self->_pending = ((TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)Loader_fn1, Loader_fn1_thunk, 0), 0, List_new(), false));
+	if ((url != NULL) && (as3_str_indexOf(AS3_NN(const char *, url), "://", 0) > 0)) {
+		Loader_failSoon((Loader *)self, url);
 		return;
 	}
-	if (Loader_isPicture(_env->url) && !(NativePicture_exists(_env->url))) {
+	if (Loader_isPicture(url) && !(NativePicture_exists(url))) {
 		/* a picture that is not in the game's files: Flash's IOErrorEvent #2035, as for a URL. It */
 		/* completed with an empty Bitmap (code scan KS-68) */
-		AS3_STORE_WB(Loader *, _env->me, self);
-		self->_pending = ((TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)Loader_fn2, Loader_fn2_thunk, 0), 0, List_new(), false));
+		Loader_failSoon((Loader *)self, url);
 		return;
 	}
-	if (Loader_isPicture(_env->url)) {
-		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(NativePicture_load(_env->url), "auto", false), NULL);
+	if (Loader_isPicture(url)) {
+		Loader_finish((Loader *)self, (DisplayObject *)Bitmap_new(NativePicture_load(url), "auto", false), NULL);
 	} else {
 		Loader_finish((Loader *)self, (DisplayObject *)MovieClip_new(), NULL);
 	}
@@ -491,7 +496,7 @@ void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds)
 	_env->gen = 0;
 	AS3_STORE_WB(Loader *, _env->self_, self);
 	_env->gen = self->_gen;
-	self->_pending = ((TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)Loader_fn3, Loader_fn3_thunk, 0), 0, List_new(), false));
+	self->_pending = ((TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)Loader_fn2, Loader_fn2_thunk, 0), 0, List_new(), false));
 }
 
 void Loader_unload(Loader *self)
@@ -571,7 +576,7 @@ static Number Loader__DisplayObject_get_scaleZ(void *self)
 {
 	return ((DisplayObject *)self)->scaleZ;
 }
-static void Loader_fn1(Loader_load_env *_penv)
+static void Loader_fn1(Loader_failSoon_env *_penv)
 {
 	(void)_penv;
 	Loader *self = _penv->self;
@@ -587,23 +592,7 @@ static Any Loader_fn1_thunk(void *_penv, int argc, const Any *argv)
 	return ANY_UNDEF;
 }
 
-static void Loader_fn2(Loader_load_env *_penv)
-{
-	(void)_penv;
-	Loader *self = _penv->self;
-	(void)self;
-	AS3_NN(Loader *, _penv->me)->_pending = 0;
-	V_EventDispatcher_dispatchEvent(AS3_NN(Loader *, _penv->me)->_info, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2035: URL Not Found. URL: ", _penv->url), 2035));
-}
-
-static Any Loader_fn2_thunk(void *_penv, int argc, const Any *argv)
-{
-	(void)argc, (void)argv;
-	Loader_fn2(_penv);
-	return ANY_UNDEF;
-}
-
-static void Loader_fn3(Loader_finish_env *_penv)
+static void Loader_fn2(Loader_finish_env *_penv)
 {
 	(void)_penv;
 	Bitmap *bm = NULL;
@@ -644,10 +633,10 @@ static void Loader_fn3(Loader_finish_env *_penv)
 	V_EventDispatcher_dispatchEvent(AS3_NN(Loader *, _penv->self_)->_info, Event_new(Event_COMPLETE, false, false));
 }
 
-static Any Loader_fn3_thunk(void *_penv, int argc, const Any *argv)
+static Any Loader_fn2_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	Loader_fn3(_penv);
+	Loader_fn2(_penv);
 	return ANY_UNDEF;
 }
 

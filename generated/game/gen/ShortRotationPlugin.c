@@ -1,6 +1,8 @@
 /* com/greensock/plugins/ShortRotationPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 Number ShortRotationPlugin_API = 1;
 
 static const GameVT ShortRotationPlugin_gvt = {
@@ -36,7 +38,6 @@ void ShortRotationPlugin_ctor(ShortRotationPlugin *self)
 
 bool ShortRotationPlugin_onInitTween(ShortRotationPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
 	const char *_loc5_ = NULL;
 	bool _loc4_ = false;
 	uint32_t _i1;
@@ -50,7 +51,7 @@ bool ShortRotationPlugin_onInitTween(ShortRotationPlugin *self, Any param1, Any 
 	if (as3_streq(any_typeof(param2), "number")) {
 		return false;
 	}
-	_loc4_ = any_eq(dyn_get_site(&_ds1, NULL, param2, "useRadians"), any_bool(true));
+	_loc4_ = any_eq(dyn_get_site(&_dx1, NULL, param2, "useRadians"), any_bool(true));
 	for (_l1 = any_keys(param2), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc5_ = any_coerce_str(List_get(_l1, _i1));
 		if (!as3_streq(_loc5_, "useRadians")) {

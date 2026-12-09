@@ -1,6 +1,10 @@
 /* com/newgrounds/APIEventDispatcher.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 EventDispatcher *APIEventDispatcher__globalDispatcher;
 Sprite *APIEventDispatcher__ticker;
 As3List *APIEventDispatcher__eventQueue;
@@ -9,8 +13,8 @@ static const GameVT APIEventDispatcher_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
@@ -59,9 +63,6 @@ As3List *APIEventDispatcher_initEventQueue(void)
 
 void APIEventDispatcher_runEventQueue(Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	As3List *_loc3_ = NULL;
 	uint32_t _loc4_ = 0;
 	Any _loc5_ = ANY_NULL;
@@ -76,7 +77,7 @@ void APIEventDispatcher_runEventQueue(Any param1)
 		_loc4_ = 0;
 		while (_loc4_ < _loc2_) {
 			_loc5_ = List_get(_loc3_, (int32_t)(_loc4_));
-			dyn_callv_site(&_ds1, &APIEventDispatcher_class, dyn_get_site(&_ds2, &APIEventDispatcher_class, _loc5_, "dispatcher"), "actualDispatchEvent", 1, (Any[]){dyn_get_site(&_ds3, &APIEventDispatcher_class, _loc5_, "event")});
+			dyn_callv_site(&_dx2, &APIEventDispatcher_class, dyn_get_site(&_dx1, &APIEventDispatcher_class, _loc5_, "dispatcher"), "actualDispatchEvent", 1, (Any[]){dyn_get_site(&_dx3, &APIEventDispatcher_class, _loc5_, "event")});
 			_loc4_++;
 		}
 	}

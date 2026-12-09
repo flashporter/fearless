@@ -52,6 +52,7 @@ void BevelFilter_applyTo(BevelFilter *self, BitmapData *target, BitmapData *sour
 	BitmapData *tmp = NULL;
 	const BitmapData *_t1;
 	Rectangle _t2;
+	Rectangle *_t3;
 	AS3_SELF(self);
 	a = ((Number)(self->angle * Math_PI) / 180);
 	dx = (cos(a) * self->distance);
@@ -59,7 +60,9 @@ void BevelFilter_applyTo(BevelFilter *self, BitmapData *target, BitmapData *sour
 	BitmapFilter_shadow(target, source, sourceRect, destPoint, self->shadowColor, self->shadowAlpha, self->blurX, self->blurY, self->strength, self->quality, dx, dy, true, self->knockout, false);
 	tmp = BitmapData_new(AS3_INT(sourceRect->width), AS3_INT(sourceRect->height), true, 0);
 	_t1 = (const BitmapData *)target, _t2 = (*Rectangle_alloc(destPoint->x, destPoint->y, sourceRect->width, sourceRect->height)), BitmapData_copyPixels((BitmapData *)tmp, _t1, _t2, (*Point_alloc(0, 0)), false);
-	BitmapFilter_shadow(target, tmp, (Rectangle[]){BitmapData_get_rect(tmp)}, destPoint, self->highlightColor, self->highlightAlpha, self->blurX, self->blurY, self->strength, self->quality, (-dx), (-dy), true, false, false);
+	_t3 = as3_alloc(sizeof(Rectangle));
+	*_t3 = BitmapData_get_rect(tmp);
+	BitmapFilter_shadow(target, tmp, _t3, destPoint, self->highlightColor, self->highlightAlpha, self->blurX, self->blurY, self->strength, self->quality, (-dx), (-dy), true, false, false);
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

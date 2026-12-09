@@ -1,6 +1,12 @@
 /* org/flixel/FlxTilemap.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+
 const void *FlxTilemap_ImgAuto_;
 const void *FlxTilemap_ImgAutoAlt_;
 uint32_t FlxTilemap_OFF = 0;
@@ -171,9 +177,8 @@ const char *FlxTilemap_bitmapToCSV(BitmapData *param1, bool param2, uint32_t par
 
 const char *FlxTilemap_imageToCSV(const void *param1, bool param2, uint32_t param3)
 {
-	static As3DynSite _ds1;
 	BitmapData *_t1;
-	return (_t1 = ((BitmapData *)any_to_obj(dyn_get_site(&_ds1, NULL, as3_newv(param1, 0, NULL), "bitmapData"))), FlxTilemap_bitmapToCSV(_t1, param2, param3));
+	return (_t1 = ((BitmapData *)any_to_obj(dyn_get_site(&_dx1, NULL, as3_newv(param1, 0, NULL), "bitmapData"))), FlxTilemap_bitmapToCSV(_t1, param2, param3));
 	return NULL;
 }
 
@@ -543,10 +548,6 @@ FlxPath *FlxTilemap_findPath(FlxTilemap *self, FlxPoint *param1, FlxPoint *param
 
 void FlxTilemap_simplifyPath(FlxTilemap *self, As3List *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Number _loc2_ = NAN;
 	Number _loc3_ = NAN;
 	FlxPoint *_loc5_ = NULL;
@@ -563,8 +564,8 @@ void FlxTilemap_simplifyPath(FlxTilemap *self, As3List *param1)
 	while (_loc6_ < _loc7_) {
 		_loc5_ = ((FlxPoint *)List_getObj(param1, (int32_t)(_loc6_)));
 		_loc2_ = ((Number)((AS3_NN(FlxPoint *, _loc5_)->x - AS3_NN(FlxPoint *, _loc4_)->x)) / ((AS3_NN(FlxPoint *, _loc5_)->y - AS3_NN(FlxPoint *, _loc4_)->y)));
-		_loc3_ = ((Number)((AS3_NN(FlxPoint *, _loc5_)->x - any_to_num(dyn_get_site(&_ds1, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "x")))) / ((AS3_NN(FlxPoint *, _loc5_)->y - any_to_num(dyn_get_site(&_ds2, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "y")))));
-		if ((any_eq(any_num(AS3_NN(FlxPoint *, _loc4_)->x), dyn_get_site(&_ds3, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "x")) || any_eq(any_num(AS3_NN(FlxPoint *, _loc4_)->y), dyn_get_site(&_ds4, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "y"))) || (_loc2_ == _loc3_)) {
+		_loc3_ = ((Number)((AS3_NN(FlxPoint *, _loc5_)->x - any_to_num(dyn_get_site(&_dx2, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "x")))) / ((AS3_NN(FlxPoint *, _loc5_)->y - any_to_num(dyn_get_site(&_dx3, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "y")))));
+		if ((any_eq(any_num(AS3_NN(FlxPoint *, _loc4_)->x), dyn_get_site(&_dx4, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "x")) || any_eq(any_num(AS3_NN(FlxPoint *, _loc4_)->y), dyn_get_site(&_dx5, NULL, List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc6_ + 1))), "y"))) || (_loc2_ == _loc3_)) {
 			List_set(param1, (int32_t)(_loc6_), any_obj(NULL));
 		} else {
 			_loc4_ = _loc5_;

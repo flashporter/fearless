@@ -1,6 +1,9 @@
 /* com/greensock/plugins/TweenPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 Number TweenPlugin_VERSION = 1.4;
 Number TweenPlugin_API = 1;
 
@@ -36,7 +39,6 @@ void TweenPlugin_ctor(TweenPlugin *self)
 
 bool TweenPlugin_onTweenEvent(const char *param1, TweenLite *param2)
 {
-	static As3DynSite _ds1;
 	bool _loc4_ = false;
 	As3List *_loc5_ = NULL;
 	Number _loc6_ = NAN;
@@ -65,7 +67,7 @@ bool TweenPlugin_onTweenEvent(const char *param1, TweenLite *param2)
 	}
 	while (_loc3_ != NULL) {
 		if (AS3_NN(PropTween *, _loc3_)->isPlugin && any_to_bool(dyn_index_in(&TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, any_str(param1)))) {
-			if (dyn_bool_site(&_ds1, &TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, "activeDisable")) {
+			if (dyn_bool_site(&_dx1, &TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, "activeDisable")) {
 				_loc4_ = true;
 			}
 			dyn_call_index_in(&TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, any_str(param1), 0, NULL);
@@ -78,7 +80,6 @@ bool TweenPlugin_onTweenEvent(const char *param1, TweenLite *param2)
 
 bool TweenPlugin_activate(As3List *param1)
 {
-	static As3DynSite _ds1;
 	Any _loc3_ = ANY_NULL;
 	Number _loc2_ = NAN;
 	_loc3_ = any_obj(NULL);
@@ -87,7 +88,7 @@ bool TweenPlugin_activate(As3List *param1)
 	while (as3_truthy(_loc2_--)) {
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, List_get(param1, AS3_INT(_loc2_)), any_str("API"))) {
 			_loc3_ = as3_newv((any_to_classref(List_get(param1, AS3_INT(_loc2_)))), 0, NULL);
-			dyn_index_set_in(&TweenPlugin_class, (*((TweenLite_inited ? (void)0 : TweenLite_static_init()), &TweenLite_plugins)), dyn_get_site(&_ds1, &TweenPlugin_class, _loc3_, "propName"), List_get(param1, AS3_INT(_loc2_)));
+			dyn_index_set_in(&TweenPlugin_class, (*((TweenLite_inited ? (void)0 : TweenLite_static_init()), &TweenLite_plugins)), dyn_get_site(&_dx2, &TweenPlugin_class, _loc3_, "propName"), List_get(param1, AS3_INT(_loc2_)));
 		}
 	}
 	return true;

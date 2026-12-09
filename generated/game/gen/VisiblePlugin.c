@@ -1,6 +1,10 @@
 /* com/greensock/plugins/VisiblePlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 Number VisiblePlugin_API = 1;
 
 static const GameVT VisiblePlugin_gvt = {
@@ -37,11 +41,10 @@ void VisiblePlugin_ctor(VisiblePlugin *self)
 
 bool VisiblePlugin_onInitTween(VisiblePlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
 	AS3_STORE_WB(TweenLite *, self->_tween, param3);
-	self->_initVal = dyn_bool_site(&_ds1, NULL, self->_target, "visible");
+	self->_initVal = dyn_bool_site(&_dx1, NULL, self->_target, "visible");
 	self->_visible = any_to_bool(param2);
 	return true;
 	return false;
@@ -49,13 +52,11 @@ bool VisiblePlugin_onInitTween(VisiblePlugin *self, Any param1, Any param2, Twee
 
 void VisiblePlugin_set_changeFactor(VisiblePlugin *self, Number param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if ((param1 == 1) && (((AS3_NN(TweenLite *, self->_tween)->cachedDuration == AS3_NN(TweenLite *, self->_tween)->cachedTime) || (AS3_NN(TweenLite *, self->_tween)->cachedTime == 0)))) {
-		dyn_set_site(&_ds1, NULL, self->_target, "visible", any_bool(self->_visible));
+		dyn_set_site(&_dx2, NULL, self->_target, "visible", any_bool(self->_visible));
 	} else {
-		dyn_set_site(&_ds2, NULL, self->_target, "visible", any_bool(self->_initVal));
+		dyn_set_site(&_dx3, NULL, self->_target, "visible", any_bool(self->_initVal));
 	}
 }
 

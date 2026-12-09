@@ -1,6 +1,11 @@
 /* org/flixel/system/replay/FrameRecord.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 const As3Class FrameRecord_class = {
 	"FrameRecord", NULL, (void *(*)(void))FrameRecord_new,
 };
@@ -40,8 +45,6 @@ void FrameRecord_destroy(FrameRecord *self)
 
 const char *FrameRecord_save(FrameRecord *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Any _loc2_ = ANY_NULL;
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
@@ -62,7 +65,7 @@ const char *FrameRecord_save(FrameRecord *self)
 				_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, ",");
 			}
 			_loc2_ = (_t1 = self->keys, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)));
-			_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT(any_to_str(dyn_get_site(&_ds1, NULL, _loc2_, "code")), ":", any_to_str(dyn_get_site(&_ds2, NULL, _loc2_, "value"))));
+			_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT(any_to_str(dyn_get_site(&_dx1, NULL, _loc2_, "code")), ":", any_to_str(dyn_get_site(&_dx2, NULL, _loc2_, "value"))));
 		}
 	}
 	_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, "m");
@@ -75,8 +78,6 @@ const char *FrameRecord_save(FrameRecord *self)
 
 FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	As3List *_loc7_ = NULL;
@@ -95,7 +96,7 @@ FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
 	_loc7_ = NULL;
 	_loc4_ = as3_str_split(AS3_NN(const char *, param1), "k", 0x7fffffff);
 	self->frame = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's')));
-	_loc4_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds1, NULL, (any_as_prim(List_get(_loc4_, 1), 's')), "split", 1, (Any[]){any_str("m")})));
+	_loc4_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx3, NULL, (any_as_prim(List_get(_loc4_, 1), 's')), "split", 1, (Any[]){any_str("m")})));
 	_loc5_ = any_coerce_str(List_get(_loc4_, 0));
 	_loc6_ = any_coerce_str(List_get(_loc4_, 1));
 	if (as3_strlen(AS3_NN(const char *, _loc5_)) > 0) {
@@ -103,7 +104,7 @@ FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
 		_loc2_ = 0;
 		_loc3_ = AS3_NN(As3List *, _loc4_)->length;
 		while (_loc2_ < _loc3_) {
-			_loc7_ = ((As3List *)any_to_obj(dyn_callv_site(&_ds2, NULL, (any_as_prim((_t1 = _loc4_, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), 's')), "split", 1, (Any[]){any_str(":")})));
+			_loc7_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, NULL, (any_as_prim((_t1 = _loc4_, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), 's')), "split", 1, (Any[]){any_str(":")})));
 			if ((int64_t)(AS3_NN(As3List *, _loc7_)->length) == (int64_t)2) {
 				if (self->keys == NULL) {
 					AS3_STORE_WB(As3List *, self->keys, List_new());

@@ -1,6 +1,20 @@
 /* com/newgrounds/ScoreBoard.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+
 const char *ScoreBoard_TODAY = "Today";
 const char *ScoreBoard_THIS_WEEK = "This Week";
 const char *ScoreBoard_THIS_MONTH = "This Month";
@@ -11,8 +25,8 @@ static const GameVT ScoreBoard_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
@@ -153,16 +167,6 @@ void ScoreBoard_postScore(ScoreBoard *self, Number param1, const char *param2)
 
 void ScoreBoard_onScoresLoaded(ScoreBoard *self, APIEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
 	Any _loc5_ = ANY_NULL;
@@ -176,17 +180,17 @@ void ScoreBoard_onScoresLoaded(ScoreBoard *self, APIEvent *param1)
 	_loc5_ = any_obj(NULL);
 	_loc2_ = APIEvent_get_data(param1);
 	AS3_STORE_WB(As3List *, self->_scores, List_new());
-	if (dyn_bool_site(&_ds1, &ScoreBoard_class, _loc2_, "first_result")) {
-		_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_ds2, &ScoreBoard_class, _loc2_, "first_result")));
+	if (dyn_bool_site(&_dx1, &ScoreBoard_class, _loc2_, "first_result")) {
+		_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_dx2, &ScoreBoard_class, _loc2_, "first_result")));
 	} else {
 		_loc3_ = self->_firstResult;
 	}
-	if (dyn_bool_site(&_ds3, &ScoreBoard_class, _loc2_, "scores")) {
+	if (dyn_bool_site(&_dx3, &ScoreBoard_class, _loc2_, "scores")) {
 		_loc4_ = 0;
-		while (_loc4_ < any_to_num(dyn_get_site(&_ds4, &ScoreBoard_class, dyn_get_site(&_ds5, &ScoreBoard_class, _loc2_, "scores"), "length"))) {
-			_loc5_ = dyn_index_in(&ScoreBoard_class, dyn_get_site(&_ds6, &ScoreBoard_class, _loc2_, "scores"), any_num(_loc4_));
+		while (_loc4_ < any_to_num(dyn_get_site(&_dx5, &ScoreBoard_class, dyn_get_site(&_dx4, &ScoreBoard_class, _loc2_, "scores"), "length"))) {
+			_loc5_ = dyn_index_in(&ScoreBoard_class, dyn_get_site(&_dx6, &ScoreBoard_class, _loc2_, "scores"), any_num(_loc4_));
 			if (any_to_bool(_loc5_)) {
-				_t1 = self->_scores, _t2 = _loc4_, _t3 = Score_new(_loc3_, any_coerce_str(dyn_get_site(&_ds7, &ScoreBoard_class, _loc5_, "username")), any_coerce_str(dyn_get_site(&_ds8, &ScoreBoard_class, _loc5_, "value")), any_to_num(dyn_get_site(&_ds9, &ScoreBoard_class, _loc5_, "numeric_value")), any_coerce_str(dyn_get_site(&_ds10, &ScoreBoard_class, _loc5_, "tag"))), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+				_t1 = self->_scores, _t2 = _loc4_, _t3 = Score_new(_loc3_, any_coerce_str(dyn_get_site(&_dx7, &ScoreBoard_class, _loc5_, "username")), any_coerce_str(dyn_get_site(&_dx8, &ScoreBoard_class, _loc5_, "value")), any_to_num(dyn_get_site(&_dx9, &ScoreBoard_class, _loc5_, "numeric_value")), any_coerce_str(dyn_get_site(&_dx10, &ScoreBoard_class, _loc5_, "tag"))), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
 			}
 			_loc4_++;
 			_loc3_++;
@@ -197,9 +201,6 @@ void ScoreBoard_onScoresLoaded(ScoreBoard *self, APIEvent *param1)
 
 void ScoreBoard_onScorePosted(ScoreBoard *self, APIEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc2_ = ANY_NULL;
 	Any _loc3_ = ANY_NULL;
 	AS3_SELF(self);
@@ -209,8 +210,8 @@ void ScoreBoard_onScorePosted(ScoreBoard *self, APIEvent *param1)
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str("Score posted!")));
 		_loc2_ = APIEvent_get_data(param1);
 		_loc3_ = any_obj(Dict_new());
-		dyn_set_site(&_ds1, &ScoreBoard_class, _loc3_, "score", dyn_get_site(&_ds2, &ScoreBoard_class, _loc2_, "value"));
-		dyn_set_site(&_ds3, &ScoreBoard_class, _loc3_, "scoreBoard", any_obj(self));
+		dyn_set_site(&_dx12, &ScoreBoard_class, _loc3_, "score", dyn_get_site(&_dx11, &ScoreBoard_class, _loc2_, "value"));
+		dyn_set_site(&_dx13, &ScoreBoard_class, _loc3_, "scoreBoard", any_obj(self));
 	} else {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("Error posting score: ", APIEvent_get_error(param1)))));
 	}

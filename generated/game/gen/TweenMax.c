@@ -1,6 +1,97 @@
 /* com/greensock/TweenMax.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+static As3DynSite _dx51; /* a dynamic access's site */
+static As3DynSite _dx52; /* a dynamic access's site */
+static As3DynSite _dx53; /* a dynamic access's site */
+static As3DynSite _dx54; /* a dynamic access's site */
+static As3DynSite _dx55; /* a dynamic access's site */
+static As3DynSite _dx56; /* a dynamic access's site */
+static As3DynSite _dx57; /* a dynamic access's site */
+static As3DynSite _dx58; /* a dynamic access's site */
+static As3DynSite _dx59; /* a dynamic access's site */
+static As3DynSite _dx60; /* a dynamic access's site */
+static As3DynSite _dx61; /* a dynamic access's site */
+static As3DynSite _dx62; /* a dynamic access's site */
+static As3DynSite _dx63; /* a dynamic access's site */
+static As3DynSite _dx64; /* a dynamic access's site */
+static As3DynSite _dx65; /* a dynamic access's site */
+static As3DynSite _dx66; /* a dynamic access's site */
+static As3DynSite _dx67; /* a dynamic access's site */
+static As3DynSite _dx68; /* a dynamic access's site */
+static As3DynSite _dx69; /* a dynamic access's site */
+static As3DynSite _dx70; /* a dynamic access's site */
+static As3DynSite _dx71; /* a dynamic access's site */
+static As3DynSite _dx72; /* a dynamic access's site */
+static As3DynSite _dx73; /* a dynamic access's site */
+static As3DynSite _dx74; /* a dynamic access's site */
+static As3DynSite _dx75; /* a dynamic access's site */
+static As3DynSite _dx76; /* a dynamic access's site */
+static As3DynSite _dx77; /* a dynamic access's site */
+static As3DynSite _dx78; /* a dynamic access's site */
+static As3DynSite _dx79; /* a dynamic access's site */
+static As3DynSite _dx80; /* a dynamic access's site */
+static As3DynSite _dx81; /* a dynamic access's site */
+static As3DynSite _dx82; /* a dynamic access's site */
+static As3DynSite _dx83; /* a dynamic access's site */
+static As3DynSite _dx84; /* a dynamic access's site */
+static As3DynSite _dx85; /* a dynamic access's site */
+static As3DynSite _dx86; /* a dynamic access's site */
+static As3DynSite _dx87; /* a dynamic access's site */
+static As3DynSite _dx88; /* a dynamic access's site */
+static As3DynSite _dx89; /* a dynamic access's site */
+static As3DynSite _dx90; /* a dynamic access's site */
+
 typedef struct TweenMax_allTo_env TweenMax_allTo_env;
 struct TweenMax_allTo_env {
 	void *up;
@@ -67,35 +158,23 @@ TweenMax *TweenMax_new(Any param1, Number param2, Any param3)
 
 void TweenMax_ctor(TweenMax *self, Any param1, Number param2, Any param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	SUPER(TweenLite_ctor((TweenLite *)self, param1, param2, param3));
 	if (TweenLite_version < 11.2) {
 		as3_throw(any_obj(Error_new("TweenMax error! Please update your TweenLite class or try deleting your ASO files. TweenMax requires a more recent version. Download updates at http://www.TweenMax.com.", 0)));
 	}
-	self->yoyo = dyn_bool_site(&_ds1, &TweenMax_class, self->vars, "yoyo");
-	self->_repeat = (int32_t)(AS3_UINT(any_to_num(dyn_get_site(&_ds2, &TweenMax_class, self->vars, "repeat"))));
-	self->_repeatDelay = (dyn_bool_site(&_ds3, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_ds4, &TweenMax_class, self->vars, "repeatDelay")) : 0);
+	self->yoyo = dyn_bool_site(&_dx1, &TweenMax_class, self->vars, "yoyo");
+	self->_repeat = (int32_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx2, &TweenMax_class, self->vars, "repeat"))));
+	self->_repeatDelay = (dyn_bool_site(&_dx4, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_dx3, &TweenMax_class, self->vars, "repeatDelay")) : 0);
 	self->cacheIsDirty = true;
-	if (((((dyn_bool_site(&_ds5, &TweenMax_class, self->vars, "onCompleteListener") || dyn_bool_site(&_ds6, &TweenMax_class, self->vars, "onInitListener")) || dyn_bool_site(&_ds7, &TweenMax_class, self->vars, "onUpdateListener")) || dyn_bool_site(&_ds8, &TweenMax_class, self->vars, "onStartListener")) || dyn_bool_site(&_ds9, &TweenMax_class, self->vars, "onRepeatListener")) || dyn_bool_site(&_ds10, &TweenMax_class, self->vars, "onReverseCompleteListener")) {
+	if (((((dyn_bool_site(&_dx5, &TweenMax_class, self->vars, "onCompleteListener") || dyn_bool_site(&_dx6, &TweenMax_class, self->vars, "onInitListener")) || dyn_bool_site(&_dx7, &TweenMax_class, self->vars, "onUpdateListener")) || dyn_bool_site(&_dx8, &TweenMax_class, self->vars, "onStartListener")) || dyn_bool_site(&_dx9, &TweenMax_class, self->vars, "onRepeatListener")) || dyn_bool_site(&_dx10, &TweenMax_class, self->vars, "onReverseCompleteListener")) {
 		TweenMax_initDispatcher((TweenMax *)self);
 		if ((param2 == 0) && (self->_delay == 0)) {
 			V_EventDispatcher_dispatchEvent(self->_dispatcher, (Event *)TweenEvent_new(TweenEvent_UPDATE, false, false));
 			V_EventDispatcher_dispatchEvent(self->_dispatcher, (Event *)TweenEvent_new(TweenEvent_COMPLETE, false, false));
 		}
 	}
-	if (dyn_bool_site(&_ds11, &TweenMax_class, self->vars, "timeScale") && !(as3_is(any_to_inst(self->target), &TweenCore_class))) {
-		self->cachedTimeScale = any_to_num(dyn_get_site(&_ds12, &TweenMax_class, self->vars, "timeScale"));
+	if (dyn_bool_site(&_dx11, &TweenMax_class, self->vars, "timeScale") && !(as3_is(any_to_inst(self->target), &TweenCore_class))) {
+		self->cachedTimeScale = any_to_num(dyn_get_site(&_dx12, &TweenMax_class, self->vars, "timeScale"));
 	}
 }
 
@@ -107,16 +186,12 @@ TweenMax *TweenMax_to(Any param1, Number param2, Any param3)
 
 TweenMax *TweenMax_from(Any param1, Number param2, Any param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	if (dyn_bool_site(&_ds1, &TweenMax_class, param3, "isGSVars")) {
-		param3 = dyn_get_site(&_ds2, &TweenMax_class, param3, "vars");
+	if (dyn_bool_site(&_dx13, &TweenMax_class, param3, "isGSVars")) {
+		param3 = dyn_get_site(&_dx14, &TweenMax_class, param3, "vars");
 	}
-	dyn_set_site(&_ds3, &TweenMax_class, param3, "runBackwards", any_bool(true));
+	dyn_set_site(&_dx15, &TweenMax_class, param3, "runBackwards", any_bool(true));
 	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, param3, any_str("immediateRender")))) {
-		dyn_set_site(&_ds4, &TweenMax_class, param3, "immediateRender", any_bool(true));
+		dyn_set_site(&_dx16, &TweenMax_class, param3, "immediateRender", any_bool(true));
 	}
 	return TweenMax_new(param1, param2, param3);
 	return NULL;
@@ -124,22 +199,15 @@ TweenMax *TweenMax_from(Any param1, Number param2, Any param3)
 
 TweenMax *TweenMax_fromTo(Any param1, Number param2, Any param3, Any param4)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	if (dyn_bool_site(&_ds1, &TweenMax_class, param4, "isGSVars")) {
-		param4 = dyn_get_site(&_ds2, &TweenMax_class, param4, "vars");
+	if (dyn_bool_site(&_dx17, &TweenMax_class, param4, "isGSVars")) {
+		param4 = dyn_get_site(&_dx18, &TweenMax_class, param4, "vars");
 	}
-	if (dyn_bool_site(&_ds3, &TweenMax_class, param3, "isGSVars")) {
-		param3 = dyn_get_site(&_ds4, &TweenMax_class, param3, "vars");
+	if (dyn_bool_site(&_dx19, &TweenMax_class, param3, "isGSVars")) {
+		param3 = dyn_get_site(&_dx20, &TweenMax_class, param3, "vars");
 	}
-	dyn_set_site(&_ds5, &TweenMax_class, param4, "startAt", param3);
-	if (dyn_bool_site(&_ds6, &TweenMax_class, param3, "immediateRender")) {
-		dyn_set_site(&_ds7, &TweenMax_class, param4, "immediateRender", any_bool(true));
+	dyn_set_site(&_dx21, &TweenMax_class, param4, "startAt", param3);
+	if (dyn_bool_site(&_dx22, &TweenMax_class, param3, "immediateRender")) {
+		dyn_set_site(&_dx23, &TweenMax_class, param4, "immediateRender", any_bool(true));
 	}
 	return TweenMax_new(param1, param2, param4);
 	return NULL;
@@ -147,13 +215,6 @@ TweenMax *TweenMax_fromTo(Any param1, Number param2, Any param3, Any param4)
 
 As3List *TweenMax_allTo(As3List *param1, Number param2, Any param3, Number param4, Any param5, As3List *param6)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	Number curDelay = NAN;
 	int32_t lastIndex = 0;
 	int32_t i = 0;
@@ -189,12 +250,12 @@ As3List *TweenMax_allTo(As3List *param1, Number param2, Any param3, Number param
 	AS3_STORE_WB(As3List *, _env->onCompleteAllParams, param6);
 	l = (int32_t)(AS3_NN(As3List *, targets)->length);
 	a = List_new();
-	if (dyn_bool_site(&_ds1, &TweenMax_class, vars, "isGSVars")) {
-		vars = dyn_get_site(&_ds2, &TweenMax_class, vars, "vars");
+	if (dyn_bool_site(&_dx24, &TweenMax_class, vars, "isGSVars")) {
+		vars = dyn_get_site(&_dx25, &TweenMax_class, vars, "vars");
 	}
-	curDelay = (dyn_has_in(AS3_SCOPE_PUBLIC, vars, any_str("delay")) ? any_to_num(dyn_get_site(&_ds3, &TweenMax_class, vars, "delay")) : 0);
-	AS3_STORE_WB_ANY(_env->onCompleteProxy, dyn_get_site(&_ds4, &TweenMax_class, vars, "onComplete"));
-	AS3_STORE_WB(As3List *, _env->onCompleteParamsProxy, ((As3List *)any_to_obj(dyn_get_site(&_ds5, &TweenMax_class, vars, "onCompleteParams"))));
+	curDelay = (dyn_has_in(AS3_SCOPE_PUBLIC, vars, any_str("delay")) ? any_to_num(dyn_get_site(&_dx26, &TweenMax_class, vars, "delay")) : 0);
+	AS3_STORE_WB_ANY(_env->onCompleteProxy, dyn_get_site(&_dx27, &TweenMax_class, vars, "onComplete"));
+	AS3_STORE_WB(As3List *, _env->onCompleteParamsProxy, ((As3List *)any_to_obj(dyn_get_site(&_dx28, &TweenMax_class, vars, "onCompleteParams"))));
 	lastIndex = (int32_t)(uint32_t)(((int64_t)l - 1));
 	i = 0;
 	while (i < l) {
@@ -203,9 +264,9 @@ As3List *TweenMax_allTo(As3List *param1, Number param2, Any param3, Number param
 			p = any_coerce_str(List_get(_l1, _i1));
 			dyn_index_set_in(&TweenMax_class, varsDup, any_str(p), dyn_index_in(&TweenMax_class, vars, any_str(p)));
 		}
-		dyn_set_site(&_ds6, &TweenMax_class, varsDup, "delay", any_num(curDelay));
+		dyn_set_site(&_dx29, &TweenMax_class, varsDup, "delay", any_num(curDelay));
 		if ((i == lastIndex) && !any_is_null(_env->onCompleteAll)) {
-			dyn_set_site(&_ds7, &TweenMax_class, varsDup, "onComplete", any_fn4(_env, (void *)TweenMax_fn1, TweenMax_fn1_thunk, 0));
+			dyn_set_site(&_dx32, &TweenMax_class, varsDup, "onComplete", any_fn4(_env, (void *)TweenMax_fn1, TweenMax_fn1_thunk, 0));
 		}
 		_t2 = a, _t3 = i, _t4 = TweenMax_new(List_get(targets, i), duration, varsDup), List_set(_t2, _t3, any_obj(_t4));
 		curDelay += stagger;
@@ -217,16 +278,12 @@ As3List *TweenMax_allTo(As3List *param1, Number param2, Any param3, Number param
 
 As3List *TweenMax_allFrom(As3List *param1, Number param2, Any param3, Number param4, Any param5, As3List *param6)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	if (dyn_bool_site(&_ds1, &TweenMax_class, param3, "isGSVars")) {
-		param3 = dyn_get_site(&_ds2, &TweenMax_class, param3, "vars");
+	if (dyn_bool_site(&_dx33, &TweenMax_class, param3, "isGSVars")) {
+		param3 = dyn_get_site(&_dx34, &TweenMax_class, param3, "vars");
 	}
-	dyn_set_site(&_ds3, &TweenMax_class, param3, "runBackwards", any_bool(true));
+	dyn_set_site(&_dx35, &TweenMax_class, param3, "runBackwards", any_bool(true));
 	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, param3, any_str("immediateRender")))) {
-		dyn_set_site(&_ds4, &TweenMax_class, param3, "immediateRender", any_bool(true));
+		dyn_set_site(&_dx36, &TweenMax_class, param3, "immediateRender", any_bool(true));
 	}
 	return TweenMax_allTo(param1, param2, param3, param4, param5, param6);
 	return NULL;
@@ -234,22 +291,15 @@ As3List *TweenMax_allFrom(As3List *param1, Number param2, Any param3, Number par
 
 As3List *TweenMax_allFromTo(As3List *param1, Number param2, Any param3, Any param4, Number param5, Any param6, As3List *param7)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	if (dyn_bool_site(&_ds1, &TweenMax_class, param4, "isGSVars")) {
-		param4 = dyn_get_site(&_ds2, &TweenMax_class, param4, "vars");
+	if (dyn_bool_site(&_dx37, &TweenMax_class, param4, "isGSVars")) {
+		param4 = dyn_get_site(&_dx38, &TweenMax_class, param4, "vars");
 	}
-	if (dyn_bool_site(&_ds3, &TweenMax_class, param3, "isGSVars")) {
-		param3 = dyn_get_site(&_ds4, &TweenMax_class, param3, "vars");
+	if (dyn_bool_site(&_dx39, &TweenMax_class, param3, "isGSVars")) {
+		param3 = dyn_get_site(&_dx40, &TweenMax_class, param3, "vars");
 	}
-	dyn_set_site(&_ds5, &TweenMax_class, param4, "startAt", param3);
-	if (dyn_bool_site(&_ds6, &TweenMax_class, param3, "immediateRender")) {
-		dyn_set_site(&_ds7, &TweenMax_class, param4, "immediateRender", any_bool(true));
+	dyn_set_site(&_dx41, &TweenMax_class, param4, "startAt", param3);
+	if (dyn_bool_site(&_dx42, &TweenMax_class, param3, "immediateRender")) {
+		dyn_set_site(&_dx43, &TweenMax_class, param4, "immediateRender", any_bool(true));
 	}
 	return TweenMax_allTo(param1, param2, param4, param5, param6, param7);
 	return NULL;
@@ -341,11 +391,6 @@ As3List *TweenMax_getAllTweens(void)
 
 void TweenMax_killAll(bool param1, bool param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	bool _loc5_ = false;
 	As3List *_loc4_ = NULL;
 	int32_t _loc6_ = 0;
@@ -353,12 +398,12 @@ void TweenMax_killAll(bool param1, bool param2, bool param3)
 	_loc4_ = TweenMax_getAllTweens();
 	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
 	while (--_loc6_ > (-1)) {
-		_loc5_ = any_eq(dyn_get_site(&_ds1, &TweenMax_class, List_get(_loc4_, _loc6_), "target"), dyn_get_site(&_ds2, &TweenMax_class, dyn_get_site(&_ds3, &TweenMax_class, List_get(_loc4_, _loc6_), "vars"), "onComplete"));
+		_loc5_ = any_eq(dyn_get_site(&_dx44, &TweenMax_class, List_get(_loc4_, _loc6_), "target"), dyn_get_site(&_dx46, &TweenMax_class, dyn_get_site(&_dx45, &TweenMax_class, List_get(_loc4_, _loc6_), "vars"), "onComplete"));
 		if ((_loc5_ == param3) || (_loc5_ != param2)) {
 			if (param1) {
-				dyn_callv_site(&_ds4, &TweenMax_class, List_get(_loc4_, _loc6_), "complete", 1, (Any[]){any_bool(false)});
+				dyn_callv_site(&_dx47, &TweenMax_class, List_get(_loc4_, _loc6_), "complete", 1, (Any[]){any_bool(false)});
 			} else {
-				dyn_callv_site(&_ds5, &TweenMax_class, List_get(_loc4_, _loc6_), "setEnabled", 2, (Any[]){any_bool(false), any_bool(false)});
+				dyn_callv_site(&_dx48, &TweenMax_class, List_get(_loc4_, _loc6_), "setEnabled", 2, (Any[]){any_bool(false), any_bool(false)});
 			}
 		}
 	}
@@ -366,10 +411,6 @@ void TweenMax_killAll(bool param1, bool param2, bool param3)
 
 void TweenMax_killChildTweensOf(DisplayObjectContainer *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc4_ = ANY_NULL;
 	DisplayObjectContainer *_loc5_ = NULL;
 	As3List *_loc3_ = NULL;
@@ -379,15 +420,15 @@ void TweenMax_killChildTweensOf(DisplayObjectContainer *param1, bool param2)
 	_loc3_ = TweenMax_getAllTweens();
 	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
 	while (--_loc6_ > (-1)) {
-		_loc4_ = dyn_get_site(&_ds1, &TweenMax_class, List_get(_loc3_, _loc6_), "target");
+		_loc4_ = dyn_get_site(&_dx49, &TweenMax_class, List_get(_loc3_, _loc6_), "target");
 		if (as3_is(any_to_inst(_loc4_), &DisplayObject_class)) {
-			_loc5_ = ((DisplayObjectContainer *)any_to_obj(dyn_get_site(&_ds2, &TweenMax_class, _loc4_, "parent")));
+			_loc5_ = ((DisplayObjectContainer *)any_to_obj(dyn_get_site(&_dx50, &TweenMax_class, _loc4_, "parent")));
 			while (_loc5_ != NULL) {
 				if (_loc5_ == param1) {
 					if (param2) {
-						dyn_callv_site(&_ds3, &TweenMax_class, List_get(_loc3_, _loc6_), "complete", 1, (Any[]){any_bool(false)});
+						dyn_callv_site(&_dx51, &TweenMax_class, List_get(_loc3_, _loc6_), "complete", 1, (Any[]){any_bool(false)});
 					} else {
-						dyn_callv_site(&_ds4, &TweenMax_class, List_get(_loc3_, _loc6_), "setEnabled", 2, (Any[]){any_bool(false), any_bool(false)});
+						dyn_callv_site(&_dx52, &TweenMax_class, List_get(_loc3_, _loc6_), "setEnabled", 2, (Any[]){any_bool(false), any_bool(false)});
 					}
 				}
 				_loc5_ = DisplayObject_get_parent((DisplayObject *)_loc5_);
@@ -408,7 +449,6 @@ void TweenMax_resumeAll(bool param1, bool param2)
 
 void TweenMax_changePause(bool param1, bool param2, bool param3)
 {
-	static As3DynSite _ds1;
 	bool _loc5_ = false;
 	As3List *_loc4_ = NULL;
 	int32_t _loc6_ = 0;
@@ -416,7 +456,7 @@ void TweenMax_changePause(bool param1, bool param2, bool param3)
 	_loc4_ = TweenMax_getAllTweens();
 	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
 	while (--_loc6_ > (-1)) {
-		_loc5_ = any_eq(AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc6_), &TweenLite_class)))->target, dyn_get_site(&_ds1, &TweenMax_class, AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc6_), &TweenLite_class)))->vars, "onComplete"));
+		_loc5_ = any_eq(AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc6_), &TweenLite_class)))->target, dyn_get_site(&_dx53, &TweenMax_class, AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc6_), &TweenLite_class)))->vars, "onComplete"));
 		if ((_loc5_ == param3) || (_loc5_ != param2)) {
 			TweenCore_set_paused(((TweenCore *)any_cast(List_get(_loc4_, _loc6_), &TweenCore_class)), param1);
 		}
@@ -450,19 +490,13 @@ void TweenMax_set_globalTimeScale(Number param1)
 
 void TweenMax_init(TweenMax *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	TweenMax *_loc1_ = NULL;
 	AS3_SELF(self);
 	_loc1_ = NULL;
-	if (dyn_bool_site(&_ds1, &TweenMax_class, self->vars, "startAt")) {
-		dyn_set_site(&_ds2, &TweenMax_class, dyn_get_site(&_ds3, &TweenMax_class, self->vars, "startAt"), "overwrite", any_num(0));
-		dyn_set_site(&_ds4, &TweenMax_class, dyn_get_site(&_ds5, &TweenMax_class, self->vars, "startAt"), "immediateRender", any_bool(true));
-		_loc1_ = TweenMax_new(self->target, 0, dyn_get_site(&_ds6, &TweenMax_class, self->vars, "startAt"));
+	if (dyn_bool_site(&_dx54, &TweenMax_class, self->vars, "startAt")) {
+		dyn_set_site(&_dx56, &TweenMax_class, dyn_get_site(&_dx55, &TweenMax_class, self->vars, "startAt"), "overwrite", any_num(0));
+		dyn_set_site(&_dx58, &TweenMax_class, dyn_get_site(&_dx57, &TweenMax_class, self->vars, "startAt"), "immediateRender", any_bool(true));
+		_loc1_ = TweenMax_new(self->target, 0, dyn_get_site(&_dx59, &TweenMax_class, self->vars, "startAt"));
 	}
 	if (self->_dispatcher != NULL) {
 		V_EventDispatcher_dispatchEvent(self->_dispatcher, (Event *)TweenEvent_new(TweenEvent_INIT, false, false));
@@ -476,20 +510,12 @@ void TweenMax_init(TweenMax *self)
 
 void TweenMax_invalidate(TweenMax *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	AS3_SELF(self);
-	self->yoyo = any_eq(dyn_get_site(&_ds1, &TweenMax_class, self->vars, "yoyo"), any_bool(true));
-	self->_repeat = (dyn_bool_site(&_ds2, &TweenMax_class, self->vars, "repeat") ? AS3_INT(any_to_num(dyn_get_site(&_ds3, &TweenMax_class, self->vars, "repeat"))) : 0);
-	self->_repeatDelay = (dyn_bool_site(&_ds4, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_ds5, &TweenMax_class, self->vars, "repeatDelay")) : 0);
+	self->yoyo = any_eq(dyn_get_site(&_dx60, &TweenMax_class, self->vars, "yoyo"), any_bool(true));
+	self->_repeat = (dyn_bool_site(&_dx62, &TweenMax_class, self->vars, "repeat") ? AS3_INT(any_to_num(dyn_get_site(&_dx61, &TweenMax_class, self->vars, "repeat"))) : 0);
+	self->_repeatDelay = (dyn_bool_site(&_dx64, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_dx63, &TweenMax_class, self->vars, "repeatDelay")) : 0);
 	self->_hasUpdateListener = false;
-	if ((!any_is_null(dyn_get_site(&_ds6, &TweenMax_class, self->vars, "onCompleteListener")) || !any_is_null(dyn_get_site(&_ds7, &TweenMax_class, self->vars, "onUpdateListener"))) || !any_is_null(dyn_get_site(&_ds8, &TweenMax_class, self->vars, "onStartListener"))) {
+	if ((!any_is_null(dyn_get_site(&_dx65, &TweenMax_class, self->vars, "onCompleteListener")) || !any_is_null(dyn_get_site(&_dx66, &TweenMax_class, self->vars, "onUpdateListener"))) || !any_is_null(dyn_get_site(&_dx67, &TweenMax_class, self->vars, "onStartListener"))) {
 		TweenMax_initDispatcher((TweenMax *)self);
 	}
 	TweenCore_setDirtyCache((TweenCore *)self, true);
@@ -578,17 +604,6 @@ void TweenMax_killProperties(TweenMax *self, As3List *param1)
 
 void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
 	bool _loc7_ = false;
 	bool _loc8_ = false;
 	bool _loc9_ = false;
@@ -713,8 +728,8 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 		}
 	}
 	if (((_loc6_ == 0) && (((self->cachedTotalTime != 0) || (self->cachedDuration == 0)))) && !param2) {
-		if (dyn_bool_site(&_ds1, &TweenMax_class, self->vars, "onStart")) {
-			dyn_callv_site(&_ds2, &TweenMax_class, dyn_get_site(&_ds3, &TweenMax_class, self->vars, "onStart"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds4, &TweenMax_class, self->vars, "onStartParams")});
+		if (dyn_bool_site(&_dx68, &TweenMax_class, self->vars, "onStart")) {
+			dyn_callv_site(&_dx70, &TweenMax_class, dyn_get_site(&_dx69, &TweenMax_class, self->vars, "onStart"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx71, &TweenMax_class, self->vars, "onStartParams")});
 		}
 		if (self->_dispatcher != NULL) {
 			V_EventDispatcher_dispatchEvent(self->_dispatcher, (Event *)TweenEvent_new(TweenEvent_START, false, false));
@@ -726,14 +741,14 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 		_loc10_ = AS3_NN(PropTween *, _loc10_)->nextNode;
 	}
 	if (self->_hasUpdate && !param2) {
-		dyn_callv_site(&_ds5, &TweenMax_class, dyn_get_site(&_ds6, &TweenMax_class, self->vars, "onUpdate"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds7, &TweenMax_class, self->vars, "onUpdateParams")});
+		dyn_callv_site(&_dx73, &TweenMax_class, dyn_get_site(&_dx72, &TweenMax_class, self->vars, "onUpdate"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx74, &TweenMax_class, self->vars, "onUpdateParams")});
 	}
 	if (self->_hasUpdateListener && !param2) {
 		V_EventDispatcher_dispatchEvent(self->_dispatcher, (Event *)TweenEvent_new(TweenEvent_UPDATE, false, false));
 	}
 	if ((_loc8_ && !param2) && !self->gc) {
-		if (dyn_bool_site(&_ds8, &TweenMax_class, self->vars, "onRepeat")) {
-			dyn_callv_site(&_ds9, &TweenMax_class, dyn_get_site(&_ds10, &TweenMax_class, self->vars, "onRepeat"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds11, &TweenMax_class, self->vars, "onRepeatParams")});
+		if (dyn_bool_site(&_dx75, &TweenMax_class, self->vars, "onRepeat")) {
+			dyn_callv_site(&_dx77, &TweenMax_class, dyn_get_site(&_dx76, &TweenMax_class, self->vars, "onRepeat"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx78, &TweenMax_class, self->vars, "onRepeatParams")});
 		}
 		if (self->_dispatcher != NULL) {
 			V_EventDispatcher_dispatchEvent(self->_dispatcher, (Event *)TweenEvent_new(TweenEvent_REPEAT, false, false));
@@ -762,40 +777,28 @@ void TweenMax_complete(TweenMax *self, bool param1, bool param2)
 
 void TweenMax_initDispatcher(TweenMax *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	AS3_SELF(self);
 	if (self->_dispatcher == NULL) {
 		AS3_STORE_WB(EventDispatcher *, self->_dispatcher, EventDispatcher_new((void *)self));
 	}
-	if (as3_is(any_to_inst(dyn_get_site(&_ds1, &TweenMax_class, self->vars, "onInitListener")), &As3Closure_class)) {
-		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_INIT, dyn_get_site(&_ds2, &TweenMax_class, self->vars, "onInitListener"), false, 0, true);
+	if (as3_is(any_to_inst(dyn_get_site(&_dx79, &TweenMax_class, self->vars, "onInitListener")), &As3Closure_class)) {
+		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_INIT, dyn_get_site(&_dx80, &TweenMax_class, self->vars, "onInitListener"), false, 0, true);
 	}
-	if (as3_is(any_to_inst(dyn_get_site(&_ds3, &TweenMax_class, self->vars, "onStartListener")), &As3Closure_class)) {
-		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_START, dyn_get_site(&_ds4, &TweenMax_class, self->vars, "onStartListener"), false, 0, true);
+	if (as3_is(any_to_inst(dyn_get_site(&_dx81, &TweenMax_class, self->vars, "onStartListener")), &As3Closure_class)) {
+		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_START, dyn_get_site(&_dx82, &TweenMax_class, self->vars, "onStartListener"), false, 0, true);
 	}
-	if (as3_is(any_to_inst(dyn_get_site(&_ds5, &TweenMax_class, self->vars, "onUpdateListener")), &As3Closure_class)) {
-		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_UPDATE, dyn_get_site(&_ds6, &TweenMax_class, self->vars, "onUpdateListener"), false, 0, true);
+	if (as3_is(any_to_inst(dyn_get_site(&_dx83, &TweenMax_class, self->vars, "onUpdateListener")), &As3Closure_class)) {
+		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_UPDATE, dyn_get_site(&_dx84, &TweenMax_class, self->vars, "onUpdateListener"), false, 0, true);
 		self->_hasUpdateListener = true;
 	}
-	if (as3_is(any_to_inst(dyn_get_site(&_ds7, &TweenMax_class, self->vars, "onCompleteListener")), &As3Closure_class)) {
-		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_COMPLETE, dyn_get_site(&_ds8, &TweenMax_class, self->vars, "onCompleteListener"), false, 0, true);
+	if (as3_is(any_to_inst(dyn_get_site(&_dx85, &TweenMax_class, self->vars, "onCompleteListener")), &As3Closure_class)) {
+		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_COMPLETE, dyn_get_site(&_dx86, &TweenMax_class, self->vars, "onCompleteListener"), false, 0, true);
 	}
-	if (as3_is(any_to_inst(dyn_get_site(&_ds9, &TweenMax_class, self->vars, "onRepeatListener")), &As3Closure_class)) {
-		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_REPEAT, dyn_get_site(&_ds10, &TweenMax_class, self->vars, "onRepeatListener"), false, 0, true);
+	if (as3_is(any_to_inst(dyn_get_site(&_dx87, &TweenMax_class, self->vars, "onRepeatListener")), &As3Closure_class)) {
+		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_REPEAT, dyn_get_site(&_dx88, &TweenMax_class, self->vars, "onRepeatListener"), false, 0, true);
 	}
-	if (as3_is(any_to_inst(dyn_get_site(&_ds11, &TweenMax_class, self->vars, "onReverseCompleteListener")), &As3Closure_class)) {
-		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_REVERSE_COMPLETE, dyn_get_site(&_ds12, &TweenMax_class, self->vars, "onReverseCompleteListener"), false, 0, true);
+	if (as3_is(any_to_inst(dyn_get_site(&_dx89, &TweenMax_class, self->vars, "onReverseCompleteListener")), &As3Closure_class)) {
+		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_REVERSE_COMPLETE, dyn_get_site(&_dx90, &TweenMax_class, self->vars, "onReverseCompleteListener"), false, 0, true);
 	}
 }
 
@@ -974,9 +977,9 @@ static void TweenMax_fn1(TweenMax_allTo_env *_penv)
 {
 	(void)_penv;
 	if (!any_is_null(_penv->onCompleteProxy)) {
-		dyn_callv_in(&TweenMax_class, _penv->onCompleteProxy, "apply", 2, (Any[]){any_obj(NULL), any_obj(_penv->onCompleteParamsProxy)});
+		dyn_callv_site(&_dx30, &TweenMax_class, _penv->onCompleteProxy, "apply", 2, (Any[]){any_obj(NULL), any_obj(_penv->onCompleteParamsProxy)});
 	}
-	dyn_callv_in(&TweenMax_class, _penv->onCompleteAll, "apply", 2, (Any[]){any_obj(NULL), any_obj(_penv->onCompleteAllParams)});
+	dyn_callv_site(&_dx31, &TweenMax_class, _penv->onCompleteAll, "apply", 2, (Any[]){any_obj(NULL), any_obj(_penv->onCompleteAllParams)});
 }
 
 static Any TweenMax_fn1_thunk(void *_penv, int argc, const Any *argv)

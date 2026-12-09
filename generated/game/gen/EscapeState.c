@@ -1,6 +1,53 @@
 /* EscapeState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+
 static const GameVT EscapeState_gvt = {
 	.FlxBasic_destroy = (void *)EscapeState_destroy,
 	.FlxBasic_preUpdate = (void *)FlxGroup_preUpdate,
@@ -469,18 +516,6 @@ void EscapeState_eAnimFix(EscapeState *self, const char *param1, uint32_t param2
 
 void EscapeState_ResetGame(EscapeState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	uint32_t _loc1_ = 0;
 	Number _t1;
 	Number _t2;
@@ -491,13 +526,13 @@ void EscapeState_ResetGame(EscapeState *self)
 	self->dead = false;
 	_loc1_ = 0;
 	while (_loc1_ < AS3_NN(As3List *, self->para)->length) {
-		dyn_callv_site(&_ds1, &EscapeState_class, List_get(self->para, (int32_t)(_loc1_)), "Reset", 0, NULL);
+		dyn_callv_site(&_dx1, &EscapeState_class, List_get(self->para, (int32_t)(_loc1_)), "Reset", 0, NULL);
 		_loc1_++;
 	}
 	Gen_Reset((Gen *)Core_gen);
 	FlxSprite_play((FlxSprite *)self->mhouse, (AS3_STORE_WB(const char *, self->hanim, "main")), false, 0);
 	V_FlxSprite_set_color(self->mhouse, 16777215);
-	dyn_set_site(&_ds2, &EscapeState_class, List_get(self->para, 0), "visible", dyn_set_site(&_ds3, &EscapeState_class, List_get(self->para, 1), "visible", dyn_set_site(&_ds4, &EscapeState_class, List_get(self->para, 2), "visible", dyn_set_site(&_ds5, &EscapeState_class, List_get(self->para, 3), "visible", dyn_set_site(&_ds6, &EscapeState_class, List_get(self->para, 4), "visible", any_bool(true))))));
+	dyn_set_site(&_dx6, &EscapeState_class, List_get(self->para, 0), "visible", dyn_set_site(&_dx5, &EscapeState_class, List_get(self->para, 1), "visible", dyn_set_site(&_dx4, &EscapeState_class, List_get(self->para, 2), "visible", dyn_set_site(&_dx3, &EscapeState_class, List_get(self->para, 3), "visible", dyn_set_site(&_dx2, &EscapeState_class, List_get(self->para, 4), "visible", any_bool(true))))));
 	AS3_NN(Gen *, Core_gen)->visible = true;
 	AS3_NN(FlxGroup *, self->gtut)->visible = Core_TutorialON;
 	FlxSprite_set_alpha(self->tutbub, (FlxSprite_set_alpha((FlxSprite *)self->tutctrl, 0), 0));
@@ -513,7 +548,7 @@ void EscapeState_ResetGame(EscapeState *self)
 	AS3_NN(FlxSprite *, self->erainbow)->visible = false;
 	AS3_NN(FlxSprite *, self->etext)->y = 121;
 	FlxSprite_set_frame(self->etext, 0);
-	FlxSprite_set_frame(self->elstar, (FlxSprite_set_frame(self->erstar, AS3_UINT(any_to_num(dyn_set_site(&_ds7, &EscapeState_class, List_get(self->ef, 0), "frame", dyn_set_site(&_ds8, &EscapeState_class, List_get(self->ef, 1), "frame", dyn_set_site(&_ds9, &EscapeState_class, List_get(self->ef, 2), "frame", any_num(0))))))), AS3_UINT(any_to_num(dyn_set_site(&_ds10, &EscapeState_class, List_get(self->ef, 0), "frame", dyn_set_site(&_ds11, &EscapeState_class, List_get(self->ef, 1), "frame", dyn_set_site(&_ds12, &EscapeState_class, List_get(self->ef, 2), "frame", any_num(0))))))));
+	FlxSprite_set_frame(self->elstar, (FlxSprite_set_frame(self->erstar, AS3_UINT(any_to_num(dyn_set_site(&_dx9, &EscapeState_class, List_get(self->ef, 0), "frame", dyn_set_site(&_dx8, &EscapeState_class, List_get(self->ef, 1), "frame", dyn_set_site(&_dx7, &EscapeState_class, List_get(self->ef, 2), "frame", any_num(0))))))), AS3_UINT(any_to_num(dyn_set_site(&_dx9, &EscapeState_class, List_get(self->ef, 0), "frame", dyn_set_site(&_dx8, &EscapeState_class, List_get(self->ef, 1), "frame", dyn_set_site(&_dx7, &EscapeState_class, List_get(self->ef, 2), "frame", any_num(0))))))));
 	AS3_NN(FlxSprite *, self->epcloud)->visible = (AS3_NN(FlxSprite *, self->ewcloud)->visible = false);
 }
 
@@ -559,43 +594,6 @@ void EscapeState_PauseGame(EscapeState *self)
 
 void EscapeState_update(EscapeState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	static As3DynSite _ds23;
-	static As3DynSite _ds24;
-	static As3DynSite _ds25;
-	static As3DynSite _ds26;
-	static As3DynSite _ds27;
-	static As3DynSite _ds28;
-	static As3DynSite _ds29;
-	static As3DynSite _ds30;
-	static As3DynSite _ds31;
-	static As3DynSite _ds32;
-	static As3DynSite _ds33;
-	static As3DynSite _ds34;
-	static As3DynSite _ds35;
-	static As3DynSite _ds36;
-	static As3DynSite _ds37;
 	uint32_t _loc1_ = 0;
 	int32_t _loc3_ = 0;
 	bool _loc4_ = false;
@@ -645,8 +643,8 @@ void EscapeState_update(EscapeState *self)
 		AS3_NN(FlxSprite *, self->mstart)->x = (AS3_NN(FlxSprite *, self->mml)->x + 8);
 		AS3_NN(FlxSprite *, self->mmr)->x = (AS3_NN(FlxSprite *, self->mml)->x + 69);
 		AS3_NN(FlxSprite *, self->mmr)->y = (165 - AS3_NN(FlxSprite *, self->mml)->y);
-		if (!(dyn_bool_site(&_ds1, &EscapeState_class, List_get(self->garr, (int32_t)(uint32_t)(((int64_t)Core_GameState - 1))), "visible"))) {
-			dyn_set_site(&_ds2, &EscapeState_class, List_get(self->garr, (int32_t)(uint32_t)(((int64_t)Core_GameState - 1))), "visible", any_bool(true));
+		if (!(dyn_bool_site(&_dx10, &EscapeState_class, List_get(self->garr, (int32_t)(uint32_t)(((int64_t)Core_GameState - 1))), "visible"))) {
+			dyn_set_site(&_dx11, &EscapeState_class, List_get(self->garr, (int32_t)(uint32_t)(((int64_t)Core_GameState - 1))), "visible", any_bool(true));
 		}
 		if ((int64_t)Core_GameState == (int64_t)3) {
 			_loc3_ = (as3_streq(AS3_NN(Stage *, FlxG_get_stage())->quality, "LOW") ? 1 : ((as3_streq(AS3_NN(Stage *, FlxG_get_stage())->quality, "MEDIUM") ? 2 : 3)));
@@ -677,7 +675,7 @@ void EscapeState_update(EscapeState *self)
 				FlxSprite_set_alpha((FlxSprite *)self->tutmsg2, 1);
 				FlxText_set_text(self->tutmsg2, FlxText_get_text(self->tutmsg1));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg2), 0.5, any_obj(Dict_of(3, "y", any_num((AS3_NN(FlxText *, self->tutmsg2)->y - 20)), "autoAlpha", any_num(0), "ease", any_fn(NULL, (void *)Linear_easeNone))));
-				if (self->tix < any_to_num(dyn_get_site(&_ds3, &EscapeState_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), (int32_t)(self->tstep)), "length"))) {
+				if (self->tix < any_to_num(dyn_get_site(&_dx12, &EscapeState_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), (int32_t)(self->tstep)), "length"))) {
 					AS3_NN(FlxText *, self->tutmsg1)->y = 138;
 					FlxSprite_set_alpha((FlxSprite *)self->tutmsg1, 0);
 					FlxText_set_text(self->tutmsg1, any_coerce_str((_t1 = List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), (int32_t)(self->tstep)), _t2 = self->tix++, dyn_index_in(&EscapeState_class, _t1, any_num(_t2)))));
@@ -863,36 +861,36 @@ void EscapeState_update(EscapeState *self)
 					AS3_NN(FlxSprite *, self->etext)->y = any_to_num(List_get(self->_eytxt, (int32_t)(uint32_t)(((int64_t)self->edelay - 20))));
 				}
 				if ((int64_t)self->edelay == (int64_t)11) {
-					dyn_set_site(&_ds4, &EscapeState_class, List_get(self->ef, 0), "x", any_num(250));
-					dyn_set_site(&_ds5, &EscapeState_class, List_get(self->ef, 0), "y", any_num(34));
-					dyn_callv_site(&_ds6, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx13, &EscapeState_class, List_get(self->ef, 0), "x", any_num(250));
+					dyn_set_site(&_dx14, &EscapeState_class, List_get(self->ef, 0), "y", any_num(34));
+					dyn_callv_site(&_dx15, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)13) {
-					dyn_set_site(&_ds7, &EscapeState_class, List_get(self->ef, 1), "x", any_num(55));
-					dyn_set_site(&_ds8, &EscapeState_class, List_get(self->ef, 1), "y", any_num(35));
-					dyn_callv_site(&_ds9, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx16, &EscapeState_class, List_get(self->ef, 1), "x", any_num(55));
+					dyn_set_site(&_dx17, &EscapeState_class, List_get(self->ef, 1), "y", any_num(35));
+					dyn_callv_site(&_dx18, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)15) {
-					dyn_set_site(&_ds10, &EscapeState_class, List_get(self->ef, 2), "x", any_num(146));
-					dyn_set_site(&_ds11, &EscapeState_class, List_get(self->ef, 2), "y", any_num(59));
-					dyn_callv_site(&_ds12, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx19, &EscapeState_class, List_get(self->ef, 2), "x", any_num(146));
+					dyn_set_site(&_dx20, &EscapeState_class, List_get(self->ef, 2), "y", any_num(59));
+					dyn_callv_site(&_dx21, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)25) {
-					dyn_callv_site(&_ds13, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
+					dyn_callv_site(&_dx22, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)27) {
 					FlxSprite_play((FlxSprite *)self->elstar, "go", false, 0);
 					FlxSprite_play((FlxSprite *)self->erstar, "go", false, 0);
-					dyn_set_site(&_ds14, &EscapeState_class, List_get(self->ef, 2), "y", any_num(84));
-					dyn_callv_site(&_ds15, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx23, &EscapeState_class, List_get(self->ef, 2), "y", any_num(84));
+					dyn_callv_site(&_dx24, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)29) {
-					dyn_callv_site(&_ds16, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
+					dyn_callv_site(&_dx25, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)37) {
-					dyn_set_site(&_ds17, &EscapeState_class, List_get(self->ef, 2), "x", any_num(23));
-					dyn_set_site(&_ds18, &EscapeState_class, List_get(self->ef, 2), "y", any_num(85));
-					dyn_callv_site(&_ds19, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx26, &EscapeState_class, List_get(self->ef, 2), "x", any_num(23));
+					dyn_set_site(&_dx27, &EscapeState_class, List_get(self->ef, 2), "y", any_num(85));
+					dyn_callv_site(&_dx28, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)39) {
 					FlxSprite_play((FlxSprite *)self->elstar, "loop", false, 0);
@@ -900,39 +898,39 @@ void EscapeState_update(EscapeState *self)
 				}
 			} else {
 				if ((int64_t)self->edelay == (int64_t)45) {
-					dyn_set_site(&_ds20, &EscapeState_class, List_get(self->ef, 0), "x", any_num(253));
-					dyn_set_site(&_ds21, &EscapeState_class, List_get(self->ef, 0), "y", any_num(35));
-					dyn_callv_site(&_ds22, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx29, &EscapeState_class, List_get(self->ef, 0), "x", any_num(253));
+					dyn_set_site(&_dx30, &EscapeState_class, List_get(self->ef, 0), "y", any_num(35));
+					dyn_callv_site(&_dx31, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)49) {
-					dyn_callv_site(&_ds23, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
+					dyn_callv_site(&_dx32, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)55) {
-					dyn_set_site(&_ds24, &EscapeState_class, List_get(self->ef, 2), "x", any_num(276));
-					dyn_set_site(&_ds25, &EscapeState_class, List_get(self->ef, 2), "y", any_num(78));
-					dyn_callv_site(&_ds26, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx33, &EscapeState_class, List_get(self->ef, 2), "x", any_num(276));
+					dyn_set_site(&_dx34, &EscapeState_class, List_get(self->ef, 2), "y", any_num(78));
+					dyn_callv_site(&_dx35, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)61) {
-					dyn_set_site(&_ds27, &EscapeState_class, List_get(self->ef, 0), "x", any_num(142));
-					dyn_set_site(&_ds28, &EscapeState_class, List_get(self->ef, 0), "y", any_num(53));
-					dyn_callv_site(&_ds29, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx36, &EscapeState_class, List_get(self->ef, 0), "x", any_num(142));
+					dyn_set_site(&_dx37, &EscapeState_class, List_get(self->ef, 0), "y", any_num(53));
+					dyn_callv_site(&_dx38, &EscapeState_class, List_get(self->ef, 0), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)65) {
 					FlxSprite_set_frame(self->etext, 1);
-					dyn_set_site(&_ds30, &EscapeState_class, List_get(self->ef, 2), "x", any_num(304));
-					dyn_set_site(&_ds31, &EscapeState_class, List_get(self->ef, 2), "y", any_num(35));
-					dyn_callv_site(&_ds32, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx39, &EscapeState_class, List_get(self->ef, 2), "x", any_num(304));
+					dyn_set_site(&_dx40, &EscapeState_class, List_get(self->ef, 2), "y", any_num(35));
+					dyn_callv_site(&_dx41, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)77) {
-					dyn_callv_site(&_ds33, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
+					dyn_callv_site(&_dx42, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)81) {
-					dyn_set_site(&_ds34, &EscapeState_class, List_get(self->ef, 2), "x", any_num(200));
-					dyn_set_site(&_ds35, &EscapeState_class, List_get(self->ef, 2), "y", any_num(89));
-					dyn_callv_site(&_ds36, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
+					dyn_set_site(&_dx43, &EscapeState_class, List_get(self->ef, 2), "x", any_num(200));
+					dyn_set_site(&_dx44, &EscapeState_class, List_get(self->ef, 2), "y", any_num(89));
+					dyn_callv_site(&_dx45, &EscapeState_class, List_get(self->ef, 2), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)87) {
-					dyn_callv_site(&_ds37, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
+					dyn_callv_site(&_dx46, &EscapeState_class, List_get(self->ef, 1), "play", 1, (Any[]){any_str("go")});
 				}
 				if ((int64_t)self->edelay == (int64_t)120) {
 					FlxG_fade(4294967295u, 0.5, any_fn(self, (void *)EscapeState_Results), true);

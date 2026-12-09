@@ -1,6 +1,10 @@
 /* org/flixel/FlxG.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 FlxGame *FlxG__game;
 bool FlxG_paused;
 bool FlxG_debug;
@@ -426,9 +430,6 @@ BitmapData *FlxG_createBitmap(uint32_t param1, uint32_t param2, uint32_t param3,
 
 BitmapData *FlxG_addBitmap(const void *param1, bool param2, bool param3, const char *param4)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	uint32_t _loc7_ = 0;
 	const char *_loc8_ = NULL;
 	BitmapData *_loc9_ = NULL;
@@ -455,13 +456,13 @@ BitmapData *FlxG_addBitmap(const void *param1, bool param2, bool param3, const c
 		}
 	}
 	if (!(FlxG_checkBitmapCache(param4))) {
-		_t1 = FlxG__cache, _t2 = param4, _t3 = dyn_get_site(&_ds1, NULL, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(NULL, _t1, any_str(_t2), _t3);
+		_t1 = FlxG__cache, _t2 = param4, _t3 = dyn_get_site(&_dx1, NULL, as3_newv(param1, 0, NULL), "bitmapData"), dyn_index_set_in(NULL, _t1, any_str(_t2), _t3);
 		if (param2) {
 			_loc5_ = true;
 		}
 	}
 	_loc6_ = ((BitmapData *)any_to_obj(dyn_index_in(NULL, FlxG__cache, any_str(param4))));
-	if ((!_loc5_ && param2) && (_t4 = _loc6_->width, any_eq(any_num(_t4), dyn_get_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
+	if ((!_loc5_ && param2) && (_t4 = _loc6_->width, any_eq(any_num(_t4), dyn_get_site(&_dx3, NULL, dyn_get_site(&_dx2, NULL, as3_newv(param1, 0, NULL), "bitmapData"), "width")))) {
 		_loc5_ = true;
 	}
 	if (_loc5_) {

@@ -1,6 +1,20 @@
 /* com/newgrounds/SaveQuery.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+
 const char *SaveQuery_FILE_ID = "fileId";
 const char *SaveQuery_AUTHOR_ID = "authorId";
 const char *SaveQuery_AUTHOR_NAME = "authorName";
@@ -30,8 +44,8 @@ static const GameVT SaveQuery_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
@@ -254,50 +268,37 @@ void SaveQuery_sortOn(SaveQuery *self, const char *param1, bool param2)
 
 void SaveQuery_execute(SaveQuery *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	Any _loc1_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc1_ = any_obj(Dict_new());
-	dyn_set_site(&_ds1, &SaveQuery_class, _loc1_, "page", any_num(self->_page));
-	dyn_set_site(&_ds2, &SaveQuery_class, _loc1_, "num_results", any_num(self->_resultsPerPage));
+	dyn_set_site(&_dx1, &SaveQuery_class, _loc1_, "page", any_num(self->_page));
+	dyn_set_site(&_dx2, &SaveQuery_class, _loc1_, "num_results", any_num(self->_resultsPerPage));
 	if (self->_isRandomized) {
-		dyn_set_site(&_ds3, &SaveQuery_class, _loc1_, "randomize", any_num(1));
+		dyn_set_site(&_dx3, &SaveQuery_class, _loc1_, "randomize", any_num(1));
 	}
 	if ((self->_lookupKeys != NULL) && (AS3_NN(As3List *, self->_lookupKeys)->length != 0)) {
-		dyn_set_site(&_ds4, &SaveQuery_class, _loc1_, "lookup_keys", any_obj(self->_lookupKeys));
+		dyn_set_site(&_dx4, &SaveQuery_class, _loc1_, "lookup_keys", any_obj(self->_lookupKeys));
 	}
 	if ((self->_lookupRatings != NULL) && (AS3_NN(As3List *, self->_lookupRatings)->length != 0)) {
-		dyn_set_site(&_ds5, &SaveQuery_class, _loc1_, "lookup_ratings", any_obj(self->_lookupRatings));
+		dyn_set_site(&_dx5, &SaveQuery_class, _loc1_, "lookup_ratings", any_obj(self->_lookupRatings));
 	}
 	if ((self->_fileConditions != NULL) && (AS3_NN(As3List *, self->_fileConditions)->length != 0)) {
-		dyn_set_site(&_ds6, &SaveQuery_class, _loc1_, "file_conditions", any_obj(self->_fileConditions));
+		dyn_set_site(&_dx6, &SaveQuery_class, _loc1_, "file_conditions", any_obj(self->_fileConditions));
 	}
 	if ((self->_keyConditions != NULL) && (AS3_NN(As3List *, self->_keyConditions)->length != 0)) {
-		dyn_set_site(&_ds7, &SaveQuery_class, _loc1_, "key_conditions", any_obj(self->_keyConditions));
+		dyn_set_site(&_dx7, &SaveQuery_class, _loc1_, "key_conditions", any_obj(self->_keyConditions));
 	}
 	if ((self->_ratingConditions != NULL) && (AS3_NN(As3List *, self->_ratingConditions)->length != 0)) {
-		dyn_set_site(&_ds8, &SaveQuery_class, _loc1_, "rating_conditions", any_obj(self->_ratingConditions));
+		dyn_set_site(&_dx8, &SaveQuery_class, _loc1_, "rating_conditions", any_obj(self->_ratingConditions));
 	}
 	if ((self->_sortFields != NULL) && (AS3_NN(As3List *, self->_sortFields)->length != 0)) {
-		dyn_set_site(&_ds9, &SaveQuery_class, _loc1_, "sort_conditions", any_obj(self->_sortFields));
+		dyn_set_site(&_dx9, &SaveQuery_class, _loc1_, "sort_conditions", any_obj(self->_sortFields));
 	}
 	APIConnection_sendSimpleCommand((APIConnection *)self->_connection, "lookupSaveFiles", any_fn(self, (void *)SaveQuery_onQueryComplete), any_obj(Dict_of(3, "publisher_id", any_num(AS3_NN(APIConnection *, self->_connection)->publisherId), "group_id", any_num(SaveGroup_get_id(self->_group)), "query", _loc1_)), any_obj(NULL));
 }
 
 void SaveQuery_onQueryComplete(SaveQuery *self, APIEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc2_ = ANY_NULL;
 	uint32_t _loc3_ = 0;
 	SaveFile *_loc4_ = NULL;
@@ -308,10 +309,10 @@ void SaveQuery_onQueryComplete(SaveQuery *self, APIEvent *param1)
 	if (APIEvent_get_success(param1)) {
 		_loc2_ = APIEvent_get_data(param1);
 		AS3_STORE_WB(As3List *, self->_files, List_new());
-		if (dyn_bool_site(&_ds1, &SaveQuery_class, _loc2_, "files")) {
+		if (dyn_bool_site(&_dx10, &SaveQuery_class, _loc2_, "files")) {
 			_loc3_ = 0;
-			while (_loc3_ < any_to_num(dyn_get_site(&_ds2, &SaveQuery_class, dyn_get_site(&_ds3, &SaveQuery_class, _loc2_, "files"), "length"))) {
-				_loc4_ = ((SaveFile_inited ? (void)0 : SaveFile_static_init()), SaveFile_fromObject(self->_group, dyn_index_in(&SaveQuery_class, dyn_get_site(&_ds4, &SaveQuery_class, _loc2_, "files"), any_num(_loc3_))));
+			while (_loc3_ < any_to_num(dyn_get_site(&_dx12, &SaveQuery_class, dyn_get_site(&_dx11, &SaveQuery_class, _loc2_, "files"), "length"))) {
+				_loc4_ = ((SaveFile_inited ? (void)0 : SaveFile_static_init()), SaveFile_fromObject(self->_group, dyn_index_in(&SaveQuery_class, dyn_get_site(&_dx13, &SaveQuery_class, _loc2_, "files"), any_num(_loc3_))));
 				if (_loc4_ != NULL) {
 					List_push(AS3_NN(As3List *, self->_files), any_obj(_loc4_));
 				}

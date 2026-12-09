@@ -25,12 +25,14 @@ static const GameVT DisplayObjectContainer_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -118,7 +120,7 @@ InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *
 			qx = moved->x;
 			qy = moved->y;
 		}
-		if ((DisplayObject_get_mask(c) != NULL) && !(DisplayObject_hitTestPoint((DisplayObject *)(DisplayObject_get_mask(c)), x, y, false))) {
+		if ((DisplayObject_get_mask(c) != NULL) && !(V_DisplayObject_hitTestPoint(DisplayObject_get_mask(c), x, y, false))) {
 			continue;
 		}
 		hit = NULL;
@@ -127,7 +129,7 @@ InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *
 			if (inner != NULL) {
 				hit = (AS3_NN(DisplayObjectContainer *, ((DisplayObjectContainer *)as3_cast((void *)c, &DisplayObjectContainer_class)))->mouseChildren ? inner : (InteractiveObject *)((DisplayObjectContainer *)as3_cast((void *)c, &DisplayObjectContainer_class)));
 			}
-		} else if (DisplayObject_hitTestPoint((DisplayObject *)c, qx, qy, false)) {
+		} else if (V_DisplayObject_mouseHitTest(c, qx, qy)) {
 			hit = (as3_is((void *)c, &InteractiveObject_class) ? ((InteractiveObject *)as3_cast((void *)c, &InteractiveObject_class)) : (InteractiveObject *)self);
 		}
 		while ((hit != NULL) && !(AS3_NN(InteractiveObject *, hit)->mouseEnabled)) {
@@ -138,12 +140,13 @@ InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *
 		}
 	}
 	/* the container's own drawing (a Sprite's graphics) */
-	return (InteractiveObject *)((DisplayObject_hitTestPoint((DisplayObject *)self, x, y, false) && self->mouseEnabled) ? self : NULL);
+	return (InteractiveObject *)((V_DisplayObject_hitTestPoint(self, x, y, false) && self->mouseEnabled) ? self : NULL);
 	return NULL;
 }
 
-/* flash.display.DisplayObjectContainer.getObjectsUnderPoint: every object whose picture covers */
-/* the stage point, the deepest first under each child, in drawing order */
+/* flash.display.DisplayObjectContainer.getObjectsUnderPoint: every object whose hit box covers */
+/* the stage point (visible and mask are not checked), in drawing order; a child comes before */
+/* the objects inside it */
 As3List *DisplayObjectContainer_getObjectsUnderPoint(DisplayObjectContainer *self, Point *point)
 {
 	As3List *out = NULL;
@@ -153,7 +156,7 @@ As3List *DisplayObjectContainer_getObjectsUnderPoint(DisplayObjectContainer *sel
 	out = List_new();
 	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, self->_children)->length); i++) {
 		c = ((DisplayObject *)List_getObj(self->_children, i));
-		if (DisplayObject_hitTestPoint((DisplayObject *)c, point->x, point->y, false)) {
+		if (V_DisplayObject_hitTestPoint(c, point->x, point->y, false)) {
 			List_push(AS3_NN(As3List *, out), any_obj(c));
 		}
 		if (as3_is((void *)c, &DisplayObjectContainer_class)) {

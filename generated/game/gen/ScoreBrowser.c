@@ -1,6 +1,33 @@
 /* com/newgrounds/components/ScoreBrowser.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+
 static Number ScoreBrowser__DisplayObject_get_x(void *self);
 static Number ScoreBrowser__DisplayObject_get_y(void *self);
 static Number ScoreBrowser__DisplayObject_get_z(void *self);
@@ -25,12 +52,14 @@ static const GameVT ScoreBrowser_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -76,50 +105,31 @@ void ScoreBrowser_ctor(ScoreBrowser *self)
 
 Any ScoreBrowser_frame11(ScoreBrowser *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
 	AS3_SELF(self);
 	self->i = 0;
-	AS3_STORE_WB(MovieClip *, self->scoreClip, ((MovieClip *)any_to_obj(dyn_get_site(&_ds1, NULL, any_obj(self->scoreContainer), "score0"))));
+	AS3_STORE_WB(MovieClip *, self->scoreClip, ((MovieClip *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->scoreContainer), "score0"))));
 	while (self->scoreClip != NULL) {
 		AS3_STORE_WB(Score *, self->score, AS3_AS(any_to_inst(List_get(ScoreBoard_get_scores(self->_scoreBoard), (int32_t)(self->i))), Score));
 		if (self->score != NULL) {
-			if (dyn_bool_site(&_ds2, NULL, any_obj(self->scoreClip), "rankText")) {
-				dyn_set_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, any_obj(self->scoreClip), "rankText"), "text", any_str(as3_num_toString(Score_get_rank(self->score), 10)));
+			if (dyn_bool_site(&_dx2, NULL, any_obj(self->scoreClip), "rankText")) {
+				dyn_set_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(self->scoreClip), "rankText"), "text", any_str(as3_num_toString(Score_get_rank(self->score), 10)));
 			}
-			if (dyn_bool_site(&_ds5, NULL, any_obj(self->scoreClip), "usernameText")) {
-				dyn_set_site(&_ds6, NULL, dyn_get_site(&_ds7, NULL, any_obj(self->scoreClip), "usernameText"), "text", any_str(Score_get_username(self->score)));
+			if (dyn_bool_site(&_dx5, NULL, any_obj(self->scoreClip), "usernameText")) {
+				dyn_set_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(self->scoreClip), "usernameText"), "text", any_str(Score_get_username(self->score)));
 			}
-			if (dyn_bool_site(&_ds8, NULL, any_obj(self->scoreClip), "scoreText")) {
-				dyn_set_site(&_ds9, NULL, dyn_get_site(&_ds10, NULL, any_obj(self->scoreClip), "scoreText"), "text", any_str(Score_get_score(self->score)));
+			if (dyn_bool_site(&_dx8, NULL, any_obj(self->scoreClip), "scoreText")) {
+				dyn_set_site(&_dx10, NULL, dyn_get_site(&_dx9, NULL, any_obj(self->scoreClip), "scoreText"), "text", any_str(Score_get_score(self->score)));
 			}
 			V_EventDispatcher_addEventListener(self->scoreClip, MouseEvent_CLICK, any_fn(self, (void *)ScoreBrowser_onScoreClick), false, 0, false);
 		} else {
-			if (dyn_bool_site(&_ds11, NULL, any_obj(self->scoreClip), "rankText")) {
-				dyn_set_site(&_ds12, NULL, dyn_get_site(&_ds13, NULL, any_obj(self->scoreClip), "rankText"), "text", any_str(""));
+			if (dyn_bool_site(&_dx11, NULL, any_obj(self->scoreClip), "rankText")) {
+				dyn_set_site(&_dx13, NULL, dyn_get_site(&_dx12, NULL, any_obj(self->scoreClip), "rankText"), "text", any_str(""));
 			}
-			if (dyn_bool_site(&_ds14, NULL, any_obj(self->scoreClip), "usernameText")) {
-				dyn_set_site(&_ds15, NULL, dyn_get_site(&_ds16, NULL, any_obj(self->scoreClip), "usernameText"), "text", any_str(""));
+			if (dyn_bool_site(&_dx14, NULL, any_obj(self->scoreClip), "usernameText")) {
+				dyn_set_site(&_dx16, NULL, dyn_get_site(&_dx15, NULL, any_obj(self->scoreClip), "usernameText"), "text", any_str(""));
 			}
-			if (dyn_bool_site(&_ds17, NULL, any_obj(self->scoreClip), "scoreText")) {
-				dyn_set_site(&_ds18, NULL, dyn_get_site(&_ds19, NULL, any_obj(self->scoreClip), "scoreText"), "text", any_str(""));
+			if (dyn_bool_site(&_dx17, NULL, any_obj(self->scoreClip), "scoreText")) {
+				dyn_set_site(&_dx19, NULL, dyn_get_site(&_dx18, NULL, any_obj(self->scoreClip), "scoreText"), "text", any_str(""));
 			}
 			AS3_NN(MovieClip *, self->scoreClip)->mouseEnabled = false;
 		}
@@ -131,15 +141,12 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 
 void ScoreBrowser_onScoreClick(ScoreBrowser *self, MouseEvent *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	MovieClip *_loc2_ = NULL;
 	URLRequest *_t1;
 	AS3_SELF(self);
 	_loc2_ = AS3_AS(any_to_inst(AS3_NN(MouseEvent *, param1)->currentTarget), MovieClip);
-	if (dyn_bool_site(&_ds1, NULL, any_obj(_loc2_), "usernameText")) {
-		_t1 = URLRequest_new(AS3_CAT("http://", any_to_str(dyn_get_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, any_obj(_loc2_), "usernameText"), "text")), ".newgrounds.com")), pkgfn_navigateToURL_call(_t1, "_blank");
+	if (dyn_bool_site(&_dx20, NULL, any_obj(_loc2_), "usernameText")) {
+		_t1 = URLRequest_new(AS3_CAT("http://", any_to_str(dyn_get_site(&_dx22, NULL, dyn_get_site(&_dx21, NULL, any_obj(_loc2_), "usernameText"), "text")), ".newgrounds.com")), pkgfn_navigateToURL_call(_t1, "_blank");
 	}
 }
 
@@ -155,7 +162,7 @@ void ScoreBrowser__onPageClick(ScoreBrowser *self, MouseEvent *param1)
 	AS3_SELF(self);
 	_loc2_ = AS3_NN(MouseEvent *, param1)->currentTarget;
 	if ((self->_scoreBoard != NULL) && !self->_loading) {
-		if (any_eq(_loc2_, self->prevButton)) {
+		if (any_eq(_loc2_, any_obj(self->prevButton))) {
 			ScoreBoard_prevPage((ScoreBoard *)self->_scoreBoard);
 		} else {
 			ScoreBoard_nextPage((ScoreBoard *)self->_scoreBoard);
@@ -187,7 +194,6 @@ void ScoreBrowser__onScoresLoaded(ScoreBrowser *self, APIEvent *param1)
 
 void ScoreBrowser_loadScores(ScoreBrowser *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (self->_scoreBoard != NULL) {
 		V_EventDispatcher_removeEventListener(self->_scoreBoard, APIEvent_SCORES_LOADED, any_fn(self, (void *)ScoreBrowser__onScoresLoaded), false);
@@ -212,7 +218,7 @@ void ScoreBrowser_loadScores(ScoreBrowser *self)
 	self->_loading = true;
 	if (self->listBox != NULL) {
 		AS3_NN(MovieClip *, self->listBox)->mouseChildren = false;
-		dyn_callv_site(&_ds1, NULL, any_obj(self->listBox), "hideList", 0, NULL);
+		dyn_callv_site(&_dx23, NULL, any_obj(self->listBox), "hideList", 0, NULL);
 	}
 	MovieClip_gotoAndStop((MovieClip *)self, any_str("loading"), NULL);
 	ScoreBoard_loadScores((ScoreBoard *)self->_scoreBoard);
@@ -220,38 +226,32 @@ void ScoreBrowser_loadScores(ScoreBrowser *self)
 
 Any ScoreBrowser_frame2(ScoreBrowser *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (self->listBox != NULL) {
-		dyn_callv_site(&_ds1, NULL, any_obj(self->listBox), "setListItems", 1, (Any[]){any_obj(self->_listItems)});
-		dyn_callv_site(&_ds2, NULL, any_obj(self->listBox), "setSelectedItem", 1, (Any[]){any_str(self->period)});
+		dyn_callv_site(&_dx24, NULL, any_obj(self->listBox), "setListItems", 1, (Any[]){any_obj(self->_listItems)});
+		dyn_callv_site(&_dx25, NULL, any_obj(self->listBox), "setSelectedItem", 1, (Any[]){any_str(self->period)});
 	}
 	return ANY_UNDEF;
 }
 
 void ScoreBrowser__onListChange(ScoreBrowser *self, Any param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->period, any_coerce_str(dyn_get_site(&_ds1, NULL, param1, "data")));
+	AS3_STORE_WB(const char *, self->period, any_coerce_str(dyn_get_site(&_dx26, NULL, param1, "data")));
 	ScoreBrowser_loadScores((ScoreBrowser *)self);
 }
 
 Any ScoreBrowser_frame21(ScoreBrowser *self)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	if (any_to_bool(self->reloadButton)) {
-		dyn_callv_site(&_ds1, NULL, self->reloadButton, "addEventListener", 2, (Any[]){any_str(MouseEvent_CLICK), any_fn(self, (void *)ScoreBrowser_onReloadClick)});
+	if (self->reloadButton != NULL) {
+		V_EventDispatcher_addEventListener(self->reloadButton, MouseEvent_CLICK, any_fn(self, (void *)ScoreBrowser_onReloadClick), false, 0, false);
 	}
 	return ANY_UNDEF;
 }
 
 Any ScoreBrowser_frame1(ScoreBrowser *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (!(as3_str_truthy(self->title))) {
 		AS3_STORE_WB(const char *, self->title, "High Scores");
@@ -266,11 +266,11 @@ Any ScoreBrowser_frame1(ScoreBrowser *self)
 	if (self->titleText != NULL) {
 		TextField_set_text(self->titleText, self->title);
 	}
-	if (any_to_bool(self->prevButton)) {
-		dyn_callv_site(&_ds1, NULL, self->prevButton, "addEventListener", 2, (Any[]){any_str(MouseEvent_CLICK), any_fn(self, (void *)ScoreBrowser__onPageClick)});
+	if (self->prevButton != NULL) {
+		V_EventDispatcher_addEventListener(self->prevButton, MouseEvent_CLICK, any_fn(self, (void *)ScoreBrowser__onPageClick), false, 0, false);
 	}
-	if (any_to_bool(self->nextButton)) {
-		dyn_callv_site(&_ds2, NULL, self->nextButton, "addEventListener", 2, (Any[]){any_str(MouseEvent_CLICK), any_fn(self, (void *)ScoreBrowser__onPageClick)});
+	if (self->nextButton != NULL) {
+		V_EventDispatcher_addEventListener(self->nextButton, MouseEvent_CLICK, any_fn(self, (void *)ScoreBrowser__onPageClick), false, 0, false);
 	}
 	MovieClip_gotoAndPlay((MovieClip *)self, any_str("error"), NULL);
 	ScoreBrowser_loadScores((ScoreBrowser *)self);

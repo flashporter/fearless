@@ -1,6 +1,13 @@
 /* HPBar.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 static const GameVT HPBar_gvt = {
 	.FlxBasic_destroy = (void *)FlxGroup_destroy,
 	.FlxBasic_preUpdate = (void *)FlxGroup_preUpdate,
@@ -68,13 +75,6 @@ void HPBar_Reset(HPBar *self, Number param1)
 
 void HPBar_update(HPBar *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
@@ -92,20 +92,20 @@ void HPBar_update(HPBar *self)
 	}
 	_loc1_ = 0;
 	while (_loc1_ < self->length) {
-		if (any_to_num(dyn_get_site(&_ds1, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame")) <= 11) {
-			dyn_set_site(&_ds2, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame", any_num(FlxU_min(11, FlxU_max(0, (((self->hp - _loc1_)) * 11)))));
+		if (any_to_num(dyn_get_site(&_dx1, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame")) <= 11) {
+			dyn_set_site(&_dx2, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame", any_num(FlxU_min(11, FlxU_max(0, (((self->hp - _loc1_)) * 11)))));
 		} else {
-			dyn_set_site(&_ds3, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame", any_num((12 + FlxU_max(0, (((self->hp - _loc1_)) * 10)))));
+			dyn_set_site(&_dx3, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame", any_num((12 + FlxU_max(0, (((self->hp - _loc1_)) * 10)))));
 		}
 		_loc1_++;
 	}
-	if (any_eq(dyn_get_site(&_ds4, &HPBar_class, List_get(self->members, 0), "frame"), any_num(0))) {
+	if (any_eq(dyn_get_site(&_dx4, &HPBar_class, List_get(self->members, 0), "frame"), any_num(0))) {
 		self->alive = false;
 	}
-	if (((int64_t)Core_GameState == (int64_t)11) && (any_to_num(dyn_get_site(&_ds5, &HPBar_class, List_get(self->members, 0), "alpha")) > 0)) {
+	if (((int64_t)Core_GameState == (int64_t)11) && (any_to_num(dyn_get_site(&_dx5, &HPBar_class, List_get(self->members, 0), "alpha")) > 0)) {
 		_loc1_ = 0;
 		while ((int64_t)_loc1_ < (int64_t)4) {
-			dyn_set_site(&_ds6, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "alpha", any_num((any_to_num(dyn_get_site(&_ds7, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "alpha")) - 0.05)));
+			dyn_set_site(&_dx6, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "alpha", any_num((any_to_num(dyn_get_site(&_dx6, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "alpha")) - 0.05)));
 			_loc1_++;
 		}
 	}

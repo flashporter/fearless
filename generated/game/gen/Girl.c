@@ -1,13 +1,17 @@
 /* Girl.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table1[54] = {
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
+static const Number _table2[54] = {
 	8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13,
 	13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18,
 	18, 19, 19, 19, 20, 20, 20, 21, 21, 21, 22, 22, 22, 23, 23, 23,
 	24, 24, 25, 25, 26, 26,
 };
-static const Number _table2[33] = {
+static const Number _table3[33] = {
 	27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42,
 	43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
 	59,
@@ -65,9 +69,9 @@ void Girl_ctor(Girl *self)
 	AS3_STORE_WB(HPBar *, self->hpbar, HPBar_new(20, 10, (1.5 + (0.5 * any_to_num(List_get(Core_Upgrades, 1))))));
 	AS3_STORE_WB(FlxSprite *, self->death, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gDeath_)), true, false, 101, 110, false));
 	FlxSprite_addAnimation((FlxSprite *)self->death, "run", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self->death, "kill", List_ofNums(_table1, 54), 30, false);
+	FlxSprite_addAnimation((FlxSprite *)self->death, "kill", List_ofNums(_table2, 54), 30, false);
 	FlxSprite_addAnimation((FlxSprite *)self->death, "raise", LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 5, false);
-	FlxSprite_addAnimation((FlxSprite *)self->death, "win", List_ofNums(_table2, 33), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->death, "win", List_ofNums(_table3, 33), 15, false);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->girl);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->fight);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->ears);
@@ -272,9 +276,6 @@ void Girl_CountJump(Girl *self, bool param1, uint32_t param2)
 
 void Girl_postUpdate(Girl *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	uint32_t _loc3_ = 0;
 	As3List *_loc1_ = NULL;
 	As3List *_loc2_ = NULL;
@@ -291,14 +292,14 @@ void Girl_postUpdate(Girl *self)
 		_loc4_ = Gen_CurrentEnemy((Gen *)Core_gen);
 		_loc3_ = 0;
 		while (_loc3_ < AS3_NN(As3List *, _loc2_)->length) {
-			dyn_callv_site(&_ds1, &Girl_class, List_get(_loc2_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)});
+			dyn_callv_site(&_dx1, &Girl_class, List_get(_loc2_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)});
 			_loc3_++;
 		}
 		if (!self->hurt) {
 			_loc3_ = 0;
 			while (_loc3_ < AS3_NN(As3List *, _loc1_)->length) {
-				if (any_to_bool(dyn_callv_site(&_ds2, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)}))) {
-					Girl_Hurt((Girl *)self, any_eq(dyn_get_site(&_ds3, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "type"), any_num(0)));
+				if (any_to_bool(dyn_callv_site(&_dx2, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)}))) {
+					Girl_Hurt((Girl *)self, any_eq(dyn_get_site(&_dx3, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "type"), any_num(0)));
 				}
 				_loc3_++;
 			}

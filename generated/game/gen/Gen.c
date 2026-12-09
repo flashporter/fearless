@@ -1,6 +1,41 @@
 /* Gen.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+
 static const GameVT Gen_gvt = {
 	.FlxBasic_destroy = (void *)FlxGroup_destroy,
 	.FlxBasic_preUpdate = (void *)FlxGroup_preUpdate,
@@ -77,9 +112,6 @@ void Gen_Reset(Gen *self)
 
 void Gen_update(Gen *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
@@ -91,17 +123,17 @@ void Gen_update(Gen *self)
 		}
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->jset)->length) {
-			dyn_set_site(&_ds1, &Gen_class, List_get(AS3_NN(FlxGroup *, self->jset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
+			dyn_set_site(&_dx1, &Gen_class, List_get(AS3_NN(FlxGroup *, self->jset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
 			_loc1_++;
 		}
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->eset)->length) {
-			dyn_set_site(&_ds2, &Gen_class, List_get(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
+			dyn_set_site(&_dx2, &Gen_class, List_get(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
 			_loc1_++;
 		}
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->cset)->length) {
-			dyn_set_site(&_ds3, &Gen_class, List_get(AS3_NN(FlxGroup *, self->cset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
+			dyn_set_site(&_dx3, &Gen_class, List_get(AS3_NN(FlxGroup *, self->cset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
 			_loc1_++;
 		}
 	}
@@ -221,28 +253,6 @@ Any Gen_AddProb(Gen *self, const char *param1, As3List *param2)
 
 void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
 	uint32_t _loc4_ = 0;
 	Any _loc5_ = ANY_NULL;
 	uint32_t _loc6_ = 0;
@@ -266,17 +276,17 @@ void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 	_loc8_ = 0;
 	_loc4_ = 0;
 	while (_loc4_ < AS3_NN(As3List *, param2)->length) {
-		_t1 = param3, _t2 = dyn_get_site(&_ds1, &Gen_class, ((_loc5_ = List_get(param2, (int32_t)(_loc4_)))), "name"), dyn_index_set_in(&Gen_class, _t1, _t2, any_bool(false));
-		if (param1 <= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds2, &Gen_class, _loc5_, "a"), any_num(0)))) {
-			dyn_set_site(&_ds3, &Gen_class, _loc5_, "p", any_num((_loc7_ = AS3_UINT(any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds4, &Gen_class, _loc5_, "a"), any_num(1)))))));
-		} else if (param1 >= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds5, &Gen_class, _loc5_, "a"), any_num((any_to_num(dyn_get_site(&_ds6, &Gen_class, dyn_get_site(&_ds7, &Gen_class, _loc5_, "a"), "length")) - 2))))) {
-			dyn_set_site(&_ds8, &Gen_class, _loc5_, "p", any_num((_loc7_ = AS3_UINT(any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds9, &Gen_class, _loc5_, "a"), any_num((any_to_num(dyn_get_site(&_ds10, &Gen_class, dyn_get_site(&_ds11, &Gen_class, _loc5_, "a"), "length")) - 1))))))));
+		_t1 = param3, _t2 = dyn_get_site(&_dx4, &Gen_class, ((_loc5_ = List_get(param2, (int32_t)(_loc4_)))), "name"), dyn_index_set_in(&Gen_class, _t1, _t2, any_bool(false));
+		if (param1 <= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx5, &Gen_class, _loc5_, "a"), any_num(0)))) {
+			dyn_set_site(&_dx7, &Gen_class, _loc5_, "p", any_num((_loc7_ = AS3_UINT(any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx6, &Gen_class, _loc5_, "a"), any_num(1)))))));
+		} else if (param1 >= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx8, &Gen_class, _loc5_, "a"), any_num((any_to_num(dyn_get_site(&_dx10, &Gen_class, dyn_get_site(&_dx9, &Gen_class, _loc5_, "a"), "length")) - 2))))) {
+			dyn_set_site(&_dx14, &Gen_class, _loc5_, "p", any_num((_loc7_ = AS3_UINT(any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx11, &Gen_class, _loc5_, "a"), any_num((any_to_num(dyn_get_site(&_dx13, &Gen_class, dyn_get_site(&_dx12, &Gen_class, _loc5_, "a"), "length")) - 1))))))));
 		} else {
-			_loc6_ = AS3_UINT((any_to_num(dyn_get_site(&_ds12, &Gen_class, dyn_get_site(&_ds13, &Gen_class, _loc5_, "a"), "length")) - 4));
-			while (((int64_t)_loc6_ > (int64_t)0) && (param1 < any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds14, &Gen_class, _loc5_, "a"), any_num(_loc6_))))) {
+			_loc6_ = AS3_UINT((any_to_num(dyn_get_site(&_dx16, &Gen_class, dyn_get_site(&_dx15, &Gen_class, _loc5_, "a"), "length")) - 4));
+			while (((int64_t)_loc6_ > (int64_t)0) && (param1 < any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx17, &Gen_class, _loc5_, "a"), any_num(_loc6_))))) {
 				_t3 = ((int64_t)_loc6_ - 2), _loc6_ = AS3_UINT(_t3), _t3;
 			}
-			dyn_set_site(&_ds15, &Gen_class, _loc5_, "p", any_num((_t7 = (_t4 = any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds16, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 1)))), _t5 = any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds17, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 3)))), Gen_lerp((Gen *)self, _t4, _t5, (_t6 = ((param1 - any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds18, &Gen_class, _loc5_, "a"), any_num(_loc6_))))), ((Number)_t6 / (any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds19, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 2)))) - any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_ds20, &Gen_class, _loc5_, "a"), any_num(_loc6_)))))))), _loc7_ = AS3_UINT(_t7), _t7)));
+			dyn_set_site(&_dx23, &Gen_class, _loc5_, "p", any_num((_t7 = (_t4 = any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx18, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 1)))), _t5 = any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx19, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 3)))), Gen_lerp((Gen *)self, _t4, _t5, (_t6 = ((param1 - any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx20, &Gen_class, _loc5_, "a"), any_num(_loc6_))))), ((Number)_t6 / (any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx21, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 2)))) - any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx22, &Gen_class, _loc5_, "a"), any_num(_loc6_)))))))), _loc7_ = AS3_UINT(_t7), _t7)));
 		}
 		_t8 = ((int64_t)_loc8_ + _loc7_), _loc8_ = AS3_UINT(_t8), _t8;
 		_loc4_++;
@@ -284,8 +294,8 @@ void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 	_loc7_ = AS3_UINT((_t9 = _loc8_, (_t9 * FlxG_random())));
 	_loc4_ = 0;
 	while (_loc4_ < AS3_NN(As3List *, param2)->length) {
-		if (0 >= ((_t10 = (_loc7_ - any_to_num(dyn_get_site(&_ds21, &Gen_class, List_get(param2, (int32_t)(_loc4_)), "p"))), _loc7_ = AS3_UINT(_t10), _t10))) {
-			dyn_index_set_in(&Gen_class, param3, dyn_get_site(&_ds22, &Gen_class, List_get(param2, (int32_t)(_loc4_)), "name"), any_bool(true));
+		if (0 >= ((_t10 = (_loc7_ - any_to_num(dyn_get_site(&_dx24, &Gen_class, List_get(param2, (int32_t)(_loc4_)), "p"))), _loc7_ = AS3_UINT(_t10), _t10))) {
+			dyn_index_set_in(&Gen_class, param3, dyn_get_site(&_dx25, &Gen_class, List_get(param2, (int32_t)(_loc4_)), "name"), any_bool(true));
 			return;
 		}
 		_loc4_++;
@@ -335,15 +345,6 @@ Number Gen_rand(Gen *self, Number param1, Number param2)
 
 void Gen_Generate(Gen *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
 	Number _loc1_ = NAN;
 	Number _loc2_ = NAN;
 	bool _loc3_ = false;
@@ -367,16 +368,16 @@ void Gen_Generate(Gen *self)
 				return;
 			}
 			Gen_Determine((Gen *)self, ((Number)self->fct / 30), self->ge, self->pe);
-			if (dyn_bool_site(&_ds1, &Gen_class, self->pe, "fox")) {
+			if (dyn_bool_site(&_dx26, &Gen_class, self->pe, "fox")) {
 				Enemy_Create((Enemy *)(Gen_get_NewE(self)), 400, 0);
-			} else if (dyn_bool_site(&_ds2, &Gen_class, self->pe, "wolf")) {
+			} else if (dyn_bool_site(&_dx27, &Gen_class, self->pe, "wolf")) {
 				Enemy_Create((Enemy *)(Gen_get_NewE(self)), 400, 1);
 				if (Gen_prob((Gen *)self, 0.1)) {
 					if (Gen_prob((Gen *)self, 0.5)) {
 						Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 3, 0, 0);
 					}
 				}
-			} else if (dyn_bool_site(&_ds3, &Gen_class, self->pe, "bear")) {
+			} else if (dyn_bool_site(&_dx28, &Gen_class, self->pe, "bear")) {
 				Enemy_Create((Enemy *)(Gen_get_NewE(self)), 400, 2);
 				if (Gen_prob((Gen *)self, 0.5)) {
 					_t1 = Gen_rand((Gen *)self, 350, 100), Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), _t1, 2, AS3_UINT(Gen_rand((Gen *)self, 0, 72)), 0);
@@ -387,28 +388,28 @@ void Gen_Generate(Gen *self)
 		}
 		Gen_Determine((Gen *)self, ((Number)self->fct / 30), self->go, self->po);
 		self->pxdelay = Gen_rand((Gen *)self, (100 - ((_loc3_ ? 0 : (50 * _loc2_)))), (100 - (50 * _loc2_)));
-		if (dyn_bool_site(&_ds4, &Gen_class, self->po, "mushroom")) {
+		if (dyn_bool_site(&_dx29, &Gen_class, self->po, "mushroom")) {
 			Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 0, 0, 0);
-		} else if (dyn_bool_site(&_ds5, &Gen_class, self->po, "bunny")) {
+		} else if (dyn_bool_site(&_dx30, &Gen_class, self->po, "bunny")) {
 			Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 400, 3, 0, 0);
 			if (Gen_prob((Gen *)self, 0.1)) {
 				Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 425, 3, 0, 0);
 			}
-		} else if (dyn_bool_site(&_ds6, &Gen_class, self->po, "tombstone")) {
+		} else if (dyn_bool_site(&_dx31, &Gen_class, self->po, "tombstone")) {
 			Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 1, 0, 0);
-		} else if (dyn_bool_site(&_ds7, &Gen_class, self->po, "skull")) {
+		} else if (dyn_bool_site(&_dx32, &Gen_class, self->po, "skull")) {
 			if (Gen_prob((Gen *)self, 0.9)) {
 				_t2 = AS3_UINT(Gen_rand((Gen *)self, 0, 72)), Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 2, _t2, AS3_INT(Gen_rand((Gen *)self, 0, 5)));
 			} else {
 				_t3 = AS3_UINT(Gen_rand((Gen *)self, 105, 10)), Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 2, _t3, AS3_INT(Gen_rand((Gen *)self, 0, 4)));
 			}
-		} else if (dyn_bool_site(&_ds8, &Gen_class, self->po, "pit")) {
+		} else if (dyn_bool_site(&_dx33, &Gen_class, self->po, "pit")) {
 			if (Gen_prob((Gen *)self, 0.95)) {
 				Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 4, AS3_UINT(((Number)((296 - AS3_NN(FlxSprite *, AS3_NN(Girl *, Core_girl)->girl)->x)) / 4)), 0);
 			} else {
 				Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 4, AS3_UINT(((Number)((250 - AS3_NN(FlxSprite *, AS3_NN(Girl *, Core_girl)->girl)->x)) / 4)), 0);
 			}
-		} else if (dyn_bool_site(&_ds9, &Gen_class, self->po, "grave")) {
+		} else if (dyn_bool_site(&_dx34, &Gen_class, self->po, "grave")) {
 			Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 2, 82, 0);
 			Jumpable_Create((Jumpable *)(Gen_get_NewJ(self)), 350, 1, 0, 0);
 		} else {

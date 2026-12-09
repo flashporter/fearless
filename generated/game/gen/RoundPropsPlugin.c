@@ -1,6 +1,16 @@
 /* com/greensock/plugins/RoundPropsPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+
 Number RoundPropsPlugin_API = 1;
 
 static const GameVT RoundPropsPlugin_gvt = {
@@ -48,13 +58,6 @@ bool RoundPropsPlugin_onInitTween(RoundPropsPlugin *self, Any param1, Any param2
 
 void RoundPropsPlugin__initAllProps(RoundPropsPlugin *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	const char *_loc1_ = NULL;
 	const char *_loc2_ = NULL;
 	PropTween *_loc4_ = NULL;
@@ -64,7 +67,7 @@ void RoundPropsPlugin__initAllProps(RoundPropsPlugin *self)
 	_loc1_ = NULL;
 	_loc2_ = NULL;
 	_loc4_ = NULL;
-	_loc3_ = ((As3List *)any_to_obj(dyn_get_site(&_ds1, NULL, AS3_NN(TweenLite *, self->_tween)->vars, "roundProps")));
+	_loc3_ = ((As3List *)any_to_obj(dyn_get_site(&_dx1, NULL, AS3_NN(TweenLite *, self->_tween)->vars, "roundProps")));
 	_loc5_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
 	while (--_loc5_ > (-1)) {
 		_loc1_ = any_coerce_str(List_get(_loc3_, _loc5_));
@@ -72,16 +75,16 @@ void RoundPropsPlugin__initAllProps(RoundPropsPlugin *self)
 		while (_loc4_ != NULL) {
 			if (as3_streq(AS3_NN(PropTween *, _loc4_)->name, _loc1_)) {
 				if (AS3_NN(PropTween *, _loc4_)->isPlugin) {
-					dyn_set_site(&_ds2, NULL, AS3_NN(PropTween *, _loc4_)->target, "round", any_bool(true));
+					dyn_set_site(&_dx2, NULL, AS3_NN(PropTween *, _loc4_)->target, "round", any_bool(true));
 				} else {
 					RoundPropsPlugin_add((RoundPropsPlugin *)self, AS3_NN(PropTween *, _loc4_)->target, _loc1_, AS3_NN(PropTween *, _loc4_)->start, AS3_NN(PropTween *, _loc4_)->change);
 					RoundPropsPlugin__removePropTween((RoundPropsPlugin *)self, _loc4_);
-					dyn_index_set_in(NULL, AS3_NN(TweenLite *, self->_tween)->propTweenLookup, any_str(_loc1_), dyn_get_site(&_ds3, NULL, AS3_NN(TweenLite *, self->_tween)->propTweenLookup, "roundProps"));
+					dyn_index_set_in(NULL, AS3_NN(TweenLite *, self->_tween)->propTweenLookup, any_str(_loc1_), dyn_get_site(&_dx3, NULL, AS3_NN(TweenLite *, self->_tween)->propTweenLookup, "roundProps"));
 				}
-			} else if ((AS3_NN(PropTween *, _loc4_)->isPlugin && as3_streq(AS3_NN(PropTween *, _loc4_)->name, "_MULTIPLE_")) && !(dyn_bool_site(&_ds4, NULL, AS3_NN(PropTween *, _loc4_)->target, "round"))) {
-				_loc2_ = AS3_CAT(" ", any_to_str(dyn_callv_site(&_ds5, NULL, dyn_get_site(&_ds6, NULL, AS3_NN(PropTween *, _loc4_)->target, "overwriteProps"), "join", 1, (Any[]){any_str(" ")})), " ");
+			} else if ((AS3_NN(PropTween *, _loc4_)->isPlugin && as3_streq(AS3_NN(PropTween *, _loc4_)->name, "_MULTIPLE_")) && !(dyn_bool_site(&_dx4, NULL, AS3_NN(PropTween *, _loc4_)->target, "round"))) {
+				_loc2_ = AS3_CAT(" ", any_to_str(dyn_callv_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, AS3_NN(PropTween *, _loc4_)->target, "overwriteProps"), "join", 1, (Any[]){any_str(" ")})), " ");
 				if (as3_str_indexOf(AS3_NN(const char *, _loc2_), AS3_CAT(" ", _loc1_, " "), 0) != (-1)) {
-					dyn_set_site(&_ds7, NULL, AS3_NN(PropTween *, _loc4_)->target, "round", any_bool(true));
+					dyn_set_site(&_dx7, NULL, AS3_NN(PropTween *, _loc4_)->target, "round", any_bool(true));
 				}
 			}
 			_loc4_ = AS3_NN(PropTween *, _loc4_)->nextNode;
@@ -91,8 +94,6 @@ void RoundPropsPlugin__initAllProps(RoundPropsPlugin *self)
 
 void RoundPropsPlugin__removePropTween(RoundPropsPlugin *self, PropTween *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (AS3_NN(PropTween *, param1)->nextNode != NULL) {
 		AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, AS3_NN(PropTween *, param1)->nextNode)->prevNode, AS3_NN(PropTween *, param1)->prevNode);
@@ -102,8 +103,8 @@ void RoundPropsPlugin__removePropTween(RoundPropsPlugin *self, PropTween *param1
 	} else if (AS3_NN(TweenLite *, self->_tween)->cachedPT1 == param1) {
 		AS3_STORE_WB(PropTween *, AS3_NN(TweenLite *, self->_tween)->cachedPT1, AS3_NN(PropTween *, param1)->nextNode);
 	}
-	if (AS3_NN(PropTween *, param1)->isPlugin && dyn_bool_site(&_ds1, NULL, AS3_NN(PropTween *, param1)->target, "onDisable")) {
-		dyn_callv_site(&_ds2, NULL, AS3_NN(PropTween *, param1)->target, "onDisable", 0, NULL);
+	if (AS3_NN(PropTween *, param1)->isPlugin && dyn_bool_site(&_dx8, NULL, AS3_NN(PropTween *, param1)->target, "onDisable")) {
+		dyn_callv_site(&_dx9, NULL, AS3_NN(PropTween *, param1)->target, "onDisable", 0, NULL);
 	}
 }
 

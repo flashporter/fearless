@@ -1,6 +1,8 @@
 /* org/flixel/system/FlxPreloader.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static Number FlxPreloader__DisplayObject_get_x(void *self);
 static Number FlxPreloader__DisplayObject_get_y(void *self);
 static Number FlxPreloader__DisplayObject_get_z(void *self);
@@ -25,12 +27,14 @@ static const GameVT FlxPreloader_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -162,13 +166,12 @@ void FlxPreloader_loadExternals(FlxPreloader *self, Any param1, As3List *param2,
 
 void FlxPreloader__extloaded(FlxPreloader *self, LoaderEvent *param1)
 {
-	static As3DynSite _ds1;
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->extvars)->length) {
-		dyn_index_set_in(&FlxPreloader_class, self->extobj, List_get(self->extvars, (int32_t)(_loc2_)), dyn_get_site(&_ds1, &FlxPreloader_class, List_get(self->extload, (int32_t)(_loc2_)), "rawContent"));
+		dyn_index_set_in(&FlxPreloader_class, self->extobj, List_get(self->extvars, (int32_t)(_loc2_)), dyn_get_site(&_dx1, &FlxPreloader_class, List_get(self->extload, (int32_t)(_loc2_)), "rawContent"));
 		_loc2_++;
 	}
 	AS3_STORE_WB_ANY(self->extobj, any_obj(NULL));
@@ -317,7 +320,7 @@ void FlxPreloader_update(FlxPreloader *self, Number param1)
 	} else if (self->ldpercent >= 1) {
 		TextField_set_text(self->_text, "loaded 100% - please wait.");
 	} else {
-		TextField_set_text(self->_text, AS3_CAT("loading... ", as3_num_str(floor((self->ldpercent * 100))), "%"));
+		TextField_set_text(self->_text, AS3_CAT("loading... ", as3_num_str(as3_floor((self->ldpercent * 100))), "%"));
 	}
 	TextField_setTextFormat((TextField *)self->_text, TextField_get_defaultTextFormat(self->_text), (-1), (-1));
 	if (!self->mochiWait && (param1 > 0.9)) {

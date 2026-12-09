@@ -395,36 +395,36 @@ static Any thunk_API_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_API[] = {
-	{"_bridge", 'o', 0, 0, &API__bridge, 'p'},
-	{"_movieName", 's', 0, 0, &API__movieName, 'p'},
-	{"_movieVersion", 's', 0, 0, &API__movieVersion, 'p'},
-	{"_root", 'o', 0, 0, &API__root, 'p'},
-	{"_newVersion", 'b', 0, 0, &API__newVersion, 'p'},
-	{"_serverTime", 'o', 0, 0, &API__serverTime, 'p'},
-	{"_adFeedURL", 's', 0, 0, &API__adFeedURL, 'p'},
-	{"_imageFilePath", 's', 0, 0, &API__imageFilePath, 'p'},
-	{"_saveFilePath", 's', 0, 0, &API__saveFilePath, 'p'},
-	{"_requestedSaveFileId", 'u', 0, 0, &API__requestedSaveFileId, 'p'},
-	{"_requestedSaveGroupId", 'u', 0, 0, &API__requestedSaveGroupId, 'p'},
-	{"RELEASE_MODE", 's', 0, 0, &API_RELEASE_MODE, 0},
-	{"DEBUG_MODE_LOGGED_IN", 's', 0, 0, &API_DEBUG_MODE_LOGGED_IN, 0},
-	{"DEBUG_MODE_LOGGED_OUT", 's', 0, 0, &API_DEBUG_MODE_LOGGED_OUT, 0},
-	{"DEBUG_MODE_NEW_VERSION", 's', 0, 0, &API_DEBUG_MODE_NEW_VERSION, 0},
-	{"DEBUG_MODE_HOST_BLOCKED", 's', 0, 0, &API_DEBUG_MODE_HOST_BLOCKED, 0},
-	{"TEST_AD_FEED_URL", 's', 0, 0, &API_TEST_AD_FEED_URL, 'p'},
-	{"PASSPORT_URL", 's', 0, 0, &API_PASSPORT_URL, 'p'},
-	{"_dispatcher", 'o', 0, 0, &API__dispatcher, 'p'},
-	{"_connection", 'o', 0, 0, &API__connection, 'p'},
-	{"_debugMode", 's', 0, 0, &API__debugMode, 'p'},
-	{"_adsApproved", 'b', 0, 0, &API__adsApproved, 'p'},
-	{"_medals", 'a', 0, 0, &API__medals, 'p'},
-	{"_medalsArray", 'o', 0, 0, &API__medalsArray, 'p'},
-	{"_scoreBoards", 'a', 0, 0, &API__scoreBoards, 'p'},
-	{"_scoreBoardsArray", 'o', 0, 0, &API__scoreBoardsArray, 'p'},
-	{"_saveGroups", 'a', 0, 0, &API__saveGroups, 'p'},
-	{"_saveGroupsArray", 'o', 0, 0, &API__saveGroupsArray, 'p'},
-	{"_sharedObjects", 'a', 0, 0, &API__sharedObjects, 'p'},
-	{"VERSION", 's', 0, 0, &API_VERSION, 0},
+	{"_bridge", 'o', 0, 0, &API__bridge, 'p', NULL},
+	{"_movieName", 's', 0, 0, &API__movieName, 'p', NULL},
+	{"_movieVersion", 's', 0, 0, &API__movieVersion, 'p', NULL},
+	{"_root", 'o', 0, 0, &API__root, 'p', NULL},
+	{"_newVersion", 'b', 0, 0, &API__newVersion, 'p', NULL},
+	{"_serverTime", 'o', 0, 0, &API__serverTime, 'p', NULL},
+	{"_adFeedURL", 's', 0, 0, &API__adFeedURL, 'p', NULL},
+	{"_imageFilePath", 's', 0, 0, &API__imageFilePath, 'p', NULL},
+	{"_saveFilePath", 's', 0, 0, &API__saveFilePath, 'p', NULL},
+	{"_requestedSaveFileId", 'u', 0, 0, &API__requestedSaveFileId, 'p', NULL},
+	{"_requestedSaveGroupId", 'u', 0, 0, &API__requestedSaveGroupId, 'p', NULL},
+	{"RELEASE_MODE", 's', 0, 0, &API_RELEASE_MODE, 0, NULL},
+	{"DEBUG_MODE_LOGGED_IN", 's', 0, 0, &API_DEBUG_MODE_LOGGED_IN, 0, NULL},
+	{"DEBUG_MODE_LOGGED_OUT", 's', 0, 0, &API_DEBUG_MODE_LOGGED_OUT, 0, NULL},
+	{"DEBUG_MODE_NEW_VERSION", 's', 0, 0, &API_DEBUG_MODE_NEW_VERSION, 0, NULL},
+	{"DEBUG_MODE_HOST_BLOCKED", 's', 0, 0, &API_DEBUG_MODE_HOST_BLOCKED, 0, NULL},
+	{"TEST_AD_FEED_URL", 's', 0, 0, &API_TEST_AD_FEED_URL, 'p', NULL},
+	{"PASSPORT_URL", 's', 0, 0, &API_PASSPORT_URL, 'p', NULL},
+	{"_dispatcher", 'o', 0, 0, &API__dispatcher, 'p', NULL},
+	{"_connection", 'o', 0, 0, &API__connection, 'p', NULL},
+	{"_debugMode", 's', 0, 0, &API__debugMode, 'p', NULL},
+	{"_adsApproved", 'b', 0, 0, &API__adsApproved, 'p', NULL},
+	{"_medals", 'a', 0, 0, &API__medals, 'p', NULL},
+	{"_medalsArray", 'o', 0, 0, &API__medalsArray, 'p', NULL},
+	{"_scoreBoards", 'a', 0, 0, &API__scoreBoards, 'p', NULL},
+	{"_scoreBoardsArray", 'o', 0, 0, &API__scoreBoardsArray, 'p', NULL},
+	{"_saveGroups", 'a', 0, 0, &API__saveGroups, 'p', NULL},
+	{"_saveGroupsArray", 'o', 0, 0, &API__saveGroupsArray, 'p', NULL},
+	{"_sharedObjects", 'a', 0, 0, &API__sharedObjects, 'p', NULL},
+	{"VERSION", 's', 0, 0, &API_VERSION, 0, NULL},
 };
 static const As3MethodInfo methods_API[] = {
 	{"get_connected", (void *)API_get_connected, thunk_API_get_connected, true, 0, 0},
@@ -691,27 +691,27 @@ static Any thunk_APICommand_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_APICommand[] = {
-	{"bridge", 'o', 0, 0, &APICommand_bridge, 0},
-	{"_throttleTimestamp", 'u', 0, 0, &APICommand__throttleTimestamp, 'p'},
-	{"TIMEOUT_INTERVAL", 'u', 0, 0, &APICommand_TIMEOUT_INTERVAL, 'p'},
-	{"THROTTLE_INTERVAL", 'u', 0, 0, &APICommand_THROTTLE_INTERVAL, 'p'},
-	{"THROTTLE_TICK_INTERVAL", 'u', 0, 0, &APICommand_THROTTLE_TICK_INTERVAL, 'p'},
-	{"THROTTLE_THRESHOLD", 'u', 0, 0, &APICommand_THROTTLE_THRESHOLD, 'p'},
-	{"_throttleCount", 'i', 0, 0, &APICommand__throttleCount, 'p'},
-	{"_commandQueue", 'o', 0, 0, &APICommand__commandQueue, 'p'},
-	{"ENCRYPTOR_RADIX", 's', 0, 0, &APICommand_ENCRYPTOR_RADIX, 'p'},
-	{"_encryptor", 'o', 0, 0, &APICommand__encryptor, 'p'},
-	{"_pendingCommands", 'o', 0, 0, &APICommand__pendingCommands, 'p'},
-	{"CRLF", 's', 0, 0, &APICommand_CRLF, 'p'},
-	{"_throttleTimer", 'o', 0, 0, &APICommand__throttleTimer, 'p'},
-	{"_command", 's', 0, offsetof(APICommand, _command), NULL, 'p'},
-	{"_parameters", 'a', 0, offsetof(APICommand, _parameters), NULL, 'p'},
-	{"_secureParameters", 'a', 0, offsetof(APICommand, _secureParameters), NULL, 'p'},
-	{"_files", 'a', 0, offsetof(APICommand, _files), NULL, 'p'},
-	{"_preventCache", 'b', 0, offsetof(APICommand, _preventCache), NULL, 'p'},
-	{"_hasTimeout", 'b', 0, offsetof(APICommand, _hasTimeout), NULL, 'p'},
-	{"_timeoutTimer", 'o', 0, offsetof(APICommand, _timeoutTimer), NULL, 'p'},
-	{"_loader", 'o', 0, offsetof(APICommand, _loader), NULL, 'p'},
+	{"bridge", 'o', 0, 0, &APICommand_bridge, 0, NULL},
+	{"_throttleTimestamp", 'u', 0, 0, &APICommand__throttleTimestamp, 'p', NULL},
+	{"TIMEOUT_INTERVAL", 'u', 0, 0, &APICommand_TIMEOUT_INTERVAL, 'p', NULL},
+	{"THROTTLE_INTERVAL", 'u', 0, 0, &APICommand_THROTTLE_INTERVAL, 'p', NULL},
+	{"THROTTLE_TICK_INTERVAL", 'u', 0, 0, &APICommand_THROTTLE_TICK_INTERVAL, 'p', NULL},
+	{"THROTTLE_THRESHOLD", 'u', 0, 0, &APICommand_THROTTLE_THRESHOLD, 'p', NULL},
+	{"_throttleCount", 'i', 0, 0, &APICommand__throttleCount, 'p', NULL},
+	{"_commandQueue", 'o', 0, 0, &APICommand__commandQueue, 'p', NULL},
+	{"ENCRYPTOR_RADIX", 's', 0, 0, &APICommand_ENCRYPTOR_RADIX, 'p', NULL},
+	{"_encryptor", 'o', 0, 0, &APICommand__encryptor, 'p', NULL},
+	{"_pendingCommands", 'o', 0, 0, &APICommand__pendingCommands, 'p', NULL},
+	{"CRLF", 's', 0, 0, &APICommand_CRLF, 'p', NULL},
+	{"_throttleTimer", 'o', 0, 0, &APICommand__throttleTimer, 'p', NULL},
+	{"_command", 's', 0, offsetof(APICommand, _command), NULL, 'p', NULL},
+	{"_parameters", 'a', 0, offsetof(APICommand, _parameters), NULL, 'p', NULL},
+	{"_secureParameters", 'a', 0, offsetof(APICommand, _secureParameters), NULL, 'p', NULL},
+	{"_files", 'a', 0, offsetof(APICommand, _files), NULL, 'p', NULL},
+	{"_preventCache", 'b', 0, offsetof(APICommand, _preventCache), NULL, 'p', NULL},
+	{"_hasTimeout", 'b', 0, offsetof(APICommand, _hasTimeout), NULL, 'p', NULL},
+	{"_timeoutTimer", 'o', 0, offsetof(APICommand, _timeoutTimer), NULL, 'p', NULL},
+	{"_loader", 'o', 0, offsetof(APICommand, _loader), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_APICommand[] = {
 	{"stopPendingCommands", (void *)APICommand_stopPendingCommands, thunk_APICommand_stopPendingCommands, true, 0, 0},
@@ -829,24 +829,24 @@ static Any thunk_APIConnection_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_APIConnection[] = {
-	{"NOT_CONNECTED", 's', 0, 0, &APIConnection_NOT_CONNECTED, 0},
-	{"CONNECTING", 's', 0, 0, &APIConnection_CONNECTING, 0},
-	{"CONNECTED", 's', 0, 0, &APIConnection_CONNECTED, 0},
-	{"initialized", 'b', 0, offsetof(APIConnection, initialized), NULL, 0},
-	{"connectionState", 's', 0, offsetof(APIConnection, connectionState), NULL, 0},
-	{"apiURL", 's', 0, offsetof(APIConnection, apiURL), NULL, 0},
-	{"apiId", 's', 0, offsetof(APIConnection, apiId), NULL, 0},
-	{"debug", 'b', 0, offsetof(APIConnection, debug), NULL, 0},
-	{"trackerId", 'u', 0, offsetof(APIConnection, trackerId), NULL, 0},
-	{"publisherId", 'u', 0, offsetof(APIConnection, publisherId), NULL, 0},
-	{"encryptionKey", 's', 0, offsetof(APIConnection, encryptionKey), NULL, 0},
-	{"sessionId", 's', 0, offsetof(APIConnection, sessionId), NULL, 0},
-	{"userEmail", 's', 0, offsetof(APIConnection, userEmail), NULL, 0},
-	{"username", 's', 0, offsetof(APIConnection, username), NULL, 0},
-	{"userId", 'u', 0, offsetof(APIConnection, userId), NULL, 0},
-	{"userpageFormat", 'u', 0, offsetof(APIConnection, userpageFormat), NULL, 0},
-	{"_hostURL", 's', 0, offsetof(APIConnection, _hostURL), NULL, 'p'},
-	{"hostDomain", 's', 0, offsetof(APIConnection, hostDomain), NULL, 0},
+	{"NOT_CONNECTED", 's', 0, 0, &APIConnection_NOT_CONNECTED, 0, NULL},
+	{"CONNECTING", 's', 0, 0, &APIConnection_CONNECTING, 0, NULL},
+	{"CONNECTED", 's', 0, 0, &APIConnection_CONNECTED, 0, NULL},
+	{"initialized", 'b', 0, offsetof(APIConnection, initialized), NULL, 0, NULL},
+	{"connectionState", 's', 0, offsetof(APIConnection, connectionState), NULL, 0, NULL},
+	{"apiURL", 's', 0, offsetof(APIConnection, apiURL), NULL, 0, NULL},
+	{"apiId", 's', 0, offsetof(APIConnection, apiId), NULL, 0, NULL},
+	{"debug", 'b', 0, offsetof(APIConnection, debug), NULL, 0, NULL},
+	{"trackerId", 'u', 0, offsetof(APIConnection, trackerId), NULL, 0, NULL},
+	{"publisherId", 'u', 0, offsetof(APIConnection, publisherId), NULL, 0, NULL},
+	{"encryptionKey", 's', 0, offsetof(APIConnection, encryptionKey), NULL, 0, NULL},
+	{"sessionId", 's', 0, offsetof(APIConnection, sessionId), NULL, 0, NULL},
+	{"userEmail", 's', 0, offsetof(APIConnection, userEmail), NULL, 0, NULL},
+	{"username", 's', 0, offsetof(APIConnection, username), NULL, 0, NULL},
+	{"userId", 'u', 0, offsetof(APIConnection, userId), NULL, 0, NULL},
+	{"userpageFormat", 'u', 0, offsetof(APIConnection, userpageFormat), NULL, 0, NULL},
+	{"_hostURL", 's', 0, offsetof(APIConnection, _hostURL), NULL, 'p', NULL},
+	{"hostDomain", 's', 0, offsetof(APIConnection, hostDomain), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_APIConnection[] = {
 	{"get_hostURL", (void *)APIConnection_get_hostURL, thunk_APIConnection_get_hostURL, false, 0, 0},
@@ -894,39 +894,39 @@ static Any thunk_APIEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_APIEvent[] = {
-	{"COMMAND_COMPLETE", 's', 0, 0, &APIEvent_COMMAND_COMPLETE, 'o'},
-	{"MEDAL_UNLOCK_CONFIRMED", 's', 0, 0, &APIEvent_MEDAL_UNLOCK_CONFIRMED, 'o'},
-	{"ICON_LOADED", 's', 0, 0, &APIEvent_ICON_LOADED, 'o'},
-	{"BRIDGE_EVENT_RECEIVED", 's', 0, 0, &APIEvent_BRIDGE_EVENT_RECEIVED, 'o'},
-	{"API_CONNECTED", 's', 0, 0, &APIEvent_API_CONNECTED, 0},
-	{"LOG", 's', 0, 0, &APIEvent_LOG, 0},
-	{"MEDAL_UNLOCKED", 's', 0, 0, &APIEvent_MEDAL_UNLOCKED, 0},
-	{"SCORES_LOADED", 's', 0, 0, &APIEvent_SCORES_LOADED, 0},
-	{"SCORE_POSTED", 's', 0, 0, &APIEvent_SCORE_POSTED, 0},
-	{"QUERY_COMPLETE", 's', 0, 0, &APIEvent_QUERY_COMPLETE, 0},
-	{"FILE_LOADED", 's', 0, 0, &APIEvent_FILE_LOADED, 0},
-	{"FILE_SAVED", 's', 0, 0, &APIEvent_FILE_SAVED, 0},
-	{"FILE_DELETED", 's', 0, 0, &APIEvent_FILE_DELETED, 0},
-	{"FILE_REQUESTED", 's', 0, 0, &APIEvent_FILE_REQUESTED, 0},
-	{"VOTE_COMPLETE", 's', 0, 0, &APIEvent_VOTE_COMPLETE, 0},
-	{"USER_SIGNED_IN", 's', 0, 0, &APIEvent_USER_SIGNED_IN, 0},
-	{"ERROR_NONE", 's', 0, 0, &APIEvent_ERROR_NONE, 0},
-	{"ERROR_UNKNOWN", 's', 0, 0, &APIEvent_ERROR_UNKNOWN, 0},
-	{"ERROR_COMMAND_FAILED", 's', 0, 0, &APIEvent_ERROR_COMMAND_FAILED, 0},
-	{"ERROR_NOT_CONNECTED", 's', 0, 0, &APIEvent_ERROR_NOT_CONNECTED, 0},
-	{"ERROR_INVALID_ARGUMENT", 's', 0, 0, &APIEvent_ERROR_INVALID_ARGUMENT, 0},
-	{"ERROR_TIMED_OUT", 's', 0, 0, &APIEvent_ERROR_TIMED_OUT, 0},
-	{"ERROR_BAD_FILE", 's', 0, 0, &APIEvent_ERROR_BAD_FILE, 0},
-	{"ERROR_BAD_RESPONSE", 's', 0, 0, &APIEvent_ERROR_BAD_RESPONSE, 0},
-	{"ERROR_SENDING_COMMAND", 's', 0, 0, &APIEvent_ERROR_SENDING_COMMAND, 0},
-	{"ERROR_HOST_BLOCKED", 's', 0, 0, &APIEvent_ERROR_HOST_BLOCKED, 0},
-	{"ERROR_ALREADY_VOTED", 's', 0, 0, &APIEvent_ERROR_ALREADY_VOTED, 0},
-	{"ERROR_NOT_LOGGED_IN", 's', 0, 0, &APIEvent_ERROR_NOT_LOGGED_IN, 0},
-	{"ERROR_WRONG_ENCRYPTION_KEY", 's', 0, 0, &APIEvent_ERROR_WRONG_ENCRYPTION_KEY, 0},
-	{"ERROR_SIGN_IN_FAILED", 's', 0, 0, &APIEvent_ERROR_SIGN_IN_FAILED, 0},
-	{"_data", 'a', 0, offsetof(APIEvent, _data), NULL, 'p'},
-	{"_success", 'b', 0, offsetof(APIEvent, _success), NULL, 'p'},
-	{"_error", 's', 0, offsetof(APIEvent, _error), NULL, 'p'},
+	{"COMMAND_COMPLETE", 's', 0, 0, &APIEvent_COMMAND_COMPLETE, 'o', NULL},
+	{"MEDAL_UNLOCK_CONFIRMED", 's', 0, 0, &APIEvent_MEDAL_UNLOCK_CONFIRMED, 'o', NULL},
+	{"ICON_LOADED", 's', 0, 0, &APIEvent_ICON_LOADED, 'o', NULL},
+	{"BRIDGE_EVENT_RECEIVED", 's', 0, 0, &APIEvent_BRIDGE_EVENT_RECEIVED, 'o', NULL},
+	{"API_CONNECTED", 's', 0, 0, &APIEvent_API_CONNECTED, 0, NULL},
+	{"LOG", 's', 0, 0, &APIEvent_LOG, 0, NULL},
+	{"MEDAL_UNLOCKED", 's', 0, 0, &APIEvent_MEDAL_UNLOCKED, 0, NULL},
+	{"SCORES_LOADED", 's', 0, 0, &APIEvent_SCORES_LOADED, 0, NULL},
+	{"SCORE_POSTED", 's', 0, 0, &APIEvent_SCORE_POSTED, 0, NULL},
+	{"QUERY_COMPLETE", 's', 0, 0, &APIEvent_QUERY_COMPLETE, 0, NULL},
+	{"FILE_LOADED", 's', 0, 0, &APIEvent_FILE_LOADED, 0, NULL},
+	{"FILE_SAVED", 's', 0, 0, &APIEvent_FILE_SAVED, 0, NULL},
+	{"FILE_DELETED", 's', 0, 0, &APIEvent_FILE_DELETED, 0, NULL},
+	{"FILE_REQUESTED", 's', 0, 0, &APIEvent_FILE_REQUESTED, 0, NULL},
+	{"VOTE_COMPLETE", 's', 0, 0, &APIEvent_VOTE_COMPLETE, 0, NULL},
+	{"USER_SIGNED_IN", 's', 0, 0, &APIEvent_USER_SIGNED_IN, 0, NULL},
+	{"ERROR_NONE", 's', 0, 0, &APIEvent_ERROR_NONE, 0, NULL},
+	{"ERROR_UNKNOWN", 's', 0, 0, &APIEvent_ERROR_UNKNOWN, 0, NULL},
+	{"ERROR_COMMAND_FAILED", 's', 0, 0, &APIEvent_ERROR_COMMAND_FAILED, 0, NULL},
+	{"ERROR_NOT_CONNECTED", 's', 0, 0, &APIEvent_ERROR_NOT_CONNECTED, 0, NULL},
+	{"ERROR_INVALID_ARGUMENT", 's', 0, 0, &APIEvent_ERROR_INVALID_ARGUMENT, 0, NULL},
+	{"ERROR_TIMED_OUT", 's', 0, 0, &APIEvent_ERROR_TIMED_OUT, 0, NULL},
+	{"ERROR_BAD_FILE", 's', 0, 0, &APIEvent_ERROR_BAD_FILE, 0, NULL},
+	{"ERROR_BAD_RESPONSE", 's', 0, 0, &APIEvent_ERROR_BAD_RESPONSE, 0, NULL},
+	{"ERROR_SENDING_COMMAND", 's', 0, 0, &APIEvent_ERROR_SENDING_COMMAND, 0, NULL},
+	{"ERROR_HOST_BLOCKED", 's', 0, 0, &APIEvent_ERROR_HOST_BLOCKED, 0, NULL},
+	{"ERROR_ALREADY_VOTED", 's', 0, 0, &APIEvent_ERROR_ALREADY_VOTED, 0, NULL},
+	{"ERROR_NOT_LOGGED_IN", 's', 0, 0, &APIEvent_ERROR_NOT_LOGGED_IN, 0, NULL},
+	{"ERROR_WRONG_ENCRYPTION_KEY", 's', 0, 0, &APIEvent_ERROR_WRONG_ENCRYPTION_KEY, 0, NULL},
+	{"ERROR_SIGN_IN_FAILED", 's', 0, 0, &APIEvent_ERROR_SIGN_IN_FAILED, 0, NULL},
+	{"_data", 'a', 0, offsetof(APIEvent, _data), NULL, 'p', NULL},
+	{"_success", 'b', 0, offsetof(APIEvent, _success), NULL, 'p', NULL},
+	{"_error", 's', 0, offsetof(APIEvent, _error), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_APIEvent[] = {
 	{"clone", (void *)APIEvent_clone, thunk_APIEvent_clone, false, 0, 0},
@@ -981,9 +981,9 @@ static Any thunk_APIEventDispatcher_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_APIEventDispatcher[] = {
-	{"_globalDispatcher", 'o', 0, 0, &APIEventDispatcher__globalDispatcher, 'p'},
-	{"_ticker", 'o', 0, 0, &APIEventDispatcher__ticker, 'p'},
-	{"_eventQueue", 'o', 0, 0, &APIEventDispatcher__eventQueue, 'p'},
+	{"_globalDispatcher", 'o', 0, 0, &APIEventDispatcher__globalDispatcher, 'p', NULL},
+	{"_ticker", 'o', 0, 0, &APIEventDispatcher__ticker, 'p', NULL},
+	{"_eventQueue", 'o', 0, 0, &APIEventDispatcher__eventQueue, 'p', NULL},
 };
 static const As3MethodInfo methods_APIEventDispatcher[] = {
 	{"get_globalDispatcher", (void *)APIEventDispatcher_get_globalDispatcher, thunk_APIEventDispatcher_get_globalDispatcher, true, 0, 0},
@@ -1001,12 +1001,12 @@ static Any thunk_AccessibilityProperties_new(void *self, int argc, const Any *ar
 }
 
 static const As3FieldInfo fields_AccessibilityProperties[] = {
-	{"name", 's', 0, offsetof(AccessibilityProperties, name), NULL, 0},
-	{"description", 's', 0, offsetof(AccessibilityProperties, description), NULL, 0},
-	{"shortcut", 's', 0, offsetof(AccessibilityProperties, shortcut), NULL, 0},
-	{"silent", 'b', 0, offsetof(AccessibilityProperties, silent), NULL, 0},
-	{"forceSimple", 'b', 0, offsetof(AccessibilityProperties, forceSimple), NULL, 0},
-	{"noAutoLabeling", 'b', 0, offsetof(AccessibilityProperties, noAutoLabeling), NULL, 0},
+	{"name", 's', 0, offsetof(AccessibilityProperties, name), NULL, 0, NULL},
+	{"description", 's', 0, offsetof(AccessibilityProperties, description), NULL, 0, NULL},
+	{"shortcut", 's', 0, offsetof(AccessibilityProperties, shortcut), NULL, 0, NULL},
+	{"silent", 'b', 0, offsetof(AccessibilityProperties, silent), NULL, 0, NULL},
+	{"forceSimple", 'b', 0, offsetof(AccessibilityProperties, forceSimple), NULL, 0, NULL},
+	{"noAutoLabeling", 'b', 0, offsetof(AccessibilityProperties, noAutoLabeling), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_AccessibilityProperties[] = {
 	{"$new", (void *)AccessibilityProperties_new, thunk_AccessibilityProperties_new, true, 0},
@@ -1018,8 +1018,8 @@ static Any thunk_AntiAliasType_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_AntiAliasType[] = {
-	{"ADVANCED", 's', 0, 0, &AntiAliasType_ADVANCED, 0},
-	{"NORMAL", 's', 0, 0, &AntiAliasType_NORMAL, 0},
+	{"ADVANCED", 's', 0, 0, &AntiAliasType_ADVANCED, 0, NULL},
+	{"NORMAL", 's', 0, 0, &AntiAliasType_NORMAL, 0, NULL},
 };
 static const As3MethodInfo methods_AntiAliasType[] = {
 	{"$new", (void *)AntiAliasType_new, thunk_AntiAliasType_new, true, 0},
@@ -1055,10 +1055,10 @@ static Any thunk_ApplicationDomain_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ApplicationDomain[] = {
-	{"_current", 'o', 0, 0, &ApplicationDomain__current, 'p'},
-	{"parentDomain", 'o', 0, offsetof(ApplicationDomain, parentDomain), NULL, 0},
-	{"MIN_DOMAIN_MEMORY_LENGTH", 'u', 0, 0, &ApplicationDomain_MIN_DOMAIN_MEMORY_LENGTH, 0},
-	{"domainMemory", 'a', 0, offsetof(ApplicationDomain, domainMemory), NULL, 0},
+	{"_current", 'o', 0, 0, &ApplicationDomain__current, 'p', NULL},
+	{"parentDomain", 'o', 0, offsetof(ApplicationDomain, parentDomain), NULL, 0, NULL},
+	{"MIN_DOMAIN_MEMORY_LENGTH", 'u', 0, 0, &ApplicationDomain_MIN_DOMAIN_MEMORY_LENGTH, 0, NULL},
+	{"domainMemory", 'a', 0, offsetof(ApplicationDomain, domainMemory), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_ApplicationDomain[] = {
 	{"get_currentDomain", (void *)ApplicationDomain_get_currentDomain, thunk_ApplicationDomain_get_currentDomain, true, 0, 0},
@@ -1083,9 +1083,9 @@ static Any thunk_ArrayTweenInfo_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ArrayTweenInfo[] = {
-	{"index", 'u', 0, offsetof(ArrayTweenInfo, index_), NULL, 0},
-	{"start", 'n', 0, offsetof(ArrayTweenInfo, start), NULL, 0},
-	{"change", 'n', 0, offsetof(ArrayTweenInfo, change), NULL, 0},
+	{"index", 'u', 0, offsetof(ArrayTweenInfo, index_), NULL, 0, NULL},
+	{"start", 'n', 0, offsetof(ArrayTweenInfo, start), NULL, 0, NULL},
+	{"change", 'n', 0, offsetof(ArrayTweenInfo, change), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_ArrayTweenInfo[] = {
 	{"$new", (void *)ArrayTweenInfo_new, thunk_ArrayTweenInfo_new, true, 0},
@@ -1145,17 +1145,17 @@ static Any thunk_AttackHUD_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_AttackHUD[] = {
-	{"sfrm", 'o', 0, offsetof(AttackHUD, sfrm), NULL, 'p'},
-	{"upfrm", 'o', 0, offsetof(AttackHUD, upfrm), NULL, 'p'},
-	{"sword", 'o', 0, offsetof(AttackHUD, sword), NULL, 0},
-	{"range", 'o', 0, offsetof(AttackHUD, range), NULL, 0},
-	{"cursor", 'o', 0, offsetof(AttackHUD, cursor), NULL, 0},
-	{"text", 'o', 0, offsetof(AttackHUD, text), NULL, 0},
-	{"cpos", 'u', 0, offsetof(AttackHUD, cpos), NULL, 0},
-	{"curve", 'o', 0, offsetof(AttackHUD, curve), NULL, 0},
-	{"open", 'b', 0, offsetof(AttackHUD, open), NULL, 0},
-	{"decaytime", 'n', 0, offsetof(AttackHUD, decaytime), NULL, 0},
-	{"_fc", 'o', 0, offsetof(AttackHUD, _fc), NULL, 'p'},
+	{"sfrm", 'o', 0, offsetof(AttackHUD, sfrm), NULL, 'p', NULL},
+	{"upfrm", 'o', 0, offsetof(AttackHUD, upfrm), NULL, 'p', NULL},
+	{"sword", 'o', 0, offsetof(AttackHUD, sword), NULL, 0, NULL},
+	{"range", 'o', 0, offsetof(AttackHUD, range), NULL, 0, NULL},
+	{"cursor", 'o', 0, offsetof(AttackHUD, cursor), NULL, 0, NULL},
+	{"text", 'o', 0, offsetof(AttackHUD, text), NULL, 0, NULL},
+	{"cpos", 'u', 0, offsetof(AttackHUD, cpos), NULL, 0, NULL},
+	{"curve", 'o', 0, offsetof(AttackHUD, curve), NULL, 0, NULL},
+	{"open", 'b', 0, offsetof(AttackHUD, open), NULL, 0, NULL},
+	{"decaytime", 'n', 0, offsetof(AttackHUD, decaytime), NULL, 0, NULL},
+	{"_fc", 'o', 0, offsetof(AttackHUD, _fc), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_AttackHUD[] = {
 	{"Reset", (void *)AttackHUD_Reset, thunk_AttackHUD_Reset, false, 0, 0},
@@ -1194,9 +1194,9 @@ static Any thunk_AutoAlphaPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_AutoAlphaPlugin[] = {
-	{"API", 'n', 0, 0, &AutoAlphaPlugin_API, 0},
-	{"_target", 'a', 0, offsetof(AutoAlphaPlugin, _target), NULL, 'o'},
-	{"_ignoreVisible", 'b', 0, offsetof(AutoAlphaPlugin, _ignoreVisible), NULL, 'o'},
+	{"API", 'n', 0, 0, &AutoAlphaPlugin_API, 0, NULL},
+	{"_target", 'a', 0, offsetof(AutoAlphaPlugin, _target), NULL, 'o', NULL},
+	{"_ignoreVisible", 'b', 0, offsetof(AutoAlphaPlugin, _ignoreVisible), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_AutoAlphaPlugin[] = {
 	{"onInitTween", (void *)AutoAlphaPlugin_onInitTween, thunk_AutoAlphaPlugin_onInitTween, false, 3, 0},
@@ -1253,10 +1253,10 @@ static Any thunk_BaseN_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BaseN[] = {
-	{"DEFAULT_HASH", 's', 0, 0, &BaseN_DEFAULT_HASH, 'p'},
-	{"_hash", 's', 0, offsetof(BaseN, _hash), NULL, 'p'},
-	{"_base", 'u', 0, offsetof(BaseN, _base), NULL, 'p'},
-	{"_reverseHash", 'o', 0, offsetof(BaseN, _reverseHash), NULL, 'p'},
+	{"DEFAULT_HASH", 's', 0, 0, &BaseN_DEFAULT_HASH, 'p', NULL},
+	{"_hash", 's', 0, offsetof(BaseN, _hash), NULL, 'p', NULL},
+	{"_base", 'u', 0, offsetof(BaseN, _base), NULL, 'p', NULL},
+	{"_reverseHash", 'o', 0, offsetof(BaseN, _reverseHash), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_BaseN[] = {
 	{"encodeUint", (void *)BaseN_encodeUint, thunk_BaseN_encodeUint, false, 2, 0},
@@ -1283,18 +1283,18 @@ static Any thunk_BevelFilter_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BevelFilter[] = {
-	{"distance", 'n', 0, offsetof(BevelFilter, distance), NULL, 0},
-	{"angle", 'n', 0, offsetof(BevelFilter, angle), NULL, 0},
-	{"highlightColor", 'u', 0, offsetof(BevelFilter, highlightColor), NULL, 0},
-	{"highlightAlpha", 'n', 0, offsetof(BevelFilter, highlightAlpha), NULL, 0},
-	{"shadowColor", 'u', 0, offsetof(BevelFilter, shadowColor), NULL, 0},
-	{"shadowAlpha", 'n', 0, offsetof(BevelFilter, shadowAlpha), NULL, 0},
-	{"blurX", 'n', 0, offsetof(BevelFilter, blurX), NULL, 0},
-	{"blurY", 'n', 0, offsetof(BevelFilter, blurY), NULL, 0},
-	{"strength", 'n', 0, offsetof(BevelFilter, strength), NULL, 0},
-	{"quality", 'i', 0, offsetof(BevelFilter, quality), NULL, 0},
-	{"type", 's', 0, offsetof(BevelFilter, type), NULL, 0},
-	{"knockout", 'b', 0, offsetof(BevelFilter, knockout), NULL, 0},
+	{"distance", 'n', 0, offsetof(BevelFilter, distance), NULL, 0, NULL},
+	{"angle", 'n', 0, offsetof(BevelFilter, angle), NULL, 0, NULL},
+	{"highlightColor", 'u', 0, offsetof(BevelFilter, highlightColor), NULL, 0, NULL},
+	{"highlightAlpha", 'n', 0, offsetof(BevelFilter, highlightAlpha), NULL, 0, NULL},
+	{"shadowColor", 'u', 0, offsetof(BevelFilter, shadowColor), NULL, 0, NULL},
+	{"shadowAlpha", 'n', 0, offsetof(BevelFilter, shadowAlpha), NULL, 0, NULL},
+	{"blurX", 'n', 0, offsetof(BevelFilter, blurX), NULL, 0, NULL},
+	{"blurY", 'n', 0, offsetof(BevelFilter, blurY), NULL, 0, NULL},
+	{"strength", 'n', 0, offsetof(BevelFilter, strength), NULL, 0, NULL},
+	{"quality", 'i', 0, offsetof(BevelFilter, quality), NULL, 0, NULL},
+	{"type", 's', 0, offsetof(BevelFilter, type), NULL, 0, NULL},
+	{"knockout", 'b', 0, offsetof(BevelFilter, knockout), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_BevelFilter[] = {
 	{"clone", (void *)BevelFilter_clone, thunk_BevelFilter_clone, false, 0, 0},
@@ -1314,8 +1314,8 @@ static Any thunk_BevelFilterPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BevelFilterPlugin[] = {
-	{"API", 'n', 0, 0, &BevelFilterPlugin_API, 0},
-	{"_propNames", 'o', 0, 0, &BevelFilterPlugin__propNames, 'p'},
+	{"API", 'n', 0, 0, &BevelFilterPlugin_API, 0, NULL},
+	{"_propNames", 'o', 0, 0, &BevelFilterPlugin__propNames, 'p', NULL},
 };
 static const As3MethodInfo methods_BevelFilterPlugin[] = {
 	{"onInitTween", (void *)BevelFilterPlugin_onInitTween, thunk_BevelFilterPlugin_onInitTween, false, 3, 0},
@@ -1361,13 +1361,13 @@ static Any thunk_BezierPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BezierPlugin[] = {
-	{"API", 'n', 0, 0, &BezierPlugin_API, 0},
-	{"_RAD2DEG", 'n', 0, 0, &BezierPlugin__RAD2DEG, 'o'},
-	{"_target", 'a', 0, offsetof(BezierPlugin, _target), NULL, 'o'},
-	{"_orientData", 'o', 0, offsetof(BezierPlugin, _orientData), NULL, 'o'},
-	{"_orient", 'b', 0, offsetof(BezierPlugin, _orient), NULL, 'o'},
-	{"_future", 'a', 0, offsetof(BezierPlugin, _future), NULL, 'o'},
-	{"_beziers", 'a', 0, offsetof(BezierPlugin, _beziers), NULL, 'o'},
+	{"API", 'n', 0, 0, &BezierPlugin_API, 0, NULL},
+	{"_RAD2DEG", 'n', 0, 0, &BezierPlugin__RAD2DEG, 'o', NULL},
+	{"_target", 'a', 0, offsetof(BezierPlugin, _target), NULL, 'o', NULL},
+	{"_orientData", 'o', 0, offsetof(BezierPlugin, _orientData), NULL, 'o', NULL},
+	{"_orient", 'b', 0, offsetof(BezierPlugin, _orient), NULL, 'o', NULL},
+	{"_future", 'a', 0, offsetof(BezierPlugin, _future), NULL, 'o', NULL},
+	{"_beziers", 'a', 0, offsetof(BezierPlugin, _beziers), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_BezierPlugin[] = {
 	{"parseBeziers", (void *)BezierPlugin_parseBeziers, thunk_BezierPlugin_parseBeziers, true, 2, 0},
@@ -1390,7 +1390,7 @@ static Any thunk_BezierThroughPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BezierThroughPlugin[] = {
-	{"API", 'n', 0, 0, &BezierThroughPlugin_API, 0},
+	{"API", 'n', 0, 0, &BezierThroughPlugin_API, 0, NULL},
 };
 static const As3MethodInfo methods_BezierThroughPlugin[] = {
 	{"onInitTween", (void *)BezierThroughPlugin_onInitTween, thunk_BezierThroughPlugin_onInitTween, false, 3, 0},
@@ -1422,9 +1422,9 @@ static Any thunk_Bitmap_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Bitmap[] = {
-	{"bitmapData", 'o', 0, offsetof(Bitmap, bitmapData), NULL, 0},
-	{"pixelSnapping", 's', 0, offsetof(Bitmap, pixelSnapping), NULL, 0},
-	{"smoothing", 'b', 0, offsetof(Bitmap, smoothing), NULL, 0},
+	{"bitmapData", 'o', 0, offsetof(Bitmap, bitmapData), NULL, 0, NULL},
+	{"pixelSnapping", 's', 0, offsetof(Bitmap, pixelSnapping), NULL, 0, NULL},
+	{"smoothing", 'b', 0, offsetof(Bitmap, smoothing), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Bitmap[] = {
 	{"contentRect", (void *)Bitmap_contentRect, thunk_Bitmap_contentRect, false, 0, 0},
@@ -1662,13 +1662,13 @@ static Any thunk_BitmapAsset_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BitmapAsset[] = {
-	{"FlexVersionClass", 'o', 0, 0, &BitmapAsset_FlexVersionClass, 'p'},
-	{"MatrixUtilClass", 'o', 0, 0, &BitmapAsset_MatrixUtilClass, 'p'},
-	{"VERSION", 's', 0, 0, &BitmapAsset_VERSION, 0},
-	{"layoutFeaturesClass", 'o', 0, offsetof(BitmapAsset, layoutFeaturesClass), NULL, 'p'},
-	{"layoutFeatures", 'o', 0, offsetof(BitmapAsset, layoutFeatures), NULL, 'p'},
-	{"_height", 'n', 0, offsetof(BitmapAsset, _height), NULL, 'p'},
-	{"_layoutDirection", 's', 0, offsetof(BitmapAsset, _layoutDirection), NULL, 'p'},
+	{"FlexVersionClass", 'o', 0, 0, &BitmapAsset_FlexVersionClass, 'p', NULL},
+	{"MatrixUtilClass", 'o', 0, 0, &BitmapAsset_MatrixUtilClass, 'p', NULL},
+	{"VERSION", 's', 0, 0, &BitmapAsset_VERSION, 0, NULL},
+	{"layoutFeaturesClass", 'o', 0, offsetof(BitmapAsset, layoutFeaturesClass), NULL, 'p', NULL},
+	{"layoutFeatures", 'o', 0, offsetof(BitmapAsset, layoutFeatures), NULL, 'p', NULL},
+	{"_height", 'n', 0, offsetof(BitmapAsset, _height), NULL, 'p', NULL},
+	{"_layoutDirection", 's', 0, offsetof(BitmapAsset, _layoutDirection), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_BitmapAsset[] = {
 	{"get_x", (void *)BitmapAsset_get_x, thunk_BitmapAsset_get_x, false, 0, 0},
@@ -1856,12 +1856,12 @@ static Any thunk_BitmapLoader_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BitmapLoader[] = {
-	{"_cacheSeed", 'u', 0, 0, &BitmapLoader__cacheSeed, 'o'},
-	{"LOADER_CONTEXT", 'o', 0, 0, &BitmapLoader_LOADER_CONTEXT, 'p'},
-	{"_url", 's', 0, offsetof(BitmapLoader, _url), NULL, 'p'},
-	{"_bitmapData", 'o', 0, offsetof(BitmapLoader, _bitmapData), NULL, 'p'},
-	{"_loaded", 'b', 0, offsetof(BitmapLoader, _loaded), NULL, 'p'},
-	{"_loader", 'o', 0, offsetof(BitmapLoader, _loader), NULL, 'p'},
+	{"_cacheSeed", 'u', 0, 0, &BitmapLoader__cacheSeed, 'o', NULL},
+	{"LOADER_CONTEXT", 'o', 0, 0, &BitmapLoader_LOADER_CONTEXT, 'p', NULL},
+	{"_url", 's', 0, offsetof(BitmapLoader, _url), NULL, 'p', NULL},
+	{"_bitmapData", 'o', 0, offsetof(BitmapLoader, _bitmapData), NULL, 'p', NULL},
+	{"_loaded", 'b', 0, offsetof(BitmapLoader, _loaded), NULL, 'p', NULL},
+	{"_loader", 'o', 0, offsetof(BitmapLoader, _loader), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_BitmapLoader[] = {
 	{"get_url", (void *)BitmapLoader_get_url, thunk_BitmapLoader_get_url, false, 0, 0},
@@ -1896,9 +1896,9 @@ static Any thunk_BlurFilter_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BlurFilter[] = {
-	{"blurX", 'n', 0, offsetof(BlurFilter, blurX), NULL, 0},
-	{"blurY", 'n', 0, offsetof(BlurFilter, blurY), NULL, 0},
-	{"quality", 'i', 0, offsetof(BlurFilter, quality), NULL, 0},
+	{"blurX", 'n', 0, offsetof(BlurFilter, blurX), NULL, 0, NULL},
+	{"blurY", 'n', 0, offsetof(BlurFilter, blurY), NULL, 0, NULL},
+	{"quality", 'i', 0, offsetof(BlurFilter, quality), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_BlurFilter[] = {
 	{"clone", (void *)BlurFilter_clone, thunk_BlurFilter_clone, false, 0, 0},
@@ -1918,8 +1918,8 @@ static Any thunk_BlurFilterPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_BlurFilterPlugin[] = {
-	{"API", 'n', 0, 0, &BlurFilterPlugin_API, 0},
-	{"_propNames", 'o', 0, 0, &BlurFilterPlugin__propNames, 'p'},
+	{"API", 'n', 0, 0, &BlurFilterPlugin_API, 0, NULL},
+	{"_propNames", 'o', 0, 0, &BlurFilterPlugin__propNames, 'p', NULL},
 };
 static const As3MethodInfo methods_BlurFilterPlugin[] = {
 	{"onInitTween", (void *)BlurFilterPlugin_onInitTween, thunk_BlurFilterPlugin_onInitTween, false, 3, 0},
@@ -1966,9 +1966,9 @@ static Any thunk_Bridge_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Bridge[] = {
-	{"_inConnection", 'o', 0, offsetof(Bridge, _inConnection), NULL, 'p'},
-	{"_outConnection", 'o', 0, offsetof(Bridge, _outConnection), NULL, 'p'},
-	{"_widgetId", 's', 0, offsetof(Bridge, _widgetId), NULL, 'p'},
+	{"_inConnection", 'o', 0, offsetof(Bridge, _inConnection), NULL, 'p', NULL},
+	{"_outConnection", 'o', 0, offsetof(Bridge, _outConnection), NULL, 'p', NULL},
+	{"_widgetId", 's', 0, offsetof(Bridge, _widgetId), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Bridge[] = {
 	{"get_widgetId", (void *)Bridge_get_widgetId, thunk_Bridge_get_widgetId, false, 0, 0},
@@ -1991,29 +1991,29 @@ static Any thunk_Capabilities_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Capabilities[] = {
-	{"avHardwareDisable", 'b', 0, 0, &Capabilities_avHardwareDisable, 0},
-	{"cpuArchitecture", 's', 0, 0, &Capabilities_cpuArchitecture, 0},
-	{"hasAccessibility", 'b', 0, 0, &Capabilities_hasAccessibility, 0},
-	{"hasAudio", 'b', 0, 0, &Capabilities_hasAudio, 0},
-	{"hasMP3", 'b', 0, 0, &Capabilities_hasMP3, 0},
-	{"hasStreamingAudio", 'b', 0, 0, &Capabilities_hasStreamingAudio, 0},
-	{"hasIME", 'b', 0, 0, &Capabilities_hasIME, 0},
-	{"isDebugger", 'b', 0, 0, &Capabilities_isDebugger, 0},
-	{"isEmbeddedInAcrobat", 'b', 0, 0, &Capabilities_isEmbeddedInAcrobat, 0},
-	{"language", 's', 0, 0, &Capabilities_language, 0},
-	{"localFileReadDisable", 'b', 0, 0, &Capabilities_localFileReadDisable, 0},
-	{"manufacturer", 's', 0, 0, &Capabilities_manufacturer, 0},
-	{"os", 's', 0, 0, &Capabilities_os, 0},
-	{"pixelAspectRatio", 'n', 0, 0, &Capabilities_pixelAspectRatio, 0},
-	{"playerType", 's', 0, 0, &Capabilities_playerType, 0},
-	{"screenColor", 's', 0, 0, &Capabilities_screenColor, 0},
-	{"screenDPI", 'n', 0, 0, &Capabilities_screenDPI, 0},
-	{"screenResolutionX", 'n', 0, 0, &Capabilities_screenResolutionX, 0},
-	{"screenResolutionY", 'n', 0, 0, &Capabilities_screenResolutionY, 0},
-	{"supports32BitProcesses", 'b', 0, 0, &Capabilities_supports32BitProcesses, 0},
-	{"supports64BitProcesses", 'b', 0, 0, &Capabilities_supports64BitProcesses, 0},
-	{"touchscreenType", 's', 0, 0, &Capabilities_touchscreenType, 0},
-	{"version", 's', 0, 0, &Capabilities_version, 0},
+	{"avHardwareDisable", 'b', 0, 0, &Capabilities_avHardwareDisable, 0, NULL},
+	{"cpuArchitecture", 's', 0, 0, &Capabilities_cpuArchitecture, 0, NULL},
+	{"hasAccessibility", 'b', 0, 0, &Capabilities_hasAccessibility, 0, NULL},
+	{"hasAudio", 'b', 0, 0, &Capabilities_hasAudio, 0, NULL},
+	{"hasMP3", 'b', 0, 0, &Capabilities_hasMP3, 0, NULL},
+	{"hasStreamingAudio", 'b', 0, 0, &Capabilities_hasStreamingAudio, 0, NULL},
+	{"hasIME", 'b', 0, 0, &Capabilities_hasIME, 0, NULL},
+	{"isDebugger", 'b', 0, 0, &Capabilities_isDebugger, 0, NULL},
+	{"isEmbeddedInAcrobat", 'b', 0, 0, &Capabilities_isEmbeddedInAcrobat, 0, NULL},
+	{"language", 's', 0, 0, &Capabilities_language, 0, NULL},
+	{"localFileReadDisable", 'b', 0, 0, &Capabilities_localFileReadDisable, 0, NULL},
+	{"manufacturer", 's', 0, 0, &Capabilities_manufacturer, 0, NULL},
+	{"os", 's', 0, 0, &Capabilities_os, 0, NULL},
+	{"pixelAspectRatio", 'n', 0, 0, &Capabilities_pixelAspectRatio, 0, NULL},
+	{"playerType", 's', 0, 0, &Capabilities_playerType, 0, NULL},
+	{"screenColor", 's', 0, 0, &Capabilities_screenColor, 0, NULL},
+	{"screenDPI", 'n', 0, 0, &Capabilities_screenDPI, 0, NULL},
+	{"screenResolutionX", 'n', 0, 0, &Capabilities_screenResolutionX, 0, NULL},
+	{"screenResolutionY", 'n', 0, 0, &Capabilities_screenResolutionY, 0, NULL},
+	{"supports32BitProcesses", 'b', 0, 0, &Capabilities_supports32BitProcesses, 0, NULL},
+	{"supports64BitProcesses", 'b', 0, 0, &Capabilities_supports64BitProcesses, 0, NULL},
+	{"touchscreenType", 's', 0, 0, &Capabilities_touchscreenType, 0, NULL},
+	{"version", 's', 0, 0, &Capabilities_version, 0, NULL},
 };
 static const As3MethodInfo methods_Capabilities[] = {
 	{"hasMultiChannelAudio", (void *)Capabilities_hasMultiChannelAudio, thunk_Capabilities_hasMultiChannelAudio, true, 1, 0},
@@ -2090,17 +2090,17 @@ static Any thunk_Coin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Coin[] = {
-	{"rect", 'o', 0, offsetof(Coin, rect), NULL, 0},
-	{"anim", 'o', 0, offsetof(Coin, anim), NULL, 0},
-	{"type", 'u', 0, offsetof(Coin, type), NULL, 0},
-	{"deadtime", 'u', 0, offsetof(Coin, deadtime), NULL, 0},
-	{"val", 'o', 0, offsetof(Coin, val), NULL, 'p'},
-	{"curanim", 's', 0, offsetof(Coin, curanim), NULL, 0},
-	{"sx", 'n', 0, offsetof(Coin, sx), NULL, 'p'},
-	{"sy", 'n', 0, offsetof(Coin, sy), NULL, 'p'},
-	{"wx", 'n', 0, offsetof(Coin, wx), NULL, 'p'},
-	{"wy", 'n', 0, offsetof(Coin, wy), NULL, 'p'},
-	{"mx", 'n', 0, offsetof(Coin, mx), NULL, 'p'},
+	{"rect", 'o', 0, offsetof(Coin, rect), NULL, 0, NULL},
+	{"anim", 'o', 0, offsetof(Coin, anim), NULL, 0, NULL},
+	{"type", 'u', 0, offsetof(Coin, type), NULL, 0, NULL},
+	{"deadtime", 'u', 0, offsetof(Coin, deadtime), NULL, 0, NULL},
+	{"val", 'o', 0, offsetof(Coin, val), NULL, 'p', NULL},
+	{"curanim", 's', 0, offsetof(Coin, curanim), NULL, 0, NULL},
+	{"sx", 'n', 0, offsetof(Coin, sx), NULL, 'p', NULL},
+	{"sy", 'n', 0, offsetof(Coin, sy), NULL, 'p', NULL},
+	{"wx", 'n', 0, offsetof(Coin, wx), NULL, 'p', NULL},
+	{"wy", 'n', 0, offsetof(Coin, wy), NULL, 'p', NULL},
+	{"mx", 'n', 0, offsetof(Coin, mx), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Coin[] = {
 	{"AnimFix", (void *)Coin_AnimFix, thunk_Coin_AnimFix, false, 3, 0},
@@ -2148,7 +2148,7 @@ static Any thunk_ColorMatrixFilter_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ColorMatrixFilter[] = {
-	{"_matrix", 'o', 0, offsetof(ColorMatrixFilter, _matrix), NULL, 'p'},
+	{"_matrix", 'o', 0, offsetof(ColorMatrixFilter, _matrix), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_ColorMatrixFilter[] = {
 	{"get_matrix", (void *)ColorMatrixFilter_get_matrix, thunk_ColorMatrixFilter_get_matrix, false, 0, 0},
@@ -2219,14 +2219,14 @@ static Any thunk_ColorMatrixFilterPlugin_new(void *self, int argc, const Any *ar
 }
 
 static const As3FieldInfo fields_ColorMatrixFilterPlugin[] = {
-	{"API", 'n', 0, 0, &ColorMatrixFilterPlugin_API, 0},
-	{"_propNames", 'o', 0, 0, &ColorMatrixFilterPlugin__propNames, 'p'},
-	{"_idMatrix", 'o', 0, 0, &ColorMatrixFilterPlugin__idMatrix, 'o'},
-	{"_lumR", 'n', 0, 0, &ColorMatrixFilterPlugin__lumR, 'o'},
-	{"_lumG", 'n', 0, 0, &ColorMatrixFilterPlugin__lumG, 'o'},
-	{"_lumB", 'n', 0, 0, &ColorMatrixFilterPlugin__lumB, 'o'},
-	{"_matrix", 'o', 0, offsetof(ColorMatrixFilterPlugin, _matrix), NULL, 'o'},
-	{"_matrixTween", 'o', 0, offsetof(ColorMatrixFilterPlugin, _matrixTween), NULL, 'o'},
+	{"API", 'n', 0, 0, &ColorMatrixFilterPlugin_API, 0, NULL},
+	{"_propNames", 'o', 0, 0, &ColorMatrixFilterPlugin__propNames, 'p', NULL},
+	{"_idMatrix", 'o', 0, 0, &ColorMatrixFilterPlugin__idMatrix, 'o', NULL},
+	{"_lumR", 'n', 0, 0, &ColorMatrixFilterPlugin__lumR, 'o', NULL},
+	{"_lumG", 'n', 0, 0, &ColorMatrixFilterPlugin__lumG, 'o', NULL},
+	{"_lumB", 'n', 0, 0, &ColorMatrixFilterPlugin__lumB, 'o', NULL},
+	{"_matrix", 'o', 0, offsetof(ColorMatrixFilterPlugin, _matrix), NULL, 'o', NULL},
+	{"_matrixTween", 'o', 0, offsetof(ColorMatrixFilterPlugin, _matrixTween), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_ColorMatrixFilterPlugin[] = {
 	{"colorize", (void *)ColorMatrixFilterPlugin_colorize, thunk_ColorMatrixFilterPlugin_colorize, true, 3, 0},
@@ -2253,7 +2253,7 @@ static Any thunk_ColorTransformPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ColorTransformPlugin[] = {
-	{"API", 'n', 0, 0, &ColorTransformPlugin_API, 0},
+	{"API", 'n', 0, 0, &ColorTransformPlugin_API, 0, NULL},
 };
 static const As3MethodInfo methods_ColorTransformPlugin[] = {
 	{"onInitTween", (void *)ColorTransformPlugin_onInitTween, thunk_ColorTransformPlugin_onInitTween, false, 3, 0},
@@ -2423,22 +2423,22 @@ static Any thunk_ContentDisplay_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ContentDisplay[] = {
-	{"_transformProps", 'a', 0, 0, &ContentDisplay__transformProps, 'o'},
-	{"_loader", 'o', 0, offsetof(ContentDisplay, _loader), NULL, 'o'},
-	{"_rawContent", 'o', 0, offsetof(ContentDisplay, _rawContent), NULL, 'o'},
-	{"_centerRegistration", 'b', 0, offsetof(ContentDisplay, _centerRegistration), NULL, 'o'},
-	{"_crop", 'b', 0, offsetof(ContentDisplay, _crop), NULL, 'o'},
-	{"_scaleMode", 's', 0, offsetof(ContentDisplay, _scaleMode), NULL, 'o'},
-	{"_hAlign", 's', 0, offsetof(ContentDisplay, _hAlign), NULL, 'o'},
-	{"_vAlign", 's', 0, offsetof(ContentDisplay, _vAlign), NULL, 'o'},
-	{"_bgColor", 'u', 0, offsetof(ContentDisplay, _bgColor), NULL, 'o'},
-	{"_bgAlpha", 'n', 0, offsetof(ContentDisplay, _bgAlpha), NULL, 'o'},
-	{"_fitWidth", 'n', 0, offsetof(ContentDisplay, _fitWidth), NULL, 'o'},
-	{"_fitHeight", 'n', 0, offsetof(ContentDisplay, _fitHeight), NULL, 'o'},
-	{"_cropContainer", 'o', 0, offsetof(ContentDisplay, _cropContainer), NULL, 'o'},
-	{"_nativeRect", 'q', 0, offsetof(ContentDisplay, _nativeRect), NULL, 'o'},
-	{"gcProtect", 'a', 0, offsetof(ContentDisplay, gcProtect), NULL, 0},
-	{"data", 'a', 0, offsetof(ContentDisplay, data), NULL, 0},
+	{"_transformProps", 'a', 0, 0, &ContentDisplay__transformProps, 'o', NULL},
+	{"_loader", 'o', 0, offsetof(ContentDisplay, _loader), NULL, 'o', NULL},
+	{"_rawContent", 'o', 0, offsetof(ContentDisplay, _rawContent), NULL, 'o', NULL},
+	{"_centerRegistration", 'b', 0, offsetof(ContentDisplay, _centerRegistration), NULL, 'o', NULL},
+	{"_crop", 'b', 0, offsetof(ContentDisplay, _crop), NULL, 'o', NULL},
+	{"_scaleMode", 's', 0, offsetof(ContentDisplay, _scaleMode), NULL, 'o', NULL},
+	{"_hAlign", 's', 0, offsetof(ContentDisplay, _hAlign), NULL, 'o', NULL},
+	{"_vAlign", 's', 0, offsetof(ContentDisplay, _vAlign), NULL, 'o', NULL},
+	{"_bgColor", 'u', 0, offsetof(ContentDisplay, _bgColor), NULL, 'o', NULL},
+	{"_bgAlpha", 'n', 0, offsetof(ContentDisplay, _bgAlpha), NULL, 'o', NULL},
+	{"_fitWidth", 'n', 0, offsetof(ContentDisplay, _fitWidth), NULL, 'o', NULL},
+	{"_fitHeight", 'n', 0, offsetof(ContentDisplay, _fitHeight), NULL, 'o', NULL},
+	{"_cropContainer", 'o', 0, offsetof(ContentDisplay, _cropContainer), NULL, 'o', NULL},
+	{"_nativeRect", 'q', 0, offsetof(ContentDisplay, _nativeRect), NULL, 'o', "Rectangle"},
+	{"gcProtect", 'a', 0, offsetof(ContentDisplay, gcProtect), NULL, 0, NULL},
+	{"data", 'a', 0, offsetof(ContentDisplay, data), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_ContentDisplay[] = {
 	{"dispose", (void *)ContentDisplay_dispose, thunk_ContentDisplay_dispose, false, 2, 0},
@@ -2466,6 +2466,282 @@ static const As3MethodInfo methods_ContentDisplay[] = {
 	{"get_loader", (void *)ContentDisplay_get_loader, thunk_ContentDisplay_get_loader, false, 0, 0},
 	{"set_loader", (void *)ContentDisplay_set_loader, thunk_ContentDisplay_set_loader, false, 1, 0},
 	{"$new", (void *)ContentDisplay_new, thunk_ContentDisplay_new, true, 0},
+};
+static Any thunk_Context3D_configureBackBuffer(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_configureBackBuffer((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)), (argc > 4 ? any_to_bool(argv[4]) : false));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_clear(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_clear((Context3D *)self, (argc > 0 ? any_to_num(argv[0]) : 0), (argc > 1 ? any_to_num(argv[1]) : 0), (argc > 2 ? any_to_num(argv[2]) : 0), (argc > 3 ? any_to_num(argv[3]) : 1), (argc > 4 ? any_to_num(argv[4]) : 1), (argc > 5 ? AS3_UINT(any_to_num(argv[5])) : 0), (argc > 6 ? AS3_UINT(any_to_num(argv[6])) : 0xFFFFFFFFu));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_present(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_present((Context3D *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_createProgram(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3D_createProgram((Context3D *)self));
+}
+
+static Any thunk_Context3D_createVertexBuffer(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3D_createVertexBuffer((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? any_coerce_str(argv[2]) : "staticDraw")));
+}
+
+static Any thunk_Context3D_createIndexBuffer(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3D_createIndexBuffer((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? any_coerce_str(argv[1]) : "staticDraw")));
+}
+
+static Any thunk_Context3D_createTexture(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3D_createTexture((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF)), (argc > 3 ? any_to_bool(argv[3]) : any_to_bool(ANY_UNDEF)), (argc > 4 ? AS3_INT(any_to_num(argv[4])) : 0)));
+}
+
+static Any thunk_Context3D_setProgram(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setProgram((Context3D *)self, (argc > 0 ? ((Program3D *)any_to_obj(argv[0])) : ((Program3D *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setProgramConstantsFromVector(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setProgramConstantsFromVector((Context3D *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? ((As3List *)any_to_obj(argv[2])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : (-1)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setProgramConstantsFromMatrix(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setProgramConstantsFromMatrix((Context3D *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? ((Matrix3D *)any_to_obj(argv[2])) : ((Matrix3D *)any_to_obj(ANY_UNDEF))), (argc > 3 ? any_to_bool(argv[3]) : false));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setVertexBufferAt(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setVertexBufferAt((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((VertexBuffer3D *)any_to_obj(argv[1])) : ((VertexBuffer3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0), (argc > 3 ? any_coerce_str(argv[3]) : "float4"));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setTextureAt(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setTextureAt((Context3D *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? ((Texture *)any_to_obj(argv[1])) : ((Texture *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setBlendFactors(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setBlendFactors((Context3D *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_blendNumber(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(Context3D_blendNumber((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
+}
+
+static Any thunk_Context3D_setDepthTest(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setDepthTest((Context3D *)self, (argc > 0 ? any_to_bool(argv[0]) : any_to_bool(ANY_UNDEF)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setCulling(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setCulling((Context3D *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setScissorRectangle(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setScissorRectangle((Context3D *)self, (argc > 0 ? ((Rectangle *)any_to_obj(argv[0])) : ((Rectangle *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_drawTriangles(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_drawTriangles((Context3D *)self, (argc > 0 ? ((IndexBuffer3D *)any_to_obj(argv[0])) : ((IndexBuffer3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : 0), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : (-1)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setRenderToTexture(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setRenderToTexture((Context3D *)self, (argc > 0 ? ((Texture *)any_to_obj(argv[0])) : ((Texture *)any_to_obj(ANY_UNDEF))), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : 0), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : 0));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_setRenderToBackBuffer(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_setRenderToBackBuffer((Context3D *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_target(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3D_target((Context3D *)self));
+}
+
+static Any thunk_Context3D_drawToBitmapData(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_drawToBitmapData((Context3D *)self, (argc > 0 ? ((BitmapData *)any_to_obj(argv[0])) : ((BitmapData *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_get_driverInfo(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_str(Context3D_get_driverInfo((Context3D *)self));
+}
+
+static Any thunk_Context3D_dispose(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Context3D_dispose((Context3D *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_Context3D_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3D_new((argc > 0 ? ((Stage3D *)any_to_obj(argv[0])) : NULL)));
+}
+
+static const As3FieldInfo fields_Context3D[] = {
+	{"enableErrorChecking", 'b', 0, offsetof(Context3D, enableErrorChecking), NULL, 0, NULL},
+	{"stage3D", 'o', 0, offsetof(Context3D, stage3D), NULL, 'p', NULL},
+	{"backBuffer", 'o', 0, offsetof(Context3D, backBuffer), NULL, 'p', NULL},
+	{"renderTarget", 'o', 0, offsetof(Context3D, renderTarget), NULL, 'p', NULL},
+	{"currentProgram", 'o', 0, offsetof(Context3D, currentProgram), NULL, 'p', NULL},
+	{"vertexConstants", 'o', 0, offsetof(Context3D, vertexConstants), NULL, 'p', NULL},
+	{"fragmentConstants", 'o', 0, offsetof(Context3D, fragmentConstants), NULL, 'p', NULL},
+	{"attributeBuffers", 'o', 0, offsetof(Context3D, attributeBuffers), NULL, 'p', NULL},
+	{"attributeOffsets", 'o', 0, offsetof(Context3D, attributeOffsets), NULL, 'p', NULL},
+	{"attributeFormats", 'o', 0, offsetof(Context3D, attributeFormats), NULL, 'p', NULL},
+	{"textures", 'o', 0, offsetof(Context3D, textures), NULL, 'p', NULL},
+	{"blendSource", 'i', 0, offsetof(Context3D, blendSource), NULL, 'p', NULL},
+	{"blendDestination", 'i', 0, offsetof(Context3D, blendDestination), NULL, 'p', NULL},
+	{"cullFace", 'i', 0, offsetof(Context3D, cullFace), NULL, 'p', NULL},
+	{"scissor", 'q', 0, offsetof(Context3D, scissor), NULL, 'p', "Rectangle"},
+};
+static const As3MethodInfo methods_Context3D[] = {
+	{"configureBackBuffer", (void *)Context3D_configureBackBuffer, thunk_Context3D_configureBackBuffer, false, 5, 0},
+	{"clear", (void *)Context3D_clear, thunk_Context3D_clear, false, 7, 0},
+	{"present", (void *)Context3D_present, thunk_Context3D_present, false, 0, 0},
+	{"createProgram", (void *)Context3D_createProgram, thunk_Context3D_createProgram, false, 0, 0},
+	{"createVertexBuffer", (void *)Context3D_createVertexBuffer, thunk_Context3D_createVertexBuffer, false, 3, 0},
+	{"createIndexBuffer", (void *)Context3D_createIndexBuffer, thunk_Context3D_createIndexBuffer, false, 2, 0},
+	{"createTexture", (void *)Context3D_createTexture, thunk_Context3D_createTexture, false, 5, 0},
+	{"setProgram", (void *)Context3D_setProgram, thunk_Context3D_setProgram, false, 1, 0},
+	{"setProgramConstantsFromVector", (void *)Context3D_setProgramConstantsFromVector, thunk_Context3D_setProgramConstantsFromVector, false, 4, 0},
+	{"setProgramConstantsFromMatrix", (void *)Context3D_setProgramConstantsFromMatrix, thunk_Context3D_setProgramConstantsFromMatrix, false, 4, 0},
+	{"setVertexBufferAt", (void *)Context3D_setVertexBufferAt, thunk_Context3D_setVertexBufferAt, false, 4, 0},
+	{"setTextureAt", (void *)Context3D_setTextureAt, thunk_Context3D_setTextureAt, false, 2, 0},
+	{"setBlendFactors", (void *)Context3D_setBlendFactors, thunk_Context3D_setBlendFactors, false, 2, 0},
+	{"blendNumber", (void *)Context3D_blendNumber, thunk_Context3D_blendNumber, true, 1, 'p'},
+	{"setDepthTest", (void *)Context3D_setDepthTest, thunk_Context3D_setDepthTest, false, 2, 0},
+	{"setCulling", (void *)Context3D_setCulling, thunk_Context3D_setCulling, false, 1, 0},
+	{"setScissorRectangle", (void *)Context3D_setScissorRectangle, thunk_Context3D_setScissorRectangle, false, 1, 0},
+	{"drawTriangles", (void *)Context3D_drawTriangles, thunk_Context3D_drawTriangles, false, 3, 0},
+	{"setRenderToTexture", (void *)Context3D_setRenderToTexture, thunk_Context3D_setRenderToTexture, false, 4, 0},
+	{"setRenderToBackBuffer", (void *)Context3D_setRenderToBackBuffer, thunk_Context3D_setRenderToBackBuffer, false, 0, 0},
+	{"target", (void *)Context3D_target, thunk_Context3D_target, false, 0, 'p'},
+	{"drawToBitmapData", (void *)Context3D_drawToBitmapData, thunk_Context3D_drawToBitmapData, false, 1, 0},
+	{"get_driverInfo", (void *)Context3D_get_driverInfo, thunk_Context3D_get_driverInfo, false, 0, 0},
+	{"dispose", (void *)Context3D_dispose, thunk_Context3D_dispose, false, 0, 0},
+	{"$new", (void *)Context3D_new, thunk_Context3D_new, true, 0},
+};
+static Any thunk_Context3DBlendFactor_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3DBlendFactor_new());
+}
+
+static const As3FieldInfo fields_Context3DBlendFactor[] = {
+	{"ZERO", 's', 0, 0, &Context3DBlendFactor_ZERO, 0, NULL},
+	{"ONE", 's', 0, 0, &Context3DBlendFactor_ONE, 0, NULL},
+	{"SOURCE_COLOR", 's', 0, 0, &Context3DBlendFactor_SOURCE_COLOR, 0, NULL},
+	{"ONE_MINUS_SOURCE_COLOR", 's', 0, 0, &Context3DBlendFactor_ONE_MINUS_SOURCE_COLOR, 0, NULL},
+	{"SOURCE_ALPHA", 's', 0, 0, &Context3DBlendFactor_SOURCE_ALPHA, 0, NULL},
+	{"ONE_MINUS_SOURCE_ALPHA", 's', 0, 0, &Context3DBlendFactor_ONE_MINUS_SOURCE_ALPHA, 0, NULL},
+	{"DESTINATION_ALPHA", 's', 0, 0, &Context3DBlendFactor_DESTINATION_ALPHA, 0, NULL},
+	{"ONE_MINUS_DESTINATION_ALPHA", 's', 0, 0, &Context3DBlendFactor_ONE_MINUS_DESTINATION_ALPHA, 0, NULL},
+	{"DESTINATION_COLOR", 's', 0, 0, &Context3DBlendFactor_DESTINATION_COLOR, 0, NULL},
+	{"ONE_MINUS_DESTINATION_COLOR", 's', 0, 0, &Context3DBlendFactor_ONE_MINUS_DESTINATION_COLOR, 0, NULL},
+};
+static const As3MethodInfo methods_Context3DBlendFactor[] = {
+	{"$new", (void *)Context3DBlendFactor_new, thunk_Context3DBlendFactor_new, true, 0},
+};
+static Any thunk_Context3DProgramType_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3DProgramType_new());
+}
+
+static const As3FieldInfo fields_Context3DProgramType[] = {
+	{"VERTEX", 's', 0, 0, &Context3DProgramType_VERTEX, 0, NULL},
+	{"FRAGMENT", 's', 0, 0, &Context3DProgramType_FRAGMENT, 0, NULL},
+};
+static const As3MethodInfo methods_Context3DProgramType[] = {
+	{"$new", (void *)Context3DProgramType_new, thunk_Context3DProgramType_new, true, 0},
+};
+static Any thunk_Context3DTriangleFace_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3DTriangleFace_new());
+}
+
+static const As3FieldInfo fields_Context3DTriangleFace[] = {
+	{"NONE", 's', 0, 0, &Context3DTriangleFace_NONE, 0, NULL},
+	{"FRONT", 's', 0, 0, &Context3DTriangleFace_FRONT, 0, NULL},
+	{"BACK", 's', 0, 0, &Context3DTriangleFace_BACK, 0, NULL},
+	{"FRONT_AND_BACK", 's', 0, 0, &Context3DTriangleFace_FRONT_AND_BACK, 0, NULL},
+};
+static const As3MethodInfo methods_Context3DTriangleFace[] = {
+	{"$new", (void *)Context3DTriangleFace_new, thunk_Context3DTriangleFace_new, true, 0},
+};
+static Any thunk_Context3DVertexBufferFormat_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Context3DVertexBufferFormat_new());
+}
+
+static const As3FieldInfo fields_Context3DVertexBufferFormat[] = {
+	{"FLOAT_1", 's', 0, 0, &Context3DVertexBufferFormat_FLOAT_1, 0, NULL},
+	{"FLOAT_2", 's', 0, 0, &Context3DVertexBufferFormat_FLOAT_2, 0, NULL},
+	{"FLOAT_3", 's', 0, 0, &Context3DVertexBufferFormat_FLOAT_3, 0, NULL},
+	{"FLOAT_4", 's', 0, 0, &Context3DVertexBufferFormat_FLOAT_4, 0, NULL},
+	{"BYTES_4", 's', 0, 0, &Context3DVertexBufferFormat_BYTES_4, 0, NULL},
+};
+static const As3MethodInfo methods_Context3DVertexBufferFormat[] = {
+	{"$new", (void *)Context3DVertexBufferFormat_new, thunk_Context3DVertexBufferFormat_new, true, 0},
 };
 static Any thunk_Core_Jumps(void *self, int argc, const Any *argv)
 {
@@ -2623,129 +2899,129 @@ static Any thunk_Core_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Core[] = {
-	{"girl", 'o', 0, 0, &Core_girl, 0},
-	{"gen", 'o', 0, 0, &Core_gen, 0},
-	{"medhud", 'o', 0, 0, &Core_medhud, 0},
-	{"Tooltip", 'o', 0, 0, &Core_Tooltip, 0},
-	{"Coins", 'u', 0, 0, &Core_Coins, 0},
-	{"Upgrades", 'o', 0, 0, &Core_Upgrades, 0},
-	{"Medals", 'o', 0, 0, &Core_Medals, 0},
-	{"TutorialON", 'b', 0, 0, &Core_TutorialON, 0},
-	{"vDist", 'u', 0, 0, &Core_vDist, 0},
-	{"vTime", 'u', 0, 0, &Core_vTime, 0},
-	{"totalDist", 'u', 0, 0, &Core_totalDist, 0},
-	{"firstDist", 'u', 0, 0, &Core_firstDist, 0},
-	{"totalDeaths", 'u', 0, 0, &Core_totalDeaths, 0},
-	{"totalFox", 'u', 0, 0, &Core_totalFox, 0},
-	{"totalWolf", 'u', 0, 0, &Core_totalWolf, 0},
-	{"totalBear", 'u', 0, 0, &Core_totalBear, 0},
-	{"totalFires", 'u', 0, 0, &Core_totalFires, 0},
-	{"totalMush", 'u', 0, 0, &Core_totalMush, 0},
-	{"totalObs", 'u', 0, 0, &Core_totalObs, 0},
-	{"WonGame", 'b', 0, 0, &Core_WonGame, 0},
-	{"file", 'o', 0, 0, &Core_file, 0},
-	{"music", 'o', 0, 0, &Core_music, 0},
-	{"sfx", 'o', 0, 0, &Core_sfx, 0},
-	{"I", 'o', 0, 0, &Core_I, 0},
-	{"MCscore", 'o', 0, 0, &Core_MCscore, 0},
-	{"MCmedal", 'o', 0, 0, &Core_MCmedal, 0},
-	{"GameState", 'u', 0, 0, &Core_GameState, 0},
-	{"gDot", 'o', 0, 0, &Core_gDot_, 0},
-	{"bMenu", 'o', 0, 0, &Core_bMenu_, 0},
-	{"bResults", 'o', 0, 0, &Core_bResults_, 0},
-	{"gGirl", 'o', 0, 0, &Core_gGirl_, 0},
-	{"gGirlEars", 'o', 0, 0, &Core_gGirlEars_, 0},
-	{"gGirlSword", 'o', 0, 0, &Core_gGirlSword_, 0},
-	{"gGirlFight", 'o', 0, 0, &Core_gGirlFight_, 0},
-	{"gHP", 'o', 0, 0, &Core_gHP_, 0},
-	{"gJumpObj", 'o', 0, 0, &Core_gJumpObj_, 0},
-	{"gEnemies", 'o', 0, 0, &Core_gEnemies_, 0},
-	{"gDeath", 'o', 0, 0, &Core_gDeath_, 0},
-	{"gCoins", 'o', 0, 0, &Core_gCoins_, 0},
-	{"gBigSword", 'o', 0, 0, &Core_gBigSword_, 0},
-	{"gBigCursor", 'o', 0, 0, &Core_gBigCursor_, 0},
-	{"gBigRange", 'o', 0, 0, &Core_gBigRange_, 0},
-	{"gBubble", 'o', 0, 0, &Core_gBubble_, 0},
-	{"bf1", 'o', 0, 0, &Core_bf1_, 0},
-	{"bf2", 'o', 0, 0, &Core_bf2_, 0},
-	{"bf3", 'o', 0, 0, &Core_bf3_, 0},
-	{"bf4", 'o', 0, 0, &Core_bf4_, 0},
-	{"bf5", 'o', 0, 0, &Core_bf5_, 0},
-	{"bRetro", 'o', 0, 0, &Core_bRetro_, 0},
-	{"mBkg", 'o', 0, 0, &Core_mBkg_, 0},
-	{"mFrg", 'o', 0, 0, &Core_mFrg_, 0},
-	{"mHouse", 'o', 0, 0, &Core_mHouse_, 0},
-	{"mFogL", 'o', 0, 0, &Core_mFogL_, 0},
-	{"mFogR", 'o', 0, 0, &Core_mFogR_, 0},
-	{"mTitle", 'o', 0, 0, &Core_mTitle_, 0},
-	{"mStripe", 'o', 0, 0, &Core_mStripe_, 0},
-	{"eAnim", 'o', 0, 0, &Core_eAnim_, 0},
-	{"eField", 'o', 0, 0, &Core_eField_, 0},
-	{"eRainbow", 'o', 0, 0, &Core_eRainbow_, 0},
-	{"eSpark", 'o', 0, 0, &Core_eSpark_, 0},
-	{"eStar", 'o', 0, 0, &Core_eStar_, 0},
-	{"ecPink", 'o', 0, 0, &Core_ecPink_, 0},
-	{"ecWhite", 'o', 0, 0, &Core_ecWhite_, 0},
-	{"credMusic", 'o', 0, 0, &Core_credMusic_, 0},
-	{"credWWW", 'o', 0, 0, &Core_credWWW_, 0},
-	{"credFB", 'o', 0, 0, &Core_credFB_, 0},
-	{"resRuler", 'o', 0, 0, &Core_resRuler_, 0},
-	{"resClock", 'o', 0, 0, &Core_resClock_, 0},
-	{"resMochi", 'o', 0, 0, &Core_resMochi_, 0},
-	{"resFox", 'o', 0, 0, &Core_resFox_, 0},
-	{"resWolf", 'o', 0, 0, &Core_resWolf_, 0},
-	{"resBear", 'o', 0, 0, &Core_resBear_, 0},
-	{"bMed1", 'o', 0, 0, &Core_bMed1_, 0},
-	{"bMed2", 'o', 0, 0, &Core_bMed2_, 0},
-	{"btnMute", 'o', 0, 0, &Core_btnMute_, 0},
-	{"tMark", 'o', 0, 0, &Core_tMark_, 0},
-	{"tStart", 'o', 0, 0, &Core_tStart_, 0},
-	{"tMedals", 'o', 0, 0, &Core_tMedals_, 0},
-	{"tUpBig", 'o', 0, 0, &Core_tUpBig_, 0},
-	{"tOptions", 'o', 0, 0, &Core_tOptions_, 0},
-	{"tCredits", 'o', 0, 0, &Core_tCredits_, 0},
-	{"tTryAgain", 'o', 0, 0, &Core_tTryAgain_, 0},
-	{"tUpgrades", 'o', 0, 0, &Core_tUpgrades_, 0},
-	{"tBTM", 'o', 0, 0, &Core_tBTM_, 0},
-	{"tBack", 'o', 0, 0, &Core_tBack_, 0},
-	{"tYes", 'o', 0, 0, &Core_tYes_, 0},
-	{"tNo", 'o', 0, 0, &Core_tNo_, 0},
-	{"tAYS", 'o', 0, 0, &Core_tAYS_, 0},
-	{"tYWU", 'o', 0, 0, &Core_tYWU_, 0},
-	{"tTNIO", 'o', 0, 0, &Core_tTNIO_, 0},
-	{"tGNST", 'o', 0, 0, &Core_tGNST_, 0},
-	{"tAtk", 'o', 0, 0, &Core_tAtk_, 0},
-	{"bPause", 'o', 0, 0, &Core_bPause_, 0},
-	{"gMedals", 'o', 0, 0, &Core_gMedals_, 0},
-	{"TutTxt", 'o', 0, 0, &Core_TutTxt, 0},
-	{"MedNames", 'o', 0, 0, &Core_MedNames, 0},
-	{"MedTips", 'o', 0, 0, &Core_MedTips, 0},
-	{"_m", 'o', 0, 0, &Core__m, 0},
-	{"UpDesc", 'o', 0, 0, &Core_UpDesc, 0},
-	{"Costs", 'o', 0, 0, &Core_Costs, 0},
-	{"jct", 'o', 0, 0, &Core_jct, 'p'},
-	{"jht", 'o', 0, 0, &Core_jht, 'p'},
-	{"jrt", 'o', 0, 0, &Core_jrt, 'p'},
-	{"Speed", 'n', 0, 0, &Core_Speed, 0},
-	{"Quality", 'u', 0, 0, &Core_Quality, 0},
-	{"RetroON", 'b', 0, 0, &Core_RetroON, 0},
-	{"kJump", 's', 0, 0, &Core_kJump, 0},
-	{"kAtk", 's', 0, 0, &Core_kAtk, 0},
-	{"iJump", 'u', 0, 0, &Core_iJump, 0},
-	{"iAtk", 'u', 0, 0, &Core_iAtk, 0},
-	{"musicMenu", 'o', 0, 0, &Core_musicMenu_, 0},
-	{"musicMain", 'o', 0, 0, &Core_musicMain_, 0},
-	{"sfxMedal", 'o', 0, 0, &Core_sfxMedal_, 'p'},
-	{"sfxHurt", 'o', 0, 0, &Core_sfxHurt_, 'p'},
-	{"sfxSword", 'o', 0, 0, &Core_sfxSword_, 'p'},
-	{"sfxDeath", 'o', 0, 0, &Core_sfxDeath_, 'p'},
-	{"sfxBurn", 'o', 0, 0, &Core_sfxBurn_, 'p'},
-	{"sfxEndPop", 'o', 0, 0, &Core_sfxEndPop_, 'p'},
-	{"sfxCoin", 'o', 0, 0, &Core_sfxCoin_, 'p'},
-	{"sfxJump1", 'o', 0, 0, &Core_sfxJump1_, 'p'},
-	{"sfxJump2", 'o', 0, 0, &Core_sfxJump2_, 'p'},
-	{"sfxJump3", 'o', 0, 0, &Core_sfxJump3_, 'p'},
-	{"ngInit", 'u', 0, 0, &Core_ngInit, 0},
+	{"girl", 'o', 0, 0, &Core_girl, 0, NULL},
+	{"gen", 'o', 0, 0, &Core_gen, 0, NULL},
+	{"medhud", 'o', 0, 0, &Core_medhud, 0, NULL},
+	{"Tooltip", 'o', 0, 0, &Core_Tooltip, 0, NULL},
+	{"Coins", 'u', 0, 0, &Core_Coins, 0, NULL},
+	{"Upgrades", 'o', 0, 0, &Core_Upgrades, 0, NULL},
+	{"Medals", 'o', 0, 0, &Core_Medals, 0, NULL},
+	{"TutorialON", 'b', 0, 0, &Core_TutorialON, 0, NULL},
+	{"vDist", 'u', 0, 0, &Core_vDist, 0, NULL},
+	{"vTime", 'u', 0, 0, &Core_vTime, 0, NULL},
+	{"totalDist", 'u', 0, 0, &Core_totalDist, 0, NULL},
+	{"firstDist", 'u', 0, 0, &Core_firstDist, 0, NULL},
+	{"totalDeaths", 'u', 0, 0, &Core_totalDeaths, 0, NULL},
+	{"totalFox", 'u', 0, 0, &Core_totalFox, 0, NULL},
+	{"totalWolf", 'u', 0, 0, &Core_totalWolf, 0, NULL},
+	{"totalBear", 'u', 0, 0, &Core_totalBear, 0, NULL},
+	{"totalFires", 'u', 0, 0, &Core_totalFires, 0, NULL},
+	{"totalMush", 'u', 0, 0, &Core_totalMush, 0, NULL},
+	{"totalObs", 'u', 0, 0, &Core_totalObs, 0, NULL},
+	{"WonGame", 'b', 0, 0, &Core_WonGame, 0, NULL},
+	{"file", 'o', 0, 0, &Core_file, 0, NULL},
+	{"music", 'o', 0, 0, &Core_music, 0, NULL},
+	{"sfx", 'o', 0, 0, &Core_sfx, 0, NULL},
+	{"I", 'o', 0, 0, &Core_I, 0, NULL},
+	{"MCscore", 'o', 0, 0, &Core_MCscore, 0, NULL},
+	{"MCmedal", 'o', 0, 0, &Core_MCmedal, 0, NULL},
+	{"GameState", 'u', 0, 0, &Core_GameState, 0, NULL},
+	{"gDot", 'o', 0, 0, &Core_gDot_, 0, NULL},
+	{"bMenu", 'o', 0, 0, &Core_bMenu_, 0, NULL},
+	{"bResults", 'o', 0, 0, &Core_bResults_, 0, NULL},
+	{"gGirl", 'o', 0, 0, &Core_gGirl_, 0, NULL},
+	{"gGirlEars", 'o', 0, 0, &Core_gGirlEars_, 0, NULL},
+	{"gGirlSword", 'o', 0, 0, &Core_gGirlSword_, 0, NULL},
+	{"gGirlFight", 'o', 0, 0, &Core_gGirlFight_, 0, NULL},
+	{"gHP", 'o', 0, 0, &Core_gHP_, 0, NULL},
+	{"gJumpObj", 'o', 0, 0, &Core_gJumpObj_, 0, NULL},
+	{"gEnemies", 'o', 0, 0, &Core_gEnemies_, 0, NULL},
+	{"gDeath", 'o', 0, 0, &Core_gDeath_, 0, NULL},
+	{"gCoins", 'o', 0, 0, &Core_gCoins_, 0, NULL},
+	{"gBigSword", 'o', 0, 0, &Core_gBigSword_, 0, NULL},
+	{"gBigCursor", 'o', 0, 0, &Core_gBigCursor_, 0, NULL},
+	{"gBigRange", 'o', 0, 0, &Core_gBigRange_, 0, NULL},
+	{"gBubble", 'o', 0, 0, &Core_gBubble_, 0, NULL},
+	{"bf1", 'o', 0, 0, &Core_bf1_, 0, NULL},
+	{"bf2", 'o', 0, 0, &Core_bf2_, 0, NULL},
+	{"bf3", 'o', 0, 0, &Core_bf3_, 0, NULL},
+	{"bf4", 'o', 0, 0, &Core_bf4_, 0, NULL},
+	{"bf5", 'o', 0, 0, &Core_bf5_, 0, NULL},
+	{"bRetro", 'o', 0, 0, &Core_bRetro_, 0, NULL},
+	{"mBkg", 'o', 0, 0, &Core_mBkg_, 0, NULL},
+	{"mFrg", 'o', 0, 0, &Core_mFrg_, 0, NULL},
+	{"mHouse", 'o', 0, 0, &Core_mHouse_, 0, NULL},
+	{"mFogL", 'o', 0, 0, &Core_mFogL_, 0, NULL},
+	{"mFogR", 'o', 0, 0, &Core_mFogR_, 0, NULL},
+	{"mTitle", 'o', 0, 0, &Core_mTitle_, 0, NULL},
+	{"mStripe", 'o', 0, 0, &Core_mStripe_, 0, NULL},
+	{"eAnim", 'o', 0, 0, &Core_eAnim_, 0, NULL},
+	{"eField", 'o', 0, 0, &Core_eField_, 0, NULL},
+	{"eRainbow", 'o', 0, 0, &Core_eRainbow_, 0, NULL},
+	{"eSpark", 'o', 0, 0, &Core_eSpark_, 0, NULL},
+	{"eStar", 'o', 0, 0, &Core_eStar_, 0, NULL},
+	{"ecPink", 'o', 0, 0, &Core_ecPink_, 0, NULL},
+	{"ecWhite", 'o', 0, 0, &Core_ecWhite_, 0, NULL},
+	{"credMusic", 'o', 0, 0, &Core_credMusic_, 0, NULL},
+	{"credWWW", 'o', 0, 0, &Core_credWWW_, 0, NULL},
+	{"credFB", 'o', 0, 0, &Core_credFB_, 0, NULL},
+	{"resRuler", 'o', 0, 0, &Core_resRuler_, 0, NULL},
+	{"resClock", 'o', 0, 0, &Core_resClock_, 0, NULL},
+	{"resMochi", 'o', 0, 0, &Core_resMochi_, 0, NULL},
+	{"resFox", 'o', 0, 0, &Core_resFox_, 0, NULL},
+	{"resWolf", 'o', 0, 0, &Core_resWolf_, 0, NULL},
+	{"resBear", 'o', 0, 0, &Core_resBear_, 0, NULL},
+	{"bMed1", 'o', 0, 0, &Core_bMed1_, 0, NULL},
+	{"bMed2", 'o', 0, 0, &Core_bMed2_, 0, NULL},
+	{"btnMute", 'o', 0, 0, &Core_btnMute_, 0, NULL},
+	{"tMark", 'o', 0, 0, &Core_tMark_, 0, NULL},
+	{"tStart", 'o', 0, 0, &Core_tStart_, 0, NULL},
+	{"tMedals", 'o', 0, 0, &Core_tMedals_, 0, NULL},
+	{"tUpBig", 'o', 0, 0, &Core_tUpBig_, 0, NULL},
+	{"tOptions", 'o', 0, 0, &Core_tOptions_, 0, NULL},
+	{"tCredits", 'o', 0, 0, &Core_tCredits_, 0, NULL},
+	{"tTryAgain", 'o', 0, 0, &Core_tTryAgain_, 0, NULL},
+	{"tUpgrades", 'o', 0, 0, &Core_tUpgrades_, 0, NULL},
+	{"tBTM", 'o', 0, 0, &Core_tBTM_, 0, NULL},
+	{"tBack", 'o', 0, 0, &Core_tBack_, 0, NULL},
+	{"tYes", 'o', 0, 0, &Core_tYes_, 0, NULL},
+	{"tNo", 'o', 0, 0, &Core_tNo_, 0, NULL},
+	{"tAYS", 'o', 0, 0, &Core_tAYS_, 0, NULL},
+	{"tYWU", 'o', 0, 0, &Core_tYWU_, 0, NULL},
+	{"tTNIO", 'o', 0, 0, &Core_tTNIO_, 0, NULL},
+	{"tGNST", 'o', 0, 0, &Core_tGNST_, 0, NULL},
+	{"tAtk", 'o', 0, 0, &Core_tAtk_, 0, NULL},
+	{"bPause", 'o', 0, 0, &Core_bPause_, 0, NULL},
+	{"gMedals", 'o', 0, 0, &Core_gMedals_, 0, NULL},
+	{"TutTxt", 'o', 0, 0, &Core_TutTxt, 0, NULL},
+	{"MedNames", 'o', 0, 0, &Core_MedNames, 0, NULL},
+	{"MedTips", 'o', 0, 0, &Core_MedTips, 0, NULL},
+	{"_m", 'o', 0, 0, &Core__m, 0, NULL},
+	{"UpDesc", 'o', 0, 0, &Core_UpDesc, 0, NULL},
+	{"Costs", 'o', 0, 0, &Core_Costs, 0, NULL},
+	{"jct", 'o', 0, 0, &Core_jct, 'p', NULL},
+	{"jht", 'o', 0, 0, &Core_jht, 'p', NULL},
+	{"jrt", 'o', 0, 0, &Core_jrt, 'p', NULL},
+	{"Speed", 'n', 0, 0, &Core_Speed, 0, NULL},
+	{"Quality", 'u', 0, 0, &Core_Quality, 0, NULL},
+	{"RetroON", 'b', 0, 0, &Core_RetroON, 0, NULL},
+	{"kJump", 's', 0, 0, &Core_kJump, 0, NULL},
+	{"kAtk", 's', 0, 0, &Core_kAtk, 0, NULL},
+	{"iJump", 'u', 0, 0, &Core_iJump, 0, NULL},
+	{"iAtk", 'u', 0, 0, &Core_iAtk, 0, NULL},
+	{"musicMenu", 'o', 0, 0, &Core_musicMenu_, 0, NULL},
+	{"musicMain", 'o', 0, 0, &Core_musicMain_, 0, NULL},
+	{"sfxMedal", 'o', 0, 0, &Core_sfxMedal_, 'p', NULL},
+	{"sfxHurt", 'o', 0, 0, &Core_sfxHurt_, 'p', NULL},
+	{"sfxSword", 'o', 0, 0, &Core_sfxSword_, 'p', NULL},
+	{"sfxDeath", 'o', 0, 0, &Core_sfxDeath_, 'p', NULL},
+	{"sfxBurn", 'o', 0, 0, &Core_sfxBurn_, 'p', NULL},
+	{"sfxEndPop", 'o', 0, 0, &Core_sfxEndPop_, 'p', NULL},
+	{"sfxCoin", 'o', 0, 0, &Core_sfxCoin_, 'p', NULL},
+	{"sfxJump1", 'o', 0, 0, &Core_sfxJump1_, 'p', NULL},
+	{"sfxJump2", 'o', 0, 0, &Core_sfxJump2_, 'p', NULL},
+	{"sfxJump3", 'o', 0, 0, &Core_sfxJump3_, 'p', NULL},
+	{"ngInit", 'u', 0, 0, &Core_ngInit, 0, NULL},
 };
 static const As3MethodInfo methods_Core[] = {
 	{"Jumps", (void *)Core_Jumps, thunk_Core_Jumps, true, 0, 0},
@@ -3953,16 +4229,37 @@ static Any thunk_Date_get_fullYearUTC(void *self, int argc, const Any *argv)
 	return any_num(Date_get_fullYearUTC((Date *)self));
 }
 
+static Any thunk_Date_set_fullYearUTC(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Date_set_fullYearUTC((Date *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
 static Any thunk_Date_get_monthUTC(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
 	return any_num(Date_get_monthUTC((Date *)self));
 }
 
+static Any thunk_Date_set_monthUTC(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Date_set_monthUTC((Date *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
 static Any thunk_Date_get_dateUTC(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
 	return any_num(Date_get_dateUTC((Date *)self));
+}
+
+static Any thunk_Date_set_dateUTC(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Date_set_dateUTC((Date *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
 }
 
 static Any thunk_Date_get_dayUTC(void *self, int argc, const Any *argv)
@@ -3977,10 +4274,24 @@ static Any thunk_Date_get_hoursUTC(void *self, int argc, const Any *argv)
 	return any_num(Date_get_hoursUTC((Date *)self));
 }
 
+static Any thunk_Date_set_hoursUTC(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Date_set_hoursUTC((Date *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
 static Any thunk_Date_get_minutesUTC(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
 	return any_num(Date_get_minutesUTC((Date *)self));
+}
+
+static Any thunk_Date_set_minutesUTC(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Date_set_minutesUTC((Date *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
 }
 
 static Any thunk_Date_get_secondsUTC(void *self, int argc, const Any *argv)
@@ -3989,10 +4300,24 @@ static Any thunk_Date_get_secondsUTC(void *self, int argc, const Any *argv)
 	return any_num(Date_get_secondsUTC((Date *)self));
 }
 
+static Any thunk_Date_set_secondsUTC(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Date_set_secondsUTC((Date *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
 static Any thunk_Date_get_millisecondsUTC(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
 	return any_num(Date_get_millisecondsUTC((Date *)self));
+}
+
+static Any thunk_Date_set_millisecondsUTC(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Date_set_millisecondsUTC((Date *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
 }
 
 static Any thunk_Date_two(void *self, int argc, const Any *argv)
@@ -4050,10 +4375,10 @@ static Any thunk_Date_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Date[] = {
-	{"MS_PER_DAY", 'n', 0, 0, &Date_MS_PER_DAY, 'p'},
-	{"DAYS", 'o', 0, 0, &Date_DAYS, 'p'},
-	{"MONTHS", 'o', 0, 0, &Date_MONTHS, 'p'},
-	{"_t", 'n', 0, offsetof(Date, _t), NULL, 'p'},
+	{"MS_PER_DAY", 'n', 0, 0, &Date_MS_PER_DAY, 'p', NULL},
+	{"DAYS", 'o', 0, 0, &Date_DAYS, 'p', NULL},
+	{"MONTHS", 'o', 0, 0, &Date_MONTHS, 'p', NULL},
+	{"_t", 'n', 0, offsetof(Date, _t), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Date[] = {
 	{"floorDiv", (void *)Date_floorDiv, thunk_Date_floorDiv, true, 2, 'p'},
@@ -4133,13 +4458,20 @@ static const As3MethodInfo methods_Date[] = {
 	{"set_milliseconds", (void *)Date_set_milliseconds, thunk_Date_set_milliseconds, false, 1, 0},
 	{"get_timezoneOffset", (void *)Date_get_timezoneOffset, thunk_Date_get_timezoneOffset, false, 0, 0},
 	{"get_fullYearUTC", (void *)Date_get_fullYearUTC, thunk_Date_get_fullYearUTC, false, 0, 0},
+	{"set_fullYearUTC", (void *)Date_set_fullYearUTC, thunk_Date_set_fullYearUTC, false, 1, 0},
 	{"get_monthUTC", (void *)Date_get_monthUTC, thunk_Date_get_monthUTC, false, 0, 0},
+	{"set_monthUTC", (void *)Date_set_monthUTC, thunk_Date_set_monthUTC, false, 1, 0},
 	{"get_dateUTC", (void *)Date_get_dateUTC, thunk_Date_get_dateUTC, false, 0, 0},
+	{"set_dateUTC", (void *)Date_set_dateUTC, thunk_Date_set_dateUTC, false, 1, 0},
 	{"get_dayUTC", (void *)Date_get_dayUTC, thunk_Date_get_dayUTC, false, 0, 0},
 	{"get_hoursUTC", (void *)Date_get_hoursUTC, thunk_Date_get_hoursUTC, false, 0, 0},
+	{"set_hoursUTC", (void *)Date_set_hoursUTC, thunk_Date_set_hoursUTC, false, 1, 0},
 	{"get_minutesUTC", (void *)Date_get_minutesUTC, thunk_Date_get_minutesUTC, false, 0, 0},
+	{"set_minutesUTC", (void *)Date_set_minutesUTC, thunk_Date_set_minutesUTC, false, 1, 0},
 	{"get_secondsUTC", (void *)Date_get_secondsUTC, thunk_Date_get_secondsUTC, false, 0, 0},
+	{"set_secondsUTC", (void *)Date_set_secondsUTC, thunk_Date_set_secondsUTC, false, 1, 0},
 	{"get_millisecondsUTC", (void *)Date_get_millisecondsUTC, thunk_Date_get_millisecondsUTC, false, 0, 0},
+	{"set_millisecondsUTC", (void *)Date_set_millisecondsUTC, thunk_Date_set_millisecondsUTC, false, 1, 0},
 	{"two", (void *)Date_two, thunk_Date_two, true, 1, 'p'},
 	{"toTimeString", (void *)Date_toTimeString, thunk_Date_toTimeString, false, 0, 0},
 	{"toDateString", (void *)Date_toDateString, thunk_Date_toDateString, false, 0, 0},
@@ -4199,7 +4531,7 @@ static Any thunk_DebugPathDisplay_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_DebugPathDisplay[] = {
-	{"_paths", 'o', 0, offsetof(DebugPathDisplay, _paths), NULL, 'o'},
+	{"_paths", 'o', 0, offsetof(DebugPathDisplay, _paths), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_DebugPathDisplay[] = {
 	{"destroy", (void *)DebugPathDisplay_destroy, thunk_DebugPathDisplay_destroy, false, 0, 0},
@@ -4498,6 +4830,12 @@ static Any thunk_DisplayObject_hitTestPoint(void *self, int argc, const Any *arg
 	return any_bool(DisplayObject_hitTestPoint((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : false)));
 }
 
+static Any thunk_DisplayObject_mouseHitTest(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(DisplayObject_mouseHitTest((DisplayObject *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
 static Any thunk_DisplayObject_renderContent(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -4627,73 +4965,72 @@ static Any thunk_DisplayObject_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_DisplayObject[] = {
-	{"_instances", 'i', 0, 0, &DisplayObject__instances, 'p'},
-	{"name", 's', 0, offsetof(DisplayObject, name), NULL, 0},
-	{"x", 'n', 0, offsetof(DisplayObject, x), NULL, 0},
-	{"y", 'n', 0, offsetof(DisplayObject, y), NULL, 0},
-	{"scaleX", 'n', 0, offsetof(DisplayObject, scaleX), NULL, 0},
-	{"scaleY", 'n', 0, offsetof(DisplayObject, scaleY), NULL, 0},
-	{"alpha", 'n', 0, offsetof(DisplayObject, alpha), NULL, 0},
-	{"visible", 'b', 0, offsetof(DisplayObject, visible), NULL, 0},
-	{"cacheAsBitmap", 'b', 0, offsetof(DisplayObject, cacheAsBitmap), NULL, 0},
-	{"_mask", 'o', 0, offsetof(DisplayObject, _mask), NULL, 'p'},
-	{"_maskOwner", 'o', 0, offsetof(DisplayObject, _maskOwner), NULL, 'p'},
-	{"_parent", 'o', 0, offsetof(DisplayObject, _parent), NULL, 'o'},
-	{"_rotation", 'n', 0, offsetof(DisplayObject, _rotation), NULL, 'p'},
-	{"adoptingStage", 'o', 0, 0, &DisplayObject_adoptingStage, 0},
-	{"adoptingClass", 'o', 0, 0, &DisplayObject_adoptingClass, 0},
-	{"_swfInfo", 'o', 0, 0, &DisplayObject__swfInfo, 'p'},
-	{"loadedBy", 'o', 0, offsetof(DisplayObject, loadedBy), NULL, 0},
-	{"_broadcast", 'a', 0, 0, &DisplayObject__broadcast, 'p'},
-	{"_broadcastWeak", 'a', 0, 0, &DisplayObject__broadcastWeak, 'p'},
-	{"pointerX", 'n', 0, 0, &DisplayObject_pointerX, 0},
-	{"pointerY", 'n', 0, 0, &DisplayObject_pointerY, 0},
-	{"blendMode", 's', 0, offsetof(DisplayObject, blendMode), NULL, 0},
-	{"_blendShader", 'o', 0, offsetof(DisplayObject, _blendShader), NULL, 'p'},
-	{"filters", 'o', 0, offsetof(DisplayObject, filters), NULL, 0},
-	{"scrollRect", 'q', 0, offsetof(DisplayObject, scrollRect), NULL, 0},
-	{"opaqueBackground", 'a', 0, offsetof(DisplayObject, opaqueBackground), NULL, 0},
-	{"accessibilityProperties", 'a', 0, offsetof(DisplayObject, accessibilityProperties), NULL, 0},
-	{"z", 'n', 0, offsetof(DisplayObject, z), NULL, 0},
-	{"scaleZ", 'n', 0, offsetof(DisplayObject, scaleZ), NULL, 0},
-	{"rotationX", 'n', 0, offsetof(DisplayObject, rotationX), NULL, 0},
-	{"rotationY", 'n', 0, offsetof(DisplayObject, rotationY), NULL, 0},
-	{"rotationZ", 'n', 0, offsetof(DisplayObject, rotationZ), NULL, 0},
-	{"scale9Grid", 'q', 0, offsetof(DisplayObject, scale9Grid), NULL, 0},
-	{"cA", 'n', 0, 0, &DisplayObject_cA, 'p'},
-	{"cB", 'n', 0, 0, &DisplayObject_cB, 'p'},
-	{"cC", 'n', 0, 0, &DisplayObject_cC, 'p'},
-	{"cD", 'n', 0, 0, &DisplayObject_cD, 'p'},
-	{"cX", 'n', 0, 0, &DisplayObject_cX, 'p'},
-	{"cY", 'n', 0, 0, &DisplayObject_cY, 'p'},
-	{"lA", 'n', 0, 0, &DisplayObject_lA, 'p'},
-	{"lB", 'n', 0, 0, &DisplayObject_lB, 'p'},
-	{"lC", 'n', 0, 0, &DisplayObject_lC, 'p'},
-	{"lD", 'n', 0, 0, &DisplayObject_lD, 'p'},
-	{"accL", 'n', 0, 0, &DisplayObject_accL, 'p'},
-	{"accT", 'n', 0, 0, &DisplayObject_accT, 'p'},
-	{"accR", 'n', 0, 0, &DisplayObject_accR, 'p'},
-	{"accB", 'n', 0, 0, &DisplayObject_accB, 'p'},
-	{"accAny", 'b', 0, 0, &DisplayObject_accAny, 'p'},
-	{"boxL", 'n', 0, 0, &DisplayObject_boxL, 'o'},
-	{"boxT", 'n', 0, 0, &DisplayObject_boxT, 'o'},
-	{"boxR", 'n', 0, 0, &DisplayObject_boxR, 'o'},
-	{"boxB", 'n', 0, 0, &DisplayObject_boxB, 'o'},
-	{"measL", 'n', 0, 0, &DisplayObject_measL, 'p'},
-	{"measT", 'n', 0, 0, &DisplayObject_measT, 'p'},
-	{"measR", 'n', 0, 0, &DisplayObject_measR, 'p'},
-	{"measB", 'n', 0, 0, &DisplayObject_measB, 'p'},
-	{"layerTarget", 'o', 0, 0, &DisplayObject_layerTarget, 0},
-	{"layerPool", 'o', 0, 0, &DisplayObject_layerPool, 'p'},
-	{"layerUsed", 'i', 0, 0, &DisplayObject_layerUsed, 'p'},
-	{"layerFrame", 'i', 0, 0, &DisplayObject_layerFrame, 'p'},
-	{"CACHE_MAX_PIXELS", 'i', 0, 0, &DisplayObject_CACHE_MAX_PIXELS, 'p'},
-	{"_cacheBd", 'o', 0, offsetof(DisplayObject, _cacheBd), NULL, 'p'},
-	{"_cacheKey", 'i', 0, offsetof(DisplayObject, _cacheKey), NULL, 'p'},
-	{"_cacheM", 'o', 0, offsetof(DisplayObject, _cacheM), NULL, 'p'},
-	{"_cacheFrame", 'i', 0, offsetof(DisplayObject, _cacheFrame), NULL, 'p'},
-	{"_ct", 'o', 0, offsetof(DisplayObject, _ct), NULL, 'p'},
-	{"IDENTITY_CT", 'o', 0, 0, &DisplayObject_IDENTITY_CT, 0},
+	{"_instances", 'i', 0, 0, &DisplayObject__instances, 'p', NULL},
+	{"name", 's', 0, offsetof(DisplayObject, name), NULL, 0, NULL},
+	{"x", 'n', 0, offsetof(DisplayObject, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(DisplayObject, y), NULL, 0, NULL},
+	{"scaleX", 'n', 0, offsetof(DisplayObject, scaleX), NULL, 0, NULL},
+	{"scaleY", 'n', 0, offsetof(DisplayObject, scaleY), NULL, 0, NULL},
+	{"alpha", 'n', 0, offsetof(DisplayObject, alpha), NULL, 0, NULL},
+	{"visible", 'b', 0, offsetof(DisplayObject, visible), NULL, 0, NULL},
+	{"cacheAsBitmap", 'b', 0, offsetof(DisplayObject, cacheAsBitmap), NULL, 0, NULL},
+	{"_mask", 'o', 0, offsetof(DisplayObject, _mask), NULL, 'p', NULL},
+	{"_maskOwner", 'o', 0, offsetof(DisplayObject, _maskOwner), NULL, 'p', NULL},
+	{"_parent", 'o', 0, offsetof(DisplayObject, _parent), NULL, 'o', NULL},
+	{"_rotation", 'n', 0, offsetof(DisplayObject, _rotation), NULL, 'p', NULL},
+	{"adoptingStage", 'o', 0, 0, &DisplayObject_adoptingStage, 0, NULL},
+	{"adoptingClass", 'o', 0, 0, &DisplayObject_adoptingClass, 0, NULL},
+	{"_swfInfo", 'o', 0, 0, &DisplayObject__swfInfo, 'p', NULL},
+	{"loadedBy", 'o', 0, offsetof(DisplayObject, loadedBy), NULL, 0, NULL},
+	{"_broadcast", 'a', 0, 0, &DisplayObject__broadcast, 'p', NULL},
+	{"_broadcastWeak", 'a', 0, 0, &DisplayObject__broadcastWeak, 'p', NULL},
+	{"pointerX", 'n', 0, 0, &DisplayObject_pointerX, 0, NULL},
+	{"pointerY", 'n', 0, 0, &DisplayObject_pointerY, 0, NULL},
+	{"blendMode", 's', 0, offsetof(DisplayObject, blendMode), NULL, 0, NULL},
+	{"filters", 'o', 0, offsetof(DisplayObject, filters), NULL, 0, NULL},
+	{"scrollRect", 'q', 0, offsetof(DisplayObject, scrollRect), NULL, 0, "Rectangle"},
+	{"opaqueBackground", 'a', 0, offsetof(DisplayObject, opaqueBackground), NULL, 0, NULL},
+	{"accessibilityProperties", 'a', 0, offsetof(DisplayObject, accessibilityProperties), NULL, 0, NULL},
+	{"z", 'n', 0, offsetof(DisplayObject, z), NULL, 0, NULL},
+	{"scaleZ", 'n', 0, offsetof(DisplayObject, scaleZ), NULL, 0, NULL},
+	{"rotationX", 'n', 0, offsetof(DisplayObject, rotationX), NULL, 0, NULL},
+	{"rotationY", 'n', 0, offsetof(DisplayObject, rotationY), NULL, 0, NULL},
+	{"rotationZ", 'n', 0, offsetof(DisplayObject, rotationZ), NULL, 0, NULL},
+	{"scale9Grid", 'q', 0, offsetof(DisplayObject, scale9Grid), NULL, 0, "Rectangle"},
+	{"cA", 'n', 0, 0, &DisplayObject_cA, 'p', NULL},
+	{"cB", 'n', 0, 0, &DisplayObject_cB, 'p', NULL},
+	{"cC", 'n', 0, 0, &DisplayObject_cC, 'p', NULL},
+	{"cD", 'n', 0, 0, &DisplayObject_cD, 'p', NULL},
+	{"cX", 'n', 0, 0, &DisplayObject_cX, 'p', NULL},
+	{"cY", 'n', 0, 0, &DisplayObject_cY, 'p', NULL},
+	{"lA", 'n', 0, 0, &DisplayObject_lA, 'p', NULL},
+	{"lB", 'n', 0, 0, &DisplayObject_lB, 'p', NULL},
+	{"lC", 'n', 0, 0, &DisplayObject_lC, 'p', NULL},
+	{"lD", 'n', 0, 0, &DisplayObject_lD, 'p', NULL},
+	{"accL", 'n', 0, 0, &DisplayObject_accL, 'p', NULL},
+	{"accT", 'n', 0, 0, &DisplayObject_accT, 'p', NULL},
+	{"accR", 'n', 0, 0, &DisplayObject_accR, 'p', NULL},
+	{"accB", 'n', 0, 0, &DisplayObject_accB, 'p', NULL},
+	{"accAny", 'b', 0, 0, &DisplayObject_accAny, 'p', NULL},
+	{"boxL", 'n', 0, 0, &DisplayObject_boxL, 'o', NULL},
+	{"boxT", 'n', 0, 0, &DisplayObject_boxT, 'o', NULL},
+	{"boxR", 'n', 0, 0, &DisplayObject_boxR, 'o', NULL},
+	{"boxB", 'n', 0, 0, &DisplayObject_boxB, 'o', NULL},
+	{"measL", 'n', 0, 0, &DisplayObject_measL, 'p', NULL},
+	{"measT", 'n', 0, 0, &DisplayObject_measT, 'p', NULL},
+	{"measR", 'n', 0, 0, &DisplayObject_measR, 'p', NULL},
+	{"measB", 'n', 0, 0, &DisplayObject_measB, 'p', NULL},
+	{"layerTarget", 'o', 0, 0, &DisplayObject_layerTarget, 0, NULL},
+	{"layerPool", 'o', 0, 0, &DisplayObject_layerPool, 'p', NULL},
+	{"layerUsed", 'i', 0, 0, &DisplayObject_layerUsed, 'p', NULL},
+	{"layerFrame", 'i', 0, 0, &DisplayObject_layerFrame, 'p', NULL},
+	{"CACHE_MAX_PIXELS", 'i', 0, 0, &DisplayObject_CACHE_MAX_PIXELS, 'p', NULL},
+	{"_cacheBd", 'o', 0, offsetof(DisplayObject, _cacheBd), NULL, 'p', NULL},
+	{"_cacheKey", 'i', 0, offsetof(DisplayObject, _cacheKey), NULL, 'p', NULL},
+	{"_cacheM", 'o', 0, offsetof(DisplayObject, _cacheM), NULL, 'p', NULL},
+	{"_cacheFrame", 'i', 0, offsetof(DisplayObject, _cacheFrame), NULL, 'p', NULL},
+	{"_ct", 'o', 0, offsetof(DisplayObject, _ct), NULL, 'p', NULL},
+	{"IDENTITY_CT", 'o', 0, 0, &DisplayObject_IDENTITY_CT, 0, NULL},
 };
 static const As3MethodInfo methods_DisplayObject[] = {
 	{"get_mask", (void *)DisplayObject_get_mask, thunk_DisplayObject_get_mask, false, 0, 0},
@@ -4740,6 +5077,7 @@ static const As3MethodInfo methods_DisplayObject[] = {
 	{"get_height", (void *)DisplayObject_get_height, thunk_DisplayObject_get_height, false, 0, 0},
 	{"set_height", (void *)DisplayObject_set_height, thunk_DisplayObject_set_height, false, 1, 0},
 	{"hitTestPoint", (void *)DisplayObject_hitTestPoint, thunk_DisplayObject_hitTestPoint, false, 3, 0},
+	{"mouseHitTest", (void *)DisplayObject_mouseHitTest, thunk_DisplayObject_mouseHitTest, false, 2, 0},
 	{"renderContent", (void *)DisplayObject_renderContent, thunk_DisplayObject_renderContent, false, 3, 0},
 	{"renderTree", (void *)DisplayObject_renderTree, thunk_DisplayObject_renderTree, false, 3, 0},
 	{"renderClipped", (void *)DisplayObject_renderClipped, thunk_DisplayObject_renderClipped, false, 3, 0},
@@ -4890,9 +5228,9 @@ static Any thunk_DisplayObjectContainer_new(void *self, int argc, const Any *arg
 }
 
 static const As3FieldInfo fields_DisplayObjectContainer[] = {
-	{"mouseChildren", 'b', 0, offsetof(DisplayObjectContainer, mouseChildren), NULL, 0},
-	{"tabChildren", 'b', 0, offsetof(DisplayObjectContainer, tabChildren), NULL, 0},
-	{"_children", 'o', 0, offsetof(DisplayObjectContainer, _children), NULL, 'p'},
+	{"mouseChildren", 'b', 0, offsetof(DisplayObjectContainer, mouseChildren), NULL, 0, NULL},
+	{"tabChildren", 'b', 0, offsetof(DisplayObjectContainer, tabChildren), NULL, 0, NULL},
+	{"_children", 'o', 0, offsetof(DisplayObjectContainer, _children), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_DisplayObjectContainer[] = {
 	{"get_numChildren", (void *)DisplayObjectContainer_get_numChildren, thunk_DisplayObjectContainer_get_numChildren, false, 0, 0},
@@ -5026,15 +5364,15 @@ static Any thunk_DisplayObjectLoader_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_DisplayObjectLoader[] = {
-	{"_gcDispatcher", 'o', 0, 0, &DisplayObjectLoader__gcDispatcher, 'o'},
-	{"defaultAutoForceGC", 'b', 0, 0, &DisplayObjectLoader_defaultAutoForceGC, 0},
-	{"_gcCycles", 'u', 0, 0, &DisplayObjectLoader__gcCycles, 'o'},
-	{"_loader", 'o', 0, offsetof(DisplayObjectLoader, _loader), NULL, 'o'},
-	{"_sprite", 'o', 0, offsetof(DisplayObjectLoader, _sprite), NULL, 'o'},
-	{"_context", 'o', 0, offsetof(DisplayObjectLoader, _context), NULL, 'o'},
-	{"_initted", 'b', 0, offsetof(DisplayObjectLoader, _initted), NULL, 'o'},
-	{"_stealthMode", 'b', 0, offsetof(DisplayObjectLoader, _stealthMode), NULL, 'o'},
-	{"_fallbackAudit", 'o', 0, offsetof(DisplayObjectLoader, _fallbackAudit), NULL, 'o'},
+	{"_gcDispatcher", 'o', 0, 0, &DisplayObjectLoader__gcDispatcher, 'o', NULL},
+	{"defaultAutoForceGC", 'b', 0, 0, &DisplayObjectLoader_defaultAutoForceGC, 0, NULL},
+	{"_gcCycles", 'u', 0, 0, &DisplayObjectLoader__gcCycles, 'o', NULL},
+	{"_loader", 'o', 0, offsetof(DisplayObjectLoader, _loader), NULL, 'o', NULL},
+	{"_sprite", 'o', 0, offsetof(DisplayObjectLoader, _sprite), NULL, 'o', NULL},
+	{"_context", 'o', 0, offsetof(DisplayObjectLoader, _context), NULL, 'o', NULL},
+	{"_initted", 'b', 0, offsetof(DisplayObjectLoader, _initted), NULL, 'o', NULL},
+	{"_stealthMode", 'b', 0, offsetof(DisplayObjectLoader, _stealthMode), NULL, 'o', NULL},
+	{"_fallbackAudit", 'o', 0, offsetof(DisplayObjectLoader, _fallbackAudit), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_DisplayObjectLoader[] = {
 	{"forceGC", (void *)DisplayObjectLoader_forceGC, thunk_DisplayObjectLoader_forceGC, true, 1, 0},
@@ -5074,17 +5412,17 @@ static Any thunk_DropShadowFilter_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_DropShadowFilter[] = {
-	{"distance", 'n', 0, offsetof(DropShadowFilter, distance), NULL, 0},
-	{"angle", 'n', 0, offsetof(DropShadowFilter, angle), NULL, 0},
-	{"color", 'u', 0, offsetof(DropShadowFilter, color), NULL, 0},
-	{"alpha", 'n', 0, offsetof(DropShadowFilter, alpha), NULL, 0},
-	{"blurX", 'n', 0, offsetof(DropShadowFilter, blurX), NULL, 0},
-	{"blurY", 'n', 0, offsetof(DropShadowFilter, blurY), NULL, 0},
-	{"strength", 'n', 0, offsetof(DropShadowFilter, strength), NULL, 0},
-	{"quality", 'i', 0, offsetof(DropShadowFilter, quality), NULL, 0},
-	{"inner", 'b', 0, offsetof(DropShadowFilter, inner), NULL, 0},
-	{"knockout", 'b', 0, offsetof(DropShadowFilter, knockout), NULL, 0},
-	{"hideObject", 'b', 0, offsetof(DropShadowFilter, hideObject), NULL, 0},
+	{"distance", 'n', 0, offsetof(DropShadowFilter, distance), NULL, 0, NULL},
+	{"angle", 'n', 0, offsetof(DropShadowFilter, angle), NULL, 0, NULL},
+	{"color", 'u', 0, offsetof(DropShadowFilter, color), NULL, 0, NULL},
+	{"alpha", 'n', 0, offsetof(DropShadowFilter, alpha), NULL, 0, NULL},
+	{"blurX", 'n', 0, offsetof(DropShadowFilter, blurX), NULL, 0, NULL},
+	{"blurY", 'n', 0, offsetof(DropShadowFilter, blurY), NULL, 0, NULL},
+	{"strength", 'n', 0, offsetof(DropShadowFilter, strength), NULL, 0, NULL},
+	{"quality", 'i', 0, offsetof(DropShadowFilter, quality), NULL, 0, NULL},
+	{"inner", 'b', 0, offsetof(DropShadowFilter, inner), NULL, 0, NULL},
+	{"knockout", 'b', 0, offsetof(DropShadowFilter, knockout), NULL, 0, NULL},
+	{"hideObject", 'b', 0, offsetof(DropShadowFilter, hideObject), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_DropShadowFilter[] = {
 	{"clone", (void *)DropShadowFilter_clone, thunk_DropShadowFilter_clone, false, 0, 0},
@@ -5104,8 +5442,8 @@ static Any thunk_DropShadowFilterPlugin_new(void *self, int argc, const Any *arg
 }
 
 static const As3FieldInfo fields_DropShadowFilterPlugin[] = {
-	{"API", 'n', 0, 0, &DropShadowFilterPlugin_API, 0},
-	{"_propNames", 'o', 0, 0, &DropShadowFilterPlugin__propNames, 'p'},
+	{"API", 'n', 0, 0, &DropShadowFilterPlugin_API, 0, NULL},
+	{"_propNames", 'o', 0, 0, &DropShadowFilterPlugin__propNames, 'p', NULL},
 };
 static const As3MethodInfo methods_DropShadowFilterPlugin[] = {
 	{"onInitTween", (void *)DropShadowFilterPlugin_onInitTween, thunk_DropShadowFilterPlugin_onInitTween, false, 3, 0},
@@ -5138,9 +5476,9 @@ static Any thunk_EndArrayPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_EndArrayPlugin[] = {
-	{"API", 'n', 0, 0, &EndArrayPlugin_API, 0},
-	{"_a", 'o', 0, offsetof(EndArrayPlugin, _a), NULL, 'o'},
-	{"_info", 'o', 0, offsetof(EndArrayPlugin, _info), NULL, 'o'},
+	{"API", 'n', 0, 0, &EndArrayPlugin_API, 0, NULL},
+	{"_a", 'o', 0, offsetof(EndArrayPlugin, _a), NULL, 'o', NULL},
+	{"_info", 'o', 0, offsetof(EndArrayPlugin, _info), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_EndArrayPlugin[] = {
 	{"onInitTween", (void *)EndArrayPlugin_onInitTween, thunk_EndArrayPlugin_onInitTween, false, 3, 0},
@@ -5155,8 +5493,8 @@ static Any thunk_Endian_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Endian[] = {
-	{"BIG_ENDIAN", 's', 0, 0, &Endian_BIG_ENDIAN, 0},
-	{"LITTLE_ENDIAN", 's', 0, 0, &Endian_LITTLE_ENDIAN, 0},
+	{"BIG_ENDIAN", 's', 0, 0, &Endian_BIG_ENDIAN, 0, NULL},
+	{"LITTLE_ENDIAN", 's', 0, 0, &Endian_LITTLE_ENDIAN, 0, NULL},
 };
 static const As3MethodInfo methods_Endian[] = {
 	{"$new", (void *)Endian_new, thunk_Endian_new, true, 0},
@@ -5194,11 +5532,11 @@ static Any thunk_Enemy_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Enemy[] = {
-	{"rect", 'o', 0, offsetof(Enemy, rect), NULL, 0},
-	{"anim", 'o', 0, offsetof(Enemy, anim), NULL, 0},
-	{"type", 'u', 0, offsetof(Enemy, type), NULL, 0},
-	{"counted", 'b', 0, offsetof(Enemy, counted), NULL, 0},
-	{"curanim", 's', 0, offsetof(Enemy, curanim), NULL, 0},
+	{"rect", 'o', 0, offsetof(Enemy, rect), NULL, 0, NULL},
+	{"anim", 'o', 0, offsetof(Enemy, anim), NULL, 0, NULL},
+	{"type", 'u', 0, offsetof(Enemy, type), NULL, 0, NULL},
+	{"counted", 'b', 0, offsetof(Enemy, counted), NULL, 0, NULL},
+	{"curanim", 's', 0, offsetof(Enemy, curanim), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Enemy[] = {
 	{"AnimFix", (void *)Enemy_AnimFix, thunk_Enemy_AnimFix, false, 3, 0},
@@ -5232,9 +5570,9 @@ static Any thunk_Error_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Error[] = {
-	{"message", 's', 0, offsetof(Error, message), NULL, 0},
-	{"name", 's', 0, offsetof(Error, name), NULL, 0},
-	{"_errorID", 'i', 0, offsetof(Error, _errorID), NULL, 'p'},
+	{"message", 's', 0, offsetof(Error, message), NULL, 0, NULL},
+	{"name", 's', 0, offsetof(Error, name), NULL, 0, NULL},
+	{"_errorID", 'i', 0, offsetof(Error, _errorID), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Error[] = {
 	{"get_errorID", (void *)Error_get_errorID, thunk_Error_get_errorID, false, 0, 0},
@@ -5261,8 +5599,8 @@ static Any thunk_ErrorEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ErrorEvent[] = {
-	{"ERROR", 's', 0, 0, &ErrorEvent_ERROR, 0},
-	{"_errorID", 'i', 0, offsetof(ErrorEvent, _errorID), NULL, 'p'},
+	{"ERROR", 's', 0, 0, &ErrorEvent_ERROR, 0, NULL},
+	{"_errorID", 'i', 0, offsetof(ErrorEvent, _errorID), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_ErrorEvent[] = {
 	{"get_errorID", (void *)ErrorEvent_get_errorID, thunk_ErrorEvent_get_errorID, false, 0, 0},
@@ -5528,110 +5866,110 @@ static Any thunk_EscapeState_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_EscapeState[] = {
-	{"mpos", 'o', 0, offsetof(EscapeState, mpos), NULL, 0},
-	{"gmenu", 'o', 0, offsetof(EscapeState, gmenu), NULL, 0},
-	{"ggame", 'o', 0, offsetof(EscapeState, ggame), NULL, 0},
-	{"ggood", 'o', 0, offsetof(EscapeState, ggood), NULL, 0},
-	{"medhud", 'o', 0, offsetof(EscapeState, medhud), NULL, 0},
-	{"modified", 'b', 0, offsetof(EscapeState, modified), NULL, 0},
-	{"submittoweb", 'b', 0, offsetof(EscapeState, submittoweb), NULL, 0},
-	{"mbkg", 'o', 0, offsetof(EscapeState, mbkg), NULL, 0},
-	{"mfrg", 'o', 0, offsetof(EscapeState, mfrg), NULL, 0},
-	{"mhouse", 'o', 0, offsetof(EscapeState, mhouse), NULL, 0},
-	{"hanim", 's', 0, offsetof(EscapeState, hanim), NULL, 0},
-	{"mlfog", 'o', 0, offsetof(EscapeState, mlfog), NULL, 0},
-	{"mrfog", 'o', 0, offsetof(EscapeState, mrfog), NULL, 0},
-	{"mtitle", 'o', 0, offsetof(EscapeState, mtitle), NULL, 0},
-	{"mstart", 'o', 0, offsetof(EscapeState, mstart), NULL, 0},
-	{"mml", 'o', 0, offsetof(EscapeState, mml), NULL, 0},
-	{"mmr", 'o', 0, offsetof(EscapeState, mmr), NULL, 0},
-	{"msrect", 'o', 0, offsetof(EscapeState, msrect), NULL, 0},
-	{"sflash", 'i', 0, offsetof(EscapeState, sflash), NULL, 0},
-	{"mstripe", 'o', 0, offsetof(EscapeState, mstripe), NULL, 0},
-	{"garr", 'o', 0, offsetof(EscapeState, garr), NULL, 0},
-	{"gmedals", 'o', 0, offsetof(EscapeState, gmedals), NULL, 0},
-	{"gupgrades", 'o', 0, offsetof(EscapeState, gupgrades), NULL, 0},
-	{"goptions", 'o', 0, offsetof(EscapeState, goptions), NULL, 0},
-	{"gcredits", 'o', 0, offsetof(EscapeState, gcredits), NULL, 0},
-	{"gresults", 'o', 0, offsetof(EscapeState, gresults), NULL, 0},
-	{"m1pg", 'o', 0, offsetof(EscapeState, m1pg), NULL, 0},
-	{"m2pg", 'o', 0, offsetof(EscapeState, m2pg), NULL, 0},
-	{"m3pg", 'o', 0, offsetof(EscapeState, m3pg), NULL, 0},
-	{"oq1", 'o', 0, offsetof(EscapeState, oq1), NULL, 0},
-	{"oq2", 'o', 0, offsetof(EscapeState, oq2), NULL, 0},
-	{"oq3", 'o', 0, offsetof(EscapeState, oq3), NULL, 0},
-	{"oret", 'o', 0, offsetof(EscapeState, oret), NULL, 0},
-	{"ojset", 'o', 0, offsetof(EscapeState, ojset), NULL, 0},
-	{"oaset", 'o', 0, offsetof(EscapeState, oaset), NULL, 0},
-	{"odef", 'o', 0, offsetof(EscapeState, odef), NULL, 0},
-	{"ojump", 'o', 0, offsetof(EscapeState, ojump), NULL, 0},
-	{"oatk", 'o', 0, offsetof(EscapeState, oatk), NULL, 0},
-	{"otret", 'o', 0, offsetof(EscapeState, otret), NULL, 0},
-	{"ojasn", 'o', 0, offsetof(EscapeState, ojasn), NULL, 0},
-	{"oaasn", 'o', 0, offsetof(EscapeState, oaasn), NULL, 0},
-	{"otdef", 'o', 0, offsetof(EscapeState, otdef), NULL, 0},
-	{"otut", 'o', 0, offsetof(EscapeState, otut), NULL, 0},
-	{"oera", 'o', 0, offsetof(EscapeState, oera), NULL, 0},
-	{"ottut", 'o', 0, offsetof(EscapeState, ottut), NULL, 0},
-	{"otera", 'o', 0, offsetof(EscapeState, otera), NULL, 0},
-	{"oeyes", 'o', 0, offsetof(EscapeState, oeyes), NULL, 0},
-	{"oeno", 'o', 0, offsetof(EscapeState, oeno), NULL, 0},
-	{"otq", 'o', 0, offsetof(EscapeState, otq), NULL, 0},
-	{"omute", 'o', 0, offsetof(EscapeState, omute), NULL, 0},
-	{"otmute", 'o', 0, offsetof(EscapeState, otmute), NULL, 0},
-	{"mmedal", 'o', 0, offsetof(EscapeState, mmedal), NULL, 0},
-	{"mup", 'o', 0, offsetof(EscapeState, mup), NULL, 0},
-	{"mopt", 'o', 0, offsetof(EscapeState, mopt), NULL, 0},
-	{"mcred", 'o', 0, offsetof(EscapeState, mcred), NULL, 0},
-	{"mback", 'o', 0, offsetof(EscapeState, mback), NULL, 0},
-	{"mretro", 'o', 0, offsetof(EscapeState, mretro), NULL, 0},
-	{"ubank", 'o', 0, offsetof(EscapeState, ubank), NULL, 0},
-	{"ucoinbank", 'o', 0, offsetof(EscapeState, ucoinbank), NULL, 0},
-	{"ryouwoke", 'o', 0, offsetof(EscapeState, ryouwoke), NULL, 0},
-	{"rcadd", 'o', 0, offsetof(EscapeState, rcadd), NULL, 0},
-	{"rbank", 'o', 0, offsetof(EscapeState, rbank), NULL, 0},
-	{"rcoin", 'o', 0, offsetof(EscapeState, rcoin), NULL, 0},
-	{"rlcoin", 'o', 0, offsetof(EscapeState, rlcoin), NULL, 0},
-	{"rdist", 'o', 0, offsetof(EscapeState, rdist), NULL, 0},
-	{"rbest1", 'o', 0, offsetof(EscapeState, rbest1), NULL, 0},
-	{"rtime", 'o', 0, offsetof(EscapeState, rtime), NULL, 0},
-	{"rbest2", 'o', 0, offsetof(EscapeState, rbest2), NULL, 0},
-	{"rfox", 'o', 0, offsetof(EscapeState, rfox), NULL, 0},
-	{"rwolf", 'o', 0, offsetof(EscapeState, rwolf), NULL, 0},
-	{"rbear", 'o', 0, offsetof(EscapeState, rbear), NULL, 0},
-	{"rsfox", 'o', 0, offsetof(EscapeState, rsfox), NULL, 0},
-	{"rswolf", 'o', 0, offsetof(EscapeState, rswolf), NULL, 0},
-	{"rsbear", 'o', 0, offsetof(EscapeState, rsbear), NULL, 0},
-	{"girl", 'o', 0, offsetof(EscapeState, girl), NULL, 0},
-	{"dead", 'b', 0, offsetof(EscapeState, dead), NULL, 0},
-	{"para", 'o', 0, offsetof(EscapeState, para), NULL, 0},
-	{"gtut", 'o', 0, offsetof(EscapeState, gtut), NULL, 0},
-	{"tutmsg1", 'o', 0, offsetof(EscapeState, tutmsg1), NULL, 0},
-	{"tutmsg2", 'o', 0, offsetof(EscapeState, tutmsg2), NULL, 0},
-	{"tstep", 'u', 0, offsetof(EscapeState, tstep), NULL, 0},
-	{"tix", 'u', 0, offsetof(EscapeState, tix), NULL, 0},
-	{"tdelay", 'u', 0, offsetof(EscapeState, tdelay), NULL, 0},
-	{"tutctrl", 'o', 0, offsetof(EscapeState, tutctrl), NULL, 0},
-	{"tutbub", 'o', 0, offsetof(EscapeState, tutbub), NULL, 0},
-	{"eanim", 'o', 0, offsetof(EscapeState, eanim), NULL, 0},
-	{"etop", 'o', 0, offsetof(EscapeState, etop), NULL, 0},
-	{"ebot", 'o', 0, offsetof(EscapeState, ebot), NULL, 0},
-	{"efield", 'o', 0, offsetof(EscapeState, efield), NULL, 0},
-	{"erainbow", 'o', 0, offsetof(EscapeState, erainbow), NULL, 0},
-	{"etext", 'o', 0, offsetof(EscapeState, etext), NULL, 0},
-	{"elstar", 'o', 0, offsetof(EscapeState, elstar), NULL, 0},
-	{"erstar", 'o', 0, offsetof(EscapeState, erstar), NULL, 0},
-	{"ef", 'o', 0, offsetof(EscapeState, ef), NULL, 0},
-	{"ewcloud", 'o', 0, offsetof(EscapeState, ewcloud), NULL, 0},
-	{"epcloud", 'o', 0, offsetof(EscapeState, epcloud), NULL, 0},
-	{"ecuranim", 's', 0, offsetof(EscapeState, ecuranim), NULL, 0},
-	{"edelay", 'u', 0, offsetof(EscapeState, edelay), NULL, 0},
-	{"tmpfloor", 'o', 0, offsetof(EscapeState, tmpfloor), NULL, 0},
-	{"_eytxt", 'o', 0, offsetof(EscapeState, _eytxt), NULL, 'p'},
-	{"_qual", 'o', 0, offsetof(EscapeState, _qual), NULL, 'p'},
-	{"_qword", 'o', 0, offsetof(EscapeState, _qword), NULL, 'p'},
-	{"ctrlid", 'u', 0, offsetof(EscapeState, ctrlid), NULL, 'o'},
-	{"vdist", 'u', 0, offsetof(EscapeState, vdist), NULL, 0},
+	{"mpos", 'o', 0, offsetof(EscapeState, mpos), NULL, 0, NULL},
+	{"gmenu", 'o', 0, offsetof(EscapeState, gmenu), NULL, 0, NULL},
+	{"ggame", 'o', 0, offsetof(EscapeState, ggame), NULL, 0, NULL},
+	{"ggood", 'o', 0, offsetof(EscapeState, ggood), NULL, 0, NULL},
+	{"medhud", 'o', 0, offsetof(EscapeState, medhud), NULL, 0, NULL},
+	{"modified", 'b', 0, offsetof(EscapeState, modified), NULL, 0, NULL},
+	{"submittoweb", 'b', 0, offsetof(EscapeState, submittoweb), NULL, 0, NULL},
+	{"mbkg", 'o', 0, offsetof(EscapeState, mbkg), NULL, 0, NULL},
+	{"mfrg", 'o', 0, offsetof(EscapeState, mfrg), NULL, 0, NULL},
+	{"mhouse", 'o', 0, offsetof(EscapeState, mhouse), NULL, 0, NULL},
+	{"hanim", 's', 0, offsetof(EscapeState, hanim), NULL, 0, NULL},
+	{"mlfog", 'o', 0, offsetof(EscapeState, mlfog), NULL, 0, NULL},
+	{"mrfog", 'o', 0, offsetof(EscapeState, mrfog), NULL, 0, NULL},
+	{"mtitle", 'o', 0, offsetof(EscapeState, mtitle), NULL, 0, NULL},
+	{"mstart", 'o', 0, offsetof(EscapeState, mstart), NULL, 0, NULL},
+	{"mml", 'o', 0, offsetof(EscapeState, mml), NULL, 0, NULL},
+	{"mmr", 'o', 0, offsetof(EscapeState, mmr), NULL, 0, NULL},
+	{"msrect", 'o', 0, offsetof(EscapeState, msrect), NULL, 0, NULL},
+	{"sflash", 'i', 0, offsetof(EscapeState, sflash), NULL, 0, NULL},
+	{"mstripe", 'o', 0, offsetof(EscapeState, mstripe), NULL, 0, NULL},
+	{"garr", 'o', 0, offsetof(EscapeState, garr), NULL, 0, NULL},
+	{"gmedals", 'o', 0, offsetof(EscapeState, gmedals), NULL, 0, NULL},
+	{"gupgrades", 'o', 0, offsetof(EscapeState, gupgrades), NULL, 0, NULL},
+	{"goptions", 'o', 0, offsetof(EscapeState, goptions), NULL, 0, NULL},
+	{"gcredits", 'o', 0, offsetof(EscapeState, gcredits), NULL, 0, NULL},
+	{"gresults", 'o', 0, offsetof(EscapeState, gresults), NULL, 0, NULL},
+	{"m1pg", 'o', 0, offsetof(EscapeState, m1pg), NULL, 0, NULL},
+	{"m2pg", 'o', 0, offsetof(EscapeState, m2pg), NULL, 0, NULL},
+	{"m3pg", 'o', 0, offsetof(EscapeState, m3pg), NULL, 0, NULL},
+	{"oq1", 'o', 0, offsetof(EscapeState, oq1), NULL, 0, NULL},
+	{"oq2", 'o', 0, offsetof(EscapeState, oq2), NULL, 0, NULL},
+	{"oq3", 'o', 0, offsetof(EscapeState, oq3), NULL, 0, NULL},
+	{"oret", 'o', 0, offsetof(EscapeState, oret), NULL, 0, NULL},
+	{"ojset", 'o', 0, offsetof(EscapeState, ojset), NULL, 0, NULL},
+	{"oaset", 'o', 0, offsetof(EscapeState, oaset), NULL, 0, NULL},
+	{"odef", 'o', 0, offsetof(EscapeState, odef), NULL, 0, NULL},
+	{"ojump", 'o', 0, offsetof(EscapeState, ojump), NULL, 0, NULL},
+	{"oatk", 'o', 0, offsetof(EscapeState, oatk), NULL, 0, NULL},
+	{"otret", 'o', 0, offsetof(EscapeState, otret), NULL, 0, NULL},
+	{"ojasn", 'o', 0, offsetof(EscapeState, ojasn), NULL, 0, NULL},
+	{"oaasn", 'o', 0, offsetof(EscapeState, oaasn), NULL, 0, NULL},
+	{"otdef", 'o', 0, offsetof(EscapeState, otdef), NULL, 0, NULL},
+	{"otut", 'o', 0, offsetof(EscapeState, otut), NULL, 0, NULL},
+	{"oera", 'o', 0, offsetof(EscapeState, oera), NULL, 0, NULL},
+	{"ottut", 'o', 0, offsetof(EscapeState, ottut), NULL, 0, NULL},
+	{"otera", 'o', 0, offsetof(EscapeState, otera), NULL, 0, NULL},
+	{"oeyes", 'o', 0, offsetof(EscapeState, oeyes), NULL, 0, NULL},
+	{"oeno", 'o', 0, offsetof(EscapeState, oeno), NULL, 0, NULL},
+	{"otq", 'o', 0, offsetof(EscapeState, otq), NULL, 0, NULL},
+	{"omute", 'o', 0, offsetof(EscapeState, omute), NULL, 0, NULL},
+	{"otmute", 'o', 0, offsetof(EscapeState, otmute), NULL, 0, NULL},
+	{"mmedal", 'o', 0, offsetof(EscapeState, mmedal), NULL, 0, NULL},
+	{"mup", 'o', 0, offsetof(EscapeState, mup), NULL, 0, NULL},
+	{"mopt", 'o', 0, offsetof(EscapeState, mopt), NULL, 0, NULL},
+	{"mcred", 'o', 0, offsetof(EscapeState, mcred), NULL, 0, NULL},
+	{"mback", 'o', 0, offsetof(EscapeState, mback), NULL, 0, NULL},
+	{"mretro", 'o', 0, offsetof(EscapeState, mretro), NULL, 0, NULL},
+	{"ubank", 'o', 0, offsetof(EscapeState, ubank), NULL, 0, NULL},
+	{"ucoinbank", 'o', 0, offsetof(EscapeState, ucoinbank), NULL, 0, NULL},
+	{"ryouwoke", 'o', 0, offsetof(EscapeState, ryouwoke), NULL, 0, NULL},
+	{"rcadd", 'o', 0, offsetof(EscapeState, rcadd), NULL, 0, NULL},
+	{"rbank", 'o', 0, offsetof(EscapeState, rbank), NULL, 0, NULL},
+	{"rcoin", 'o', 0, offsetof(EscapeState, rcoin), NULL, 0, NULL},
+	{"rlcoin", 'o', 0, offsetof(EscapeState, rlcoin), NULL, 0, NULL},
+	{"rdist", 'o', 0, offsetof(EscapeState, rdist), NULL, 0, NULL},
+	{"rbest1", 'o', 0, offsetof(EscapeState, rbest1), NULL, 0, NULL},
+	{"rtime", 'o', 0, offsetof(EscapeState, rtime), NULL, 0, NULL},
+	{"rbest2", 'o', 0, offsetof(EscapeState, rbest2), NULL, 0, NULL},
+	{"rfox", 'o', 0, offsetof(EscapeState, rfox), NULL, 0, NULL},
+	{"rwolf", 'o', 0, offsetof(EscapeState, rwolf), NULL, 0, NULL},
+	{"rbear", 'o', 0, offsetof(EscapeState, rbear), NULL, 0, NULL},
+	{"rsfox", 'o', 0, offsetof(EscapeState, rsfox), NULL, 0, NULL},
+	{"rswolf", 'o', 0, offsetof(EscapeState, rswolf), NULL, 0, NULL},
+	{"rsbear", 'o', 0, offsetof(EscapeState, rsbear), NULL, 0, NULL},
+	{"girl", 'o', 0, offsetof(EscapeState, girl), NULL, 0, NULL},
+	{"dead", 'b', 0, offsetof(EscapeState, dead), NULL, 0, NULL},
+	{"para", 'o', 0, offsetof(EscapeState, para), NULL, 0, NULL},
+	{"gtut", 'o', 0, offsetof(EscapeState, gtut), NULL, 0, NULL},
+	{"tutmsg1", 'o', 0, offsetof(EscapeState, tutmsg1), NULL, 0, NULL},
+	{"tutmsg2", 'o', 0, offsetof(EscapeState, tutmsg2), NULL, 0, NULL},
+	{"tstep", 'u', 0, offsetof(EscapeState, tstep), NULL, 0, NULL},
+	{"tix", 'u', 0, offsetof(EscapeState, tix), NULL, 0, NULL},
+	{"tdelay", 'u', 0, offsetof(EscapeState, tdelay), NULL, 0, NULL},
+	{"tutctrl", 'o', 0, offsetof(EscapeState, tutctrl), NULL, 0, NULL},
+	{"tutbub", 'o', 0, offsetof(EscapeState, tutbub), NULL, 0, NULL},
+	{"eanim", 'o', 0, offsetof(EscapeState, eanim), NULL, 0, NULL},
+	{"etop", 'o', 0, offsetof(EscapeState, etop), NULL, 0, NULL},
+	{"ebot", 'o', 0, offsetof(EscapeState, ebot), NULL, 0, NULL},
+	{"efield", 'o', 0, offsetof(EscapeState, efield), NULL, 0, NULL},
+	{"erainbow", 'o', 0, offsetof(EscapeState, erainbow), NULL, 0, NULL},
+	{"etext", 'o', 0, offsetof(EscapeState, etext), NULL, 0, NULL},
+	{"elstar", 'o', 0, offsetof(EscapeState, elstar), NULL, 0, NULL},
+	{"erstar", 'o', 0, offsetof(EscapeState, erstar), NULL, 0, NULL},
+	{"ef", 'o', 0, offsetof(EscapeState, ef), NULL, 0, NULL},
+	{"ewcloud", 'o', 0, offsetof(EscapeState, ewcloud), NULL, 0, NULL},
+	{"epcloud", 'o', 0, offsetof(EscapeState, epcloud), NULL, 0, NULL},
+	{"ecuranim", 's', 0, offsetof(EscapeState, ecuranim), NULL, 0, NULL},
+	{"edelay", 'u', 0, offsetof(EscapeState, edelay), NULL, 0, NULL},
+	{"tmpfloor", 'o', 0, offsetof(EscapeState, tmpfloor), NULL, 0, NULL},
+	{"_eytxt", 'o', 0, offsetof(EscapeState, _eytxt), NULL, 'p', NULL},
+	{"_qual", 'o', 0, offsetof(EscapeState, _qual), NULL, 'p', NULL},
+	{"_qword", 'o', 0, offsetof(EscapeState, _qword), NULL, 'p', NULL},
+	{"ctrlid", 'u', 0, offsetof(EscapeState, ctrlid), NULL, 'o', NULL},
+	{"vdist", 'u', 0, offsetof(EscapeState, vdist), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_EscapeState[] = {
 	{"destroy", (void *)EscapeState_destroy, thunk_EscapeState_destroy, false, 0, 0},
@@ -5718,49 +6056,49 @@ static Any thunk_Event_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Event[] = {
-	{"ACTIVATE", 's', 0, 0, &Event_ACTIVATE, 0},
-	{"ADDED", 's', 0, 0, &Event_ADDED, 0},
-	{"ADDED_TO_STAGE", 's', 0, 0, &Event_ADDED_TO_STAGE, 0},
-	{"CANCEL", 's', 0, 0, &Event_CANCEL, 0},
-	{"CHANGE", 's', 0, 0, &Event_CHANGE, 0},
-	{"CLEAR", 's', 0, 0, &Event_CLEAR, 0},
-	{"CLOSE", 's', 0, 0, &Event_CLOSE, 0},
-	{"CLOSING", 's', 0, 0, &Event_CLOSING, 0},
-	{"EXITING", 's', 0, 0, &Event_EXITING, 0},
-	{"NETWORK_CHANGE", 's', 0, 0, &Event_NETWORK_CHANGE, 0},
-	{"USER_IDLE", 's', 0, 0, &Event_USER_IDLE, 0},
-	{"USER_PRESENT", 's', 0, 0, &Event_USER_PRESENT, 0},
-	{"STANDARD_OUTPUT_CLOSE", 's', 0, 0, &Event_STANDARD_OUTPUT_CLOSE, 0},
-	{"STANDARD_ERROR_CLOSE", 's', 0, 0, &Event_STANDARD_ERROR_CLOSE, 0},
-	{"STANDARD_INPUT_CLOSE", 's', 0, 0, &Event_STANDARD_INPUT_CLOSE, 0},
-	{"COMPLETE", 's', 0, 0, &Event_COMPLETE, 0},
-	{"CONNECT", 's', 0, 0, &Event_CONNECT, 0},
-	{"DEACTIVATE", 's', 0, 0, &Event_DEACTIVATE, 0},
-	{"ENTER_FRAME", 's', 0, 0, &Event_ENTER_FRAME, 0},
-	{"EXIT_FRAME", 's', 0, 0, &Event_EXIT_FRAME, 0},
-	{"FRAME_CONSTRUCTED", 's', 0, 0, &Event_FRAME_CONSTRUCTED, 0},
-	{"FULLSCREEN", 's', 0, 0, &Event_FULLSCREEN, 0},
-	{"ID3", 's', 0, 0, &Event_ID3, 0},
-	{"INIT", 's', 0, 0, &Event_INIT, 0},
-	{"MOUSE_LEAVE", 's', 0, 0, &Event_MOUSE_LEAVE, 0},
-	{"OPEN", 's', 0, 0, &Event_OPEN, 0},
-	{"REMOVED", 's', 0, 0, &Event_REMOVED, 0},
-	{"REMOVED_FROM_STAGE", 's', 0, 0, &Event_REMOVED_FROM_STAGE, 0},
-	{"RENDER", 's', 0, 0, &Event_RENDER, 0},
-	{"RESIZE", 's', 0, 0, &Event_RESIZE, 0},
-	{"SCROLL", 's', 0, 0, &Event_SCROLL, 0},
-	{"SELECT", 's', 0, 0, &Event_SELECT, 0},
-	{"SOUND_COMPLETE", 's', 0, 0, &Event_SOUND_COMPLETE, 0},
-	{"UNLOAD", 's', 0, 0, &Event_UNLOAD, 0},
-	{"type", 's', 0, offsetof(Event, type), NULL, 0},
-	{"bubbles", 'b', 0, offsetof(Event, bubbles), NULL, 0},
-	{"cancelable", 'b', 0, offsetof(Event, cancelable), NULL, 0},
-	{"target", 'a', 0, offsetof(Event, target), NULL, 0},
-	{"currentTarget", 'a', 0, offsetof(Event, currentTarget), NULL, 0},
-	{"eventPhase", 'u', 0, offsetof(Event, eventPhase), NULL, 0},
-	{"immediateStopped", 'b', 0, offsetof(Event, immediateStopped), NULL, 0},
-	{"propagationStopped", 'b', 0, offsetof(Event, propagationStopped), NULL, 0},
-	{"_defaultPrevented", 'b', 0, offsetof(Event, _defaultPrevented), NULL, 'p'},
+	{"ACTIVATE", 's', 0, 0, &Event_ACTIVATE, 0, NULL},
+	{"ADDED", 's', 0, 0, &Event_ADDED, 0, NULL},
+	{"ADDED_TO_STAGE", 's', 0, 0, &Event_ADDED_TO_STAGE, 0, NULL},
+	{"CANCEL", 's', 0, 0, &Event_CANCEL, 0, NULL},
+	{"CHANGE", 's', 0, 0, &Event_CHANGE, 0, NULL},
+	{"CLEAR", 's', 0, 0, &Event_CLEAR, 0, NULL},
+	{"CLOSE", 's', 0, 0, &Event_CLOSE, 0, NULL},
+	{"CLOSING", 's', 0, 0, &Event_CLOSING, 0, NULL},
+	{"EXITING", 's', 0, 0, &Event_EXITING, 0, NULL},
+	{"NETWORK_CHANGE", 's', 0, 0, &Event_NETWORK_CHANGE, 0, NULL},
+	{"USER_IDLE", 's', 0, 0, &Event_USER_IDLE, 0, NULL},
+	{"USER_PRESENT", 's', 0, 0, &Event_USER_PRESENT, 0, NULL},
+	{"STANDARD_OUTPUT_CLOSE", 's', 0, 0, &Event_STANDARD_OUTPUT_CLOSE, 0, NULL},
+	{"STANDARD_ERROR_CLOSE", 's', 0, 0, &Event_STANDARD_ERROR_CLOSE, 0, NULL},
+	{"STANDARD_INPUT_CLOSE", 's', 0, 0, &Event_STANDARD_INPUT_CLOSE, 0, NULL},
+	{"COMPLETE", 's', 0, 0, &Event_COMPLETE, 0, NULL},
+	{"CONNECT", 's', 0, 0, &Event_CONNECT, 0, NULL},
+	{"DEACTIVATE", 's', 0, 0, &Event_DEACTIVATE, 0, NULL},
+	{"ENTER_FRAME", 's', 0, 0, &Event_ENTER_FRAME, 0, NULL},
+	{"EXIT_FRAME", 's', 0, 0, &Event_EXIT_FRAME, 0, NULL},
+	{"FRAME_CONSTRUCTED", 's', 0, 0, &Event_FRAME_CONSTRUCTED, 0, NULL},
+	{"FULLSCREEN", 's', 0, 0, &Event_FULLSCREEN, 0, NULL},
+	{"ID3", 's', 0, 0, &Event_ID3, 0, NULL},
+	{"INIT", 's', 0, 0, &Event_INIT, 0, NULL},
+	{"MOUSE_LEAVE", 's', 0, 0, &Event_MOUSE_LEAVE, 0, NULL},
+	{"OPEN", 's', 0, 0, &Event_OPEN, 0, NULL},
+	{"REMOVED", 's', 0, 0, &Event_REMOVED, 0, NULL},
+	{"REMOVED_FROM_STAGE", 's', 0, 0, &Event_REMOVED_FROM_STAGE, 0, NULL},
+	{"RENDER", 's', 0, 0, &Event_RENDER, 0, NULL},
+	{"RESIZE", 's', 0, 0, &Event_RESIZE, 0, NULL},
+	{"SCROLL", 's', 0, 0, &Event_SCROLL, 0, NULL},
+	{"SELECT", 's', 0, 0, &Event_SELECT, 0, NULL},
+	{"SOUND_COMPLETE", 's', 0, 0, &Event_SOUND_COMPLETE, 0, NULL},
+	{"UNLOAD", 's', 0, 0, &Event_UNLOAD, 0, NULL},
+	{"type", 's', 0, offsetof(Event, type), NULL, 0, NULL},
+	{"bubbles", 'b', 0, offsetof(Event, bubbles), NULL, 0, NULL},
+	{"cancelable", 'b', 0, offsetof(Event, cancelable), NULL, 0, NULL},
+	{"target", 'a', 0, offsetof(Event, target), NULL, 0, NULL},
+	{"currentTarget", 'a', 0, offsetof(Event, currentTarget), NULL, 0, NULL},
+	{"eventPhase", 'u', 0, offsetof(Event, eventPhase), NULL, 0, NULL},
+	{"immediateStopped", 'b', 0, offsetof(Event, immediateStopped), NULL, 0, NULL},
+	{"propagationStopped", 'b', 0, offsetof(Event, propagationStopped), NULL, 0, NULL},
+	{"_defaultPrevented", 'b', 0, offsetof(Event, _defaultPrevented), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Event[] = {
 	{"clone", (void *)Event_clone, thunk_Event_clone, false, 0, 0},
@@ -5836,8 +6174,8 @@ static Any thunk_EventDispatcher_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_EventDispatcher[] = {
-	{"_listeners", 'a', 0, offsetof(EventDispatcher, _listeners), NULL, 'p'},
-	{"_dispatchTarget", 'a', 0, offsetof(EventDispatcher, _dispatchTarget), NULL, 'p'},
+	{"_listeners", 'a', 0, offsetof(EventDispatcher, _listeners), NULL, 'p', NULL},
+	{"_dispatchTarget", 'a', 0, offsetof(EventDispatcher, _dispatchTarget), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_EventDispatcher[] = {
 	{"addEventListener", (void *)EventDispatcher_addEventListener, thunk_EventDispatcher_addEventListener, false, 5, 0},
@@ -5858,9 +6196,9 @@ static Any thunk_EventPhase_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_EventPhase[] = {
-	{"CAPTURING_PHASE", 'u', 0, 0, &EventPhase_CAPTURING_PHASE, 0},
-	{"AT_TARGET", 'u', 0, 0, &EventPhase_AT_TARGET, 0},
-	{"BUBBLING_PHASE", 'u', 0, 0, &EventPhase_BUBBLING_PHASE, 0},
+	{"CAPTURING_PHASE", 'u', 0, 0, &EventPhase_CAPTURING_PHASE, 0, NULL},
+	{"AT_TARGET", 'u', 0, 0, &EventPhase_AT_TARGET, 0, NULL},
+	{"BUBBLING_PHASE", 'u', 0, 0, &EventPhase_BUBBLING_PHASE, 0, NULL},
 };
 static const As3MethodInfo methods_EventPhase[] = {
 	{"$new", (void *)EventPhase_new, thunk_EventPhase_new, true, 0},
@@ -5992,18 +6330,18 @@ static Any thunk_File_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_File[] = {
-	{"separator", 's', 0, 0, &File_separator, 0},
-	{"lineEnding", 's', 0, 0, &File_lineEnding, 0},
-	{"systemCharset", 's', 0, 0, &File_systemCharset, 0},
-	{"permissionStatus", 's', 0, 0, &File_permissionStatus, 0},
-	{"made", 'a', 0, 0, &File_made, 'p'},
-	{"nativePath", 's', 0, offsetof(File, nativePath), NULL, 0},
-	{"isDirectory", 'b', 0, offsetof(File, isDirectory), NULL, 0},
-	{"isHidden", 'b', 0, offsetof(File, isHidden), NULL, 0},
-	{"isPackage", 'b', 0, offsetof(File, isPackage), NULL, 0},
-	{"isSymbolicLink", 'b', 0, offsetof(File, isSymbolicLink), NULL, 0},
-	{"downloaded", 'b', 0, offsetof(File, downloaded), NULL, 0},
-	{"preventBackup", 'b', 0, offsetof(File, preventBackup), NULL, 0},
+	{"separator", 's', 0, 0, &File_separator, 0, NULL},
+	{"lineEnding", 's', 0, 0, &File_lineEnding, 0, NULL},
+	{"systemCharset", 's', 0, 0, &File_systemCharset, 0, NULL},
+	{"permissionStatus", 's', 0, 0, &File_permissionStatus, 0, NULL},
+	{"made", 'a', 0, 0, &File_made, 'p', NULL},
+	{"nativePath", 's', 0, offsetof(File, nativePath), NULL, 0, NULL},
+	{"isDirectory", 'b', 0, offsetof(File, isDirectory), NULL, 0, NULL},
+	{"isHidden", 'b', 0, offsetof(File, isHidden), NULL, 0, NULL},
+	{"isPackage", 'b', 0, offsetof(File, isPackage), NULL, 0, NULL},
+	{"isSymbolicLink", 'b', 0, offsetof(File, isSymbolicLink), NULL, 0, NULL},
+	{"downloaded", 'b', 0, offsetof(File, downloaded), NULL, 0, NULL},
+	{"preventBackup", 'b', 0, offsetof(File, preventBackup), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_File[] = {
 	{"get_applicationDirectory", (void *)File_get_applicationDirectory, thunk_File_get_applicationDirectory, true, 0, 0},
@@ -6034,9 +6372,9 @@ static Any thunk_FileFilter_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FileFilter[] = {
-	{"description", 's', 0, offsetof(FileFilter, description), NULL, 0},
-	{"extension", 's', 0, offsetof(FileFilter, extension), NULL, 0},
-	{"macType", 's', 0, offsetof(FileFilter, macType), NULL, 0},
+	{"description", 's', 0, offsetof(FileFilter, description), NULL, 0, NULL},
+	{"extension", 's', 0, offsetof(FileFilter, extension), NULL, 0, NULL},
+	{"macType", 's', 0, offsetof(FileFilter, macType), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FileFilter[] = {
 	{"$new", (void *)FileFilter_new, thunk_FileFilter_new, true, 0},
@@ -6096,14 +6434,14 @@ static Any thunk_FileReference_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FileReference[] = {
-	{"name", 's', 0, offsetof(FileReference, name), NULL, 0},
-	{"size", 'n', 0, offsetof(FileReference, size), NULL, 0},
-	{"type", 's', 0, offsetof(FileReference, type), NULL, 0},
-	{"creationDate", 'o', 0, offsetof(FileReference, creationDate), NULL, 0},
-	{"modificationDate", 'o', 0, offsetof(FileReference, modificationDate), NULL, 0},
-	{"creator", 's', 0, offsetof(FileReference, creator), NULL, 0},
-	{"data", 'a', 0, offsetof(FileReference, data), NULL, 0},
-	{"extension", 's', 0, offsetof(FileReference, extension), NULL, 0},
+	{"name", 's', 0, offsetof(FileReference, name), NULL, 0, NULL},
+	{"size", 'n', 0, offsetof(FileReference, size), NULL, 0, NULL},
+	{"type", 's', 0, offsetof(FileReference, type), NULL, 0, NULL},
+	{"creationDate", 'o', 0, offsetof(FileReference, creationDate), NULL, 0, NULL},
+	{"modificationDate", 'o', 0, offsetof(FileReference, modificationDate), NULL, 0, NULL},
+	{"creator", 's', 0, offsetof(FileReference, creator), NULL, 0, NULL},
+	{"data", 'a', 0, offsetof(FileReference, data), NULL, 0, NULL},
+	{"extension", 's', 0, offsetof(FileReference, extension), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FileReference[] = {
 	{"cancelSoon", (void *)FileReference_cancelSoon, thunk_FileReference_cancelSoon, false, 0, 'p'},
@@ -6143,13 +6481,13 @@ static Any thunk_FilterPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FilterPlugin[] = {
-	{"VERSION", 'n', 0, 0, &FilterPlugin_VERSION, 0},
-	{"API", 'n', 0, 0, &FilterPlugin_API, 0},
-	{"_target", 'a', 0, offsetof(FilterPlugin, _target), NULL, 'o'},
-	{"_type", 'o', 0, offsetof(FilterPlugin, _type), NULL, 'o'},
-	{"_filter", 'o', 0, offsetof(FilterPlugin, _filter), NULL, 'o'},
-	{"_index", 'i', 0, offsetof(FilterPlugin, _index), NULL, 'o'},
-	{"_remove", 'b', 0, offsetof(FilterPlugin, _remove), NULL, 'o'},
+	{"VERSION", 'n', 0, 0, &FilterPlugin_VERSION, 0, NULL},
+	{"API", 'n', 0, 0, &FilterPlugin_API, 0, NULL},
+	{"_target", 'a', 0, offsetof(FilterPlugin, _target), NULL, 'o', NULL},
+	{"_type", 'o', 0, offsetof(FilterPlugin, _type), NULL, 'o', NULL},
+	{"_filter", 'o', 0, offsetof(FilterPlugin, _filter), NULL, 'o', NULL},
+	{"_index", 'i', 0, offsetof(FilterPlugin, _index), NULL, 'o', NULL},
+	{"_remove", 'b', 0, offsetof(FilterPlugin, _remove), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FilterPlugin[] = {
 	{"initFilter", (void *)FilterPlugin_initFilter, thunk_FilterPlugin_initFilter, false, 3, 'o'},
@@ -6170,7 +6508,7 @@ static Any thunk_FlexBitmap_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlexBitmap[] = {
-	{"VERSION", 's', 0, 0, &FlexBitmap_VERSION, 0},
+	{"VERSION", 's', 0, 0, &FlexBitmap_VERSION, 0, NULL},
 };
 static const As3MethodInfo methods_FlexBitmap[] = {
 	{"toString", (void *)FlexBitmap_toString, thunk_FlexBitmap_toString, false, 0, 0},
@@ -6190,10 +6528,10 @@ static Any thunk_FlxAnim_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxAnim[] = {
-	{"name", 's', 0, offsetof(FlxAnim, name), NULL, 0},
-	{"delay", 'n', 0, offsetof(FlxAnim, delay), NULL, 0},
-	{"frames", 'o', 0, offsetof(FlxAnim, frames), NULL, 0},
-	{"looped", 'b', 0, offsetof(FlxAnim, looped), NULL, 0},
+	{"name", 's', 0, offsetof(FlxAnim, name), NULL, 0, NULL},
+	{"delay", 'n', 0, offsetof(FlxAnim, delay), NULL, 0, NULL},
+	{"frames", 'o', 0, offsetof(FlxAnim, frames), NULL, 0, NULL},
+	{"looped", 'b', 0, offsetof(FlxAnim, looped), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxAnim[] = {
 	{"destroy", (void *)FlxAnim_destroy, thunk_FlxAnim_destroy, false, 0, 0},
@@ -6268,15 +6606,15 @@ static Any thunk_FlxBasic_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxBasic[] = {
-	{"_ACTIVECOUNT", 'u', 0, 0, &FlxBasic__ACTIVECOUNT, 'o'},
-	{"_VISIBLECOUNT", 'u', 0, 0, &FlxBasic__VISIBLECOUNT, 'o'},
-	{"ID", 'i', 0, offsetof(FlxBasic, ID), NULL, 0},
-	{"exists", 'b', 0, offsetof(FlxBasic, exists), NULL, 0},
-	{"active", 'b', 0, offsetof(FlxBasic, active), NULL, 0},
-	{"visible", 'b', 0, offsetof(FlxBasic, visible), NULL, 0},
-	{"alive", 'b', 0, offsetof(FlxBasic, alive), NULL, 0},
-	{"cameras", 'o', 0, offsetof(FlxBasic, cameras), NULL, 0},
-	{"ignoreDrawDebug", 'b', 0, offsetof(FlxBasic, ignoreDrawDebug), NULL, 0},
+	{"_ACTIVECOUNT", 'u', 0, 0, &FlxBasic__ACTIVECOUNT, 'o', NULL},
+	{"_VISIBLECOUNT", 'u', 0, 0, &FlxBasic__VISIBLECOUNT, 'o', NULL},
+	{"ID", 'i', 0, offsetof(FlxBasic, ID), NULL, 0, NULL},
+	{"exists", 'b', 0, offsetof(FlxBasic, exists), NULL, 0, NULL},
+	{"active", 'b', 0, offsetof(FlxBasic, active), NULL, 0, NULL},
+	{"visible", 'b', 0, offsetof(FlxBasic, visible), NULL, 0, NULL},
+	{"alive", 'b', 0, offsetof(FlxBasic, alive), NULL, 0, NULL},
+	{"cameras", 'o', 0, offsetof(FlxBasic, cameras), NULL, 0, NULL},
+	{"ignoreDrawDebug", 'b', 0, offsetof(FlxBasic, ignoreDrawDebug), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxBasic[] = {
 	{"destroy", (void *)FlxBasic_destroy, thunk_FlxBasic_destroy, false, 0, 0},
@@ -6471,48 +6809,48 @@ static Any thunk_FlxCamera_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxCamera[] = {
-	{"defaultZoom", 'n', 0, 0, &FlxCamera_defaultZoom, 0},
-	{"STYLE_LOCKON", 'u', 0, 0, &FlxCamera_STYLE_LOCKON, 0},
-	{"STYLE_PLATFORMER", 'u', 0, 0, &FlxCamera_STYLE_PLATFORMER, 0},
-	{"STYLE_TOPDOWN", 'u', 0, 0, &FlxCamera_STYLE_TOPDOWN, 0},
-	{"STYLE_TOPDOWN_TIGHT", 'u', 0, 0, &FlxCamera_STYLE_TOPDOWN_TIGHT, 0},
-	{"SHAKE_BOTH_AXES", 'u', 0, 0, &FlxCamera_SHAKE_BOTH_AXES, 0},
-	{"SHAKE_HORIZONTAL_ONLY", 'u', 0, 0, &FlxCamera_SHAKE_HORIZONTAL_ONLY, 0},
-	{"SHAKE_VERTICAL_ONLY", 'u', 0, 0, &FlxCamera_SHAKE_VERTICAL_ONLY, 0},
-	{"x", 'n', 0, offsetof(FlxCamera, x), NULL, 0},
-	{"y", 'n', 0, offsetof(FlxCamera, y), NULL, 0},
-	{"width", 'u', 0, offsetof(FlxCamera, width), NULL, 0},
-	{"height", 'u', 0, offsetof(FlxCamera, height), NULL, 0},
-	{"target", 'o', 0, offsetof(FlxCamera, target), NULL, 0},
-	{"deadzone", 'o', 0, offsetof(FlxCamera, deadzone), NULL, 0},
-	{"bounds", 'o', 0, offsetof(FlxCamera, bounds), NULL, 0},
-	{"scroll", 'o', 0, offsetof(FlxCamera, scroll), NULL, 0},
-	{"buffer", 'o', 0, offsetof(FlxCamera, buffer), NULL, 0},
-	{"bgColor", 'u', 0, offsetof(FlxCamera, bgColor), NULL, 0},
-	{"screen", 'o', 0, offsetof(FlxCamera, screen), NULL, 0},
-	{"_zoom", 'n', 0, offsetof(FlxCamera, _zoom), NULL, 'o'},
-	{"_point", 'o', 0, offsetof(FlxCamera, _point), NULL, 'o'},
-	{"_color", 'u', 0, offsetof(FlxCamera, _color), NULL, 'o'},
-	{"_flashBitmap", 'o', 0, offsetof(FlxCamera, _flashBitmap), NULL, 'o'},
-	{"_flashSprite", 'o', 0, offsetof(FlxCamera, _flashSprite), NULL, 'o'},
-	{"_flashOffsetX", 'n', 0, offsetof(FlxCamera, _flashOffsetX), NULL, 'o'},
-	{"_flashOffsetY", 'n', 0, offsetof(FlxCamera, _flashOffsetY), NULL, 'o'},
-	{"_flashRect", 'q', 0, offsetof(FlxCamera, _flashRect), NULL, 'o'},
-	{"_flashPoint", 'p', 0, offsetof(FlxCamera, _flashPoint), NULL, 'o'},
-	{"_fxFlashColor", 'u', 0, offsetof(FlxCamera, _fxFlashColor), NULL, 'o'},
-	{"_fxFlashDuration", 'n', 0, offsetof(FlxCamera, _fxFlashDuration), NULL, 'o'},
-	{"_fxFlashComplete", 'a', 0, offsetof(FlxCamera, _fxFlashComplete), NULL, 'o'},
-	{"_fxFlashAlpha", 'n', 0, offsetof(FlxCamera, _fxFlashAlpha), NULL, 'o'},
-	{"_fxFadeColor", 'u', 0, offsetof(FlxCamera, _fxFadeColor), NULL, 'o'},
-	{"_fxFadeDuration", 'n', 0, offsetof(FlxCamera, _fxFadeDuration), NULL, 'o'},
-	{"_fxFadeComplete", 'a', 0, offsetof(FlxCamera, _fxFadeComplete), NULL, 'o'},
-	{"_fxFadeAlpha", 'n', 0, offsetof(FlxCamera, _fxFadeAlpha), NULL, 'o'},
-	{"_fxShakeIntensity", 'n', 0, offsetof(FlxCamera, _fxShakeIntensity), NULL, 'o'},
-	{"_fxShakeDuration", 'n', 0, offsetof(FlxCamera, _fxShakeDuration), NULL, 'o'},
-	{"_fxShakeComplete", 'a', 0, offsetof(FlxCamera, _fxShakeComplete), NULL, 'o'},
-	{"_fxShakeOffset", 'o', 0, offsetof(FlxCamera, _fxShakeOffset), NULL, 'o'},
-	{"_fxShakeDirection", 'u', 0, offsetof(FlxCamera, _fxShakeDirection), NULL, 'o'},
-	{"_fill", 'o', 0, offsetof(FlxCamera, _fill), NULL, 'o'},
+	{"defaultZoom", 'n', 0, 0, &FlxCamera_defaultZoom, 0, NULL},
+	{"STYLE_LOCKON", 'u', 0, 0, &FlxCamera_STYLE_LOCKON, 0, NULL},
+	{"STYLE_PLATFORMER", 'u', 0, 0, &FlxCamera_STYLE_PLATFORMER, 0, NULL},
+	{"STYLE_TOPDOWN", 'u', 0, 0, &FlxCamera_STYLE_TOPDOWN, 0, NULL},
+	{"STYLE_TOPDOWN_TIGHT", 'u', 0, 0, &FlxCamera_STYLE_TOPDOWN_TIGHT, 0, NULL},
+	{"SHAKE_BOTH_AXES", 'u', 0, 0, &FlxCamera_SHAKE_BOTH_AXES, 0, NULL},
+	{"SHAKE_HORIZONTAL_ONLY", 'u', 0, 0, &FlxCamera_SHAKE_HORIZONTAL_ONLY, 0, NULL},
+	{"SHAKE_VERTICAL_ONLY", 'u', 0, 0, &FlxCamera_SHAKE_VERTICAL_ONLY, 0, NULL},
+	{"x", 'n', 0, offsetof(FlxCamera, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(FlxCamera, y), NULL, 0, NULL},
+	{"width", 'u', 0, offsetof(FlxCamera, width), NULL, 0, NULL},
+	{"height", 'u', 0, offsetof(FlxCamera, height), NULL, 0, NULL},
+	{"target", 'o', 0, offsetof(FlxCamera, target), NULL, 0, NULL},
+	{"deadzone", 'o', 0, offsetof(FlxCamera, deadzone), NULL, 0, NULL},
+	{"bounds", 'o', 0, offsetof(FlxCamera, bounds), NULL, 0, NULL},
+	{"scroll", 'o', 0, offsetof(FlxCamera, scroll), NULL, 0, NULL},
+	{"buffer", 'o', 0, offsetof(FlxCamera, buffer), NULL, 0, NULL},
+	{"bgColor", 'u', 0, offsetof(FlxCamera, bgColor), NULL, 0, NULL},
+	{"screen", 'o', 0, offsetof(FlxCamera, screen), NULL, 0, NULL},
+	{"_zoom", 'n', 0, offsetof(FlxCamera, _zoom), NULL, 'o', NULL},
+	{"_point", 'o', 0, offsetof(FlxCamera, _point), NULL, 'o', NULL},
+	{"_color", 'u', 0, offsetof(FlxCamera, _color), NULL, 'o', NULL},
+	{"_flashBitmap", 'o', 0, offsetof(FlxCamera, _flashBitmap), NULL, 'o', NULL},
+	{"_flashSprite", 'o', 0, offsetof(FlxCamera, _flashSprite), NULL, 'o', NULL},
+	{"_flashOffsetX", 'n', 0, offsetof(FlxCamera, _flashOffsetX), NULL, 'o', NULL},
+	{"_flashOffsetY", 'n', 0, offsetof(FlxCamera, _flashOffsetY), NULL, 'o', NULL},
+	{"_flashRect", 'q', 0, offsetof(FlxCamera, _flashRect), NULL, 'o', "Rectangle"},
+	{"_flashPoint", 'p', 0, offsetof(FlxCamera, _flashPoint), NULL, 'o', "Point"},
+	{"_fxFlashColor", 'u', 0, offsetof(FlxCamera, _fxFlashColor), NULL, 'o', NULL},
+	{"_fxFlashDuration", 'n', 0, offsetof(FlxCamera, _fxFlashDuration), NULL, 'o', NULL},
+	{"_fxFlashComplete", 'a', 0, offsetof(FlxCamera, _fxFlashComplete), NULL, 'o', NULL},
+	{"_fxFlashAlpha", 'n', 0, offsetof(FlxCamera, _fxFlashAlpha), NULL, 'o', NULL},
+	{"_fxFadeColor", 'u', 0, offsetof(FlxCamera, _fxFadeColor), NULL, 'o', NULL},
+	{"_fxFadeDuration", 'n', 0, offsetof(FlxCamera, _fxFadeDuration), NULL, 'o', NULL},
+	{"_fxFadeComplete", 'a', 0, offsetof(FlxCamera, _fxFadeComplete), NULL, 'o', NULL},
+	{"_fxFadeAlpha", 'n', 0, offsetof(FlxCamera, _fxFadeAlpha), NULL, 'o', NULL},
+	{"_fxShakeIntensity", 'n', 0, offsetof(FlxCamera, _fxShakeIntensity), NULL, 'o', NULL},
+	{"_fxShakeDuration", 'n', 0, offsetof(FlxCamera, _fxShakeDuration), NULL, 'o', NULL},
+	{"_fxShakeComplete", 'a', 0, offsetof(FlxCamera, _fxShakeComplete), NULL, 'o', NULL},
+	{"_fxShakeOffset", 'o', 0, offsetof(FlxCamera, _fxShakeOffset), NULL, 'o', NULL},
+	{"_fxShakeDirection", 'u', 0, offsetof(FlxCamera, _fxShakeDirection), NULL, 'o', NULL},
+	{"_fill", 'o', 0, offsetof(FlxCamera, _fill), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxCamera[] = {
 	{"destroy", (void *)FlxCamera_destroy, thunk_FlxCamera_destroy, false, 0, 0},
@@ -6585,15 +6923,15 @@ static Any thunk_FlxDebugger_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxDebugger[] = {
-	{"perf", 'o', 0, offsetof(FlxDebugger, perf), NULL, 0},
-	{"log", 'o', 0, offsetof(FlxDebugger, log_), NULL, 0},
-	{"watch", 'o', 0, offsetof(FlxDebugger, watch), NULL, 0},
-	{"vcr", 'o', 0, offsetof(FlxDebugger, vcr), NULL, 0},
-	{"vis", 'o', 0, offsetof(FlxDebugger, vis), NULL, 0},
-	{"hasMouse", 'b', 0, offsetof(FlxDebugger, hasMouse), NULL, 0},
-	{"_layout", 'u', 0, offsetof(FlxDebugger, _layout), NULL, 'o'},
-	{"_screen", 'p', 0, offsetof(FlxDebugger, _screen), NULL, 'o'},
-	{"_gutter", 'u', 0, offsetof(FlxDebugger, _gutter), NULL, 'o'},
+	{"perf", 'o', 0, offsetof(FlxDebugger, perf), NULL, 0, NULL},
+	{"log", 'o', 0, offsetof(FlxDebugger, log_), NULL, 0, NULL},
+	{"watch", 'o', 0, offsetof(FlxDebugger, watch), NULL, 0, NULL},
+	{"vcr", 'o', 0, offsetof(FlxDebugger, vcr), NULL, 0, NULL},
+	{"vis", 'o', 0, offsetof(FlxDebugger, vis), NULL, 0, NULL},
+	{"hasMouse", 'b', 0, offsetof(FlxDebugger, hasMouse), NULL, 0, NULL},
+	{"_layout", 'u', 0, offsetof(FlxDebugger, _layout), NULL, 'o', NULL},
+	{"_screen", 'p', 0, offsetof(FlxDebugger, _screen), NULL, 'o', "Point"},
+	{"_gutter", 'u', 0, offsetof(FlxDebugger, _gutter), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxDebugger[] = {
 	{"destroy", (void *)FlxDebugger_destroy, thunk_FlxDebugger_destroy, false, 0, 0},
@@ -7013,54 +7351,54 @@ static Any thunk_FlxG_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxG[] = {
-	{"_game", 'o', 0, 0, &FlxG__game, 'o'},
-	{"paused", 'b', 0, 0, &FlxG_paused, 0},
-	{"debug", 'b', 0, 0, &FlxG_debug, 0},
-	{"elapsed", 'n', 0, 0, &FlxG_elapsed, 0},
-	{"timeScale", 'n', 0, 0, &FlxG_timeScale, 0},
-	{"width", 'u', 0, 0, &FlxG_width, 0},
-	{"height", 'u', 0, 0, &FlxG_height, 0},
-	{"worldBounds", 'o', 0, 0, &FlxG_worldBounds, 0},
-	{"worldDivisions", 'u', 0, 0, &FlxG_worldDivisions, 0},
-	{"visualDebug", 'b', 0, 0, &FlxG_visualDebug, 0},
-	{"mobile", 'b', 0, 0, &FlxG_mobile, 0},
-	{"globalSeed", 'n', 0, 0, &FlxG_globalSeed, 0},
-	{"levels", 'o', 0, 0, &FlxG_levels, 0},
-	{"level", 'i', 0, 0, &FlxG_level, 0},
-	{"scores", 'o', 0, 0, &FlxG_scores, 0},
-	{"score", 'i', 0, 0, &FlxG_score, 0},
-	{"saves", 'o', 0, 0, &FlxG_saves, 0},
-	{"save", 'i', 0, 0, &FlxG_save, 0},
-	{"mouse", 'o', 0, 0, &FlxG_mouse, 0},
-	{"keys", 'o', 0, 0, &FlxG_keys, 0},
-	{"music", 'o', 0, 0, &FlxG_music, 0},
-	{"sounds", 'o', 0, 0, &FlxG_sounds, 0},
-	{"mute", 'b', 0, 0, &FlxG_mute, 0},
-	{"_volume", 'n', 0, 0, &FlxG__volume, 'o'},
-	{"cameras", 'o', 0, 0, &FlxG_cameras, 0},
-	{"camera", 'o', 0, 0, &FlxG_camera, 0},
-	{"useBufferLocking", 'b', 0, 0, &FlxG_useBufferLocking, 0},
-	{"_cameraRect", 'q', 0, 0, &FlxG__cameraRect, 'o'},
-	{"plugins", 'o', 0, 0, &FlxG_plugins, 0},
-	{"volumeHandler", 'a', 0, 0, &FlxG_volumeHandler, 0},
-	{"flashGfxSprite", 'o', 0, 0, &FlxG_flashGfxSprite, 0},
-	{"flashGfx", 'o', 0, 0, &FlxG_flashGfx, 0},
-	{"_cache", 'a', 0, 0, &FlxG__cache, 'o'},
-	{"LIBRARY_NAME", 's', 0, 0, &FlxG_LIBRARY_NAME, 0},
-	{"LIBRARY_MAJOR_VERSION", 'u', 0, 0, &FlxG_LIBRARY_MAJOR_VERSION, 0},
-	{"LIBRARY_MINOR_VERSION", 'u', 0, 0, &FlxG_LIBRARY_MINOR_VERSION, 0},
-	{"DEBUGGER_STANDARD", 'u', 0, 0, &FlxG_DEBUGGER_STANDARD, 0},
-	{"DEBUGGER_MICRO", 'u', 0, 0, &FlxG_DEBUGGER_MICRO, 0},
-	{"DEBUGGER_BIG", 'u', 0, 0, &FlxG_DEBUGGER_BIG, 0},
-	{"DEBUGGER_TOP", 'u', 0, 0, &FlxG_DEBUGGER_TOP, 0},
-	{"DEBUGGER_LEFT", 'u', 0, 0, &FlxG_DEBUGGER_LEFT, 0},
-	{"DEBUGGER_RIGHT", 'u', 0, 0, &FlxG_DEBUGGER_RIGHT, 0},
-	{"RED", 'u', 0, 0, &FlxG_RED, 0},
-	{"GREEN", 'u', 0, 0, &FlxG_GREEN, 0},
-	{"BLUE", 'u', 0, 0, &FlxG_BLUE, 0},
-	{"PINK", 'u', 0, 0, &FlxG_PINK, 0},
-	{"WHITE", 'u', 0, 0, &FlxG_WHITE, 0},
-	{"BLACK", 'u', 0, 0, &FlxG_BLACK, 0},
+	{"_game", 'o', 0, 0, &FlxG__game, 'o', NULL},
+	{"paused", 'b', 0, 0, &FlxG_paused, 0, NULL},
+	{"debug", 'b', 0, 0, &FlxG_debug, 0, NULL},
+	{"elapsed", 'n', 0, 0, &FlxG_elapsed, 0, NULL},
+	{"timeScale", 'n', 0, 0, &FlxG_timeScale, 0, NULL},
+	{"width", 'u', 0, 0, &FlxG_width, 0, NULL},
+	{"height", 'u', 0, 0, &FlxG_height, 0, NULL},
+	{"worldBounds", 'o', 0, 0, &FlxG_worldBounds, 0, NULL},
+	{"worldDivisions", 'u', 0, 0, &FlxG_worldDivisions, 0, NULL},
+	{"visualDebug", 'b', 0, 0, &FlxG_visualDebug, 0, NULL},
+	{"mobile", 'b', 0, 0, &FlxG_mobile, 0, NULL},
+	{"globalSeed", 'n', 0, 0, &FlxG_globalSeed, 0, NULL},
+	{"levels", 'o', 0, 0, &FlxG_levels, 0, NULL},
+	{"level", 'i', 0, 0, &FlxG_level, 0, NULL},
+	{"scores", 'o', 0, 0, &FlxG_scores, 0, NULL},
+	{"score", 'i', 0, 0, &FlxG_score, 0, NULL},
+	{"saves", 'o', 0, 0, &FlxG_saves, 0, NULL},
+	{"save", 'i', 0, 0, &FlxG_save, 0, NULL},
+	{"mouse", 'o', 0, 0, &FlxG_mouse, 0, NULL},
+	{"keys", 'o', 0, 0, &FlxG_keys, 0, NULL},
+	{"music", 'o', 0, 0, &FlxG_music, 0, NULL},
+	{"sounds", 'o', 0, 0, &FlxG_sounds, 0, NULL},
+	{"mute", 'b', 0, 0, &FlxG_mute, 0, NULL},
+	{"_volume", 'n', 0, 0, &FlxG__volume, 'o', NULL},
+	{"cameras", 'o', 0, 0, &FlxG_cameras, 0, NULL},
+	{"camera", 'o', 0, 0, &FlxG_camera, 0, NULL},
+	{"useBufferLocking", 'b', 0, 0, &FlxG_useBufferLocking, 0, NULL},
+	{"_cameraRect", 'q', 0, 0, &FlxG__cameraRect, 'o', "Rectangle"},
+	{"plugins", 'o', 0, 0, &FlxG_plugins, 0, NULL},
+	{"volumeHandler", 'a', 0, 0, &FlxG_volumeHandler, 0, NULL},
+	{"flashGfxSprite", 'o', 0, 0, &FlxG_flashGfxSprite, 0, NULL},
+	{"flashGfx", 'o', 0, 0, &FlxG_flashGfx, 0, NULL},
+	{"_cache", 'a', 0, 0, &FlxG__cache, 'o', NULL},
+	{"LIBRARY_NAME", 's', 0, 0, &FlxG_LIBRARY_NAME, 0, NULL},
+	{"LIBRARY_MAJOR_VERSION", 'u', 0, 0, &FlxG_LIBRARY_MAJOR_VERSION, 0, NULL},
+	{"LIBRARY_MINOR_VERSION", 'u', 0, 0, &FlxG_LIBRARY_MINOR_VERSION, 0, NULL},
+	{"DEBUGGER_STANDARD", 'u', 0, 0, &FlxG_DEBUGGER_STANDARD, 0, NULL},
+	{"DEBUGGER_MICRO", 'u', 0, 0, &FlxG_DEBUGGER_MICRO, 0, NULL},
+	{"DEBUGGER_BIG", 'u', 0, 0, &FlxG_DEBUGGER_BIG, 0, NULL},
+	{"DEBUGGER_TOP", 'u', 0, 0, &FlxG_DEBUGGER_TOP, 0, NULL},
+	{"DEBUGGER_LEFT", 'u', 0, 0, &FlxG_DEBUGGER_LEFT, 0, NULL},
+	{"DEBUGGER_RIGHT", 'u', 0, 0, &FlxG_DEBUGGER_RIGHT, 0, NULL},
+	{"RED", 'u', 0, 0, &FlxG_RED, 0, NULL},
+	{"GREEN", 'u', 0, 0, &FlxG_GREEN, 0, NULL},
+	{"BLUE", 'u', 0, 0, &FlxG_BLUE, 0, NULL},
+	{"PINK", 'u', 0, 0, &FlxG_PINK, 0, NULL},
+	{"WHITE", 'u', 0, 0, &FlxG_WHITE, 0, NULL},
+	{"BLACK", 'u', 0, 0, &FlxG_BLACK, 0, NULL},
 };
 static const As3MethodInfo methods_FlxG[] = {
 	{"getLibraryName", (void *)FlxG_getLibraryName, thunk_FlxG_getLibraryName, true, 0, 0},
@@ -7252,39 +7590,39 @@ static Any thunk_FlxGame_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxGame[] = {
-	{"junk", 's', 0, offsetof(FlxGame, junk), NULL, 'o'},
-	{"SndBeep", 'o', 0, offsetof(FlxGame, SndBeep), NULL, 'o'},
-	{"ImgLogo", 'o', 0, offsetof(FlxGame, ImgLogo), NULL, 'o'},
-	{"PauseTxt", 'o', 0, offsetof(FlxGame, PauseTxt), NULL, 'o'},
-	{"useSoundHotKeys", 'b', 0, offsetof(FlxGame, useSoundHotKeys), NULL, 0},
-	{"useSystemCursor", 'b', 0, offsetof(FlxGame, useSystemCursor), NULL, 0},
-	{"forceDebugger", 'b', 0, offsetof(FlxGame, forceDebugger), NULL, 0},
-	{"_state", 'o', 0, offsetof(FlxGame, _state), NULL, 'o'},
-	{"_mouse", 'o', 0, offsetof(FlxGame, _mouse), NULL, 'o'},
-	{"_iState", 'o', 0, offsetof(FlxGame, _iState), NULL, 'o'},
-	{"_created", 'b', 0, offsetof(FlxGame, _created), NULL, 'o'},
-	{"_total", 'u', 0, offsetof(FlxGame, _total), NULL, 'o'},
-	{"_accumulator", 'i', 0, offsetof(FlxGame, _accumulator), NULL, 'o'},
-	{"_lostFocus", 'b', 0, offsetof(FlxGame, _lostFocus), NULL, 'o'},
-	{"_step", 'u', 0, offsetof(FlxGame, _step), NULL, 'o'},
-	{"_flashFramerate", 'u', 0, offsetof(FlxGame, _flashFramerate), NULL, 'o'},
-	{"_maxAccumulation", 'u', 0, offsetof(FlxGame, _maxAccumulation), NULL, 'o'},
-	{"_requestedState", 'o', 0, offsetof(FlxGame, _requestedState), NULL, 'o'},
-	{"_requestedReset", 'b', 0, offsetof(FlxGame, _requestedReset), NULL, 'o'},
-	{"_focus", 'o', 0, offsetof(FlxGame, _focus), NULL, 'o'},
-	{"_soundTray", 'o', 0, offsetof(FlxGame, _soundTray), NULL, 'o'},
-	{"_soundTrayTimer", 'n', 0, offsetof(FlxGame, _soundTrayTimer), NULL, 'o'},
-	{"_soundTrayBars", 'o', 0, offsetof(FlxGame, _soundTrayBars), NULL, 'o'},
-	{"_debugger", 'o', 0, offsetof(FlxGame, _debugger), NULL, 'o'},
-	{"_debuggerUp", 'b', 0, offsetof(FlxGame, _debuggerUp), NULL, 'o'},
-	{"_replay", 'o', 0, offsetof(FlxGame, _replay), NULL, 'o'},
-	{"_replayRequested", 'b', 0, offsetof(FlxGame, _replayRequested), NULL, 'o'},
-	{"_recordingRequested", 'b', 0, offsetof(FlxGame, _recordingRequested), NULL, 'o'},
-	{"_replaying", 'b', 0, offsetof(FlxGame, _replaying), NULL, 'o'},
-	{"_recording", 'b', 0, offsetof(FlxGame, _recording), NULL, 'o'},
-	{"_replayCancelKeys", 'o', 0, offsetof(FlxGame, _replayCancelKeys), NULL, 'o'},
-	{"_replayTimer", 'i', 0, offsetof(FlxGame, _replayTimer), NULL, 'o'},
-	{"_replayCallback", 'a', 0, offsetof(FlxGame, _replayCallback), NULL, 'o'},
+	{"junk", 's', 0, offsetof(FlxGame, junk), NULL, 'o', NULL},
+	{"SndBeep", 'o', 0, offsetof(FlxGame, SndBeep), NULL, 'o', NULL},
+	{"ImgLogo", 'o', 0, offsetof(FlxGame, ImgLogo), NULL, 'o', NULL},
+	{"PauseTxt", 'o', 0, offsetof(FlxGame, PauseTxt), NULL, 'o', NULL},
+	{"useSoundHotKeys", 'b', 0, offsetof(FlxGame, useSoundHotKeys), NULL, 0, NULL},
+	{"useSystemCursor", 'b', 0, offsetof(FlxGame, useSystemCursor), NULL, 0, NULL},
+	{"forceDebugger", 'b', 0, offsetof(FlxGame, forceDebugger), NULL, 0, NULL},
+	{"_state", 'o', 0, offsetof(FlxGame, _state), NULL, 'o', NULL},
+	{"_mouse", 'o', 0, offsetof(FlxGame, _mouse), NULL, 'o', NULL},
+	{"_iState", 'o', 0, offsetof(FlxGame, _iState), NULL, 'o', NULL},
+	{"_created", 'b', 0, offsetof(FlxGame, _created), NULL, 'o', NULL},
+	{"_total", 'u', 0, offsetof(FlxGame, _total), NULL, 'o', NULL},
+	{"_accumulator", 'i', 0, offsetof(FlxGame, _accumulator), NULL, 'o', NULL},
+	{"_lostFocus", 'b', 0, offsetof(FlxGame, _lostFocus), NULL, 'o', NULL},
+	{"_step", 'u', 0, offsetof(FlxGame, _step), NULL, 'o', NULL},
+	{"_flashFramerate", 'u', 0, offsetof(FlxGame, _flashFramerate), NULL, 'o', NULL},
+	{"_maxAccumulation", 'u', 0, offsetof(FlxGame, _maxAccumulation), NULL, 'o', NULL},
+	{"_requestedState", 'o', 0, offsetof(FlxGame, _requestedState), NULL, 'o', NULL},
+	{"_requestedReset", 'b', 0, offsetof(FlxGame, _requestedReset), NULL, 'o', NULL},
+	{"_focus", 'o', 0, offsetof(FlxGame, _focus), NULL, 'o', NULL},
+	{"_soundTray", 'o', 0, offsetof(FlxGame, _soundTray), NULL, 'o', NULL},
+	{"_soundTrayTimer", 'n', 0, offsetof(FlxGame, _soundTrayTimer), NULL, 'o', NULL},
+	{"_soundTrayBars", 'o', 0, offsetof(FlxGame, _soundTrayBars), NULL, 'o', NULL},
+	{"_debugger", 'o', 0, offsetof(FlxGame, _debugger), NULL, 'o', NULL},
+	{"_debuggerUp", 'b', 0, offsetof(FlxGame, _debuggerUp), NULL, 'o', NULL},
+	{"_replay", 'o', 0, offsetof(FlxGame, _replay), NULL, 'o', NULL},
+	{"_replayRequested", 'b', 0, offsetof(FlxGame, _replayRequested), NULL, 'o', NULL},
+	{"_recordingRequested", 'b', 0, offsetof(FlxGame, _recordingRequested), NULL, 'o', NULL},
+	{"_replaying", 'b', 0, offsetof(FlxGame, _replaying), NULL, 'o', NULL},
+	{"_recording", 'b', 0, offsetof(FlxGame, _recording), NULL, 'o', NULL},
+	{"_replayCancelKeys", 'o', 0, offsetof(FlxGame, _replayCancelKeys), NULL, 'o', NULL},
+	{"_replayTimer", 'i', 0, offsetof(FlxGame, _replayTimer), NULL, 'o', NULL},
+	{"_replayCallback", 'a', 0, offsetof(FlxGame, _replayCallback), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxGame[] = {
 	{"showSoundTray", (void *)FlxGame_showSoundTray, thunk_FlxGame_showSoundTray, false, 1, 'o'},
@@ -7503,14 +7841,14 @@ static Any thunk_FlxGroup_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxGroup[] = {
-	{"ASCENDING", 'i', 0, 0, &FlxGroup_ASCENDING, 0},
-	{"DESCENDING", 'i', 0, 0, &FlxGroup_DESCENDING, 0},
-	{"members", 'o', 0, offsetof(FlxGroup, members), NULL, 0},
-	{"length", 'n', 0, offsetof(FlxGroup, length), NULL, 0},
-	{"_maxSize", 'u', 0, offsetof(FlxGroup, _maxSize), NULL, 'o'},
-	{"_marker", 'u', 0, offsetof(FlxGroup, _marker), NULL, 'o'},
-	{"_sortIndex", 's', 0, offsetof(FlxGroup, _sortIndex), NULL, 'o'},
-	{"_sortOrder", 'i', 0, offsetof(FlxGroup, _sortOrder), NULL, 'o'},
+	{"ASCENDING", 'i', 0, 0, &FlxGroup_ASCENDING, 0, NULL},
+	{"DESCENDING", 'i', 0, 0, &FlxGroup_DESCENDING, 0, NULL},
+	{"members", 'o', 0, offsetof(FlxGroup, members), NULL, 0, NULL},
+	{"length", 'n', 0, offsetof(FlxGroup, length), NULL, 0, NULL},
+	{"_maxSize", 'u', 0, offsetof(FlxGroup, _maxSize), NULL, 'o', NULL},
+	{"_marker", 'u', 0, offsetof(FlxGroup, _marker), NULL, 'o', NULL},
+	{"_sortIndex", 's', 0, offsetof(FlxGroup, _sortIndex), NULL, 'o', NULL},
+	{"_sortOrder", 'i', 0, offsetof(FlxGroup, _sortOrder), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxGroup[] = {
 	{"destroy", (void *)FlxGroup_destroy, thunk_FlxGroup_destroy, false, 0, 0},
@@ -7553,8 +7891,8 @@ static Any thunk_FlxList_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxList[] = {
-	{"object", 'o', 0, offsetof(FlxList, object), NULL, 0},
-	{"next", 'o', 0, offsetof(FlxList, next), NULL, 0},
+	{"object", 'o', 0, offsetof(FlxList, object), NULL, 0, NULL},
+	{"next", 'o', 0, offsetof(FlxList, next), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxList[] = {
 	{"destroy", (void *)FlxList_destroy, thunk_FlxList_destroy, false, 0, 0},
@@ -7742,58 +8080,58 @@ static Any thunk_FlxObject_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxObject[] = {
-	{"LEFT", 'u', 0, 0, &FlxObject_LEFT, 0},
-	{"RIGHT", 'u', 0, 0, &FlxObject_RIGHT, 0},
-	{"UP", 'u', 0, 0, &FlxObject_UP, 0},
-	{"DOWN", 'u', 0, 0, &FlxObject_DOWN, 0},
-	{"NONE", 'u', 0, 0, &FlxObject_NONE, 0},
-	{"CEILING", 'u', 0, 0, &FlxObject_CEILING, 0},
-	{"FLOOR", 'u', 0, 0, &FlxObject_FLOOR, 0},
-	{"WALL", 'u', 0, 0, &FlxObject_WALL, 0},
-	{"ANY", 'u', 0, 0, &FlxObject_ANY, 0},
-	{"OVERLAP_BIAS", 'n', 0, 0, &FlxObject_OVERLAP_BIAS, 0},
-	{"PATH_FORWARD", 'u', 0, 0, &FlxObject_PATH_FORWARD, 0},
-	{"PATH_BACKWARD", 'u', 0, 0, &FlxObject_PATH_BACKWARD, 0},
-	{"PATH_LOOP_FORWARD", 'u', 0, 0, &FlxObject_PATH_LOOP_FORWARD, 0},
-	{"PATH_LOOP_BACKWARD", 'u', 0, 0, &FlxObject_PATH_LOOP_BACKWARD, 0},
-	{"PATH_YOYO", 'u', 0, 0, &FlxObject_PATH_YOYO, 0},
-	{"PATH_HORIZONTAL_ONLY", 'u', 0, 0, &FlxObject_PATH_HORIZONTAL_ONLY, 0},
-	{"PATH_VERTICAL_ONLY", 'u', 0, 0, &FlxObject_PATH_VERTICAL_ONLY, 0},
-	{"_pZero", 'o', 0, 0, &FlxObject__pZero, 'o'},
-	{"x", 'n', 0, offsetof(FlxObject, x), NULL, 0},
-	{"y", 'n', 0, offsetof(FlxObject, y), NULL, 0},
-	{"width", 'n', 0, offsetof(FlxObject, width), NULL, 0},
-	{"height", 'n', 0, offsetof(FlxObject, height), NULL, 0},
-	{"immovable", 'b', 0, offsetof(FlxObject, immovable), NULL, 0},
-	{"velocity", 'o', 0, offsetof(FlxObject, velocity), NULL, 0},
-	{"mass", 'n', 0, offsetof(FlxObject, mass), NULL, 0},
-	{"elasticity", 'n', 0, offsetof(FlxObject, elasticity), NULL, 0},
-	{"acceleration", 'o', 0, offsetof(FlxObject, acceleration), NULL, 0},
-	{"drag", 'o', 0, offsetof(FlxObject, drag), NULL, 0},
-	{"maxVelocity", 'o', 0, offsetof(FlxObject, maxVelocity), NULL, 0},
-	{"angle", 'n', 0, offsetof(FlxObject, angle), NULL, 0},
-	{"angularVelocity", 'n', 0, offsetof(FlxObject, angularVelocity), NULL, 0},
-	{"angularAcceleration", 'n', 0, offsetof(FlxObject, angularAcceleration), NULL, 0},
-	{"angularDrag", 'n', 0, offsetof(FlxObject, angularDrag), NULL, 0},
-	{"maxAngular", 'n', 0, offsetof(FlxObject, maxAngular), NULL, 0},
-	{"scrollFactor", 'o', 0, offsetof(FlxObject, scrollFactor), NULL, 0},
-	{"_flicker", 'b', 0, offsetof(FlxObject, _flicker), NULL, 'o'},
-	{"_flickerTimer", 'n', 0, offsetof(FlxObject, _flickerTimer), NULL, 'o'},
-	{"health", 'n', 0, offsetof(FlxObject, health), NULL, 0},
-	{"_point", 'o', 0, offsetof(FlxObject, _point), NULL, 'o'},
-	{"_rect", 'o', 0, offsetof(FlxObject, _rect), NULL, 'o'},
-	{"moves", 'b', 0, offsetof(FlxObject, moves), NULL, 0},
-	{"touching", 'u', 0, offsetof(FlxObject, touching), NULL, 0},
-	{"wasTouching", 'u', 0, offsetof(FlxObject, wasTouching), NULL, 0},
-	{"allowCollisions", 'u', 0, offsetof(FlxObject, allowCollisions), NULL, 0},
-	{"last", 'o', 0, offsetof(FlxObject, last), NULL, 0},
-	{"path", 'o', 0, offsetof(FlxObject, path), NULL, 0},
-	{"pathSpeed", 'n', 0, offsetof(FlxObject, pathSpeed), NULL, 0},
-	{"pathAngle", 'n', 0, offsetof(FlxObject, pathAngle), NULL, 0},
-	{"_pathNodeIndex", 'i', 0, offsetof(FlxObject, _pathNodeIndex), NULL, 'o'},
-	{"_pathMode", 'u', 0, offsetof(FlxObject, _pathMode), NULL, 'o'},
-	{"_pathInc", 'i', 0, offsetof(FlxObject, _pathInc), NULL, 'o'},
-	{"_pathRotate", 'b', 0, offsetof(FlxObject, _pathRotate), NULL, 'o'},
+	{"LEFT", 'u', 0, 0, &FlxObject_LEFT, 0, NULL},
+	{"RIGHT", 'u', 0, 0, &FlxObject_RIGHT, 0, NULL},
+	{"UP", 'u', 0, 0, &FlxObject_UP, 0, NULL},
+	{"DOWN", 'u', 0, 0, &FlxObject_DOWN, 0, NULL},
+	{"NONE", 'u', 0, 0, &FlxObject_NONE, 0, NULL},
+	{"CEILING", 'u', 0, 0, &FlxObject_CEILING, 0, NULL},
+	{"FLOOR", 'u', 0, 0, &FlxObject_FLOOR, 0, NULL},
+	{"WALL", 'u', 0, 0, &FlxObject_WALL, 0, NULL},
+	{"ANY", 'u', 0, 0, &FlxObject_ANY, 0, NULL},
+	{"OVERLAP_BIAS", 'n', 0, 0, &FlxObject_OVERLAP_BIAS, 0, NULL},
+	{"PATH_FORWARD", 'u', 0, 0, &FlxObject_PATH_FORWARD, 0, NULL},
+	{"PATH_BACKWARD", 'u', 0, 0, &FlxObject_PATH_BACKWARD, 0, NULL},
+	{"PATH_LOOP_FORWARD", 'u', 0, 0, &FlxObject_PATH_LOOP_FORWARD, 0, NULL},
+	{"PATH_LOOP_BACKWARD", 'u', 0, 0, &FlxObject_PATH_LOOP_BACKWARD, 0, NULL},
+	{"PATH_YOYO", 'u', 0, 0, &FlxObject_PATH_YOYO, 0, NULL},
+	{"PATH_HORIZONTAL_ONLY", 'u', 0, 0, &FlxObject_PATH_HORIZONTAL_ONLY, 0, NULL},
+	{"PATH_VERTICAL_ONLY", 'u', 0, 0, &FlxObject_PATH_VERTICAL_ONLY, 0, NULL},
+	{"_pZero", 'o', 0, 0, &FlxObject__pZero, 'o', NULL},
+	{"x", 'n', 0, offsetof(FlxObject, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(FlxObject, y), NULL, 0, NULL},
+	{"width", 'n', 0, offsetof(FlxObject, width), NULL, 0, NULL},
+	{"height", 'n', 0, offsetof(FlxObject, height), NULL, 0, NULL},
+	{"immovable", 'b', 0, offsetof(FlxObject, immovable), NULL, 0, NULL},
+	{"velocity", 'o', 0, offsetof(FlxObject, velocity), NULL, 0, NULL},
+	{"mass", 'n', 0, offsetof(FlxObject, mass), NULL, 0, NULL},
+	{"elasticity", 'n', 0, offsetof(FlxObject, elasticity), NULL, 0, NULL},
+	{"acceleration", 'o', 0, offsetof(FlxObject, acceleration), NULL, 0, NULL},
+	{"drag", 'o', 0, offsetof(FlxObject, drag), NULL, 0, NULL},
+	{"maxVelocity", 'o', 0, offsetof(FlxObject, maxVelocity), NULL, 0, NULL},
+	{"angle", 'n', 0, offsetof(FlxObject, angle), NULL, 0, NULL},
+	{"angularVelocity", 'n', 0, offsetof(FlxObject, angularVelocity), NULL, 0, NULL},
+	{"angularAcceleration", 'n', 0, offsetof(FlxObject, angularAcceleration), NULL, 0, NULL},
+	{"angularDrag", 'n', 0, offsetof(FlxObject, angularDrag), NULL, 0, NULL},
+	{"maxAngular", 'n', 0, offsetof(FlxObject, maxAngular), NULL, 0, NULL},
+	{"scrollFactor", 'o', 0, offsetof(FlxObject, scrollFactor), NULL, 0, NULL},
+	{"_flicker", 'b', 0, offsetof(FlxObject, _flicker), NULL, 'o', NULL},
+	{"_flickerTimer", 'n', 0, offsetof(FlxObject, _flickerTimer), NULL, 'o', NULL},
+	{"health", 'n', 0, offsetof(FlxObject, health), NULL, 0, NULL},
+	{"_point", 'o', 0, offsetof(FlxObject, _point), NULL, 'o', NULL},
+	{"_rect", 'o', 0, offsetof(FlxObject, _rect), NULL, 'o', NULL},
+	{"moves", 'b', 0, offsetof(FlxObject, moves), NULL, 0, NULL},
+	{"touching", 'u', 0, offsetof(FlxObject, touching), NULL, 0, NULL},
+	{"wasTouching", 'u', 0, offsetof(FlxObject, wasTouching), NULL, 0, NULL},
+	{"allowCollisions", 'u', 0, offsetof(FlxObject, allowCollisions), NULL, 0, NULL},
+	{"last", 'o', 0, offsetof(FlxObject, last), NULL, 0, NULL},
+	{"path", 'o', 0, offsetof(FlxObject, path), NULL, 0, NULL},
+	{"pathSpeed", 'n', 0, offsetof(FlxObject, pathSpeed), NULL, 0, NULL},
+	{"pathAngle", 'n', 0, offsetof(FlxObject, pathAngle), NULL, 0, NULL},
+	{"_pathNodeIndex", 'i', 0, offsetof(FlxObject, _pathNodeIndex), NULL, 'o', NULL},
+	{"_pathMode", 'u', 0, offsetof(FlxObject, _pathMode), NULL, 'o', NULL},
+	{"_pathInc", 'i', 0, offsetof(FlxObject, _pathInc), NULL, 'o', NULL},
+	{"_pathRotate", 'b', 0, offsetof(FlxObject, _pathRotate), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxObject[] = {
 	{"separate", (void *)FlxObject_separate, thunk_FlxObject_separate, true, 2, 0},
@@ -7904,11 +8242,11 @@ static Any thunk_FlxPath_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxPath[] = {
-	{"nodes", 'o', 0, offsetof(FlxPath, nodes), NULL, 0},
-	{"debugColor", 'u', 0, offsetof(FlxPath, debugColor), NULL, 0},
-	{"debugScrollFactor", 'o', 0, offsetof(FlxPath, debugScrollFactor), NULL, 0},
-	{"ignoreDrawDebug", 'b', 0, offsetof(FlxPath, ignoreDrawDebug), NULL, 0},
-	{"_point", 'o', 0, offsetof(FlxPath, _point), NULL, 'o'},
+	{"nodes", 'o', 0, offsetof(FlxPath, nodes), NULL, 0, NULL},
+	{"debugColor", 'u', 0, offsetof(FlxPath, debugColor), NULL, 0, NULL},
+	{"debugScrollFactor", 'o', 0, offsetof(FlxPath, debugScrollFactor), NULL, 0, NULL},
+	{"ignoreDrawDebug", 'b', 0, offsetof(FlxPath, ignoreDrawDebug), NULL, 0, NULL},
+	{"_point", 'o', 0, offsetof(FlxPath, _point), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxPath[] = {
 	{"get_manager", (void *)FlxPath_get_manager, thunk_FlxPath_get_manager, true, 0, 0},
@@ -7961,8 +8299,8 @@ static Any thunk_FlxPoint_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxPoint[] = {
-	{"x", 'n', 0, offsetof(FlxPoint, x), NULL, 0},
-	{"y", 'n', 0, offsetof(FlxPoint, y), NULL, 0},
+	{"x", 'n', 0, offsetof(FlxPoint, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(FlxPoint, y), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxPoint[] = {
 	{"make", (void *)FlxPoint_make, thunk_FlxPoint_make, false, 2, 0},
@@ -8028,38 +8366,38 @@ static Any thunk_FlxPreloader_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxPreloader[] = {
-	{"ImgInnomin", 'o', 0, offsetof(FlxPreloader, ImgInnomin), NULL, 'o'},
-	{"ImgAnna", 'o', 0, offsetof(FlxPreloader, ImgAnna), NULL, 'o'},
-	{"ImgPBKG", 'o', 0, offsetof(FlxPreloader, ImgPBKG), NULL, 'o'},
-	{"_init", 'b', 0, offsetof(FlxPreloader, _init), NULL, 'o'},
-	{"_buffer", 'o', 0, offsetof(FlxPreloader, _buffer), NULL, 'o'},
-	{"_bmpBar", 'o', 0, offsetof(FlxPreloader, _bmpBar), NULL, 'o'},
-	{"_text", 'o', 0, offsetof(FlxPreloader, _text), NULL, 'o'},
-	{"_tinno", 'o', 0, offsetof(FlxPreloader, _tinno), NULL, 'o'},
-	{"_inno", 'o', 0, offsetof(FlxPreloader, _inno), NULL, 'o'},
-	{"_tanna", 'o', 0, offsetof(FlxPreloader, _tanna), NULL, 'o'},
-	{"_anna", 'o', 0, offsetof(FlxPreloader, _anna), NULL, 'o'},
-	{"rinno", 'q', 0, offsetof(FlxPreloader, rinno), NULL, 'o'},
-	{"pzero", 'p', 0, offsetof(FlxPreloader, pzero), NULL, 'o'},
-	{"ldpercent", 'n', 0, offsetof(FlxPreloader, ldpercent), NULL, 'o'},
-	{"_width", 'u', 0, offsetof(FlxPreloader, _width), NULL, 'o'},
-	{"_height", 'u', 0, offsetof(FlxPreloader, _height), NULL, 'o'},
-	{"_logo", 'o', 0, offsetof(FlxPreloader, _logo), NULL, 'o'},
-	{"_logoGlow", 'o', 0, offsetof(FlxPreloader, _logoGlow), NULL, 'o'},
-	{"_min", 'u', 0, offsetof(FlxPreloader, _min), NULL, 'o'},
-	{"className", 's', 0, offsetof(FlxPreloader, className), NULL, 0},
-	{"myURL", 's', 0, offsetof(FlxPreloader, myURL), NULL, 0},
-	{"fullURL", 's', 0, offsetof(FlxPreloader, fullURL), NULL, 0},
-	{"minDisplayTime", 'n', 0, offsetof(FlxPreloader, minDisplayTime), NULL, 0},
-	{"mochiWait", 'b', 0, offsetof(FlxPreloader, mochiWait), NULL, 0},
-	{"mochiPercent", 'n', 0, offsetof(FlxPreloader, mochiPercent), NULL, 0},
-	{"startTime", 'u', 0, offsetof(FlxPreloader, startTime), NULL, 0},
-	{"extload", 'o', 0, offsetof(FlxPreloader, extload), NULL, 'p'},
-	{"extvars", 'o', 0, offsetof(FlxPreloader, extvars), NULL, 'p'},
-	{"extobj", 'a', 0, offsetof(FlxPreloader, extobj), NULL, 'p'},
-	{"extqueue", 'o', 0, offsetof(FlxPreloader, extqueue), NULL, 'p'},
-	{"extdone", 'b', 0, offsetof(FlxPreloader, extdone), NULL, 'p'},
-	{"fct", 'u', 0, offsetof(FlxPreloader, fct), NULL, 'o'},
+	{"ImgInnomin", 'o', 0, offsetof(FlxPreloader, ImgInnomin), NULL, 'o', NULL},
+	{"ImgAnna", 'o', 0, offsetof(FlxPreloader, ImgAnna), NULL, 'o', NULL},
+	{"ImgPBKG", 'o', 0, offsetof(FlxPreloader, ImgPBKG), NULL, 'o', NULL},
+	{"_init", 'b', 0, offsetof(FlxPreloader, _init), NULL, 'o', NULL},
+	{"_buffer", 'o', 0, offsetof(FlxPreloader, _buffer), NULL, 'o', NULL},
+	{"_bmpBar", 'o', 0, offsetof(FlxPreloader, _bmpBar), NULL, 'o', NULL},
+	{"_text", 'o', 0, offsetof(FlxPreloader, _text), NULL, 'o', NULL},
+	{"_tinno", 'o', 0, offsetof(FlxPreloader, _tinno), NULL, 'o', NULL},
+	{"_inno", 'o', 0, offsetof(FlxPreloader, _inno), NULL, 'o', NULL},
+	{"_tanna", 'o', 0, offsetof(FlxPreloader, _tanna), NULL, 'o', NULL},
+	{"_anna", 'o', 0, offsetof(FlxPreloader, _anna), NULL, 'o', NULL},
+	{"rinno", 'q', 0, offsetof(FlxPreloader, rinno), NULL, 'o', "Rectangle"},
+	{"pzero", 'p', 0, offsetof(FlxPreloader, pzero), NULL, 'o', "Point"},
+	{"ldpercent", 'n', 0, offsetof(FlxPreloader, ldpercent), NULL, 'o', NULL},
+	{"_width", 'u', 0, offsetof(FlxPreloader, _width), NULL, 'o', NULL},
+	{"_height", 'u', 0, offsetof(FlxPreloader, _height), NULL, 'o', NULL},
+	{"_logo", 'o', 0, offsetof(FlxPreloader, _logo), NULL, 'o', NULL},
+	{"_logoGlow", 'o', 0, offsetof(FlxPreloader, _logoGlow), NULL, 'o', NULL},
+	{"_min", 'u', 0, offsetof(FlxPreloader, _min), NULL, 'o', NULL},
+	{"className", 's', 0, offsetof(FlxPreloader, className), NULL, 0, NULL},
+	{"myURL", 's', 0, offsetof(FlxPreloader, myURL), NULL, 0, NULL},
+	{"fullURL", 's', 0, offsetof(FlxPreloader, fullURL), NULL, 0, NULL},
+	{"minDisplayTime", 'n', 0, offsetof(FlxPreloader, minDisplayTime), NULL, 0, NULL},
+	{"mochiWait", 'b', 0, offsetof(FlxPreloader, mochiWait), NULL, 0, NULL},
+	{"mochiPercent", 'n', 0, offsetof(FlxPreloader, mochiPercent), NULL, 0, NULL},
+	{"startTime", 'u', 0, offsetof(FlxPreloader, startTime), NULL, 0, NULL},
+	{"extload", 'o', 0, offsetof(FlxPreloader, extload), NULL, 'p', NULL},
+	{"extvars", 'o', 0, offsetof(FlxPreloader, extvars), NULL, 'p', NULL},
+	{"extobj", 'a', 0, offsetof(FlxPreloader, extobj), NULL, 'p', NULL},
+	{"extqueue", 'o', 0, offsetof(FlxPreloader, extqueue), NULL, 'p', NULL},
+	{"extdone", 'b', 0, offsetof(FlxPreloader, extdone), NULL, 'p', NULL},
+	{"fct", 'u', 0, offsetof(FlxPreloader, fct), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxPreloader[] = {
 	{"loadExternals", (void *)FlxPreloader_loadExternals, thunk_FlxPreloader_loadExternals, false, 3, 0},
@@ -8152,45 +8490,45 @@ static Any thunk_FlxQuadTree_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxQuadTree[] = {
-	{"divisions", 'u', 0, 0, &FlxQuadTree_divisions, 0},
-	{"_min", 'u', 0, 0, &FlxQuadTree__min, 'o'},
-	{"_object", 'o', 0, 0, &FlxQuadTree__object, 'o'},
-	{"_objectLeftEdge", 'n', 0, 0, &FlxQuadTree__objectLeftEdge, 'o'},
-	{"_objectTopEdge", 'n', 0, 0, &FlxQuadTree__objectTopEdge, 'o'},
-	{"_objectRightEdge", 'n', 0, 0, &FlxQuadTree__objectRightEdge, 'o'},
-	{"_objectBottomEdge", 'n', 0, 0, &FlxQuadTree__objectBottomEdge, 'o'},
-	{"_list", 'u', 0, 0, &FlxQuadTree__list, 'o'},
-	{"_useBothLists", 'b', 0, 0, &FlxQuadTree__useBothLists, 'o'},
-	{"_processingCallback", 'a', 0, 0, &FlxQuadTree__processingCallback, 'o'},
-	{"_notifyCallback", 'a', 0, 0, &FlxQuadTree__notifyCallback, 'o'},
-	{"_iterator", 'o', 0, 0, &FlxQuadTree__iterator, 'o'},
-	{"_objectHullX", 'n', 0, 0, &FlxQuadTree__objectHullX, 'o'},
-	{"_objectHullY", 'n', 0, 0, &FlxQuadTree__objectHullY, 'o'},
-	{"_objectHullWidth", 'n', 0, 0, &FlxQuadTree__objectHullWidth, 'o'},
-	{"_objectHullHeight", 'n', 0, 0, &FlxQuadTree__objectHullHeight, 'o'},
-	{"_checkObjectHullX", 'n', 0, 0, &FlxQuadTree__checkObjectHullX, 'o'},
-	{"_checkObjectHullY", 'n', 0, 0, &FlxQuadTree__checkObjectHullY, 'o'},
-	{"_checkObjectHullWidth", 'n', 0, 0, &FlxQuadTree__checkObjectHullWidth, 'o'},
-	{"_checkObjectHullHeight", 'n', 0, 0, &FlxQuadTree__checkObjectHullHeight, 'o'},
-	{"A_LIST", 'u', 0, 0, &FlxQuadTree_A_LIST, 0},
-	{"B_LIST", 'u', 0, 0, &FlxQuadTree_B_LIST, 0},
-	{"_canSubdivide", 'b', 0, offsetof(FlxQuadTree, _canSubdivide), NULL, 'o'},
-	{"_headA", 'o', 0, offsetof(FlxQuadTree, _headA), NULL, 'o'},
-	{"_tailA", 'o', 0, offsetof(FlxQuadTree, _tailA), NULL, 'o'},
-	{"_headB", 'o', 0, offsetof(FlxQuadTree, _headB), NULL, 'o'},
-	{"_tailB", 'o', 0, offsetof(FlxQuadTree, _tailB), NULL, 'o'},
-	{"_northWestTree", 'o', 0, offsetof(FlxQuadTree, _northWestTree), NULL, 'o'},
-	{"_northEastTree", 'o', 0, offsetof(FlxQuadTree, _northEastTree), NULL, 'o'},
-	{"_southEastTree", 'o', 0, offsetof(FlxQuadTree, _southEastTree), NULL, 'o'},
-	{"_southWestTree", 'o', 0, offsetof(FlxQuadTree, _southWestTree), NULL, 'o'},
-	{"_leftEdge", 'n', 0, offsetof(FlxQuadTree, _leftEdge), NULL, 'o'},
-	{"_rightEdge", 'n', 0, offsetof(FlxQuadTree, _rightEdge), NULL, 'o'},
-	{"_topEdge", 'n', 0, offsetof(FlxQuadTree, _topEdge), NULL, 'o'},
-	{"_bottomEdge", 'n', 0, offsetof(FlxQuadTree, _bottomEdge), NULL, 'o'},
-	{"_halfWidth", 'n', 0, offsetof(FlxQuadTree, _halfWidth), NULL, 'o'},
-	{"_halfHeight", 'n', 0, offsetof(FlxQuadTree, _halfHeight), NULL, 'o'},
-	{"_midpointX", 'n', 0, offsetof(FlxQuadTree, _midpointX), NULL, 'o'},
-	{"_midpointY", 'n', 0, offsetof(FlxQuadTree, _midpointY), NULL, 'o'},
+	{"divisions", 'u', 0, 0, &FlxQuadTree_divisions, 0, NULL},
+	{"_min", 'u', 0, 0, &FlxQuadTree__min, 'o', NULL},
+	{"_object", 'o', 0, 0, &FlxQuadTree__object, 'o', NULL},
+	{"_objectLeftEdge", 'n', 0, 0, &FlxQuadTree__objectLeftEdge, 'o', NULL},
+	{"_objectTopEdge", 'n', 0, 0, &FlxQuadTree__objectTopEdge, 'o', NULL},
+	{"_objectRightEdge", 'n', 0, 0, &FlxQuadTree__objectRightEdge, 'o', NULL},
+	{"_objectBottomEdge", 'n', 0, 0, &FlxQuadTree__objectBottomEdge, 'o', NULL},
+	{"_list", 'u', 0, 0, &FlxQuadTree__list, 'o', NULL},
+	{"_useBothLists", 'b', 0, 0, &FlxQuadTree__useBothLists, 'o', NULL},
+	{"_processingCallback", 'a', 0, 0, &FlxQuadTree__processingCallback, 'o', NULL},
+	{"_notifyCallback", 'a', 0, 0, &FlxQuadTree__notifyCallback, 'o', NULL},
+	{"_iterator", 'o', 0, 0, &FlxQuadTree__iterator, 'o', NULL},
+	{"_objectHullX", 'n', 0, 0, &FlxQuadTree__objectHullX, 'o', NULL},
+	{"_objectHullY", 'n', 0, 0, &FlxQuadTree__objectHullY, 'o', NULL},
+	{"_objectHullWidth", 'n', 0, 0, &FlxQuadTree__objectHullWidth, 'o', NULL},
+	{"_objectHullHeight", 'n', 0, 0, &FlxQuadTree__objectHullHeight, 'o', NULL},
+	{"_checkObjectHullX", 'n', 0, 0, &FlxQuadTree__checkObjectHullX, 'o', NULL},
+	{"_checkObjectHullY", 'n', 0, 0, &FlxQuadTree__checkObjectHullY, 'o', NULL},
+	{"_checkObjectHullWidth", 'n', 0, 0, &FlxQuadTree__checkObjectHullWidth, 'o', NULL},
+	{"_checkObjectHullHeight", 'n', 0, 0, &FlxQuadTree__checkObjectHullHeight, 'o', NULL},
+	{"A_LIST", 'u', 0, 0, &FlxQuadTree_A_LIST, 0, NULL},
+	{"B_LIST", 'u', 0, 0, &FlxQuadTree_B_LIST, 0, NULL},
+	{"_canSubdivide", 'b', 0, offsetof(FlxQuadTree, _canSubdivide), NULL, 'o', NULL},
+	{"_headA", 'o', 0, offsetof(FlxQuadTree, _headA), NULL, 'o', NULL},
+	{"_tailA", 'o', 0, offsetof(FlxQuadTree, _tailA), NULL, 'o', NULL},
+	{"_headB", 'o', 0, offsetof(FlxQuadTree, _headB), NULL, 'o', NULL},
+	{"_tailB", 'o', 0, offsetof(FlxQuadTree, _tailB), NULL, 'o', NULL},
+	{"_northWestTree", 'o', 0, offsetof(FlxQuadTree, _northWestTree), NULL, 'o', NULL},
+	{"_northEastTree", 'o', 0, offsetof(FlxQuadTree, _northEastTree), NULL, 'o', NULL},
+	{"_southEastTree", 'o', 0, offsetof(FlxQuadTree, _southEastTree), NULL, 'o', NULL},
+	{"_southWestTree", 'o', 0, offsetof(FlxQuadTree, _southWestTree), NULL, 'o', NULL},
+	{"_leftEdge", 'n', 0, offsetof(FlxQuadTree, _leftEdge), NULL, 'o', NULL},
+	{"_rightEdge", 'n', 0, offsetof(FlxQuadTree, _rightEdge), NULL, 'o', NULL},
+	{"_topEdge", 'n', 0, offsetof(FlxQuadTree, _topEdge), NULL, 'o', NULL},
+	{"_bottomEdge", 'n', 0, offsetof(FlxQuadTree, _bottomEdge), NULL, 'o', NULL},
+	{"_halfWidth", 'n', 0, offsetof(FlxQuadTree, _halfWidth), NULL, 'o', NULL},
+	{"_halfHeight", 'n', 0, offsetof(FlxQuadTree, _halfHeight), NULL, 'o', NULL},
+	{"_midpointX", 'n', 0, offsetof(FlxQuadTree, _midpointX), NULL, 'o', NULL},
+	{"_midpointY", 'n', 0, offsetof(FlxQuadTree, _midpointY), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxQuadTree[] = {
 	{"destroy", (void *)FlxQuadTree_destroy, thunk_FlxQuadTree_destroy, false, 0, 0},
@@ -8269,10 +8607,10 @@ static Any thunk_FlxRect_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxRect[] = {
-	{"x", 'n', 0, offsetof(FlxRect, x), NULL, 0},
-	{"y", 'n', 0, offsetof(FlxRect, y), NULL, 0},
-	{"width", 'n', 0, offsetof(FlxRect, width), NULL, 0},
-	{"height", 'n', 0, offsetof(FlxRect, height), NULL, 0},
+	{"x", 'n', 0, offsetof(FlxRect, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(FlxRect, y), NULL, 0, NULL},
+	{"width", 'n', 0, offsetof(FlxRect, width), NULL, 0, NULL},
+	{"height", 'n', 0, offsetof(FlxRect, height), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxRect[] = {
 	{"get_left", (void *)FlxRect_get_left, thunk_FlxRect_get_left, false, 0, 0},
@@ -8349,13 +8687,13 @@ static Any thunk_FlxReplay_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxReplay[] = {
-	{"seed", 'n', 0, offsetof(FlxReplay, seed), NULL, 0},
-	{"frame", 'i', 0, offsetof(FlxReplay, frame), NULL, 0},
-	{"frameCount", 'i', 0, offsetof(FlxReplay, frameCount), NULL, 0},
-	{"finished", 'b', 0, offsetof(FlxReplay, finished), NULL, 0},
-	{"_frames", 'o', 0, offsetof(FlxReplay, _frames), NULL, 'o'},
-	{"_capacity", 'i', 0, offsetof(FlxReplay, _capacity), NULL, 'o'},
-	{"_marker", 'i', 0, offsetof(FlxReplay, _marker), NULL, 'o'},
+	{"seed", 'n', 0, offsetof(FlxReplay, seed), NULL, 0, NULL},
+	{"frame", 'i', 0, offsetof(FlxReplay, frame), NULL, 0, NULL},
+	{"frameCount", 'i', 0, offsetof(FlxReplay, frameCount), NULL, 0, NULL},
+	{"finished", 'b', 0, offsetof(FlxReplay, finished), NULL, 0, NULL},
+	{"_frames", 'o', 0, offsetof(FlxReplay, _frames), NULL, 'o', NULL},
+	{"_capacity", 'i', 0, offsetof(FlxReplay, _capacity), NULL, 'o', NULL},
+	{"_marker", 'i', 0, offsetof(FlxReplay, _marker), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxReplay[] = {
 	{"destroy", (void *)FlxReplay_destroy, thunk_FlxReplay_destroy, false, 0, 0},
@@ -8425,14 +8763,14 @@ static Any thunk_FlxSave_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxSave[] = {
-	{"SUCCESS", 'u', 0, 0, &FlxSave_SUCCESS, 'o'},
-	{"PENDING", 'u', 0, 0, &FlxSave_PENDING, 'o'},
-	{"ERROR", 'u', 0, 0, &FlxSave_ERROR, 'o'},
-	{"data", 'a', 0, offsetof(FlxSave, data), NULL, 0},
-	{"name", 's', 0, offsetof(FlxSave, name), NULL, 0},
-	{"_sharedObject", 'o', 0, offsetof(FlxSave, _sharedObject), NULL, 'o'},
-	{"_onComplete", 'a', 0, offsetof(FlxSave, _onComplete), NULL, 'o'},
-	{"_closeRequested", 'b', 0, offsetof(FlxSave, _closeRequested), NULL, 'o'},
+	{"SUCCESS", 'u', 0, 0, &FlxSave_SUCCESS, 'o', NULL},
+	{"PENDING", 'u', 0, 0, &FlxSave_PENDING, 'o', NULL},
+	{"ERROR", 'u', 0, 0, &FlxSave_ERROR, 'o', NULL},
+	{"data", 'a', 0, offsetof(FlxSave, data), NULL, 0, NULL},
+	{"name", 's', 0, offsetof(FlxSave, name), NULL, 0, NULL},
+	{"_sharedObject", 'o', 0, offsetof(FlxSave, _sharedObject), NULL, 'o', NULL},
+	{"_onComplete", 'a', 0, offsetof(FlxSave, _onComplete), NULL, 'o', NULL},
+	{"_closeRequested", 'b', 0, offsetof(FlxSave, _closeRequested), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxSave[] = {
 	{"destroy", (void *)FlxSave_destroy, thunk_FlxSave_destroy, false, 0, 0},
@@ -8587,30 +8925,30 @@ static Any thunk_FlxSound_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxSound[] = {
-	{"x", 'n', 0, offsetof(FlxSound, x), NULL, 0},
-	{"y", 'n', 0, offsetof(FlxSound, y), NULL, 0},
-	{"survive", 'b', 0, offsetof(FlxSound, survive), NULL, 0},
-	{"name", 's', 0, offsetof(FlxSound, name), NULL, 0},
-	{"artist", 's', 0, offsetof(FlxSound, artist), NULL, 0},
-	{"amplitude", 'n', 0, offsetof(FlxSound, amplitude), NULL, 0},
-	{"amplitudeLeft", 'n', 0, offsetof(FlxSound, amplitudeLeft), NULL, 0},
-	{"amplitudeRight", 'n', 0, offsetof(FlxSound, amplitudeRight), NULL, 0},
-	{"autoDestroy", 'b', 0, offsetof(FlxSound, autoDestroy), NULL, 0},
-	{"_sound", 'o', 0, offsetof(FlxSound, _sound), NULL, 'o'},
-	{"_channel", 'o', 0, offsetof(FlxSound, _channel), NULL, 'o'},
-	{"_transform", 'o', 0, offsetof(FlxSound, _transform), NULL, 'o'},
-	{"_position", 'n', 0, offsetof(FlxSound, _position), NULL, 'o'},
-	{"_volume", 'n', 0, offsetof(FlxSound, _volume), NULL, 'o'},
-	{"_volumeAdjust", 'n', 0, offsetof(FlxSound, _volumeAdjust), NULL, 'o'},
-	{"_looped", 'b', 0, offsetof(FlxSound, _looped), NULL, 'o'},
-	{"_target", 'o', 0, offsetof(FlxSound, _target), NULL, 'o'},
-	{"_radius", 'n', 0, offsetof(FlxSound, _radius), NULL, 'o'},
-	{"_pan", 'b', 0, offsetof(FlxSound, _pan), NULL, 'o'},
-	{"_fadeOutTimer", 'n', 0, offsetof(FlxSound, _fadeOutTimer), NULL, 'o'},
-	{"_fadeOutTotal", 'n', 0, offsetof(FlxSound, _fadeOutTotal), NULL, 'o'},
-	{"_pauseOnFadeOut", 'b', 0, offsetof(FlxSound, _pauseOnFadeOut), NULL, 'o'},
-	{"_fadeInTimer", 'n', 0, offsetof(FlxSound, _fadeInTimer), NULL, 'o'},
-	{"_fadeInTotal", 'n', 0, offsetof(FlxSound, _fadeInTotal), NULL, 'o'},
+	{"x", 'n', 0, offsetof(FlxSound, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(FlxSound, y), NULL, 0, NULL},
+	{"survive", 'b', 0, offsetof(FlxSound, survive), NULL, 0, NULL},
+	{"name", 's', 0, offsetof(FlxSound, name), NULL, 0, NULL},
+	{"artist", 's', 0, offsetof(FlxSound, artist), NULL, 0, NULL},
+	{"amplitude", 'n', 0, offsetof(FlxSound, amplitude), NULL, 0, NULL},
+	{"amplitudeLeft", 'n', 0, offsetof(FlxSound, amplitudeLeft), NULL, 0, NULL},
+	{"amplitudeRight", 'n', 0, offsetof(FlxSound, amplitudeRight), NULL, 0, NULL},
+	{"autoDestroy", 'b', 0, offsetof(FlxSound, autoDestroy), NULL, 0, NULL},
+	{"_sound", 'o', 0, offsetof(FlxSound, _sound), NULL, 'o', NULL},
+	{"_channel", 'o', 0, offsetof(FlxSound, _channel), NULL, 'o', NULL},
+	{"_transform", 'o', 0, offsetof(FlxSound, _transform), NULL, 'o', NULL},
+	{"_position", 'n', 0, offsetof(FlxSound, _position), NULL, 'o', NULL},
+	{"_volume", 'n', 0, offsetof(FlxSound, _volume), NULL, 'o', NULL},
+	{"_volumeAdjust", 'n', 0, offsetof(FlxSound, _volumeAdjust), NULL, 'o', NULL},
+	{"_looped", 'b', 0, offsetof(FlxSound, _looped), NULL, 'o', NULL},
+	{"_target", 'o', 0, offsetof(FlxSound, _target), NULL, 'o', NULL},
+	{"_radius", 'n', 0, offsetof(FlxSound, _radius), NULL, 'o', NULL},
+	{"_pan", 'b', 0, offsetof(FlxSound, _pan), NULL, 'o', NULL},
+	{"_fadeOutTimer", 'n', 0, offsetof(FlxSound, _fadeOutTimer), NULL, 'o', NULL},
+	{"_fadeOutTotal", 'n', 0, offsetof(FlxSound, _fadeOutTotal), NULL, 'o', NULL},
+	{"_pauseOnFadeOut", 'b', 0, offsetof(FlxSound, _pauseOnFadeOut), NULL, 'o', NULL},
+	{"_fadeInTimer", 'n', 0, offsetof(FlxSound, _fadeInTimer), NULL, 'o', NULL},
+	{"_fadeInTotal", 'n', 0, offsetof(FlxSound, _fadeInTotal), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxSound[] = {
 	{"createSound", (void *)FlxSound_createSound, thunk_FlxSound_createSound, false, 0, 'o'},
@@ -8881,37 +9219,37 @@ static Any thunk_FlxSprite_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxSprite[] = {
-	{"ImgDefault", 'o', 0, offsetof(FlxSprite, ImgDefault), NULL, 'o'},
-	{"origin", 'o', 0, offsetof(FlxSprite, origin), NULL, 0},
-	{"offset", 'o', 0, offsetof(FlxSprite, offset), NULL, 0},
-	{"scale", 'o', 0, offsetof(FlxSprite, scale), NULL, 0},
-	{"blend", 's', 0, offsetof(FlxSprite, blend), NULL, 0},
-	{"antialiasing", 'b', 0, offsetof(FlxSprite, antialiasing), NULL, 0},
-	{"finished", 'b', 0, offsetof(FlxSprite, finished), NULL, 0},
-	{"frameWidth", 'u', 0, offsetof(FlxSprite, frameWidth), NULL, 0},
-	{"frameHeight", 'u', 0, offsetof(FlxSprite, frameHeight), NULL, 0},
-	{"frames", 'u', 0, offsetof(FlxSprite, frames), NULL, 0},
-	{"framePixels", 'o', 0, offsetof(FlxSprite, framePixels), NULL, 0},
-	{"dirty", 'b', 0, offsetof(FlxSprite, dirty), NULL, 0},
-	{"_animations", 'o', 0, offsetof(FlxSprite, _animations), NULL, 'o'},
-	{"_flipped", 'u', 0, offsetof(FlxSprite, _flipped), NULL, 'o'},
-	{"_curAnim", 'o', 0, offsetof(FlxSprite, _curAnim), NULL, 'o'},
-	{"_curFrame", 'u', 0, offsetof(FlxSprite, _curFrame), NULL, 'o'},
-	{"_curIndex", 'u', 0, offsetof(FlxSprite, _curIndex), NULL, 'o'},
-	{"_frameTimer", 'n', 0, offsetof(FlxSprite, _frameTimer), NULL, 'o'},
-	{"_callback", 'a', 0, offsetof(FlxSprite, _callback), NULL, 'o'},
-	{"_facing", 'u', 0, offsetof(FlxSprite, _facing), NULL, 'o'},
-	{"_alpha", 'n', 0, offsetof(FlxSprite, _alpha), NULL, 'o'},
-	{"_color", 'u', 0, offsetof(FlxSprite, _color), NULL, 'o'},
-	{"_tint", 'u', 0, offsetof(FlxSprite, _tint), NULL, 'o'},
-	{"_bakedRotation", 'n', 0, offsetof(FlxSprite, _bakedRotation), NULL, 'o'},
-	{"_pixels", 'o', 0, offsetof(FlxSprite, _pixels), NULL, 'o'},
-	{"_flashPoint", 'p', 0, offsetof(FlxSprite, _flashPoint), NULL, 'o'},
-	{"_flashRect", 'q', 0, offsetof(FlxSprite, _flashRect), NULL, 'o'},
-	{"_flashRect2", 'q', 0, offsetof(FlxSprite, _flashRect2), NULL, 'o'},
-	{"_flashPointZero", 'p', 0, offsetof(FlxSprite, _flashPointZero), NULL, 'o'},
-	{"_colorTransform", 'r', 0, offsetof(FlxSprite, _colorTransform), NULL, 'o'},
-	{"_matrix", 'r', 0, offsetof(FlxSprite, _matrix), NULL, 'o'},
+	{"ImgDefault", 'o', 0, offsetof(FlxSprite, ImgDefault), NULL, 'o', NULL},
+	{"origin", 'o', 0, offsetof(FlxSprite, origin), NULL, 0, NULL},
+	{"offset", 'o', 0, offsetof(FlxSprite, offset), NULL, 0, NULL},
+	{"scale", 'o', 0, offsetof(FlxSprite, scale), NULL, 0, NULL},
+	{"blend", 's', 0, offsetof(FlxSprite, blend), NULL, 0, NULL},
+	{"antialiasing", 'b', 0, offsetof(FlxSprite, antialiasing), NULL, 0, NULL},
+	{"finished", 'b', 0, offsetof(FlxSprite, finished), NULL, 0, NULL},
+	{"frameWidth", 'u', 0, offsetof(FlxSprite, frameWidth), NULL, 0, NULL},
+	{"frameHeight", 'u', 0, offsetof(FlxSprite, frameHeight), NULL, 0, NULL},
+	{"frames", 'u', 0, offsetof(FlxSprite, frames), NULL, 0, NULL},
+	{"framePixels", 'o', 0, offsetof(FlxSprite, framePixels), NULL, 0, NULL},
+	{"dirty", 'b', 0, offsetof(FlxSprite, dirty), NULL, 0, NULL},
+	{"_animations", 'o', 0, offsetof(FlxSprite, _animations), NULL, 'o', NULL},
+	{"_flipped", 'u', 0, offsetof(FlxSprite, _flipped), NULL, 'o', NULL},
+	{"_curAnim", 'o', 0, offsetof(FlxSprite, _curAnim), NULL, 'o', NULL},
+	{"_curFrame", 'u', 0, offsetof(FlxSprite, _curFrame), NULL, 'o', NULL},
+	{"_curIndex", 'u', 0, offsetof(FlxSprite, _curIndex), NULL, 'o', NULL},
+	{"_frameTimer", 'n', 0, offsetof(FlxSprite, _frameTimer), NULL, 'o', NULL},
+	{"_callback", 'a', 0, offsetof(FlxSprite, _callback), NULL, 'o', NULL},
+	{"_facing", 'u', 0, offsetof(FlxSprite, _facing), NULL, 'o', NULL},
+	{"_alpha", 'n', 0, offsetof(FlxSprite, _alpha), NULL, 'o', NULL},
+	{"_color", 'u', 0, offsetof(FlxSprite, _color), NULL, 'o', NULL},
+	{"_tint", 'u', 0, offsetof(FlxSprite, _tint), NULL, 'o', NULL},
+	{"_bakedRotation", 'n', 0, offsetof(FlxSprite, _bakedRotation), NULL, 'o', NULL},
+	{"_pixels", 'o', 0, offsetof(FlxSprite, _pixels), NULL, 'o', NULL},
+	{"_flashPoint", 'p', 0, offsetof(FlxSprite, _flashPoint), NULL, 'o', "Point"},
+	{"_flashRect", 'q', 0, offsetof(FlxSprite, _flashRect), NULL, 'o', "Rectangle"},
+	{"_flashRect2", 'q', 0, offsetof(FlxSprite, _flashRect2), NULL, 'o', "Rectangle"},
+	{"_flashPointZero", 'p', 0, offsetof(FlxSprite, _flashPointZero), NULL, 'o', "Point"},
+	{"_colorTransform", 'r', 0, offsetof(FlxSprite, _colorTransform), NULL, 'o', NULL},
+	{"_matrix", 'r', 0, offsetof(FlxSprite, _matrix), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxSprite[] = {
 	{"destroy", (void *)FlxSprite_destroy, thunk_FlxSprite_destroy, false, 0, 0},
@@ -8972,11 +9310,11 @@ static Any thunk_FlxSpriteAuto_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxSpriteAuto[] = {
-	{"ox", 'n', 0, offsetof(FlxSpriteAuto, ox), NULL, 0},
-	{"oy", 'n', 0, offsetof(FlxSpriteAuto, oy), NULL, 0},
-	{"usestate", 'b', 0, offsetof(FlxSpriteAuto, usestate), NULL, 0},
-	{"state", 'u', 0, offsetof(FlxSpriteAuto, state), NULL, 0},
-	{"bkg", 'o', 0, offsetof(FlxSpriteAuto, bkg), NULL, 0},
+	{"ox", 'n', 0, offsetof(FlxSpriteAuto, ox), NULL, 0, NULL},
+	{"oy", 'n', 0, offsetof(FlxSpriteAuto, oy), NULL, 0, NULL},
+	{"usestate", 'b', 0, offsetof(FlxSpriteAuto, usestate), NULL, 0, NULL},
+	{"state", 'u', 0, offsetof(FlxSpriteAuto, state), NULL, 0, NULL},
+	{"bkg", 'o', 0, offsetof(FlxSpriteAuto, bkg), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxSpriteAuto[] = {
 	{"hasState", (void *)FlxSpriteAuto_hasState, thunk_FlxSpriteAuto_hasState, false, 1, 0},
@@ -9134,10 +9472,10 @@ static Any thunk_FlxText_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxText[] = {
-	{"_textField", 'o', 0, offsetof(FlxText, _textField), NULL, 'o'},
-	{"_regen", 'b', 0, offsetof(FlxText, _regen), NULL, 'o'},
-	{"_shadow", 'u', 0, offsetof(FlxText, _shadow), NULL, 'o'},
-	{"_tboxwidth", 'u', 0, offsetof(FlxText, _tboxwidth), NULL, 'o'},
+	{"_textField", 'o', 0, offsetof(FlxText, _textField), NULL, 'o', NULL},
+	{"_regen", 'b', 0, offsetof(FlxText, _regen), NULL, 'o', NULL},
+	{"_shadow", 'u', 0, offsetof(FlxText, _shadow), NULL, 'o', NULL},
+	{"_tboxwidth", 'u', 0, offsetof(FlxText, _tboxwidth), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxText[] = {
 	{"destroy", (void *)FlxText_destroy, thunk_FlxText_destroy, false, 0, 0},
@@ -9179,11 +9517,11 @@ static Any thunk_FlxTextAuto_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxTextAuto[] = {
-	{"ox", 'n', 0, offsetof(FlxTextAuto, ox), NULL, 0},
-	{"oy", 'n', 0, offsetof(FlxTextAuto, oy), NULL, 0},
-	{"usestate", 'b', 0, offsetof(FlxTextAuto, usestate), NULL, 0},
-	{"state", 'u', 0, offsetof(FlxTextAuto, state), NULL, 0},
-	{"bkg", 'o', 0, offsetof(FlxTextAuto, bkg), NULL, 0},
+	{"ox", 'n', 0, offsetof(FlxTextAuto, ox), NULL, 0, NULL},
+	{"oy", 'n', 0, offsetof(FlxTextAuto, oy), NULL, 0, NULL},
+	{"usestate", 'b', 0, offsetof(FlxTextAuto, usestate), NULL, 0, NULL},
+	{"state", 'u', 0, offsetof(FlxTextAuto, state), NULL, 0, NULL},
+	{"bkg", 'o', 0, offsetof(FlxTextAuto, bkg), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxTextAuto[] = {
 	{"hasState", (void *)FlxTextAuto_hasState, thunk_FlxTextAuto_hasState, false, 1, 0},
@@ -9204,11 +9542,11 @@ static Any thunk_FlxTile_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxTile[] = {
-	{"callback", 'a', 0, offsetof(FlxTile, callback), NULL, 0},
-	{"filter", 'o', 0, offsetof(FlxTile, filter), NULL, 0},
-	{"tilemap", 'o', 0, offsetof(FlxTile, tilemap), NULL, 0},
-	{"index", 'u', 0, offsetof(FlxTile, index_), NULL, 0},
-	{"mapIndex", 'u', 0, offsetof(FlxTile, mapIndex), NULL, 0},
+	{"callback", 'a', 0, offsetof(FlxTile, callback), NULL, 0, NULL},
+	{"filter", 'o', 0, offsetof(FlxTile, filter), NULL, 0, NULL},
+	{"tilemap", 'o', 0, offsetof(FlxTile, tilemap), NULL, 0, NULL},
+	{"index", 'u', 0, offsetof(FlxTile, index_), NULL, 0, NULL},
+	{"mapIndex", 'u', 0, offsetof(FlxTile, mapIndex), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FlxTile[] = {
 	{"destroy", (void *)FlxTile_destroy, thunk_FlxTile_destroy, false, 0, 0},
@@ -9425,30 +9763,30 @@ static Any thunk_FlxTilemap_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxTilemap[] = {
-	{"ImgAuto", 'o', 0, 0, &FlxTilemap_ImgAuto_, 0},
-	{"ImgAutoAlt", 'o', 0, 0, &FlxTilemap_ImgAutoAlt_, 0},
-	{"OFF", 'u', 0, 0, &FlxTilemap_OFF, 0},
-	{"AUTO", 'u', 0, 0, &FlxTilemap_AUTO, 0},
-	{"ALT", 'u', 0, 0, &FlxTilemap_ALT, 0},
-	{"auto", 'u', 0, offsetof(FlxTilemap, auto_), NULL, 0},
-	{"widthInTiles", 'u', 0, offsetof(FlxTilemap, widthInTiles), NULL, 0},
-	{"heightInTiles", 'u', 0, offsetof(FlxTilemap, heightInTiles), NULL, 0},
-	{"totalTiles", 'u', 0, offsetof(FlxTilemap, totalTiles), NULL, 0},
-	{"_flashPoint", 'p', 0, offsetof(FlxTilemap, _flashPoint), NULL, 'o'},
-	{"_flashRect", 'q', 0, offsetof(FlxTilemap, _flashRect), NULL, 'o'},
-	{"_tiles", 'o', 0, offsetof(FlxTilemap, _tiles), NULL, 'o'},
-	{"_buffers", 'o', 0, offsetof(FlxTilemap, _buffers), NULL, 'o'},
-	{"_data", 'o', 0, offsetof(FlxTilemap, _data), NULL, 'o'},
-	{"_rects", 'o', 0, offsetof(FlxTilemap, _rects), NULL, 'o'},
-	{"_tileWidth", 'u', 0, offsetof(FlxTilemap, _tileWidth), NULL, 'o'},
-	{"_tileHeight", 'u', 0, offsetof(FlxTilemap, _tileHeight), NULL, 'o'},
-	{"_tileObjects", 'o', 0, offsetof(FlxTilemap, _tileObjects), NULL, 'o'},
-	{"_debugTileNotSolid", 'o', 0, offsetof(FlxTilemap, _debugTileNotSolid), NULL, 'o'},
-	{"_debugTilePartial", 'o', 0, offsetof(FlxTilemap, _debugTilePartial), NULL, 'o'},
-	{"_debugTileSolid", 'o', 0, offsetof(FlxTilemap, _debugTileSolid), NULL, 'o'},
-	{"_debugRect", 'q', 0, offsetof(FlxTilemap, _debugRect), NULL, 'o'},
-	{"_lastVisualDebug", 'b', 0, offsetof(FlxTilemap, _lastVisualDebug), NULL, 'o'},
-	{"_startingIndex", 'u', 0, offsetof(FlxTilemap, _startingIndex), NULL, 'o'},
+	{"ImgAuto", 'o', 0, 0, &FlxTilemap_ImgAuto_, 0, NULL},
+	{"ImgAutoAlt", 'o', 0, 0, &FlxTilemap_ImgAutoAlt_, 0, NULL},
+	{"OFF", 'u', 0, 0, &FlxTilemap_OFF, 0, NULL},
+	{"AUTO", 'u', 0, 0, &FlxTilemap_AUTO, 0, NULL},
+	{"ALT", 'u', 0, 0, &FlxTilemap_ALT, 0, NULL},
+	{"auto", 'u', 0, offsetof(FlxTilemap, auto_), NULL, 0, NULL},
+	{"widthInTiles", 'u', 0, offsetof(FlxTilemap, widthInTiles), NULL, 0, NULL},
+	{"heightInTiles", 'u', 0, offsetof(FlxTilemap, heightInTiles), NULL, 0, NULL},
+	{"totalTiles", 'u', 0, offsetof(FlxTilemap, totalTiles), NULL, 0, NULL},
+	{"_flashPoint", 'p', 0, offsetof(FlxTilemap, _flashPoint), NULL, 'o', "Point"},
+	{"_flashRect", 'q', 0, offsetof(FlxTilemap, _flashRect), NULL, 'o', "Rectangle"},
+	{"_tiles", 'o', 0, offsetof(FlxTilemap, _tiles), NULL, 'o', NULL},
+	{"_buffers", 'o', 0, offsetof(FlxTilemap, _buffers), NULL, 'o', NULL},
+	{"_data", 'o', 0, offsetof(FlxTilemap, _data), NULL, 'o', NULL},
+	{"_rects", 'o', 0, offsetof(FlxTilemap, _rects), NULL, 'o', NULL},
+	{"_tileWidth", 'u', 0, offsetof(FlxTilemap, _tileWidth), NULL, 'o', NULL},
+	{"_tileHeight", 'u', 0, offsetof(FlxTilemap, _tileHeight), NULL, 'o', NULL},
+	{"_tileObjects", 'o', 0, offsetof(FlxTilemap, _tileObjects), NULL, 'o', NULL},
+	{"_debugTileNotSolid", 'o', 0, offsetof(FlxTilemap, _debugTileNotSolid), NULL, 'o', NULL},
+	{"_debugTilePartial", 'o', 0, offsetof(FlxTilemap, _debugTilePartial), NULL, 'o', NULL},
+	{"_debugTileSolid", 'o', 0, offsetof(FlxTilemap, _debugTileSolid), NULL, 'o', NULL},
+	{"_debugRect", 'q', 0, offsetof(FlxTilemap, _debugRect), NULL, 'o', "Rectangle"},
+	{"_lastVisualDebug", 'b', 0, offsetof(FlxTilemap, _lastVisualDebug), NULL, 'o', NULL},
+	{"_startingIndex", 'u', 0, offsetof(FlxTilemap, _startingIndex), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxTilemap[] = {
 	{"arrayToCSV", (void *)FlxTilemap_arrayToCSV, thunk_FlxTilemap_arrayToCSV, true, 3, 0},
@@ -9519,15 +9857,15 @@ static Any thunk_FlxTilemapBuffer_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxTilemapBuffer[] = {
-	{"x", 'n', 0, offsetof(FlxTilemapBuffer, x), NULL, 0},
-	{"y", 'n', 0, offsetof(FlxTilemapBuffer, y), NULL, 0},
-	{"width", 'n', 0, offsetof(FlxTilemapBuffer, width), NULL, 0},
-	{"height", 'n', 0, offsetof(FlxTilemapBuffer, height), NULL, 0},
-	{"dirty", 'b', 0, offsetof(FlxTilemapBuffer, dirty), NULL, 0},
-	{"rows", 'u', 0, offsetof(FlxTilemapBuffer, rows), NULL, 0},
-	{"columns", 'u', 0, offsetof(FlxTilemapBuffer, columns), NULL, 0},
-	{"_pixels", 'o', 0, offsetof(FlxTilemapBuffer, _pixels), NULL, 'o'},
-	{"_flashRect", 'q', 0, offsetof(FlxTilemapBuffer, _flashRect), NULL, 'o'},
+	{"x", 'n', 0, offsetof(FlxTilemapBuffer, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(FlxTilemapBuffer, y), NULL, 0, NULL},
+	{"width", 'n', 0, offsetof(FlxTilemapBuffer, width), NULL, 0, NULL},
+	{"height", 'n', 0, offsetof(FlxTilemapBuffer, height), NULL, 0, NULL},
+	{"dirty", 'b', 0, offsetof(FlxTilemapBuffer, dirty), NULL, 0, NULL},
+	{"rows", 'u', 0, offsetof(FlxTilemapBuffer, rows), NULL, 0, NULL},
+	{"columns", 'u', 0, offsetof(FlxTilemapBuffer, columns), NULL, 0, NULL},
+	{"_pixels", 'o', 0, offsetof(FlxTilemapBuffer, _pixels), NULL, 'o', NULL},
+	{"_flashRect", 'q', 0, offsetof(FlxTilemapBuffer, _flashRect), NULL, 'o', "Rectangle"},
 };
 static const As3MethodInfo methods_FlxTilemapBuffer[] = {
 	{"destroy", (void *)FlxTilemapBuffer_destroy, thunk_FlxTilemapBuffer_destroy, false, 0, 0},
@@ -9612,13 +9950,13 @@ static Any thunk_FlxTimer_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxTimer[] = {
-	{"time", 'n', 0, offsetof(FlxTimer, time_), NULL, 0},
-	{"loops", 'u', 0, offsetof(FlxTimer, loops), NULL, 0},
-	{"paused", 'b', 0, offsetof(FlxTimer, paused), NULL, 0},
-	{"finished", 'b', 0, offsetof(FlxTimer, finished), NULL, 0},
-	{"_callback", 'a', 0, offsetof(FlxTimer, _callback), NULL, 'o'},
-	{"_timeCounter", 'n', 0, offsetof(FlxTimer, _timeCounter), NULL, 'o'},
-	{"_loopsCounter", 'u', 0, offsetof(FlxTimer, _loopsCounter), NULL, 'o'},
+	{"time", 'n', 0, offsetof(FlxTimer, time_), NULL, 0, NULL},
+	{"loops", 'u', 0, offsetof(FlxTimer, loops), NULL, 0, NULL},
+	{"paused", 'b', 0, offsetof(FlxTimer, paused), NULL, 0, NULL},
+	{"finished", 'b', 0, offsetof(FlxTimer, finished), NULL, 0, NULL},
+	{"_callback", 'a', 0, offsetof(FlxTimer, _callback), NULL, 'o', NULL},
+	{"_timeCounter", 'n', 0, offsetof(FlxTimer, _timeCounter), NULL, 'o', NULL},
+	{"_loopsCounter", 'u', 0, offsetof(FlxTimer, _loopsCounter), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxTimer[] = {
 	{"get_manager", (void *)FlxTimer_get_manager, thunk_FlxTimer_get_manager, true, 0, 0},
@@ -9907,23 +10245,23 @@ static Any thunk_FlxWindow_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FlxWindow[] = {
-	{"ImgHandle", 'o', 0, offsetof(FlxWindow, ImgHandle), NULL, 'o'},
-	{"minSize", 'p', 0, offsetof(FlxWindow, minSize), NULL, 0},
-	{"maxSize", 'p', 0, offsetof(FlxWindow, maxSize), NULL, 0},
-	{"_width", 'u', 0, offsetof(FlxWindow, _width), NULL, 'o'},
-	{"_height", 'u', 0, offsetof(FlxWindow, _height), NULL, 'o'},
-	{"_bounds", 'q', 0, offsetof(FlxWindow, _bounds), NULL, 'o'},
-	{"_background", 'o', 0, offsetof(FlxWindow, _background), NULL, 'o'},
-	{"_header", 'o', 0, offsetof(FlxWindow, _header), NULL, 'o'},
-	{"_shadow", 'o', 0, offsetof(FlxWindow, _shadow), NULL, 'o'},
-	{"_title", 'o', 0, offsetof(FlxWindow, _title), NULL, 'o'},
-	{"_handle", 'o', 0, offsetof(FlxWindow, _handle), NULL, 'o'},
-	{"_overHeader", 'b', 0, offsetof(FlxWindow, _overHeader), NULL, 'o'},
-	{"_overHandle", 'b', 0, offsetof(FlxWindow, _overHandle), NULL, 'o'},
-	{"_drag", 'p', 0, offsetof(FlxWindow, _drag), NULL, 'o'},
-	{"_dragging", 'b', 0, offsetof(FlxWindow, _dragging), NULL, 'o'},
-	{"_resizing", 'b', 0, offsetof(FlxWindow, _resizing), NULL, 'o'},
-	{"_resizable", 'b', 0, offsetof(FlxWindow, _resizable), NULL, 'o'},
+	{"ImgHandle", 'o', 0, offsetof(FlxWindow, ImgHandle), NULL, 'o', NULL},
+	{"minSize", 'p', 0, offsetof(FlxWindow, minSize), NULL, 0, "Point"},
+	{"maxSize", 'p', 0, offsetof(FlxWindow, maxSize), NULL, 0, "Point"},
+	{"_width", 'u', 0, offsetof(FlxWindow, _width), NULL, 'o', NULL},
+	{"_height", 'u', 0, offsetof(FlxWindow, _height), NULL, 'o', NULL},
+	{"_bounds", 'q', 0, offsetof(FlxWindow, _bounds), NULL, 'o', "Rectangle"},
+	{"_background", 'o', 0, offsetof(FlxWindow, _background), NULL, 'o', NULL},
+	{"_header", 'o', 0, offsetof(FlxWindow, _header), NULL, 'o', NULL},
+	{"_shadow", 'o', 0, offsetof(FlxWindow, _shadow), NULL, 'o', NULL},
+	{"_title", 'o', 0, offsetof(FlxWindow, _title), NULL, 'o', NULL},
+	{"_handle", 'o', 0, offsetof(FlxWindow, _handle), NULL, 'o', NULL},
+	{"_overHeader", 'b', 0, offsetof(FlxWindow, _overHeader), NULL, 'o', NULL},
+	{"_overHandle", 'b', 0, offsetof(FlxWindow, _overHandle), NULL, 'o', NULL},
+	{"_drag", 'p', 0, offsetof(FlxWindow, _drag), NULL, 'o', "Point"},
+	{"_dragging", 'b', 0, offsetof(FlxWindow, _dragging), NULL, 'o', NULL},
+	{"_resizing", 'b', 0, offsetof(FlxWindow, _resizing), NULL, 'o', NULL},
+	{"_resizable", 'b', 0, offsetof(FlxWindow, _resizable), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FlxWindow[] = {
 	{"destroy", (void *)FlxWindow_destroy, thunk_FlxWindow_destroy, false, 0, 0},
@@ -9973,10 +10311,10 @@ static Any thunk_Font_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Font[] = {
-	{"registered", 'o', 0, 0, &Font_registered, 'p'},
-	{"fontName", 's', 0, offsetof(Font, fontName), NULL, 0},
-	{"fontStyle", 's', 0, offsetof(Font, fontStyle), NULL, 0},
-	{"fontType", 's', 0, offsetof(Font, fontType), NULL, 0},
+	{"registered", 'o', 0, 0, &Font_registered, 'p', NULL},
+	{"fontName", 's', 0, offsetof(Font, fontName), NULL, 0, NULL},
+	{"fontStyle", 's', 0, offsetof(Font, fontStyle), NULL, 0, NULL},
+	{"fontType", 's', 0, offsetof(Font, fontType), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Font[] = {
 	{"enumerateFonts", (void *)Font_enumerateFonts, thunk_Font_enumerateFonts, true, 1, 0},
@@ -9991,7 +10329,7 @@ static Any thunk_FontAsset_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FontAsset[] = {
-	{"VERSION", 's', 0, 0, &FontAsset_VERSION, 0},
+	{"VERSION", 's', 0, 0, &FontAsset_VERSION, 0, NULL},
 };
 static const As3MethodInfo methods_FontAsset[] = {
 	{"$new", (void *)FontAsset_new, thunk_FontAsset_new, true, 0},
@@ -10009,7 +10347,7 @@ static Any thunk_FrameLabelPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FrameLabelPlugin[] = {
-	{"API", 'n', 0, 0, &FrameLabelPlugin_API, 0},
+	{"API", 'n', 0, 0, &FrameLabelPlugin_API, 0, NULL},
 };
 static const As3MethodInfo methods_FrameLabelPlugin[] = {
 	{"onInitTween", (void *)FrameLabelPlugin_onInitTween, thunk_FrameLabelPlugin_onInitTween, false, 3, 0},
@@ -10035,9 +10373,9 @@ static Any thunk_FramePlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FramePlugin[] = {
-	{"API", 'n', 0, 0, &FramePlugin_API, 0},
-	{"frame", 'i', 0, offsetof(FramePlugin, frame), NULL, 0},
-	{"_target", 'o', 0, offsetof(FramePlugin, _target), NULL, 'o'},
+	{"API", 'n', 0, 0, &FramePlugin_API, 0, NULL},
+	{"frame", 'i', 0, offsetof(FramePlugin, frame), NULL, 0, NULL},
+	{"_target", 'o', 0, offsetof(FramePlugin, _target), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_FramePlugin[] = {
 	{"onInitTween", (void *)FramePlugin_onInitTween, thunk_FramePlugin_onInitTween, false, 3, 0},
@@ -10076,9 +10414,9 @@ static Any thunk_FrameRecord_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_FrameRecord[] = {
-	{"frame", 'i', 0, offsetof(FrameRecord, frame), NULL, 0},
-	{"keys", 'o', 0, offsetof(FrameRecord, keys), NULL, 0},
-	{"mouse", 'o', 0, offsetof(FrameRecord, mouse), NULL, 0},
+	{"frame", 'i', 0, offsetof(FrameRecord, frame), NULL, 0, NULL},
+	{"keys", 'o', 0, offsetof(FrameRecord, keys), NULL, 0, NULL},
+	{"mouse", 'o', 0, offsetof(FrameRecord, mouse), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_FrameRecord[] = {
 	{"create", (void *)FrameRecord_create, thunk_FrameRecord_create, false, 3, 0},
@@ -10184,25 +10522,25 @@ static Any thunk_Gen_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Gen[] = {
-	{"jset", 'o', 0, offsetof(Gen, jset), NULL, 0},
-	{"eset", 'o', 0, offsetof(Gen, eset), NULL, 0},
-	{"cset", 'o', 0, offsetof(Gen, cset), NULL, 0},
-	{"numgen", 'u', 0, offsetof(Gen, numgen), NULL, 0},
-	{"pxdelay", 'n', 0, offsetof(Gen, pxdelay), NULL, 0},
-	{"foxdelay", 'n', 0, offsetof(Gen, foxdelay), NULL, 0},
-	{"cdelay", 'i', 0, offsetof(Gen, cdelay), NULL, 0},
-	{"cdelay2", 'i', 0, offsetof(Gen, cdelay2), NULL, 0},
-	{"coinspin", 'i', 0, offsetof(Gen, coinspin), NULL, 0},
-	{"fct", 'u', 0, offsetof(Gen, fct), NULL, 0},
-	{"alpha", 'n', 0, offsetof(Gen, alpha), NULL, 0},
-	{"_alpha", 'n', 0, offsetof(Gen, _alpha), NULL, 'p'},
-	{"j", 'o', 0, offsetof(Gen, j), NULL, 'p'},
-	{"e", 'o', 0, offsetof(Gen, e), NULL, 'p'},
-	{"c", 'o', 0, offsetof(Gen, c), NULL, 'p'},
-	{"go", 'o', 0, offsetof(Gen, go), NULL, 'p'},
-	{"po", 'a', 0, offsetof(Gen, po), NULL, 'p'},
-	{"ge", 'o', 0, offsetof(Gen, ge), NULL, 'p'},
-	{"pe", 'a', 0, offsetof(Gen, pe), NULL, 'p'},
+	{"jset", 'o', 0, offsetof(Gen, jset), NULL, 0, NULL},
+	{"eset", 'o', 0, offsetof(Gen, eset), NULL, 0, NULL},
+	{"cset", 'o', 0, offsetof(Gen, cset), NULL, 0, NULL},
+	{"numgen", 'u', 0, offsetof(Gen, numgen), NULL, 0, NULL},
+	{"pxdelay", 'n', 0, offsetof(Gen, pxdelay), NULL, 0, NULL},
+	{"foxdelay", 'n', 0, offsetof(Gen, foxdelay), NULL, 0, NULL},
+	{"cdelay", 'i', 0, offsetof(Gen, cdelay), NULL, 0, NULL},
+	{"cdelay2", 'i', 0, offsetof(Gen, cdelay2), NULL, 0, NULL},
+	{"coinspin", 'i', 0, offsetof(Gen, coinspin), NULL, 0, NULL},
+	{"fct", 'u', 0, offsetof(Gen, fct), NULL, 0, NULL},
+	{"alpha", 'n', 0, offsetof(Gen, alpha), NULL, 0, NULL},
+	{"_alpha", 'n', 0, offsetof(Gen, _alpha), NULL, 'p', NULL},
+	{"j", 'o', 0, offsetof(Gen, j), NULL, 'p', NULL},
+	{"e", 'o', 0, offsetof(Gen, e), NULL, 'p', NULL},
+	{"c", 'o', 0, offsetof(Gen, c), NULL, 'p', NULL},
+	{"go", 'o', 0, offsetof(Gen, go), NULL, 'p', NULL},
+	{"po", 'a', 0, offsetof(Gen, po), NULL, 'p', NULL},
+	{"ge", 'o', 0, offsetof(Gen, ge), NULL, 'p', NULL},
+	{"pe", 'a', 0, offsetof(Gen, pe), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Gen[] = {
 	{"Reset", (void *)Gen_Reset, thunk_Gen_Reset, false, 0, 0},
@@ -10277,34 +10615,34 @@ static Any thunk_Girl_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Girl[] = {
-	{"girl", 'o', 0, offsetof(Girl, girl), NULL, 0},
-	{"ears", 'o', 0, offsetof(Girl, ears), NULL, 0},
-	{"sword", 'o', 0, offsetof(Girl, sword), NULL, 0},
-	{"death", 'o', 0, offsetof(Girl, death), NULL, 0},
-	{"fight", 'o', 0, offsetof(Girl, fight), NULL, 0},
-	{"rect", 'o', 0, offsetof(Girl, rect), NULL, 0},
-	{"hpbar", 'o', 0, offsetof(Girl, hpbar), NULL, 0},
-	{"atkhud", 'o', 0, offsetof(Girl, atkhud), NULL, 0},
-	{"slice", 'b', 0, offsetof(Girl, slice), NULL, 0},
-	{"onground", 'b', 0, offsetof(Girl, onground), NULL, 0},
-	{"jumpct", 'u', 0, offsetof(Girl, jumpct), NULL, 0},
-	{"sx", 'n', 0, offsetof(Girl, sx), NULL, 0},
-	{"sy", 'n', 0, offsetof(Girl, sy), NULL, 0},
-	{"ctime", 'u', 0, offsetof(Girl, ctime), NULL, 0},
-	{"vtime", 'u', 0, offsetof(Girl, vtime), NULL, 0},
-	{"vfox", 'u', 0, offsetof(Girl, vfox), NULL, 0},
-	{"vwolf", 'u', 0, offsetof(Girl, vwolf), NULL, 0},
-	{"vbear", 'u', 0, offsetof(Girl, vbear), NULL, 0},
-	{"mushonly", 'b', 0, offsetof(Girl, mushonly), NULL, 0},
-	{"curanim", 's', 0, offsetof(Girl, curanim), NULL, 0},
-	{"hurt", 'b', 0, offsetof(Girl, hurt), NULL, 0},
-	{"hurtix", 'u', 0, offsetof(Girl, hurtix), NULL, 0},
-	{"hurtspd", 'o', 0, offsetof(Girl, hurtspd), NULL, 'p'},
-	{"Coins", 'u', 0, offsetof(Girl, Coins), NULL, 0},
-	{"jMushroom", 'u', 0, offsetof(Girl, jMushroom), NULL, 0},
-	{"jObstacle", 'u', 0, offsetof(Girl, jObstacle), NULL, 0},
-	{"jFire", 'u', 0, offsetof(Girl, jFire), NULL, 0},
-	{"jAnimal", 'u', 0, offsetof(Girl, jAnimal), NULL, 0},
+	{"girl", 'o', 0, offsetof(Girl, girl), NULL, 0, NULL},
+	{"ears", 'o', 0, offsetof(Girl, ears), NULL, 0, NULL},
+	{"sword", 'o', 0, offsetof(Girl, sword), NULL, 0, NULL},
+	{"death", 'o', 0, offsetof(Girl, death), NULL, 0, NULL},
+	{"fight", 'o', 0, offsetof(Girl, fight), NULL, 0, NULL},
+	{"rect", 'o', 0, offsetof(Girl, rect), NULL, 0, NULL},
+	{"hpbar", 'o', 0, offsetof(Girl, hpbar), NULL, 0, NULL},
+	{"atkhud", 'o', 0, offsetof(Girl, atkhud), NULL, 0, NULL},
+	{"slice", 'b', 0, offsetof(Girl, slice), NULL, 0, NULL},
+	{"onground", 'b', 0, offsetof(Girl, onground), NULL, 0, NULL},
+	{"jumpct", 'u', 0, offsetof(Girl, jumpct), NULL, 0, NULL},
+	{"sx", 'n', 0, offsetof(Girl, sx), NULL, 0, NULL},
+	{"sy", 'n', 0, offsetof(Girl, sy), NULL, 0, NULL},
+	{"ctime", 'u', 0, offsetof(Girl, ctime), NULL, 0, NULL},
+	{"vtime", 'u', 0, offsetof(Girl, vtime), NULL, 0, NULL},
+	{"vfox", 'u', 0, offsetof(Girl, vfox), NULL, 0, NULL},
+	{"vwolf", 'u', 0, offsetof(Girl, vwolf), NULL, 0, NULL},
+	{"vbear", 'u', 0, offsetof(Girl, vbear), NULL, 0, NULL},
+	{"mushonly", 'b', 0, offsetof(Girl, mushonly), NULL, 0, NULL},
+	{"curanim", 's', 0, offsetof(Girl, curanim), NULL, 0, NULL},
+	{"hurt", 'b', 0, offsetof(Girl, hurt), NULL, 0, NULL},
+	{"hurtix", 'u', 0, offsetof(Girl, hurtix), NULL, 0, NULL},
+	{"hurtspd", 'o', 0, offsetof(Girl, hurtspd), NULL, 'p', NULL},
+	{"Coins", 'u', 0, offsetof(Girl, Coins), NULL, 0, NULL},
+	{"jMushroom", 'u', 0, offsetof(Girl, jMushroom), NULL, 0, NULL},
+	{"jObstacle", 'u', 0, offsetof(Girl, jObstacle), NULL, 0, NULL},
+	{"jFire", 'u', 0, offsetof(Girl, jFire), NULL, 0, NULL},
+	{"jAnimal", 'u', 0, offsetof(Girl, jAnimal), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Girl[] = {
 	{"Reset", (void *)Girl_Reset, thunk_Girl_Reset, false, 0, 0},
@@ -10336,14 +10674,14 @@ static Any thunk_GlowFilter_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_GlowFilter[] = {
-	{"color", 'u', 0, offsetof(GlowFilter, color), NULL, 0},
-	{"alpha", 'n', 0, offsetof(GlowFilter, alpha), NULL, 0},
-	{"blurX", 'n', 0, offsetof(GlowFilter, blurX), NULL, 0},
-	{"blurY", 'n', 0, offsetof(GlowFilter, blurY), NULL, 0},
-	{"strength", 'n', 0, offsetof(GlowFilter, strength), NULL, 0},
-	{"quality", 'i', 0, offsetof(GlowFilter, quality), NULL, 0},
-	{"inner", 'b', 0, offsetof(GlowFilter, inner), NULL, 0},
-	{"knockout", 'b', 0, offsetof(GlowFilter, knockout), NULL, 0},
+	{"color", 'u', 0, offsetof(GlowFilter, color), NULL, 0, NULL},
+	{"alpha", 'n', 0, offsetof(GlowFilter, alpha), NULL, 0, NULL},
+	{"blurX", 'n', 0, offsetof(GlowFilter, blurX), NULL, 0, NULL},
+	{"blurY", 'n', 0, offsetof(GlowFilter, blurY), NULL, 0, NULL},
+	{"strength", 'n', 0, offsetof(GlowFilter, strength), NULL, 0, NULL},
+	{"quality", 'i', 0, offsetof(GlowFilter, quality), NULL, 0, NULL},
+	{"inner", 'b', 0, offsetof(GlowFilter, inner), NULL, 0, NULL},
+	{"knockout", 'b', 0, offsetof(GlowFilter, knockout), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_GlowFilter[] = {
 	{"clone", (void *)GlowFilter_clone, thunk_GlowFilter_clone, false, 0, 0},
@@ -10363,8 +10701,8 @@ static Any thunk_GlowFilterPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_GlowFilterPlugin[] = {
-	{"API", 'n', 0, 0, &GlowFilterPlugin_API, 0},
-	{"_propNames", 'o', 0, 0, &GlowFilterPlugin__propNames, 'p'},
+	{"API", 'n', 0, 0, &GlowFilterPlugin_API, 0, NULL},
+	{"_propNames", 'o', 0, 0, &GlowFilterPlugin__propNames, 'p', NULL},
 };
 static const As3MethodInfo methods_GlowFilterPlugin[] = {
 	{"onInitTween", (void *)GlowFilterPlugin_onInitTween, thunk_GlowFilterPlugin_onInitTween, false, 3, 0},
@@ -10501,6 +10839,20 @@ static Any thunk_Graphics_drawEllipse(void *self, int argc, const Any *argv)
 	return ANY_UNDEF;
 }
 
+static Any thunk_Graphics_drawPath(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Graphics_drawPath((Graphics *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 2 ? any_coerce_str(argv[2]) : "evenOdd"));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Graphics_drawGraphicsData(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Graphics_drawGraphicsData((Graphics *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
 static Any thunk_Graphics_copyFrom(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -10573,15 +10925,15 @@ static Any thunk_Graphics_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Graphics[] = {
-	{"_paths", 'o', 0, offsetof(Graphics, _paths), NULL, 'p'},
-	{"_fill", 'o', 0, offsetof(Graphics, _fill), NULL, 'p'},
-	{"_line", 'o', 0, offsetof(Graphics, _line), NULL, 'p'},
-	{"_points", 'o', 0, offsetof(Graphics, _points), NULL, 'p'},
-	{"_x", 'n', 0, offsetof(Graphics, _x), NULL, 'p'},
-	{"_y", 'n', 0, offsetof(Graphics, _y), NULL, 'p'},
-	{"_version", 'i', 0, offsetof(Graphics, _version), NULL, 'p'},
-	{"_boundsVersion", 'i', 0, offsetof(Graphics, _boundsVersion), NULL, 'p'},
-	{"_boundsKept", 'o', 0, offsetof(Graphics, _boundsKept), NULL, 'p'},
+	{"_paths", 'o', 0, offsetof(Graphics, _paths), NULL, 'p', NULL},
+	{"_fill", 'o', 0, offsetof(Graphics, _fill), NULL, 'p', NULL},
+	{"_line", 'o', 0, offsetof(Graphics, _line), NULL, 'p', NULL},
+	{"_points", 'o', 0, offsetof(Graphics, _points), NULL, 'p', NULL},
+	{"_x", 'n', 0, offsetof(Graphics, _x), NULL, 'p', NULL},
+	{"_y", 'n', 0, offsetof(Graphics, _y), NULL, 'p', NULL},
+	{"_version", 'i', 0, offsetof(Graphics, _version), NULL, 'p', NULL},
+	{"_boundsVersion", 'i', 0, offsetof(Graphics, _boundsVersion), NULL, 'p', NULL},
+	{"_boundsKept", 'o', 0, offsetof(Graphics, _boundsKept), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Graphics[] = {
 	{"contentKey", (void *)Graphics_contentKey, thunk_Graphics_contentKey, false, 0, 0},
@@ -10603,6 +10955,8 @@ static const As3MethodInfo methods_Graphics[] = {
 	{"drawRoundRect", (void *)Graphics_drawRoundRect, thunk_Graphics_drawRoundRect, false, 6, 0},
 	{"drawCircle", (void *)Graphics_drawCircle, thunk_Graphics_drawCircle, false, 3, 0},
 	{"drawEllipse", (void *)Graphics_drawEllipse, thunk_Graphics_drawEllipse, false, 4, 0},
+	{"drawPath", (void *)Graphics_drawPath, thunk_Graphics_drawPath, false, 3, 0},
+	{"drawGraphicsData", (void *)Graphics_drawGraphicsData, thunk_Graphics_drawGraphicsData, false, 1, 0},
 	{"copyFrom", (void *)Graphics_copyFrom, thunk_Graphics_copyFrom, false, 1, 0},
 	{"bounds", (void *)Graphics_bounds, thunk_Graphics_bounds, false, 0, 0},
 	{"boundsShared", (void *)Graphics_boundsShared, thunk_Graphics_boundsShared, false, 0, 0},
@@ -10615,6 +10969,92 @@ static const As3MethodInfo methods_Graphics[] = {
 	{"strokePolygon", (void *)Graphics_strokePolygon, thunk_Graphics_strokePolygon, true, 5, 'p'},
 	{"$new", (void *)Graphics_new, thunk_Graphics_new, true, 0},
 };
+static Any thunk_GraphicsBitmapFill_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(GraphicsBitmapFill_new((argc > 0 ? ((BitmapData *)any_to_obj(argv[0])) : NULL), (argc > 1 ? ((Matrix *)any_to_obj(argv[1])) : NULL), (argc > 2 ? any_to_bool(argv[2]) : true), (argc > 3 ? any_to_bool(argv[3]) : false)));
+}
+
+static const As3FieldInfo fields_GraphicsBitmapFill[] = {
+	{"bitmapData", 'o', 0, offsetof(GraphicsBitmapFill, bitmapData), NULL, 0, NULL},
+	{"matrix", 'r', 0, offsetof(GraphicsBitmapFill, matrix), NULL, 0, NULL},
+	{"repeat", 'b', 0, offsetof(GraphicsBitmapFill, repeat), NULL, 0, NULL},
+	{"smooth", 'b', 0, offsetof(GraphicsBitmapFill, smooth), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_GraphicsBitmapFill[] = {
+	{"$new", (void *)GraphicsBitmapFill_new, thunk_GraphicsBitmapFill_new, true, 0},
+};
+static Any thunk_GraphicsEndFill_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(GraphicsEndFill_new());
+}
+
+static const As3MethodInfo methods_GraphicsEndFill[] = {
+	{"$new", (void *)GraphicsEndFill_new, thunk_GraphicsEndFill_new, true, 0},
+};
+static Any thunk_GraphicsPath_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(GraphicsPath_new((argc > 0 ? ((As3List *)any_to_obj(argv[0])) : NULL), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : NULL), (argc > 2 ? any_coerce_str(argv[2]) : "evenOdd")));
+}
+
+static const As3FieldInfo fields_GraphicsPath[] = {
+	{"commands", 'o', 0, offsetof(GraphicsPath, commands), NULL, 0, NULL},
+	{"data", 'o', 0, offsetof(GraphicsPath, data), NULL, 0, NULL},
+	{"winding", 's', 0, offsetof(GraphicsPath, winding), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_GraphicsPath[] = {
+	{"$new", (void *)GraphicsPath_new, thunk_GraphicsPath_new, true, 0},
+};
+static Any thunk_GraphicsPathCommand_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(GraphicsPathCommand_new());
+}
+
+static const As3FieldInfo fields_GraphicsPathCommand[] = {
+	{"NO_OP", 'i', 0, 0, &GraphicsPathCommand_NO_OP, 0, NULL},
+	{"MOVE_TO", 'i', 0, 0, &GraphicsPathCommand_MOVE_TO, 0, NULL},
+	{"LINE_TO", 'i', 0, 0, &GraphicsPathCommand_LINE_TO, 0, NULL},
+	{"CURVE_TO", 'i', 0, 0, &GraphicsPathCommand_CURVE_TO, 0, NULL},
+	{"WIDE_MOVE_TO", 'i', 0, 0, &GraphicsPathCommand_WIDE_MOVE_TO, 0, NULL},
+	{"WIDE_LINE_TO", 'i', 0, 0, &GraphicsPathCommand_WIDE_LINE_TO, 0, NULL},
+};
+static const As3MethodInfo methods_GraphicsPathCommand[] = {
+	{"$new", (void *)GraphicsPathCommand_new, thunk_GraphicsPathCommand_new, true, 0},
+};
+static Any thunk_GraphicsSolidFill_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(GraphicsSolidFill_new((argc > 0 ? AS3_UINT(any_to_num(argv[0])) : 0), (argc > 1 ? any_to_num(argv[1]) : 1)));
+}
+
+static const As3FieldInfo fields_GraphicsSolidFill[] = {
+	{"color", 'u', 0, offsetof(GraphicsSolidFill, color), NULL, 0, NULL},
+	{"alpha", 'n', 0, offsetof(GraphicsSolidFill, alpha), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_GraphicsSolidFill[] = {
+	{"$new", (void *)GraphicsSolidFill_new, thunk_GraphicsSolidFill_new, true, 0},
+};
+static Any thunk_GraphicsStroke_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(GraphicsStroke_new((argc > 0 ? any_to_num(argv[0]) : NAN), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_coerce_str(argv[2]) : "normal"), (argc > 3 ? any_coerce_str(argv[3]) : "none"), (argc > 4 ? any_coerce_str(argv[4]) : "round"), (argc > 5 ? any_to_num(argv[5]) : 3), (argc > 6 ? ((void *)any_to_obj(argv[6])) : NULL)));
+}
+
+static const As3FieldInfo fields_GraphicsStroke[] = {
+	{"thickness", 'n', 0, offsetof(GraphicsStroke, thickness), NULL, 0, NULL},
+	{"pixelHinting", 'b', 0, offsetof(GraphicsStroke, pixelHinting), NULL, 0, NULL},
+	{"scaleMode", 's', 0, offsetof(GraphicsStroke, scaleMode), NULL, 0, NULL},
+	{"caps", 's', 0, offsetof(GraphicsStroke, caps), NULL, 0, NULL},
+	{"joints", 's', 0, offsetof(GraphicsStroke, joints), NULL, 0, NULL},
+	{"miterLimit", 'n', 0, offsetof(GraphicsStroke, miterLimit), NULL, 0, NULL},
+	{"fill", 'o', 0, offsetof(GraphicsStroke, fill), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_GraphicsStroke[] = {
+	{"$new", (void *)GraphicsStroke_new, thunk_GraphicsStroke_new, true, 0},
+};
 static Any thunk_GridFitType_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -10622,9 +11062,9 @@ static Any thunk_GridFitType_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_GridFitType[] = {
-	{"NONE", 's', 0, 0, &GridFitType_NONE, 0},
-	{"PIXEL", 's', 0, 0, &GridFitType_PIXEL, 0},
-	{"SUBPIXEL", 's', 0, 0, &GridFitType_SUBPIXEL, 0},
+	{"NONE", 's', 0, 0, &GridFitType_NONE, 0, NULL},
+	{"PIXEL", 's', 0, 0, &GridFitType_PIXEL, 0, NULL},
+	{"SUBPIXEL", 's', 0, 0, &GridFitType_SUBPIXEL, 0, NULL},
 };
 static const As3MethodInfo methods_GridFitType[] = {
 	{"$new", (void *)GridFitType_new, thunk_GridFitType_new, true, 0},
@@ -10662,11 +11102,11 @@ static Any thunk_HPBar_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_HPBar[] = {
-	{"hp", 'n', 0, offsetof(HPBar, hp), NULL, 0},
-	{"minhp", 'n', 0, offsetof(HPBar, minhp), NULL, 0},
-	{"maxhp", 'n', 0, offsetof(HPBar, maxhp), NULL, 0},
-	{"recoverstart", 'b', 0, offsetof(HPBar, recoverstart), NULL, 0},
-	{"recoverrate", 'o', 0, offsetof(HPBar, recoverrate), NULL, 'p'},
+	{"hp", 'n', 0, offsetof(HPBar, hp), NULL, 0, NULL},
+	{"minhp", 'n', 0, offsetof(HPBar, minhp), NULL, 0, NULL},
+	{"maxhp", 'n', 0, offsetof(HPBar, maxhp), NULL, 0, NULL},
+	{"recoverstart", 'b', 0, offsetof(HPBar, recoverstart), NULL, 0, NULL},
+	{"recoverrate", 'o', 0, offsetof(HPBar, recoverrate), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_HPBar[] = {
 	{"Reset", (void *)HPBar_Reset, thunk_HPBar_Reset, false, 1, 0},
@@ -10688,12 +11128,12 @@ static Any thunk_HTTPStatusEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_HTTPStatusEvent[] = {
-	{"HTTP_STATUS", 's', 0, 0, &HTTPStatusEvent_HTTP_STATUS, 0},
-	{"HTTP_RESPONSE_STATUS", 's', 0, 0, &HTTPStatusEvent_HTTP_RESPONSE_STATUS, 0},
-	{"status", 'i', 0, offsetof(HTTPStatusEvent, status), NULL, 0},
-	{"responseURL", 's', 0, offsetof(HTTPStatusEvent, responseURL), NULL, 0},
-	{"responseHeaders", 'o', 0, offsetof(HTTPStatusEvent, responseHeaders), NULL, 0},
-	{"redirected", 'b', 0, offsetof(HTTPStatusEvent, redirected), NULL, 0},
+	{"HTTP_STATUS", 's', 0, 0, &HTTPStatusEvent_HTTP_STATUS, 0, NULL},
+	{"HTTP_RESPONSE_STATUS", 's', 0, 0, &HTTPStatusEvent_HTTP_RESPONSE_STATUS, 0, NULL},
+	{"status", 'i', 0, offsetof(HTTPStatusEvent, status), NULL, 0, NULL},
+	{"responseURL", 's', 0, offsetof(HTTPStatusEvent, responseURL), NULL, 0, NULL},
+	{"responseHeaders", 'o', 0, offsetof(HTTPStatusEvent, responseHeaders), NULL, 0, NULL},
+	{"redirected", 'b', 0, offsetof(HTTPStatusEvent, redirected), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_HTTPStatusEvent[] = {
 	{"clone", (void *)HTTPStatusEvent_clone, thunk_HTTPStatusEvent_clone, false, 0, 0},
@@ -10733,8 +11173,8 @@ static Any thunk_HexColorsAPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_HexColorsAPlugin[] = {
-	{"API", 'n', 0, 0, &HexColorsAPlugin_API, 0},
-	{"_colors", 'o', 0, offsetof(HexColorsAPlugin, _colors), NULL, 'o'},
+	{"API", 'n', 0, 0, &HexColorsAPlugin_API, 0, NULL},
+	{"_colors", 'o', 0, offsetof(HexColorsAPlugin, _colors), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_HexColorsAPlugin[] = {
 	{"onInitTween", (void *)HexColorsAPlugin_onInitTween, thunk_HexColorsAPlugin_onInitTween, false, 3, 0},
@@ -10777,8 +11217,8 @@ static Any thunk_HexColorsPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_HexColorsPlugin[] = {
-	{"API", 'n', 0, 0, &HexColorsPlugin_API, 0},
-	{"_colors", 'o', 0, offsetof(HexColorsPlugin, _colors), NULL, 'o'},
+	{"API", 'n', 0, 0, &HexColorsPlugin_API, 0, NULL},
+	{"_colors", 'o', 0, offsetof(HexColorsPlugin, _colors), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_HexColorsPlugin[] = {
 	{"onInitTween", (void *)HexColorsPlugin_onInitTween, thunk_HexColorsPlugin_onInitTween, false, 3, 0},
@@ -10809,12 +11249,12 @@ static Any thunk_IOErrorEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_IOErrorEvent[] = {
-	{"IO_ERROR", 's', 0, 0, &IOErrorEvent_IO_ERROR, 0},
-	{"STANDARD_OUTPUT_IO_ERROR", 's', 0, 0, &IOErrorEvent_STANDARD_OUTPUT_IO_ERROR, 0},
-	{"STANDARD_ERROR_IO_ERROR", 's', 0, 0, &IOErrorEvent_STANDARD_ERROR_IO_ERROR, 0},
-	{"STANDARD_INPUT_IO_ERROR", 's', 0, 0, &IOErrorEvent_STANDARD_INPUT_IO_ERROR, 0},
-	{"text", 's', 0, offsetof(IOErrorEvent, text), NULL, 0},
-	{"errorID", 'i', 0, offsetof(IOErrorEvent, errorID), NULL, 0},
+	{"IO_ERROR", 's', 0, 0, &IOErrorEvent_IO_ERROR, 0, NULL},
+	{"STANDARD_OUTPUT_IO_ERROR", 's', 0, 0, &IOErrorEvent_STANDARD_OUTPUT_IO_ERROR, 0, NULL},
+	{"STANDARD_ERROR_IO_ERROR", 's', 0, 0, &IOErrorEvent_STANDARD_ERROR_IO_ERROR, 0, NULL},
+	{"STANDARD_INPUT_IO_ERROR", 's', 0, 0, &IOErrorEvent_STANDARD_INPUT_IO_ERROR, 0, NULL},
+	{"text", 's', 0, offsetof(IOErrorEvent, text), NULL, 0, NULL},
+	{"errorID", 'i', 0, offsetof(IOErrorEvent, errorID), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_IOErrorEvent[] = {
 	{"clone", (void *)IOErrorEvent_clone, thunk_IOErrorEvent_clone, false, 0, 0},
@@ -10841,12 +11281,49 @@ static Any thunk_ImageLoader_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ImageLoader[] = {
-	{"_classActivated", 'b', 0, 0, &ImageLoader__classActivated, 'p'},
+	{"_classActivated", 'b', 0, 0, &ImageLoader__classActivated, 'p', NULL},
 };
 static const As3MethodInfo methods_ImageLoader[] = {
 	{"_load", (void *)ImageLoader__load, thunk_ImageLoader__load, false, 0, 'o'},
 	{"_initHandler", (void *)ImageLoader__initHandler, thunk_ImageLoader__initHandler, false, 1, 'o'},
 	{"$new", (void *)ImageLoader_new, thunk_ImageLoader_new, true, 0},
+};
+static Any thunk_IndexBuffer3D_uploadFromVector(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	IndexBuffer3D_uploadFromVector((IndexBuffer3D *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_IndexBuffer3D_uploadFromByteArray(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	IndexBuffer3D_uploadFromByteArray((IndexBuffer3D *)self, (argc > 0 ? ((As3Bytes *)any_to_obj(argv[0])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_IndexBuffer3D_dispose(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	IndexBuffer3D_dispose((IndexBuffer3D *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_IndexBuffer3D_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(IndexBuffer3D_new((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static const As3FieldInfo fields_IndexBuffer3D[] = {
+	{"data", 'o', 0, offsetof(IndexBuffer3D, data), NULL, 0, NULL},
+	{"numIndices", 'i', 0, offsetof(IndexBuffer3D, numIndices), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_IndexBuffer3D[] = {
+	{"uploadFromVector", (void *)IndexBuffer3D_uploadFromVector, thunk_IndexBuffer3D_uploadFromVector, false, 3, 0},
+	{"uploadFromByteArray", (void *)IndexBuffer3D_uploadFromByteArray, thunk_IndexBuffer3D_uploadFromByteArray, false, 4, 0},
+	{"dispose", (void *)IndexBuffer3D_dispose, thunk_IndexBuffer3D_dispose, false, 0, 0},
+	{"$new", (void *)IndexBuffer3D_new, thunk_IndexBuffer3D_new, true, 0},
 };
 static Any thunk_Input_update(void *self, int argc, const Any *argv)
 {
@@ -10932,9 +11409,9 @@ static Any thunk_Input_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Input[] = {
-	{"_lookup", 'a', 0, offsetof(Input, _lookup), NULL, 'o'},
-	{"_map", 'o', 0, offsetof(Input, _map), NULL, 'o'},
-	{"_total", 'u', 0, offsetof(Input, _total), NULL, 'o'},
+	{"_lookup", 'a', 0, offsetof(Input, _lookup), NULL, 'o', NULL},
+	{"_map", 'o', 0, offsetof(Input, _map), NULL, 'o', NULL},
+	{"_total", 'u', 0, offsetof(Input, _total), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_Input[] = {
 	{"update", (void *)Input_update, thunk_Input_update, false, 0, 0},
@@ -10958,13 +11435,13 @@ static Any thunk_InteractiveObject_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_InteractiveObject[] = {
-	{"mouseEnabled", 'b', 0, offsetof(InteractiveObject, mouseEnabled), NULL, 0},
-	{"doubleClickEnabled", 'b', 0, offsetof(InteractiveObject, doubleClickEnabled), NULL, 0},
-	{"tabEnabled", 'b', 0, offsetof(InteractiveObject, tabEnabled), NULL, 0},
-	{"tabIndex", 'i', 0, offsetof(InteractiveObject, tabIndex), NULL, 0},
-	{"focusRect", 'a', 0, offsetof(InteractiveObject, focusRect), NULL, 0},
-	{"contextMenu", 'a', 0, offsetof(InteractiveObject, contextMenu), NULL, 0},
-	{"needsSoftKeyboard", 'b', 0, offsetof(InteractiveObject, needsSoftKeyboard), NULL, 0},
+	{"mouseEnabled", 'b', 0, offsetof(InteractiveObject, mouseEnabled), NULL, 0, NULL},
+	{"doubleClickEnabled", 'b', 0, offsetof(InteractiveObject, doubleClickEnabled), NULL, 0, NULL},
+	{"tabEnabled", 'b', 0, offsetof(InteractiveObject, tabEnabled), NULL, 0, NULL},
+	{"tabIndex", 'i', 0, offsetof(InteractiveObject, tabIndex), NULL, 0, NULL},
+	{"focusRect", 'a', 0, offsetof(InteractiveObject, focusRect), NULL, 0, NULL},
+	{"contextMenu", 'a', 0, offsetof(InteractiveObject, contextMenu), NULL, 0, NULL},
+	{"needsSoftKeyboard", 'b', 0, offsetof(InteractiveObject, needsSoftKeyboard), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_InteractiveObject[] = {
 	{"$new", (void *)InteractiveObject_new, thunk_InteractiveObject_new, true, 0},
@@ -11012,7 +11489,7 @@ static Any thunk_JSON_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_JSON[] = {
-	{"open", 'o', 0, 0, &JSON_open, 'p'},
+	{"open", 'o', 0, 0, &JSON_open, 'p', NULL},
 };
 static const As3MethodInfo methods_JSON[] = {
 	{"parse", (void *)JSON_parse, thunk_JSON_parse, true, 2, 0},
@@ -11080,8 +11557,8 @@ static Any thunk_JSONParser_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_JSONParser[] = {
-	{"text", 's', 0, offsetof(JSONParser, text), NULL, 0},
-	{"at", 'i', 0, offsetof(JSONParser, at), NULL, 0},
+	{"text", 's', 0, offsetof(JSONParser, text), NULL, 0, NULL},
+	{"at", 'i', 0, offsetof(JSONParser, at), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_JSONParser[] = {
 	{"fail", (void *)JSONParser_fail, thunk_JSONParser_fail, false, 0, 0},
@@ -11134,17 +11611,17 @@ static Any thunk_Jumpable_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Jumpable[] = {
-	{"rect", 'o', 0, offsetof(Jumpable, rect), NULL, 0},
-	{"anim", 'o', 0, offsetof(Jumpable, anim), NULL, 0},
-	{"type", 'u', 0, offsetof(Jumpable, type), NULL, 0},
-	{"willhurt", 'b', 0, offsetof(Jumpable, willhurt), NULL, 0},
-	{"pdelay", 'u', 0, offsetof(Jumpable, pdelay), NULL, 0},
-	{"rox", 'n', 0, offsetof(Jumpable, rox), NULL, 0},
-	{"roy", 'n', 0, offsetof(Jumpable, roy), NULL, 0},
-	{"counted", 'b', 0, offsetof(Jumpable, counted), NULL, 0},
-	{"skullspd", 'i', 0, offsetof(Jumpable, skullspd), NULL, 0},
-	{"PitTime", 'u', 0, offsetof(Jumpable, PitTime), NULL, 0},
-	{"curanim", 's', 0, offsetof(Jumpable, curanim), NULL, 0},
+	{"rect", 'o', 0, offsetof(Jumpable, rect), NULL, 0, NULL},
+	{"anim", 'o', 0, offsetof(Jumpable, anim), NULL, 0, NULL},
+	{"type", 'u', 0, offsetof(Jumpable, type), NULL, 0, NULL},
+	{"willhurt", 'b', 0, offsetof(Jumpable, willhurt), NULL, 0, NULL},
+	{"pdelay", 'u', 0, offsetof(Jumpable, pdelay), NULL, 0, NULL},
+	{"rox", 'n', 0, offsetof(Jumpable, rox), NULL, 0, NULL},
+	{"roy", 'n', 0, offsetof(Jumpable, roy), NULL, 0, NULL},
+	{"counted", 'b', 0, offsetof(Jumpable, counted), NULL, 0, NULL},
+	{"skullspd", 'i', 0, offsetof(Jumpable, skullspd), NULL, 0, NULL},
+	{"PitTime", 'u', 0, offsetof(Jumpable, PitTime), NULL, 0, NULL},
+	{"curanim", 's', 0, offsetof(Jumpable, curanim), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Jumpable[] = {
 	{"AnimFix", (void *)Jumpable_AnimFix, thunk_Jumpable_AnimFix, false, 3, 0},
@@ -11181,99 +11658,99 @@ static Any thunk_Keyboard_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Keyboard[] = {
-	{"__asc0", 'o', 0, 0, &Keyboard___asc0, 'o'},
-	{"__asc1", 'o', 0, 0, &Keyboard___asc1, 'o'},
-	{"ESCAPE", 'b', 0, offsetof(Keyboard, ESCAPE), NULL, 0},
-	{"F1", 'b', 0, offsetof(Keyboard, F1), NULL, 0},
-	{"F2", 'b', 0, offsetof(Keyboard, F2), NULL, 0},
-	{"F3", 'b', 0, offsetof(Keyboard, F3), NULL, 0},
-	{"F4", 'b', 0, offsetof(Keyboard, F4), NULL, 0},
-	{"F5", 'b', 0, offsetof(Keyboard, F5), NULL, 0},
-	{"F6", 'b', 0, offsetof(Keyboard, F6), NULL, 0},
-	{"F7", 'b', 0, offsetof(Keyboard, F7), NULL, 0},
-	{"F8", 'b', 0, offsetof(Keyboard, F8), NULL, 0},
-	{"F9", 'b', 0, offsetof(Keyboard, F9), NULL, 0},
-	{"F10", 'b', 0, offsetof(Keyboard, F10), NULL, 0},
-	{"F11", 'b', 0, offsetof(Keyboard, F11), NULL, 0},
-	{"F12", 'b', 0, offsetof(Keyboard, F12), NULL, 0},
-	{"ONE", 'b', 0, offsetof(Keyboard, ONE), NULL, 0},
-	{"TWO", 'b', 0, offsetof(Keyboard, TWO), NULL, 0},
-	{"THREE", 'b', 0, offsetof(Keyboard, THREE), NULL, 0},
-	{"FOUR", 'b', 0, offsetof(Keyboard, FOUR), NULL, 0},
-	{"FIVE", 'b', 0, offsetof(Keyboard, FIVE), NULL, 0},
-	{"SIX", 'b', 0, offsetof(Keyboard, SIX), NULL, 0},
-	{"SEVEN", 'b', 0, offsetof(Keyboard, SEVEN), NULL, 0},
-	{"EIGHT", 'b', 0, offsetof(Keyboard, EIGHT), NULL, 0},
-	{"NINE", 'b', 0, offsetof(Keyboard, NINE), NULL, 0},
-	{"ZERO", 'b', 0, offsetof(Keyboard, ZERO), NULL, 0},
-	{"NUMPADONE", 'b', 0, offsetof(Keyboard, NUMPADONE), NULL, 0},
-	{"NUMPADTWO", 'b', 0, offsetof(Keyboard, NUMPADTWO), NULL, 0},
-	{"NUMPADTHREE", 'b', 0, offsetof(Keyboard, NUMPADTHREE), NULL, 0},
-	{"NUMPADFOUR", 'b', 0, offsetof(Keyboard, NUMPADFOUR), NULL, 0},
-	{"NUMPADFIVE", 'b', 0, offsetof(Keyboard, NUMPADFIVE), NULL, 0},
-	{"NUMPADSIX", 'b', 0, offsetof(Keyboard, NUMPADSIX), NULL, 0},
-	{"NUMPADSEVEN", 'b', 0, offsetof(Keyboard, NUMPADSEVEN), NULL, 0},
-	{"NUMPADEIGHT", 'b', 0, offsetof(Keyboard, NUMPADEIGHT), NULL, 0},
-	{"NUMPADNINE", 'b', 0, offsetof(Keyboard, NUMPADNINE), NULL, 0},
-	{"NUMPADZERO", 'b', 0, offsetof(Keyboard, NUMPADZERO), NULL, 0},
-	{"PAGEUP", 'b', 0, offsetof(Keyboard, PAGEUP), NULL, 0},
-	{"PAGEDOWN", 'b', 0, offsetof(Keyboard, PAGEDOWN), NULL, 0},
-	{"HOME", 'b', 0, offsetof(Keyboard, HOME), NULL, 0},
-	{"END", 'b', 0, offsetof(Keyboard, END), NULL, 0},
-	{"INSERT", 'b', 0, offsetof(Keyboard, INSERT), NULL, 0},
-	{"MINUS", 'b', 0, offsetof(Keyboard, MINUS), NULL, 0},
-	{"NUMPADMINUS", 'b', 0, offsetof(Keyboard, NUMPADMINUS), NULL, 0},
-	{"PLUS", 'b', 0, offsetof(Keyboard, PLUS), NULL, 0},
-	{"NUMPADPLUS", 'b', 0, offsetof(Keyboard, NUMPADPLUS), NULL, 0},
-	{"DELETE", 'b', 0, offsetof(Keyboard, DELETE), NULL, 0},
-	{"BACKSPACE", 'b', 0, offsetof(Keyboard, BACKSPACE), NULL, 0},
-	{"TAB", 'b', 0, offsetof(Keyboard, TAB), NULL, 0},
-	{"Q", 'b', 0, offsetof(Keyboard, Q), NULL, 0},
-	{"W", 'b', 0, offsetof(Keyboard, W), NULL, 0},
-	{"E", 'b', 0, offsetof(Keyboard, E), NULL, 0},
-	{"R", 'b', 0, offsetof(Keyboard, R), NULL, 0},
-	{"T", 'b', 0, offsetof(Keyboard, T), NULL, 0},
-	{"Y", 'b', 0, offsetof(Keyboard, Y), NULL, 0},
-	{"U", 'b', 0, offsetof(Keyboard, U), NULL, 0},
-	{"I", 'b', 0, offsetof(Keyboard, I), NULL, 0},
-	{"O", 'b', 0, offsetof(Keyboard, O), NULL, 0},
-	{"P", 'b', 0, offsetof(Keyboard, P), NULL, 0},
-	{"LBRACKET", 'b', 0, offsetof(Keyboard, LBRACKET), NULL, 0},
-	{"RBRACKET", 'b', 0, offsetof(Keyboard, RBRACKET), NULL, 0},
-	{"BACKSLASH", 'b', 0, offsetof(Keyboard, BACKSLASH), NULL, 0},
-	{"CAPSLOCK", 'b', 0, offsetof(Keyboard, CAPSLOCK), NULL, 0},
-	{"A", 'b', 0, offsetof(Keyboard, A), NULL, 0},
-	{"S", 'b', 0, offsetof(Keyboard, S), NULL, 0},
-	{"D", 'b', 0, offsetof(Keyboard, D), NULL, 0},
-	{"F", 'b', 0, offsetof(Keyboard, F), NULL, 0},
-	{"G", 'b', 0, offsetof(Keyboard, G), NULL, 0},
-	{"H", 'b', 0, offsetof(Keyboard, H), NULL, 0},
-	{"J", 'b', 0, offsetof(Keyboard, J), NULL, 0},
-	{"K", 'b', 0, offsetof(Keyboard, K), NULL, 0},
-	{"L", 'b', 0, offsetof(Keyboard, L), NULL, 0},
-	{"SEMICOLON", 'b', 0, offsetof(Keyboard, SEMICOLON), NULL, 0},
-	{"QUOTE", 'b', 0, offsetof(Keyboard, QUOTE), NULL, 0},
-	{"ENTER", 'b', 0, offsetof(Keyboard, ENTER), NULL, 0},
-	{"SHIFT", 'b', 0, offsetof(Keyboard, SHIFT), NULL, 0},
-	{"Z", 'b', 0, offsetof(Keyboard, Z), NULL, 0},
-	{"X", 'b', 0, offsetof(Keyboard, X), NULL, 0},
-	{"C", 'b', 0, offsetof(Keyboard, C), NULL, 0},
-	{"V", 'b', 0, offsetof(Keyboard, V), NULL, 0},
-	{"B", 'b', 0, offsetof(Keyboard, B), NULL, 0},
-	{"N", 'b', 0, offsetof(Keyboard, N), NULL, 0},
-	{"M", 'b', 0, offsetof(Keyboard, M), NULL, 0},
-	{"COMMA", 'b', 0, offsetof(Keyboard, COMMA), NULL, 0},
-	{"PERIOD", 'b', 0, offsetof(Keyboard, PERIOD), NULL, 0},
-	{"NUMPADPERIOD", 'b', 0, offsetof(Keyboard, NUMPADPERIOD), NULL, 0},
-	{"SLASH", 'b', 0, offsetof(Keyboard, SLASH), NULL, 0},
-	{"NUMPADSLASH", 'b', 0, offsetof(Keyboard, NUMPADSLASH), NULL, 0},
-	{"CONTROL", 'b', 0, offsetof(Keyboard, CONTROL), NULL, 0},
-	{"ALT", 'b', 0, offsetof(Keyboard, ALT), NULL, 0},
-	{"SPACE", 'b', 0, offsetof(Keyboard, SPACE), NULL, 0},
-	{"UP", 'b', 0, offsetof(Keyboard, UP), NULL, 0},
-	{"DOWN", 'b', 0, offsetof(Keyboard, DOWN), NULL, 0},
-	{"LEFT", 'b', 0, offsetof(Keyboard, LEFT), NULL, 0},
-	{"RIGHT", 'b', 0, offsetof(Keyboard, RIGHT), NULL, 0},
+	{"__asc0", 'o', 0, 0, &Keyboard___asc0, 'o', NULL},
+	{"__asc1", 'o', 0, 0, &Keyboard___asc1, 'o', NULL},
+	{"ESCAPE", 'b', 0, offsetof(Keyboard, ESCAPE), NULL, 0, NULL},
+	{"F1", 'b', 0, offsetof(Keyboard, F1), NULL, 0, NULL},
+	{"F2", 'b', 0, offsetof(Keyboard, F2), NULL, 0, NULL},
+	{"F3", 'b', 0, offsetof(Keyboard, F3), NULL, 0, NULL},
+	{"F4", 'b', 0, offsetof(Keyboard, F4), NULL, 0, NULL},
+	{"F5", 'b', 0, offsetof(Keyboard, F5), NULL, 0, NULL},
+	{"F6", 'b', 0, offsetof(Keyboard, F6), NULL, 0, NULL},
+	{"F7", 'b', 0, offsetof(Keyboard, F7), NULL, 0, NULL},
+	{"F8", 'b', 0, offsetof(Keyboard, F8), NULL, 0, NULL},
+	{"F9", 'b', 0, offsetof(Keyboard, F9), NULL, 0, NULL},
+	{"F10", 'b', 0, offsetof(Keyboard, F10), NULL, 0, NULL},
+	{"F11", 'b', 0, offsetof(Keyboard, F11), NULL, 0, NULL},
+	{"F12", 'b', 0, offsetof(Keyboard, F12), NULL, 0, NULL},
+	{"ONE", 'b', 0, offsetof(Keyboard, ONE), NULL, 0, NULL},
+	{"TWO", 'b', 0, offsetof(Keyboard, TWO), NULL, 0, NULL},
+	{"THREE", 'b', 0, offsetof(Keyboard, THREE), NULL, 0, NULL},
+	{"FOUR", 'b', 0, offsetof(Keyboard, FOUR), NULL, 0, NULL},
+	{"FIVE", 'b', 0, offsetof(Keyboard, FIVE), NULL, 0, NULL},
+	{"SIX", 'b', 0, offsetof(Keyboard, SIX), NULL, 0, NULL},
+	{"SEVEN", 'b', 0, offsetof(Keyboard, SEVEN), NULL, 0, NULL},
+	{"EIGHT", 'b', 0, offsetof(Keyboard, EIGHT), NULL, 0, NULL},
+	{"NINE", 'b', 0, offsetof(Keyboard, NINE), NULL, 0, NULL},
+	{"ZERO", 'b', 0, offsetof(Keyboard, ZERO), NULL, 0, NULL},
+	{"NUMPADONE", 'b', 0, offsetof(Keyboard, NUMPADONE), NULL, 0, NULL},
+	{"NUMPADTWO", 'b', 0, offsetof(Keyboard, NUMPADTWO), NULL, 0, NULL},
+	{"NUMPADTHREE", 'b', 0, offsetof(Keyboard, NUMPADTHREE), NULL, 0, NULL},
+	{"NUMPADFOUR", 'b', 0, offsetof(Keyboard, NUMPADFOUR), NULL, 0, NULL},
+	{"NUMPADFIVE", 'b', 0, offsetof(Keyboard, NUMPADFIVE), NULL, 0, NULL},
+	{"NUMPADSIX", 'b', 0, offsetof(Keyboard, NUMPADSIX), NULL, 0, NULL},
+	{"NUMPADSEVEN", 'b', 0, offsetof(Keyboard, NUMPADSEVEN), NULL, 0, NULL},
+	{"NUMPADEIGHT", 'b', 0, offsetof(Keyboard, NUMPADEIGHT), NULL, 0, NULL},
+	{"NUMPADNINE", 'b', 0, offsetof(Keyboard, NUMPADNINE), NULL, 0, NULL},
+	{"NUMPADZERO", 'b', 0, offsetof(Keyboard, NUMPADZERO), NULL, 0, NULL},
+	{"PAGEUP", 'b', 0, offsetof(Keyboard, PAGEUP), NULL, 0, NULL},
+	{"PAGEDOWN", 'b', 0, offsetof(Keyboard, PAGEDOWN), NULL, 0, NULL},
+	{"HOME", 'b', 0, offsetof(Keyboard, HOME), NULL, 0, NULL},
+	{"END", 'b', 0, offsetof(Keyboard, END), NULL, 0, NULL},
+	{"INSERT", 'b', 0, offsetof(Keyboard, INSERT), NULL, 0, NULL},
+	{"MINUS", 'b', 0, offsetof(Keyboard, MINUS), NULL, 0, NULL},
+	{"NUMPADMINUS", 'b', 0, offsetof(Keyboard, NUMPADMINUS), NULL, 0, NULL},
+	{"PLUS", 'b', 0, offsetof(Keyboard, PLUS), NULL, 0, NULL},
+	{"NUMPADPLUS", 'b', 0, offsetof(Keyboard, NUMPADPLUS), NULL, 0, NULL},
+	{"DELETE", 'b', 0, offsetof(Keyboard, DELETE), NULL, 0, NULL},
+	{"BACKSPACE", 'b', 0, offsetof(Keyboard, BACKSPACE), NULL, 0, NULL},
+	{"TAB", 'b', 0, offsetof(Keyboard, TAB), NULL, 0, NULL},
+	{"Q", 'b', 0, offsetof(Keyboard, Q), NULL, 0, NULL},
+	{"W", 'b', 0, offsetof(Keyboard, W), NULL, 0, NULL},
+	{"E", 'b', 0, offsetof(Keyboard, E), NULL, 0, NULL},
+	{"R", 'b', 0, offsetof(Keyboard, R), NULL, 0, NULL},
+	{"T", 'b', 0, offsetof(Keyboard, T), NULL, 0, NULL},
+	{"Y", 'b', 0, offsetof(Keyboard, Y), NULL, 0, NULL},
+	{"U", 'b', 0, offsetof(Keyboard, U), NULL, 0, NULL},
+	{"I", 'b', 0, offsetof(Keyboard, I), NULL, 0, NULL},
+	{"O", 'b', 0, offsetof(Keyboard, O), NULL, 0, NULL},
+	{"P", 'b', 0, offsetof(Keyboard, P), NULL, 0, NULL},
+	{"LBRACKET", 'b', 0, offsetof(Keyboard, LBRACKET), NULL, 0, NULL},
+	{"RBRACKET", 'b', 0, offsetof(Keyboard, RBRACKET), NULL, 0, NULL},
+	{"BACKSLASH", 'b', 0, offsetof(Keyboard, BACKSLASH), NULL, 0, NULL},
+	{"CAPSLOCK", 'b', 0, offsetof(Keyboard, CAPSLOCK), NULL, 0, NULL},
+	{"A", 'b', 0, offsetof(Keyboard, A), NULL, 0, NULL},
+	{"S", 'b', 0, offsetof(Keyboard, S), NULL, 0, NULL},
+	{"D", 'b', 0, offsetof(Keyboard, D), NULL, 0, NULL},
+	{"F", 'b', 0, offsetof(Keyboard, F), NULL, 0, NULL},
+	{"G", 'b', 0, offsetof(Keyboard, G), NULL, 0, NULL},
+	{"H", 'b', 0, offsetof(Keyboard, H), NULL, 0, NULL},
+	{"J", 'b', 0, offsetof(Keyboard, J), NULL, 0, NULL},
+	{"K", 'b', 0, offsetof(Keyboard, K), NULL, 0, NULL},
+	{"L", 'b', 0, offsetof(Keyboard, L), NULL, 0, NULL},
+	{"SEMICOLON", 'b', 0, offsetof(Keyboard, SEMICOLON), NULL, 0, NULL},
+	{"QUOTE", 'b', 0, offsetof(Keyboard, QUOTE), NULL, 0, NULL},
+	{"ENTER", 'b', 0, offsetof(Keyboard, ENTER), NULL, 0, NULL},
+	{"SHIFT", 'b', 0, offsetof(Keyboard, SHIFT), NULL, 0, NULL},
+	{"Z", 'b', 0, offsetof(Keyboard, Z), NULL, 0, NULL},
+	{"X", 'b', 0, offsetof(Keyboard, X), NULL, 0, NULL},
+	{"C", 'b', 0, offsetof(Keyboard, C), NULL, 0, NULL},
+	{"V", 'b', 0, offsetof(Keyboard, V), NULL, 0, NULL},
+	{"B", 'b', 0, offsetof(Keyboard, B), NULL, 0, NULL},
+	{"N", 'b', 0, offsetof(Keyboard, N), NULL, 0, NULL},
+	{"M", 'b', 0, offsetof(Keyboard, M), NULL, 0, NULL},
+	{"COMMA", 'b', 0, offsetof(Keyboard, COMMA), NULL, 0, NULL},
+	{"PERIOD", 'b', 0, offsetof(Keyboard, PERIOD), NULL, 0, NULL},
+	{"NUMPADPERIOD", 'b', 0, offsetof(Keyboard, NUMPADPERIOD), NULL, 0, NULL},
+	{"SLASH", 'b', 0, offsetof(Keyboard, SLASH), NULL, 0, NULL},
+	{"NUMPADSLASH", 'b', 0, offsetof(Keyboard, NUMPADSLASH), NULL, 0, NULL},
+	{"CONTROL", 'b', 0, offsetof(Keyboard, CONTROL), NULL, 0, NULL},
+	{"ALT", 'b', 0, offsetof(Keyboard, ALT), NULL, 0, NULL},
+	{"SPACE", 'b', 0, offsetof(Keyboard, SPACE), NULL, 0, NULL},
+	{"UP", 'b', 0, offsetof(Keyboard, UP), NULL, 0, NULL},
+	{"DOWN", 'b', 0, offsetof(Keyboard, DOWN), NULL, 0, NULL},
+	{"LEFT", 'b', 0, offsetof(Keyboard, LEFT), NULL, 0, NULL},
+	{"RIGHT", 'b', 0, offsetof(Keyboard, RIGHT), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Keyboard[] = {
 	{"strAtIx", (void *)Keyboard_strAtIx, thunk_Keyboard_strAtIx, false, 2, 0},
@@ -11294,14 +11771,14 @@ static Any thunk_KeyboardEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_KeyboardEvent[] = {
-	{"KEY_DOWN", 's', 0, 0, &KeyboardEvent_KEY_DOWN, 0},
-	{"KEY_UP", 's', 0, 0, &KeyboardEvent_KEY_UP, 0},
-	{"charCode", 'u', 0, offsetof(KeyboardEvent, charCode), NULL, 0},
-	{"keyCode", 'u', 0, offsetof(KeyboardEvent, keyCode), NULL, 0},
-	{"keyLocation", 'u', 0, offsetof(KeyboardEvent, keyLocation), NULL, 0},
-	{"ctrlKey", 'b', 0, offsetof(KeyboardEvent, ctrlKey), NULL, 0},
-	{"altKey", 'b', 0, offsetof(KeyboardEvent, altKey), NULL, 0},
-	{"shiftKey", 'b', 0, offsetof(KeyboardEvent, shiftKey), NULL, 0},
+	{"KEY_DOWN", 's', 0, 0, &KeyboardEvent_KEY_DOWN, 0, NULL},
+	{"KEY_UP", 's', 0, 0, &KeyboardEvent_KEY_UP, 0, NULL},
+	{"charCode", 'u', 0, offsetof(KeyboardEvent, charCode), NULL, 0, NULL},
+	{"keyCode", 'u', 0, offsetof(KeyboardEvent, keyCode), NULL, 0, NULL},
+	{"keyLocation", 'u', 0, offsetof(KeyboardEvent, keyLocation), NULL, 0, NULL},
+	{"ctrlKey", 'b', 0, offsetof(KeyboardEvent, ctrlKey), NULL, 0, NULL},
+	{"altKey", 'b', 0, offsetof(KeyboardEvent, altKey), NULL, 0, NULL},
+	{"shiftKey", 'b', 0, offsetof(KeyboardEvent, shiftKey), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_KeyboardEvent[] = {
 	{"clone", (void *)KeyboardEvent_clone, thunk_KeyboardEvent_clone, false, 0, 0},
@@ -11320,13 +11797,13 @@ static Any thunk_KongregateOffline_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_KongregateOffline[] = {
-	{"services", 'o', 0, offsetof(KongregateOffline, services), NULL, 0},
-	{"user", 'o', 0, offsetof(KongregateOffline, user), NULL, 0},
-	{"scores", 'o', 0, offsetof(KongregateOffline, scores), NULL, 0},
-	{"stats", 'o', 0, offsetof(KongregateOffline, stats), NULL, 0},
-	{"mtx", 'o', 0, offsetof(KongregateOffline, mtx), NULL, 0},
-	{"sharedContent", 'o', 0, offsetof(KongregateOffline, sharedContent), NULL, 0},
-	{"images", 'o', 0, offsetof(KongregateOffline, images), NULL, 0},
+	{"services", 'o', 0, offsetof(KongregateOffline, services), NULL, 0, NULL},
+	{"user", 'o', 0, offsetof(KongregateOffline, user), NULL, 0, NULL},
+	{"scores", 'o', 0, offsetof(KongregateOffline, scores), NULL, 0, NULL},
+	{"stats", 'o', 0, offsetof(KongregateOffline, stats), NULL, 0, NULL},
+	{"mtx", 'o', 0, offsetof(KongregateOffline, mtx), NULL, 0, NULL},
+	{"sharedContent", 'o', 0, offsetof(KongregateOffline, sharedContent), NULL, 0, NULL},
+	{"images", 'o', 0, offsetof(KongregateOffline, images), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_KongregateOffline[] = {
 	{"isApiUrl", (void *)KongregateOffline_isApiUrl, thunk_KongregateOffline_isApiUrl, true, 1, 0},
@@ -11462,7 +11939,7 @@ static Any thunk_Linear_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Linear[] = {
-	{"power", 'u', 0, 0, &Linear_power, 0},
+	{"power", 'u', 0, 0, &Linear_power, 0, NULL},
 };
 static const As3MethodInfo methods_Linear[] = {
 	{"easeNone", (void *)Linear_easeNone, thunk_Linear_easeNone, true, 4, 0},
@@ -11490,10 +11967,10 @@ static Any thunk_ListenerEntry_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ListenerEntry[] = {
-	{"listener", 'a', 0, offsetof(ListenerEntry, listener), NULL, 0},
-	{"weak", 'a', 0, offsetof(ListenerEntry, weak), NULL, 0},
-	{"useCapture", 'b', 0, offsetof(ListenerEntry, useCapture), NULL, 0},
-	{"priority", 'i', 0, offsetof(ListenerEntry, priority), NULL, 0},
+	{"listener", 'a', 0, offsetof(ListenerEntry, listener), NULL, 0, NULL},
+	{"weak", 'a', 0, offsetof(ListenerEntry, weak), NULL, 0, NULL},
+	{"useCapture", 'b', 0, offsetof(ListenerEntry, useCapture), NULL, 0, NULL},
+	{"priority", 'i', 0, offsetof(ListenerEntry, priority), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_ListenerEntry[] = {
 	{"fn", (void *)ListenerEntry_fn, thunk_ListenerEntry_fn, false, 0, 0},
@@ -11529,6 +12006,13 @@ static Any thunk_Loader_endsWith(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
 	return any_bool(Loader_endsWith((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF))));
+}
+
+static Any thunk_Loader_failSoon(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Loader_failSoon((Loader *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)));
+	return ANY_UNDEF;
 }
 
 static Any thunk_Loader_load(void *self, int argc, const Any *argv)
@@ -11610,11 +12094,11 @@ static Any thunk_Loader_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Loader[] = {
-	{"_info", 'o', 0, offsetof(Loader, _info), NULL, 'p'},
-	{"_content", 'o', 0, offsetof(Loader, _content), NULL, 'p'},
-	{"_pending", 'u', 0, offsetof(Loader, _pending), NULL, 'p'},
-	{"_gen", 'u', 0, offsetof(Loader, _gen), NULL, 'p'},
-	{"uncaughtErrorEvents", 'a', 0, offsetof(Loader, uncaughtErrorEvents), NULL, 0},
+	{"_info", 'o', 0, offsetof(Loader, _info), NULL, 'p', NULL},
+	{"_content", 'o', 0, offsetof(Loader, _content), NULL, 'p', NULL},
+	{"_pending", 'u', 0, offsetof(Loader, _pending), NULL, 'p', NULL},
+	{"_gen", 'u', 0, offsetof(Loader, _gen), NULL, 'p', NULL},
+	{"uncaughtErrorEvents", 'a', 0, offsetof(Loader, uncaughtErrorEvents), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Loader[] = {
 	{"cancel", (void *)Loader_cancel, thunk_Loader_cancel, false, 0, 'p'},
@@ -11622,6 +12106,7 @@ static const As3MethodInfo methods_Loader[] = {
 	{"get_contentLoaderInfo", (void *)Loader_get_contentLoaderInfo, thunk_Loader_get_contentLoaderInfo, false, 0, 0},
 	{"isPicture", (void *)Loader_isPicture, thunk_Loader_isPicture, true, 1, 0},
 	{"endsWith", (void *)Loader_endsWith, thunk_Loader_endsWith, true, 2, 'p'},
+	{"failSoon", (void *)Loader_failSoon, thunk_Loader_failSoon, false, 1, 'p'},
 	{"load", (void *)Loader_load, thunk_Loader_load, false, 2, 0},
 	{"loadBytes", (void *)Loader_loadBytes, thunk_Loader_loadBytes, false, 2, 0},
 	{"decodePng", (void *)Loader_decodePng, thunk_Loader_decodePng, true, 1, 0},
@@ -11642,14 +12127,14 @@ static Any thunk_LoaderContext_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LoaderContext[] = {
-	{"checkPolicyFile", 'b', 0, offsetof(LoaderContext, checkPolicyFile), NULL, 0},
-	{"applicationDomain", 'o', 0, offsetof(LoaderContext, applicationDomain), NULL, 0},
-	{"securityDomain", 'a', 0, offsetof(LoaderContext, securityDomain), NULL, 0},
-	{"allowCodeImport", 'b', 0, offsetof(LoaderContext, allowCodeImport), NULL, 0},
-	{"allowLoadBytesCodeExecution", 'b', 0, offsetof(LoaderContext, allowLoadBytesCodeExecution), NULL, 0},
-	{"parameters", 'a', 0, offsetof(LoaderContext, parameters), NULL, 0},
-	{"requestedContentParent", 'a', 0, offsetof(LoaderContext, requestedContentParent), NULL, 0},
-	{"imageDecodingPolicy", 's', 0, offsetof(LoaderContext, imageDecodingPolicy), NULL, 0},
+	{"checkPolicyFile", 'b', 0, offsetof(LoaderContext, checkPolicyFile), NULL, 0, NULL},
+	{"applicationDomain", 'o', 0, offsetof(LoaderContext, applicationDomain), NULL, 0, NULL},
+	{"securityDomain", 'a', 0, offsetof(LoaderContext, securityDomain), NULL, 0, NULL},
+	{"allowCodeImport", 'b', 0, offsetof(LoaderContext, allowCodeImport), NULL, 0, NULL},
+	{"allowLoadBytesCodeExecution", 'b', 0, offsetof(LoaderContext, allowLoadBytesCodeExecution), NULL, 0, NULL},
+	{"parameters", 'a', 0, offsetof(LoaderContext, parameters), NULL, 0, NULL},
+	{"requestedContentParent", 'a', 0, offsetof(LoaderContext, requestedContentParent), NULL, 0, NULL},
+	{"imageDecodingPolicy", 's', 0, offsetof(LoaderContext, imageDecodingPolicy), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_LoaderContext[] = {
 	{"$new", (void *)LoaderContext_new, thunk_LoaderContext_new, true, 0},
@@ -11853,29 +12338,29 @@ static Any thunk_LoaderCore_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LoaderCore[] = {
-	{"_isLocal", 'b', 0, 0, &LoaderCore__isLocal, 'o'},
-	{"_globalRootLoader", 'o', 0, 0, &LoaderCore__globalRootLoader, 'o'},
-	{"version", 'n', 0, 0, &LoaderCore_version, 0},
-	{"_loaderCount", 'u', 0, 0, &LoaderCore__loaderCount, 'o'},
-	{"_rootLookup", 'o', 0, 0, &LoaderCore__rootLookup, 'o'},
-	{"_listenerTypes", 'a', 0, 0, &LoaderCore__listenerTypes, 'o'},
-	{"_types", 'a', 0, 0, &LoaderCore__types, 'o'},
-	{"_extensions", 'a', 0, 0, &LoaderCore__extensions, 'o'},
-	{"_cachedBytesLoaded", 'u', 0, offsetof(LoaderCore, _cachedBytesLoaded), NULL, 'o'},
-	{"_cachedBytesTotal", 'u', 0, offsetof(LoaderCore, _cachedBytesTotal), NULL, 'o'},
-	{"_status", 'i', 0, offsetof(LoaderCore, _status), NULL, 'o'},
-	{"_prePauseStatus", 'i', 0, offsetof(LoaderCore, _prePauseStatus), NULL, 'o'},
-	{"_dispatchProgress", 'b', 0, offsetof(LoaderCore, _dispatchProgress), NULL, 'o'},
-	{"_rootLoader", 'o', 0, offsetof(LoaderCore, _rootLoader), NULL, 'o'},
-	{"_cacheIsDirty", 'b', 0, offsetof(LoaderCore, _cacheIsDirty), NULL, 'o'},
-	{"_auditedSize", 'b', 0, offsetof(LoaderCore, _auditedSize), NULL, 'o'},
-	{"_dispatchChildProgress", 'b', 0, offsetof(LoaderCore, _dispatchChildProgress), NULL, 'o'},
-	{"_type", 's', 0, offsetof(LoaderCore, _type), NULL, 'o'},
-	{"_time", 'u', 0, offsetof(LoaderCore, _time), NULL, 'o'},
-	{"_content", 'a', 0, offsetof(LoaderCore, _content), NULL, 'o'},
-	{"vars", 'a', 0, offsetof(LoaderCore, vars), NULL, 0},
-	{"name", 's', 0, offsetof(LoaderCore, name), NULL, 0},
-	{"autoDispose", 'b', 0, offsetof(LoaderCore, autoDispose), NULL, 0},
+	{"_isLocal", 'b', 0, 0, &LoaderCore__isLocal, 'o', NULL},
+	{"_globalRootLoader", 'o', 0, 0, &LoaderCore__globalRootLoader, 'o', NULL},
+	{"version", 'n', 0, 0, &LoaderCore_version, 0, NULL},
+	{"_loaderCount", 'u', 0, 0, &LoaderCore__loaderCount, 'o', NULL},
+	{"_rootLookup", 'o', 0, 0, &LoaderCore__rootLookup, 'o', NULL},
+	{"_listenerTypes", 'a', 0, 0, &LoaderCore__listenerTypes, 'o', NULL},
+	{"_types", 'a', 0, 0, &LoaderCore__types, 'o', NULL},
+	{"_extensions", 'a', 0, 0, &LoaderCore__extensions, 'o', NULL},
+	{"_cachedBytesLoaded", 'u', 0, offsetof(LoaderCore, _cachedBytesLoaded), NULL, 'o', NULL},
+	{"_cachedBytesTotal", 'u', 0, offsetof(LoaderCore, _cachedBytesTotal), NULL, 'o', NULL},
+	{"_status", 'i', 0, offsetof(LoaderCore, _status), NULL, 'o', NULL},
+	{"_prePauseStatus", 'i', 0, offsetof(LoaderCore, _prePauseStatus), NULL, 'o', NULL},
+	{"_dispatchProgress", 'b', 0, offsetof(LoaderCore, _dispatchProgress), NULL, 'o', NULL},
+	{"_rootLoader", 'o', 0, offsetof(LoaderCore, _rootLoader), NULL, 'o', NULL},
+	{"_cacheIsDirty", 'b', 0, offsetof(LoaderCore, _cacheIsDirty), NULL, 'o', NULL},
+	{"_auditedSize", 'b', 0, offsetof(LoaderCore, _auditedSize), NULL, 'o', NULL},
+	{"_dispatchChildProgress", 'b', 0, offsetof(LoaderCore, _dispatchChildProgress), NULL, 'o', NULL},
+	{"_type", 's', 0, offsetof(LoaderCore, _type), NULL, 'o', NULL},
+	{"_time", 'u', 0, offsetof(LoaderCore, _time), NULL, 'o', NULL},
+	{"_content", 'a', 0, offsetof(LoaderCore, _content), NULL, 'o', NULL},
+	{"vars", 'a', 0, offsetof(LoaderCore, vars), NULL, 0, NULL},
+	{"name", 's', 0, offsetof(LoaderCore, name), NULL, 0, NULL},
+	{"autoDispose", 'b', 0, offsetof(LoaderCore, autoDispose), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_LoaderCore[] = {
 	{"_activateClass", (void *)LoaderCore__activateClass, thunk_LoaderCore__activateClass, true, 3, 'o'},
@@ -11928,28 +12413,28 @@ static Any thunk_LoaderEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LoaderEvent[] = {
-	{"CHILD_OPEN", 's', 0, 0, &LoaderEvent_CHILD_OPEN, 0},
-	{"CHILD_PROGRESS", 's', 0, 0, &LoaderEvent_CHILD_PROGRESS, 0},
-	{"CHILD_CANCEL", 's', 0, 0, &LoaderEvent_CHILD_CANCEL, 0},
-	{"CHILD_COMPLETE", 's', 0, 0, &LoaderEvent_CHILD_COMPLETE, 0},
-	{"CHILD_FAIL", 's', 0, 0, &LoaderEvent_CHILD_FAIL, 0},
-	{"OPEN", 's', 0, 0, &LoaderEvent_OPEN, 0},
-	{"PROGRESS", 's', 0, 0, &LoaderEvent_PROGRESS, 0},
-	{"CANCEL", 's', 0, 0, &LoaderEvent_CANCEL, 0},
-	{"FAIL", 's', 0, 0, &LoaderEvent_FAIL, 0},
-	{"INIT", 's', 0, 0, &LoaderEvent_INIT, 0},
-	{"COMPLETE", 's', 0, 0, &LoaderEvent_COMPLETE, 0},
-	{"HTTP_STATUS", 's', 0, 0, &LoaderEvent_HTTP_STATUS, 0},
-	{"SCRIPT_ACCESS_DENIED", 's', 0, 0, &LoaderEvent_SCRIPT_ACCESS_DENIED, 0},
-	{"ERROR", 's', 0, 0, &LoaderEvent_ERROR, 0},
-	{"IO_ERROR", 's', 0, 0, &LoaderEvent_IO_ERROR, 0},
-	{"SECURITY_ERROR", 's', 0, 0, &LoaderEvent_SECURITY_ERROR, 0},
-	{"UNCAUGHT_ERROR", 's', 0, 0, &LoaderEvent_UNCAUGHT_ERROR, 0},
-	{"UNLOAD", 's', 0, 0, &LoaderEvent_UNLOAD, 0},
-	{"_target", 'a', 0, offsetof(LoaderEvent, _target), NULL, 'o'},
-	{"_ready", 'b', 0, offsetof(LoaderEvent, _ready), NULL, 'o'},
-	{"text", 's', 0, offsetof(LoaderEvent, text), NULL, 0},
-	{"data", 'a', 0, offsetof(LoaderEvent, data), NULL, 0},
+	{"CHILD_OPEN", 's', 0, 0, &LoaderEvent_CHILD_OPEN, 0, NULL},
+	{"CHILD_PROGRESS", 's', 0, 0, &LoaderEvent_CHILD_PROGRESS, 0, NULL},
+	{"CHILD_CANCEL", 's', 0, 0, &LoaderEvent_CHILD_CANCEL, 0, NULL},
+	{"CHILD_COMPLETE", 's', 0, 0, &LoaderEvent_CHILD_COMPLETE, 0, NULL},
+	{"CHILD_FAIL", 's', 0, 0, &LoaderEvent_CHILD_FAIL, 0, NULL},
+	{"OPEN", 's', 0, 0, &LoaderEvent_OPEN, 0, NULL},
+	{"PROGRESS", 's', 0, 0, &LoaderEvent_PROGRESS, 0, NULL},
+	{"CANCEL", 's', 0, 0, &LoaderEvent_CANCEL, 0, NULL},
+	{"FAIL", 's', 0, 0, &LoaderEvent_FAIL, 0, NULL},
+	{"INIT", 's', 0, 0, &LoaderEvent_INIT, 0, NULL},
+	{"COMPLETE", 's', 0, 0, &LoaderEvent_COMPLETE, 0, NULL},
+	{"HTTP_STATUS", 's', 0, 0, &LoaderEvent_HTTP_STATUS, 0, NULL},
+	{"SCRIPT_ACCESS_DENIED", 's', 0, 0, &LoaderEvent_SCRIPT_ACCESS_DENIED, 0, NULL},
+	{"ERROR", 's', 0, 0, &LoaderEvent_ERROR, 0, NULL},
+	{"IO_ERROR", 's', 0, 0, &LoaderEvent_IO_ERROR, 0, NULL},
+	{"SECURITY_ERROR", 's', 0, 0, &LoaderEvent_SECURITY_ERROR, 0, NULL},
+	{"UNCAUGHT_ERROR", 's', 0, 0, &LoaderEvent_UNCAUGHT_ERROR, 0, NULL},
+	{"UNLOAD", 's', 0, 0, &LoaderEvent_UNLOAD, 0, NULL},
+	{"_target", 'a', 0, offsetof(LoaderEvent, _target), NULL, 'o', NULL},
+	{"_ready", 'b', 0, offsetof(LoaderEvent, _ready), NULL, 'o', NULL},
+	{"text", 's', 0, offsetof(LoaderEvent, text), NULL, 0, NULL},
+	{"data", 'a', 0, offsetof(LoaderEvent, data), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_LoaderEvent[] = {
 	{"clone", (void *)LoaderEvent_clone, thunk_LoaderEvent_clone, false, 0, 0},
@@ -11963,26 +12448,26 @@ static Any thunk_LoaderInfo_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LoaderInfo[] = {
-	{"url", 's', 0, offsetof(LoaderInfo, url), NULL, 0},
-	{"loaderURL", 's', 0, offsetof(LoaderInfo, loaderURL), NULL, 0},
-	{"bytesLoaded", 'u', 0, offsetof(LoaderInfo, bytesLoaded), NULL, 0},
-	{"bytesTotal", 'u', 0, offsetof(LoaderInfo, bytesTotal), NULL, 0},
-	{"contentType", 's', 0, offsetof(LoaderInfo, contentType), NULL, 0},
-	{"frameRate", 'n', 0, offsetof(LoaderInfo, frameRate), NULL, 0},
-	{"width", 'i', 0, offsetof(LoaderInfo, width), NULL, 0},
-	{"height", 'i', 0, offsetof(LoaderInfo, height), NULL, 0},
-	{"swfVersion", 'u', 0, offsetof(LoaderInfo, swfVersion), NULL, 0},
-	{"actionScriptVersion", 'u', 0, offsetof(LoaderInfo, actionScriptVersion), NULL, 0},
-	{"parameters", 'a', 0, offsetof(LoaderInfo, parameters), NULL, 0},
-	{"content", 'o', 0, offsetof(LoaderInfo, content), NULL, 0},
-	{"loader", 'a', 0, offsetof(LoaderInfo, loader), NULL, 0},
-	{"sharedEvents", 'o', 0, offsetof(LoaderInfo, sharedEvents), NULL, 0},
-	{"applicationDomain", 'a', 0, offsetof(LoaderInfo, applicationDomain), NULL, 0},
-	{"isURLInaccessible", 'b', 0, offsetof(LoaderInfo, isURLInaccessible), NULL, 0},
-	{"childAllowsParent", 'b', 0, offsetof(LoaderInfo, childAllowsParent), NULL, 0},
-	{"parentAllowsChild", 'b', 0, offsetof(LoaderInfo, parentAllowsChild), NULL, 0},
-	{"sameDomain", 'b', 0, offsetof(LoaderInfo, sameDomain), NULL, 0},
-	{"bytes", 'a', 0, offsetof(LoaderInfo, bytes), NULL, 0},
+	{"url", 's', 0, offsetof(LoaderInfo, url), NULL, 0, NULL},
+	{"loaderURL", 's', 0, offsetof(LoaderInfo, loaderURL), NULL, 0, NULL},
+	{"bytesLoaded", 'u', 0, offsetof(LoaderInfo, bytesLoaded), NULL, 0, NULL},
+	{"bytesTotal", 'u', 0, offsetof(LoaderInfo, bytesTotal), NULL, 0, NULL},
+	{"contentType", 's', 0, offsetof(LoaderInfo, contentType), NULL, 0, NULL},
+	{"frameRate", 'n', 0, offsetof(LoaderInfo, frameRate), NULL, 0, NULL},
+	{"width", 'i', 0, offsetof(LoaderInfo, width), NULL, 0, NULL},
+	{"height", 'i', 0, offsetof(LoaderInfo, height), NULL, 0, NULL},
+	{"swfVersion", 'u', 0, offsetof(LoaderInfo, swfVersion), NULL, 0, NULL},
+	{"actionScriptVersion", 'u', 0, offsetof(LoaderInfo, actionScriptVersion), NULL, 0, NULL},
+	{"parameters", 'a', 0, offsetof(LoaderInfo, parameters), NULL, 0, NULL},
+	{"content", 'o', 0, offsetof(LoaderInfo, content), NULL, 0, NULL},
+	{"loader", 'a', 0, offsetof(LoaderInfo, loader), NULL, 0, NULL},
+	{"sharedEvents", 'o', 0, offsetof(LoaderInfo, sharedEvents), NULL, 0, NULL},
+	{"applicationDomain", 'a', 0, offsetof(LoaderInfo, applicationDomain), NULL, 0, NULL},
+	{"isURLInaccessible", 'b', 0, offsetof(LoaderInfo, isURLInaccessible), NULL, 0, NULL},
+	{"childAllowsParent", 'b', 0, offsetof(LoaderInfo, childAllowsParent), NULL, 0, NULL},
+	{"parentAllowsChild", 'b', 0, offsetof(LoaderInfo, parentAllowsChild), NULL, 0, NULL},
+	{"sameDomain", 'b', 0, offsetof(LoaderInfo, sameDomain), NULL, 0, NULL},
+	{"bytes", 'a', 0, offsetof(LoaderInfo, bytes), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_LoaderInfo[] = {
 	{"$new", (void *)LoaderInfo_new, thunk_LoaderInfo_new, true, 0},
@@ -12081,14 +12566,14 @@ static Any thunk_LoaderItem_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LoaderItem[] = {
-	{"_cacheID", 'n', 0, 0, &LoaderItem__cacheID, 'o'},
-	{"_url", 's', 0, offsetof(LoaderItem, _url), NULL, 'o'},
-	{"_request", 'o', 0, offsetof(LoaderItem, _request), NULL, 'o'},
-	{"_scriptAccessDenied", 'b', 0, offsetof(LoaderItem, _scriptAccessDenied), NULL, 'o'},
-	{"_auditStream", 'o', 0, offsetof(LoaderItem, _auditStream), NULL, 'o'},
-	{"_preferEstimatedBytesInAudit", 'b', 0, offsetof(LoaderItem, _preferEstimatedBytesInAudit), NULL, 'o'},
-	{"_httpStatus", 'i', 0, offsetof(LoaderItem, _httpStatus), NULL, 'o'},
-	{"_skipAlternateURL", 'b', 0, offsetof(LoaderItem, _skipAlternateURL), NULL, 'o'},
+	{"_cacheID", 'n', 0, 0, &LoaderItem__cacheID, 'o', NULL},
+	{"_url", 's', 0, offsetof(LoaderItem, _url), NULL, 'o', NULL},
+	{"_request", 'o', 0, offsetof(LoaderItem, _request), NULL, 'o', NULL},
+	{"_scriptAccessDenied", 'b', 0, offsetof(LoaderItem, _scriptAccessDenied), NULL, 'o', NULL},
+	{"_auditStream", 'o', 0, offsetof(LoaderItem, _auditStream), NULL, 'o', NULL},
+	{"_preferEstimatedBytesInAudit", 'b', 0, offsetof(LoaderItem, _preferEstimatedBytesInAudit), NULL, 'o', NULL},
+	{"_httpStatus", 'i', 0, offsetof(LoaderItem, _httpStatus), NULL, 'o', NULL},
+	{"_skipAlternateURL", 'b', 0, offsetof(LoaderItem, _skipAlternateURL), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_LoaderItem[] = {
 	{"_prepRequest", (void *)LoaderItem__prepRequest, thunk_LoaderItem__prepRequest, false, 0, 'o'},
@@ -12347,17 +12832,17 @@ static Any thunk_LoaderMax_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LoaderMax[] = {
-	{"defaultContext", 'o', 0, 0, &LoaderMax_defaultContext, 0},
-	{"contentDisplayClass", 'o', 0, 0, &LoaderMax_contentDisplayClass, 0},
-	{"version", 'n', 0, 0, &LoaderMax_version, 0},
-	{"defaultEstimatedBytes", 'u', 0, 0, &LoaderMax_defaultEstimatedBytes, 0},
-	{"defaultAuditSize", 'b', 0, 0, &LoaderMax_defaultAuditSize, 0},
-	{"_loaders", 'o', 0, offsetof(LoaderMax, _loaders), NULL, 'o'},
-	{"_activeLoaders", 'o', 0, offsetof(LoaderMax, _activeLoaders), NULL, 'o'},
-	{"skipFailed", 'b', 0, offsetof(LoaderMax, skipFailed), NULL, 0},
-	{"skipPaused", 'b', 0, offsetof(LoaderMax, skipPaused), NULL, 0},
-	{"maxConnections", 'u', 0, offsetof(LoaderMax, maxConnections), NULL, 0},
-	{"autoLoad", 'b', 0, offsetof(LoaderMax, autoLoad), NULL, 0},
+	{"defaultContext", 'o', 0, 0, &LoaderMax_defaultContext, 0, NULL},
+	{"contentDisplayClass", 'o', 0, 0, &LoaderMax_contentDisplayClass, 0, NULL},
+	{"version", 'n', 0, 0, &LoaderMax_version, 0, NULL},
+	{"defaultEstimatedBytes", 'u', 0, 0, &LoaderMax_defaultEstimatedBytes, 0, NULL},
+	{"defaultAuditSize", 'b', 0, 0, &LoaderMax_defaultAuditSize, 0, NULL},
+	{"_loaders", 'o', 0, offsetof(LoaderMax, _loaders), NULL, 'o', NULL},
+	{"_activeLoaders", 'o', 0, offsetof(LoaderMax, _activeLoaders), NULL, 'o', NULL},
+	{"skipFailed", 'b', 0, offsetof(LoaderMax, skipFailed), NULL, 0, NULL},
+	{"skipPaused", 'b', 0, offsetof(LoaderMax, skipPaused), NULL, 0, NULL},
+	{"maxConnections", 'u', 0, offsetof(LoaderMax, maxConnections), NULL, 0, NULL},
+	{"autoLoad", 'b', 0, offsetof(LoaderMax, autoLoad), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_LoaderMax[] = {
 	{"parse", (void *)LoaderMax_parse, thunk_LoaderMax_parse, true, 3, 0},
@@ -12405,12 +12890,12 @@ static Any thunk_LoaderStatus_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LoaderStatus[] = {
-	{"READY", 'i', 0, 0, &LoaderStatus_READY, 0},
-	{"LOADING", 'i', 0, 0, &LoaderStatus_LOADING, 0},
-	{"COMPLETED", 'i', 0, 0, &LoaderStatus_COMPLETED, 0},
-	{"PAUSED", 'i', 0, 0, &LoaderStatus_PAUSED, 0},
-	{"FAILED", 'i', 0, 0, &LoaderStatus_FAILED, 0},
-	{"DISPOSED", 'i', 0, 0, &LoaderStatus_DISPOSED, 0},
+	{"READY", 'i', 0, 0, &LoaderStatus_READY, 0, NULL},
+	{"LOADING", 'i', 0, 0, &LoaderStatus_LOADING, 0, NULL},
+	{"COMPLETED", 'i', 0, 0, &LoaderStatus_COMPLETED, 0, NULL},
+	{"PAUSED", 'i', 0, 0, &LoaderStatus_PAUSED, 0, NULL},
+	{"FAILED", 'i', 0, 0, &LoaderStatus_FAILED, 0, NULL},
+	{"DISPOSED", 'i', 0, 0, &LoaderStatus_DISPOSED, 0, NULL},
 };
 static const As3MethodInfo methods_LoaderStatus[] = {
 	{"$new", (void *)LoaderStatus_new, thunk_LoaderStatus_new, true, 0},
@@ -12463,9 +12948,9 @@ static Any thunk_LocalConnection_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_LocalConnection[] = {
-	{"client", 'a', 0, offsetof(LocalConnection, client), NULL, 0},
-	{"isPerUser", 'b', 0, offsetof(LocalConnection, isPerUser), NULL, 0},
-	{"isSupported", 'b', 0, 0, &LocalConnection_isSupported, 0},
+	{"client", 'a', 0, offsetof(LocalConnection, client), NULL, 0, NULL},
+	{"isPerUser", 'b', 0, offsetof(LocalConnection, isPerUser), NULL, 0, NULL},
+	{"isSupported", 'b', 0, 0, &LocalConnection_isSupported, 0, NULL},
 };
 static const As3MethodInfo methods_LocalConnection[] = {
 	{"get_domain", (void *)LocalConnection_get_domain, thunk_LocalConnection_get_domain, false, 0, 0},
@@ -12504,9 +12989,9 @@ static Any thunk_Log_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Log[] = {
-	{"MAX_LOG_LINES", 'u', 0, 0, &Log_MAX_LOG_LINES, 'o'},
-	{"_text", 'o', 0, offsetof(Log, _text), NULL, 'o'},
-	{"_lines", 'o', 0, offsetof(Log, _lines), NULL, 'o'},
+	{"MAX_LOG_LINES", 'u', 0, 0, &Log_MAX_LOG_LINES, 'o', NULL},
+	{"_text", 'o', 0, offsetof(Log, _text), NULL, 'o', NULL},
+	{"_lines", 'o', 0, offsetof(Log, _lines), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_Log[] = {
 	{"destroy", (void *)Log_destroy, thunk_Log_destroy, false, 0, 0},
@@ -12563,15 +13048,15 @@ static Any thunk_Logger_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Logger[] = {
-	{"PRIORITY_INTERNAL", 'u', 0, 0, &Logger_PRIORITY_INTERNAL, 'o'},
-	{"PRIORITY_MESSAGE", 'u', 0, 0, &Logger_PRIORITY_MESSAGE, 0},
-	{"PRIORITY_WARNING", 'u', 0, 0, &Logger_PRIORITY_WARNING, 0},
-	{"PRIORITY_ERROR", 'u', 0, 0, &Logger_PRIORITY_ERROR, 0},
-	{"PRIORITY_MAX", 'u', 0, 0, &Logger_PRIORITY_MAX, 0},
-	{"HEADER", 's', 0, 0, &Logger_HEADER, 'p'},
-	{"_eventDispatcher", 'o', 0, 0, &Logger__eventDispatcher, 'p'},
-	{"_messageLevel", 'u', 0, 0, &Logger__messageLevel, 'p'},
-	{"_throwLevel", 'u', 0, 0, &Logger__throwLevel, 'p'},
+	{"PRIORITY_INTERNAL", 'u', 0, 0, &Logger_PRIORITY_INTERNAL, 'o', NULL},
+	{"PRIORITY_MESSAGE", 'u', 0, 0, &Logger_PRIORITY_MESSAGE, 0, NULL},
+	{"PRIORITY_WARNING", 'u', 0, 0, &Logger_PRIORITY_WARNING, 0, NULL},
+	{"PRIORITY_ERROR", 'u', 0, 0, &Logger_PRIORITY_ERROR, 0, NULL},
+	{"PRIORITY_MAX", 'u', 0, 0, &Logger_PRIORITY_MAX, 0, NULL},
+	{"HEADER", 's', 0, 0, &Logger_HEADER, 'p', NULL},
+	{"_eventDispatcher", 'o', 0, 0, &Logger__eventDispatcher, 'p', NULL},
+	{"_messageLevel", 'u', 0, 0, &Logger__messageLevel, 'p', NULL},
+	{"_throwLevel", 'u', 0, 0, &Logger__throwLevel, 'p', NULL},
 };
 static const As3MethodInfo methods_Logger[] = {
 	{"logInternal", (void *)Logger_logInternal, thunk_Logger_logInternal, true, 0, 'o'},
@@ -12685,8 +13170,8 @@ static Any thunk_MD5_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_MD5[] = {
-	{"digest", 'o', 0, 0, &MD5_digest, 0},
-	{"hexChars", 's', 0, 0, &MD5_hexChars, 'p'},
+	{"digest", 'o', 0, 0, &MD5_digest, 0, NULL},
+	{"hexChars", 's', 0, 0, &MD5_hexChars, 'p', NULL},
 };
 static const As3MethodInfo methods_MD5[] = {
 	{"hash", (void *)MD5_hash, thunk_MD5_hash, true, 1, 0},
@@ -12870,6 +13355,13 @@ static Any thunk_Matrix3D_prependRotation(void *self, int argc, const Any *argv)
 	return ANY_UNDEF;
 }
 
+static Any thunk_Matrix3D_pointAt(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Matrix3D_pointAt((Matrix3D *)self, (argc > 0 ? ((Vector3D *)any_to_obj(argv[0])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((Vector3D *)any_to_obj(argv[1])) : ((Vector3D *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((Vector3D *)any_to_obj(argv[2])) : NULL));
+	return ANY_UNDEF;
+}
+
 static Any thunk_Matrix3D_transformVector(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -12909,7 +13401,7 @@ static Any thunk_Matrix3D_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Matrix3D[] = {
-	{"m", 'o', 0, offsetof(Matrix3D, m), NULL, 'p'},
+	{"m", 'o', 0, offsetof(Matrix3D, m), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Matrix3D[] = {
 	{"get_rawData", (void *)Matrix3D_get_rawData, thunk_Matrix3D_get_rawData, false, 0, 0},
@@ -12934,6 +13426,7 @@ static const As3MethodInfo methods_Matrix3D[] = {
 	{"prependScale", (void *)Matrix3D_prependScale, thunk_Matrix3D_prependScale, false, 3, 0},
 	{"appendRotation", (void *)Matrix3D_appendRotation, thunk_Matrix3D_appendRotation, false, 3, 0},
 	{"prependRotation", (void *)Matrix3D_prependRotation, thunk_Matrix3D_prependRotation, false, 3, 0},
+	{"pointAt", (void *)Matrix3D_pointAt, thunk_Matrix3D_pointAt, false, 3, 0},
 	{"transformVector", (void *)Matrix3D_transformVector, thunk_Matrix3D_transformVector, false, 1, 0},
 	{"deltaTransformVector", (void *)Matrix3D_deltaTransformVector, thunk_Matrix3D_deltaTransformVector, false, 1, 0},
 	{"transformVectors", (void *)Matrix3D_transformVectors, thunk_Matrix3D_transformVectors, false, 2, 0},
@@ -13029,24 +13522,24 @@ static Any thunk_Medal_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Medal[] = {
-	{"ICON_WIDTH", 'u', 0, 0, &Medal_ICON_WIDTH, 0},
-	{"ICON_HEIGHT", 'u', 0, 0, &Medal_ICON_HEIGHT, 0},
-	{"DIFFICULTY_EASY", 's', 0, 0, &Medal_DIFFICULTY_EASY, 0},
-	{"DIFFICULTY_MODERATE", 's', 0, 0, &Medal_DIFFICULTY_MODERATE, 0},
-	{"DIFFICULTY_CHALLENGING", 's', 0, 0, &Medal_DIFFICULTY_CHALLENGING, 0},
-	{"DIFFICULTY_DIFFICULT", 's', 0, 0, &Medal_DIFFICULTY_DIFFICULT, 0},
-	{"DIFFICULTY_BRUTAL", 's', 0, 0, &Medal_DIFFICULTY_BRUTAL, 0},
-	{"DIFFICULTIES", 'o', 0, 0, &Medal_DIFFICULTIES, 'p'},
-	{"DEFAULT_ICON", 'o', 0, 0, &Medal_DEFAULT_ICON, 0},
-	{"_connection", 'o', 0, offsetof(Medal, _connection), NULL, 'p'},
-	{"_name", 's', 0, offsetof(Medal, _name), NULL, 'p'},
-	{"_id", 'u', 0, offsetof(Medal, _id), NULL, 'p'},
-	{"_description", 's', 0, offsetof(Medal, _description), NULL, 'p'},
-	{"_secret", 'b', 0, offsetof(Medal, _secret), NULL, 'p'},
-	{"_value", 'u', 0, offsetof(Medal, _value), NULL, 'p'},
-	{"_unlocked", 'b', 0, offsetof(Medal, _unlocked), NULL, 'p'},
-	{"_difficulty", 's', 0, offsetof(Medal, _difficulty), NULL, 'p'},
-	{"_iconLoader", 'o', 0, offsetof(Medal, _iconLoader), NULL, 'p'},
+	{"ICON_WIDTH", 'u', 0, 0, &Medal_ICON_WIDTH, 0, NULL},
+	{"ICON_HEIGHT", 'u', 0, 0, &Medal_ICON_HEIGHT, 0, NULL},
+	{"DIFFICULTY_EASY", 's', 0, 0, &Medal_DIFFICULTY_EASY, 0, NULL},
+	{"DIFFICULTY_MODERATE", 's', 0, 0, &Medal_DIFFICULTY_MODERATE, 0, NULL},
+	{"DIFFICULTY_CHALLENGING", 's', 0, 0, &Medal_DIFFICULTY_CHALLENGING, 0, NULL},
+	{"DIFFICULTY_DIFFICULT", 's', 0, 0, &Medal_DIFFICULTY_DIFFICULT, 0, NULL},
+	{"DIFFICULTY_BRUTAL", 's', 0, 0, &Medal_DIFFICULTY_BRUTAL, 0, NULL},
+	{"DIFFICULTIES", 'o', 0, 0, &Medal_DIFFICULTIES, 'p', NULL},
+	{"DEFAULT_ICON", 'o', 0, 0, &Medal_DEFAULT_ICON, 0, NULL},
+	{"_connection", 'o', 0, offsetof(Medal, _connection), NULL, 'p', NULL},
+	{"_name", 's', 0, offsetof(Medal, _name), NULL, 'p', NULL},
+	{"_id", 'u', 0, offsetof(Medal, _id), NULL, 'p', NULL},
+	{"_description", 's', 0, offsetof(Medal, _description), NULL, 'p', NULL},
+	{"_secret", 'b', 0, offsetof(Medal, _secret), NULL, 'p', NULL},
+	{"_value", 'u', 0, offsetof(Medal, _value), NULL, 'p', NULL},
+	{"_unlocked", 'b', 0, offsetof(Medal, _unlocked), NULL, 'p', NULL},
+	{"_difficulty", 's', 0, offsetof(Medal, _difficulty), NULL, 'p', NULL},
+	{"_iconLoader", 'o', 0, offsetof(Medal, _iconLoader), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Medal[] = {
 	{"get_difficulty", (void *)Medal_get_difficulty, thunk_Medal_get_difficulty, false, 0, 0},
@@ -13092,14 +13585,14 @@ static Any thunk_MedalHUD_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_MedalHUD[] = {
-	{"bkgm", 'o', 0, offsetof(MedalHUD, bkgm), NULL, 0},
-	{"bkgt", 'o', 0, offsetof(MedalHUD, bkgt), NULL, 0},
-	{"bkgpre", 'o', 0, offsetof(MedalHUD, bkgpre), NULL, 0},
-	{"medal", 'o', 0, offsetof(MedalHUD, medal), NULL, 0},
-	{"text", 'o', 0, offsetof(MedalHUD, text), NULL, 0},
-	{"preon", 'b', 0, offsetof(MedalHUD, preon), NULL, 0},
-	{"queue", 'o', 0, offsetof(MedalHUD, queue), NULL, 0},
-	{"time", 'u', 0, offsetof(MedalHUD, time_), NULL, 0},
+	{"bkgm", 'o', 0, offsetof(MedalHUD, bkgm), NULL, 0, NULL},
+	{"bkgt", 'o', 0, offsetof(MedalHUD, bkgt), NULL, 0, NULL},
+	{"bkgpre", 'o', 0, offsetof(MedalHUD, bkgpre), NULL, 0, NULL},
+	{"medal", 'o', 0, offsetof(MedalHUD, medal), NULL, 0, NULL},
+	{"text", 'o', 0, offsetof(MedalHUD, text), NULL, 0, NULL},
+	{"preon", 'b', 0, offsetof(MedalHUD, preon), NULL, 0, NULL},
+	{"queue", 'o', 0, offsetof(MedalHUD, queue), NULL, 0, NULL},
+	{"time", 'u', 0, offsetof(MedalHUD, time_), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_MedalHUD[] = {
 	{"Award", (void *)MedalHUD_Award, thunk_MedalHUD_Award, false, 1, 0},
@@ -13165,14 +13658,14 @@ static Any thunk_MedalPopup_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_MedalPopup[] = {
-	{"medalPointsText", 'o', 0, offsetof(MedalPopup, medalPointsText), NULL, 0},
-	{"medalIcon", 'o', 0, offsetof(MedalPopup, medalIcon), NULL, 0},
-	{"_unlockedMedal", 'o', 0, offsetof(MedalPopup, _unlockedMedal), NULL, 0},
-	{"medalNameClip", 'o', 0, offsetof(MedalPopup, medalNameClip), NULL, 0},
-	{"alwaysOnTop", 's', 0, offsetof(MedalPopup, alwaysOnTop), NULL, 0},
-	{"_alwaysOnTop", 'b', 0, offsetof(MedalPopup, _alwaysOnTop), NULL, 0},
-	{"_medalScrollRect", 'q', 0, offsetof(MedalPopup, _medalScrollRect), NULL, 0},
-	{"_medalQueue", 'o', 0, offsetof(MedalPopup, _medalQueue), NULL, 0},
+	{"medalPointsText", 'o', 0, offsetof(MedalPopup, medalPointsText), NULL, 0, NULL},
+	{"medalIcon", 'o', 0, offsetof(MedalPopup, medalIcon), NULL, 0, NULL},
+	{"_unlockedMedal", 'o', 0, offsetof(MedalPopup, _unlockedMedal), NULL, 0, NULL},
+	{"medalNameClip", 'o', 0, offsetof(MedalPopup, medalNameClip), NULL, 0, NULL},
+	{"alwaysOnTop", 's', 0, offsetof(MedalPopup, alwaysOnTop), NULL, 0, NULL},
+	{"_alwaysOnTop", 'b', 0, offsetof(MedalPopup, _alwaysOnTop), NULL, 0, NULL},
+	{"_medalScrollRect", 'q', 0, offsetof(MedalPopup, _medalScrollRect), NULL, 0, "Rectangle"},
+	{"_medalQueue", 'o', 0, offsetof(MedalPopup, _medalQueue), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_MedalPopup[] = {
 	{"medalPopupEnterFrame", (void *)MedalPopup_medalPopupEnterFrame, thunk_MedalPopup_medalPopupEnterFrame, false, 1, 0},
@@ -13248,26 +13741,26 @@ static Any thunk_MenuBtn_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_MenuBtn[] = {
-	{"w", 'u', 0, offsetof(MenuBtn, w), NULL, 0},
-	{"h", 'u', 0, offsetof(MenuBtn, h), NULL, 0},
-	{"state", 'u', 0, offsetof(MenuBtn, state), NULL, 0},
-	{"usestate", 'b', 0, offsetof(MenuBtn, usestate), NULL, 0},
-	{"usexst", 'b', 0, offsetof(MenuBtn, usexst), NULL, 0},
-	{"Clickback", 'a', 0, offsetof(MenuBtn, Clickback), NULL, 0},
-	{"Lock", 'b', 0, offsetof(MenuBtn, Lock), NULL, 0},
-	{"url", 's', 0, offsetof(MenuBtn, url), NULL, 0},
-	{"ox", 'n', 0, offsetof(MenuBtn, ox), NULL, 0},
-	{"oy", 'n', 0, offsetof(MenuBtn, oy), NULL, 0},
-	{"bkg", 'o', 0, offsetof(MenuBtn, bkg), NULL, 0},
-	{"auto", 'b', 0, offsetof(MenuBtn, auto_), NULL, 0},
-	{"uselist", 'b', 0, offsetof(MenuBtn, uselist), NULL, 0},
-	{"list", 'b', 0, offsetof(MenuBtn, list), NULL, 0},
-	{"listval", 'n', 0, offsetof(MenuBtn, listval), NULL, 0},
-	{"mochi", 'u', 0, offsetof(MenuBtn, mochi), NULL, 0},
-	{"txt", 'o', 0, offsetof(MenuBtn, txt), NULL, 'p'},
-	{"col", 'u', 0, offsetof(MenuBtn, col), NULL, 'p'},
-	{"chov", 'u', 0, offsetof(MenuBtn, chov), NULL, 'p'},
-	{"csel", 'u', 0, offsetof(MenuBtn, csel), NULL, 'p'},
+	{"w", 'u', 0, offsetof(MenuBtn, w), NULL, 0, NULL},
+	{"h", 'u', 0, offsetof(MenuBtn, h), NULL, 0, NULL},
+	{"state", 'u', 0, offsetof(MenuBtn, state), NULL, 0, NULL},
+	{"usestate", 'b', 0, offsetof(MenuBtn, usestate), NULL, 0, NULL},
+	{"usexst", 'b', 0, offsetof(MenuBtn, usexst), NULL, 0, NULL},
+	{"Clickback", 'a', 0, offsetof(MenuBtn, Clickback), NULL, 0, NULL},
+	{"Lock", 'b', 0, offsetof(MenuBtn, Lock), NULL, 0, NULL},
+	{"url", 's', 0, offsetof(MenuBtn, url), NULL, 0, NULL},
+	{"ox", 'n', 0, offsetof(MenuBtn, ox), NULL, 0, NULL},
+	{"oy", 'n', 0, offsetof(MenuBtn, oy), NULL, 0, NULL},
+	{"bkg", 'o', 0, offsetof(MenuBtn, bkg), NULL, 0, NULL},
+	{"auto", 'b', 0, offsetof(MenuBtn, auto_), NULL, 0, NULL},
+	{"uselist", 'b', 0, offsetof(MenuBtn, uselist), NULL, 0, NULL},
+	{"list", 'b', 0, offsetof(MenuBtn, list), NULL, 0, NULL},
+	{"listval", 'n', 0, offsetof(MenuBtn, listval), NULL, 0, NULL},
+	{"mochi", 'u', 0, offsetof(MenuBtn, mochi), NULL, 0, NULL},
+	{"txt", 'o', 0, offsetof(MenuBtn, txt), NULL, 'p', NULL},
+	{"col", 'u', 0, offsetof(MenuBtn, col), NULL, 'p', NULL},
+	{"chov", 'u', 0, offsetof(MenuBtn, chov), NULL, 'p', NULL},
+	{"csel", 'u', 0, offsetof(MenuBtn, csel), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_MenuBtn[] = {
 	{"List", (void *)MenuBtn_List, thunk_MenuBtn_List, false, 2, 0},
@@ -13414,19 +13907,19 @@ static Any thunk_Mouse_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Mouse[] = {
-	{"ImgDefaultCursor", 'o', 0, offsetof(Mouse, ImgDefaultCursor), NULL, 'o'},
-	{"wheel", 'i', 0, offsetof(Mouse, wheel), NULL, 0},
-	{"screenX", 'i', 0, offsetof(Mouse, screenX), NULL, 0},
-	{"screenY", 'i', 0, offsetof(Mouse, screenY), NULL, 0},
-	{"_current", 'i', 0, offsetof(Mouse, _current), NULL, 'o'},
-	{"_last", 'i', 0, offsetof(Mouse, _last), NULL, 'o'},
-	{"_cursorContainer", 'o', 0, offsetof(Mouse, _cursorContainer), NULL, 'o'},
-	{"_cursor", 'o', 0, offsetof(Mouse, _cursor), NULL, 'o'},
-	{"_lastX", 'i', 0, offsetof(Mouse, _lastX), NULL, 'o'},
-	{"_lastY", 'i', 0, offsetof(Mouse, _lastY), NULL, 'o'},
-	{"_lastWheel", 'i', 0, offsetof(Mouse, _lastWheel), NULL, 'o'},
-	{"_point", 'o', 0, offsetof(Mouse, _point), NULL, 'o'},
-	{"_globalScreenPosition", 'o', 0, offsetof(Mouse, _globalScreenPosition), NULL, 'o'},
+	{"ImgDefaultCursor", 'o', 0, offsetof(Mouse, ImgDefaultCursor), NULL, 'o', NULL},
+	{"wheel", 'i', 0, offsetof(Mouse, wheel), NULL, 0, NULL},
+	{"screenX", 'i', 0, offsetof(Mouse, screenX), NULL, 0, NULL},
+	{"screenY", 'i', 0, offsetof(Mouse, screenY), NULL, 0, NULL},
+	{"_current", 'i', 0, offsetof(Mouse, _current), NULL, 'o', NULL},
+	{"_last", 'i', 0, offsetof(Mouse, _last), NULL, 'o', NULL},
+	{"_cursorContainer", 'o', 0, offsetof(Mouse, _cursorContainer), NULL, 'o', NULL},
+	{"_cursor", 'o', 0, offsetof(Mouse, _cursor), NULL, 'o', NULL},
+	{"_lastX", 'i', 0, offsetof(Mouse, _lastX), NULL, 'o', NULL},
+	{"_lastY", 'i', 0, offsetof(Mouse, _lastY), NULL, 'o', NULL},
+	{"_lastWheel", 'i', 0, offsetof(Mouse, _lastWheel), NULL, 'o', NULL},
+	{"_point", 'o', 0, offsetof(Mouse, _point), NULL, 'o', NULL},
+	{"_globalScreenPosition", 'o', 0, offsetof(Mouse, _globalScreenPosition), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_Mouse[] = {
 	{"destroy", (void *)Mouse_destroy, thunk_Mouse_destroy, false, 0, 0},
@@ -13463,26 +13956,26 @@ static Any thunk_MouseEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_MouseEvent[] = {
-	{"CLICK", 's', 0, 0, &MouseEvent_CLICK, 0},
-	{"DOUBLE_CLICK", 's', 0, 0, &MouseEvent_DOUBLE_CLICK, 0},
-	{"MOUSE_DOWN", 's', 0, 0, &MouseEvent_MOUSE_DOWN, 0},
-	{"MOUSE_MOVE", 's', 0, 0, &MouseEvent_MOUSE_MOVE, 0},
-	{"MOUSE_OUT", 's', 0, 0, &MouseEvent_MOUSE_OUT, 0},
-	{"MOUSE_OVER", 's', 0, 0, &MouseEvent_MOUSE_OVER, 0},
-	{"MOUSE_UP", 's', 0, 0, &MouseEvent_MOUSE_UP, 0},
-	{"MOUSE_WHEEL", 's', 0, 0, &MouseEvent_MOUSE_WHEEL, 0},
-	{"ROLL_OUT", 's', 0, 0, &MouseEvent_ROLL_OUT, 0},
-	{"ROLL_OVER", 's', 0, 0, &MouseEvent_ROLL_OVER, 0},
-	{"localX", 'n', 0, offsetof(MouseEvent, localX), NULL, 0},
-	{"localY", 'n', 0, offsetof(MouseEvent, localY), NULL, 0},
-	{"stageX", 'n', 0, offsetof(MouseEvent, stageX), NULL, 0},
-	{"stageY", 'n', 0, offsetof(MouseEvent, stageY), NULL, 0},
-	{"relatedObject", 'a', 0, offsetof(MouseEvent, relatedObject), NULL, 0},
-	{"ctrlKey", 'b', 0, offsetof(MouseEvent, ctrlKey), NULL, 0},
-	{"altKey", 'b', 0, offsetof(MouseEvent, altKey), NULL, 0},
-	{"shiftKey", 'b', 0, offsetof(MouseEvent, shiftKey), NULL, 0},
-	{"buttonDown", 'b', 0, offsetof(MouseEvent, buttonDown), NULL, 0},
-	{"delta", 'i', 0, offsetof(MouseEvent, delta), NULL, 0},
+	{"CLICK", 's', 0, 0, &MouseEvent_CLICK, 0, NULL},
+	{"DOUBLE_CLICK", 's', 0, 0, &MouseEvent_DOUBLE_CLICK, 0, NULL},
+	{"MOUSE_DOWN", 's', 0, 0, &MouseEvent_MOUSE_DOWN, 0, NULL},
+	{"MOUSE_MOVE", 's', 0, 0, &MouseEvent_MOUSE_MOVE, 0, NULL},
+	{"MOUSE_OUT", 's', 0, 0, &MouseEvent_MOUSE_OUT, 0, NULL},
+	{"MOUSE_OVER", 's', 0, 0, &MouseEvent_MOUSE_OVER, 0, NULL},
+	{"MOUSE_UP", 's', 0, 0, &MouseEvent_MOUSE_UP, 0, NULL},
+	{"MOUSE_WHEEL", 's', 0, 0, &MouseEvent_MOUSE_WHEEL, 0, NULL},
+	{"ROLL_OUT", 's', 0, 0, &MouseEvent_ROLL_OUT, 0, NULL},
+	{"ROLL_OVER", 's', 0, 0, &MouseEvent_ROLL_OVER, 0, NULL},
+	{"localX", 'n', 0, offsetof(MouseEvent, localX), NULL, 0, NULL},
+	{"localY", 'n', 0, offsetof(MouseEvent, localY), NULL, 0, NULL},
+	{"stageX", 'n', 0, offsetof(MouseEvent, stageX), NULL, 0, NULL},
+	{"stageY", 'n', 0, offsetof(MouseEvent, stageY), NULL, 0, NULL},
+	{"relatedObject", 'a', 0, offsetof(MouseEvent, relatedObject), NULL, 0, NULL},
+	{"ctrlKey", 'b', 0, offsetof(MouseEvent, ctrlKey), NULL, 0, NULL},
+	{"altKey", 'b', 0, offsetof(MouseEvent, altKey), NULL, 0, NULL},
+	{"shiftKey", 'b', 0, offsetof(MouseEvent, shiftKey), NULL, 0, NULL},
+	{"buttonDown", 'b', 0, offsetof(MouseEvent, buttonDown), NULL, 0, NULL},
+	{"delta", 'i', 0, offsetof(MouseEvent, delta), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_MouseEvent[] = {
 	{"clone", (void *)MouseEvent_clone, thunk_MouseEvent_clone, false, 0, 0},
@@ -13495,10 +13988,10 @@ static Any thunk_MouseRecord_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_MouseRecord[] = {
-	{"x", 'i', 0, offsetof(MouseRecord, x), NULL, 0},
-	{"y", 'i', 0, offsetof(MouseRecord, y), NULL, 0},
-	{"button", 'i', 0, offsetof(MouseRecord, button), NULL, 0},
-	{"wheel", 'i', 0, offsetof(MouseRecord, wheel), NULL, 0},
+	{"x", 'i', 0, offsetof(MouseRecord, x), NULL, 0, NULL},
+	{"y", 'i', 0, offsetof(MouseRecord, y), NULL, 0, NULL},
+	{"button", 'i', 0, offsetof(MouseRecord, button), NULL, 0, NULL},
+	{"wheel", 'i', 0, offsetof(MouseRecord, wheel), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_MouseRecord[] = {
 	{"$new", (void *)MouseRecord_new, thunk_MouseRecord_new, true, 0},
@@ -13619,17 +14112,17 @@ static Any thunk_MovieClip_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_MovieClip[] = {
-	{"enabled", 'b', 0, offsetof(MovieClip, enabled), NULL, 0},
-	{"_playing", 'b', 0, offsetof(MovieClip, _playing), NULL, 'p'},
-	{"_frame", 'i', 0, offsetof(MovieClip, _frame), NULL, 'p'},
-	{"_frames", 'i', 0, offsetof(MovieClip, _frames), NULL, 'p'},
-	{"_listed", 'b', 0, offsetof(MovieClip, _listed), NULL, 'p'},
-	{"_moving", 'o', 0, 0, &MovieClip__moving, 'p'},
-	{"currentLabel", 's', 0, offsetof(MovieClip, currentLabel), NULL, 0},
-	{"currentFrameLabel", 's', 0, offsetof(MovieClip, currentFrameLabel), NULL, 0},
-	{"currentScene", 'a', 0, offsetof(MovieClip, currentScene), NULL, 0},
-	{"scenes", 'o', 0, offsetof(MovieClip, scenes), NULL, 0},
-	{"trackAsMenu", 'b', 0, offsetof(MovieClip, trackAsMenu), NULL, 0},
+	{"enabled", 'b', 0, offsetof(MovieClip, enabled), NULL, 0, NULL},
+	{"_playing", 'b', 0, offsetof(MovieClip, _playing), NULL, 'p', NULL},
+	{"_frame", 'i', 0, offsetof(MovieClip, _frame), NULL, 'p', NULL},
+	{"_frames", 'i', 0, offsetof(MovieClip, _frames), NULL, 'p', NULL},
+	{"_listed", 'b', 0, offsetof(MovieClip, _listed), NULL, 'p', NULL},
+	{"_moving", 'o', 0, 0, &MovieClip__moving, 'p', NULL},
+	{"currentLabel", 's', 0, offsetof(MovieClip, currentLabel), NULL, 0, NULL},
+	{"currentFrameLabel", 's', 0, offsetof(MovieClip, currentFrameLabel), NULL, 0, NULL},
+	{"currentScene", 'a', 0, offsetof(MovieClip, currentScene), NULL, 0, NULL},
+	{"scenes", 'o', 0, offsetof(MovieClip, scenes), NULL, 0, NULL},
+	{"trackAsMenu", 'b', 0, offsetof(MovieClip, trackAsMenu), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_MovieClip[] = {
 	{"get_currentFrame", (void *)MovieClip_get_currentFrame, thunk_MovieClip_get_currentFrame, false, 0, 0},
@@ -13674,8 +14167,8 @@ static Any thunk_NameUtil_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_NameUtil[] = {
-	{"VERSION", 's', 0, 0, &NameUtil_VERSION, 0},
-	{"counter", 'i', 0, 0, &NameUtil_counter, 'p'},
+	{"VERSION", 's', 0, 0, &NameUtil_VERSION, 0, NULL},
+	{"counter", 'i', 0, 0, &NameUtil_counter, 'p', NULL},
 };
 static const As3MethodInfo methods_NameUtil[] = {
 	{"createUniqueName", (void *)NameUtil_createUniqueName, thunk_NameUtil_createUniqueName, true, 1, 0},
@@ -13696,8 +14189,8 @@ static Any thunk_NetStatusEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_NetStatusEvent[] = {
-	{"NET_STATUS", 's', 0, 0, &NetStatusEvent_NET_STATUS, 0},
-	{"info", 'a', 0, offsetof(NetStatusEvent, info), NULL, 0},
+	{"NET_STATUS", 's', 0, 0, &NetStatusEvent_NET_STATUS, 0, NULL},
+	{"info", 'a', 0, offsetof(NetStatusEvent, info), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_NetStatusEvent[] = {
 	{"clone", (void *)NetStatusEvent_clone, thunk_NetStatusEvent_clone, false, 0, 0},
@@ -13728,15 +14221,15 @@ static Any thunk_OverwriteManager_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_OverwriteManager[] = {
-	{"mode", 'i', 0, 0, &OverwriteManager_mode, 0},
-	{"enabled", 'b', 0, 0, &OverwriteManager_enabled, 0},
-	{"version", 'n', 0, 0, &OverwriteManager_version, 0},
-	{"NONE", 'i', 0, 0, &OverwriteManager_NONE, 0},
-	{"ALL_IMMEDIATE", 'i', 0, 0, &OverwriteManager_ALL_IMMEDIATE, 0},
-	{"AUTO", 'i', 0, 0, &OverwriteManager_AUTO, 0},
-	{"CONCURRENT", 'i', 0, 0, &OverwriteManager_CONCURRENT, 0},
-	{"ALL_ONSTART", 'i', 0, 0, &OverwriteManager_ALL_ONSTART, 0},
-	{"PREEXISTING", 'i', 0, 0, &OverwriteManager_PREEXISTING, 0},
+	{"mode", 'i', 0, 0, &OverwriteManager_mode, 0, NULL},
+	{"enabled", 'b', 0, 0, &OverwriteManager_enabled, 0, NULL},
+	{"version", 'n', 0, 0, &OverwriteManager_version, 0, NULL},
+	{"NONE", 'i', 0, 0, &OverwriteManager_NONE, 0, NULL},
+	{"ALL_IMMEDIATE", 'i', 0, 0, &OverwriteManager_ALL_IMMEDIATE, 0, NULL},
+	{"AUTO", 'i', 0, 0, &OverwriteManager_AUTO, 0, NULL},
+	{"CONCURRENT", 'i', 0, 0, &OverwriteManager_CONCURRENT, 0, NULL},
+	{"ALL_ONSTART", 'i', 0, 0, &OverwriteManager_ALL_ONSTART, 0, NULL},
+	{"PREEXISTING", 'i', 0, 0, &OverwriteManager_PREEXISTING, 0, NULL},
 };
 static const As3MethodInfo methods_OverwriteManager[] = {
 	{"init", (void *)OverwriteManager_init, thunk_OverwriteManager_init, true, 1, 0},
@@ -13764,8 +14257,8 @@ static Any thunk_PNGEncoder_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_PNGEncoder[] = {
-	{"crcTable", 'o', 0, 0, &PNGEncoder_crcTable, 'p'},
-	{"crcTableComputed", 'b', 0, 0, &PNGEncoder_crcTableComputed, 'p'},
+	{"crcTable", 'o', 0, 0, &PNGEncoder_crcTable, 'p', NULL},
+	{"crcTableComputed", 'b', 0, 0, &PNGEncoder_crcTableComputed, 'p', NULL},
 };
 static const As3MethodInfo methods_PNGEncoder[] = {
 	{"encode", (void *)PNGEncoder_encode, thunk_PNGEncoder_encode, true, 1, 0},
@@ -13793,11 +14286,11 @@ static Any thunk_Parallax_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Parallax[] = {
-	{"RevertFrames", 'i', 0, 0, &Parallax_RevertFrames, 0},
-	{"forest", 'o', 0, offsetof(Parallax, forest), NULL, 'p'},
-	{"ox", 'n', 0, offsetof(Parallax, ox), NULL, 'p'},
-	{"wx", 'n', 0, offsetof(Parallax, wx), NULL, 'p'},
-	{"sx", 'n', 0, offsetof(Parallax, sx), NULL, 'p'},
+	{"RevertFrames", 'i', 0, 0, &Parallax_RevertFrames, 0, NULL},
+	{"forest", 'o', 0, offsetof(Parallax, forest), NULL, 'p', NULL},
+	{"ox", 'n', 0, offsetof(Parallax, ox), NULL, 'p', NULL},
+	{"wx", 'n', 0, offsetof(Parallax, wx), NULL, 'p', NULL},
+	{"sx", 'n', 0, offsetof(Parallax, sx), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Parallax[] = {
 	{"Reset", (void *)Parallax_Reset, thunk_Parallax_Reset, false, 0, 0},
@@ -13860,19 +14353,19 @@ static Any thunk_Perf_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Perf[] = {
-	{"_text", 'o', 0, offsetof(Perf, _text), NULL, 'o'},
-	{"_lastTime", 'i', 0, offsetof(Perf, _lastTime), NULL, 'o'},
-	{"_updateTimer", 'i', 0, offsetof(Perf, _updateTimer), NULL, 'o'},
-	{"_flixelUpdate", 'o', 0, offsetof(Perf, _flixelUpdate), NULL, 'o'},
-	{"_flixelUpdateMarker", 'u', 0, offsetof(Perf, _flixelUpdateMarker), NULL, 'o'},
-	{"_flixelDraw", 'o', 0, offsetof(Perf, _flixelDraw), NULL, 'o'},
-	{"_flixelDrawMarker", 'u', 0, offsetof(Perf, _flixelDrawMarker), NULL, 'o'},
-	{"_flash", 'o', 0, offsetof(Perf, _flash), NULL, 'o'},
-	{"_flashMarker", 'u', 0, offsetof(Perf, _flashMarker), NULL, 'o'},
-	{"_activeObject", 'o', 0, offsetof(Perf, _activeObject), NULL, 'o'},
-	{"_objectMarker", 'u', 0, offsetof(Perf, _objectMarker), NULL, 'o'},
-	{"_visibleObject", 'o', 0, offsetof(Perf, _visibleObject), NULL, 'o'},
-	{"_visibleObjectMarker", 'u', 0, offsetof(Perf, _visibleObjectMarker), NULL, 'o'},
+	{"_text", 'o', 0, offsetof(Perf, _text), NULL, 'o', NULL},
+	{"_lastTime", 'i', 0, offsetof(Perf, _lastTime), NULL, 'o', NULL},
+	{"_updateTimer", 'i', 0, offsetof(Perf, _updateTimer), NULL, 'o', NULL},
+	{"_flixelUpdate", 'o', 0, offsetof(Perf, _flixelUpdate), NULL, 'o', NULL},
+	{"_flixelUpdateMarker", 'u', 0, offsetof(Perf, _flixelUpdateMarker), NULL, 'o', NULL},
+	{"_flixelDraw", 'o', 0, offsetof(Perf, _flixelDraw), NULL, 'o', NULL},
+	{"_flixelDrawMarker", 'u', 0, offsetof(Perf, _flixelDrawMarker), NULL, 'o', NULL},
+	{"_flash", 'o', 0, offsetof(Perf, _flash), NULL, 'o', NULL},
+	{"_flashMarker", 'u', 0, offsetof(Perf, _flashMarker), NULL, 'o', NULL},
+	{"_activeObject", 'o', 0, offsetof(Perf, _activeObject), NULL, 'o', NULL},
+	{"_objectMarker", 'u', 0, offsetof(Perf, _objectMarker), NULL, 'o', NULL},
+	{"_visibleObject", 'o', 0, offsetof(Perf, _visibleObject), NULL, 'o', NULL},
+	{"_visibleObjectMarker", 'u', 0, offsetof(Perf, _visibleObjectMarker), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_Perf[] = {
 	{"destroy", (void *)Perf_destroy, thunk_Perf_destroy, false, 0, 0},
@@ -13910,8 +14403,8 @@ static Any thunk_PerspectiveProjection_new(void *self, int argc, const Any *argv
 }
 
 static const As3FieldInfo fields_PerspectiveProjection[] = {
-	{"fieldOfView", 'n', 0, offsetof(PerspectiveProjection, fieldOfView), NULL, 0},
-	{"projectionCenter", 'p', 0, offsetof(PerspectiveProjection, projectionCenter), NULL, 0},
+	{"fieldOfView", 'n', 0, offsetof(PerspectiveProjection, fieldOfView), NULL, 0, NULL},
+	{"projectionCenter", 'p', 0, offsetof(PerspectiveProjection, projectionCenter), NULL, 0, "Point"},
 };
 static const As3MethodInfo methods_PerspectiveProjection[] = {
 	{"get_focalLength", (void *)PerspectiveProjection_get_focalLength, thunk_PerspectiveProjection_get_focalLength, false, 0, 0},
@@ -13928,6 +14421,35 @@ static Any thunk_Preloader_new(void *self, int argc, const Any *argv)
 static const As3MethodInfo methods_Preloader[] = {
 	{"$new", (void *)Preloader_new, thunk_Preloader_new, true, 0},
 };
+static Any thunk_Program3D_upload(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Program3D_upload((Program3D *)self, (argc > 0 ? ((As3Bytes *)any_to_obj(argv[0])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3Bytes *)any_to_obj(argv[1])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Program3D_dispose(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Program3D_dispose((Program3D *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_Program3D_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Program3D_new());
+}
+
+static const As3FieldInfo fields_Program3D[] = {
+	{"vertexCode", 'o', 0, offsetof(Program3D, vertexCode), NULL, 0, NULL},
+	{"fragmentCode", 'o', 0, offsetof(Program3D, fragmentCode), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_Program3D[] = {
+	{"upload", (void *)Program3D_upload, thunk_Program3D_upload, false, 2, 0},
+	{"dispose", (void *)Program3D_dispose, thunk_Program3D_dispose, false, 0, 0},
+	{"$new", (void *)Program3D_new, thunk_Program3D_new, true, 0},
+};
 static Any thunk_ProgressEvent_clone(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -13941,13 +14463,13 @@ static Any thunk_ProgressEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ProgressEvent[] = {
-	{"PROGRESS", 's', 0, 0, &ProgressEvent_PROGRESS, 0},
-	{"SOCKET_DATA", 's', 0, 0, &ProgressEvent_SOCKET_DATA, 0},
-	{"STANDARD_ERROR_DATA", 's', 0, 0, &ProgressEvent_STANDARD_ERROR_DATA, 0},
-	{"STANDARD_INPUT_PROGRESS", 's', 0, 0, &ProgressEvent_STANDARD_INPUT_PROGRESS, 0},
-	{"STANDARD_OUTPUT_DATA", 's', 0, 0, &ProgressEvent_STANDARD_OUTPUT_DATA, 0},
-	{"bytesLoaded", 'n', 0, offsetof(ProgressEvent, bytesLoaded), NULL, 0},
-	{"bytesTotal", 'n', 0, offsetof(ProgressEvent, bytesTotal), NULL, 0},
+	{"PROGRESS", 's', 0, 0, &ProgressEvent_PROGRESS, 0, NULL},
+	{"SOCKET_DATA", 's', 0, 0, &ProgressEvent_SOCKET_DATA, 0, NULL},
+	{"STANDARD_ERROR_DATA", 's', 0, 0, &ProgressEvent_STANDARD_ERROR_DATA, 0, NULL},
+	{"STANDARD_INPUT_PROGRESS", 's', 0, 0, &ProgressEvent_STANDARD_INPUT_PROGRESS, 0, NULL},
+	{"STANDARD_OUTPUT_DATA", 's', 0, 0, &ProgressEvent_STANDARD_OUTPUT_DATA, 0, NULL},
+	{"bytesLoaded", 'n', 0, offsetof(ProgressEvent, bytesLoaded), NULL, 0, NULL},
+	{"bytesTotal", 'n', 0, offsetof(ProgressEvent, bytesTotal), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_ProgressEvent[] = {
 	{"clone", (void *)ProgressEvent_clone, thunk_ProgressEvent_clone, false, 0, 0},
@@ -13960,15 +14482,15 @@ static Any thunk_PropTween_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_PropTween[] = {
-	{"target", 'a', 0, offsetof(PropTween, target), NULL, 0},
-	{"property", 's', 0, offsetof(PropTween, property), NULL, 0},
-	{"start", 'n', 0, offsetof(PropTween, start), NULL, 0},
-	{"change", 'n', 0, offsetof(PropTween, change), NULL, 0},
-	{"name", 's', 0, offsetof(PropTween, name), NULL, 0},
-	{"priority", 'i', 0, offsetof(PropTween, priority), NULL, 0},
-	{"isPlugin", 'b', 0, offsetof(PropTween, isPlugin), NULL, 0},
-	{"nextNode", 'o', 0, offsetof(PropTween, nextNode), NULL, 0},
-	{"prevNode", 'o', 0, offsetof(PropTween, prevNode), NULL, 0},
+	{"target", 'a', 0, offsetof(PropTween, target), NULL, 0, NULL},
+	{"property", 's', 0, offsetof(PropTween, property), NULL, 0, NULL},
+	{"start", 'n', 0, offsetof(PropTween, start), NULL, 0, NULL},
+	{"change", 'n', 0, offsetof(PropTween, change), NULL, 0, NULL},
+	{"name", 's', 0, offsetof(PropTween, name), NULL, 0, NULL},
+	{"priority", 'i', 0, offsetof(PropTween, priority), NULL, 0, NULL},
+	{"isPlugin", 'b', 0, offsetof(PropTween, isPlugin), NULL, 0, NULL},
+	{"nextNode", 'o', 0, offsetof(PropTween, nextNode), NULL, 0, NULL},
+	{"prevNode", 'o', 0, offsetof(PropTween, prevNode), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_PropTween[] = {
 	{"$new", (void *)PropTween_new, thunk_PropTween_new, true, 0},
@@ -13998,7 +14520,7 @@ static Any thunk_Quad_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Quad[] = {
-	{"power", 'u', 0, 0, &Quad_power, 0},
+	{"power", 'u', 0, 0, &Quad_power, 0, NULL},
 };
 static const As3MethodInfo methods_Quad[] = {
 	{"easeIn", (void *)Quad_easeIn, thunk_Quad_easeIn, true, 4, 0},
@@ -14068,8 +14590,8 @@ static Any thunk_RC4_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_RC4[] = {
-	{"sbox", 'o', 0, 0, &RC4_sbox, 'p'},
-	{"mykey", 'o', 0, 0, &RC4_mykey, 'p'},
+	{"sbox", 'o', 0, 0, &RC4_sbox, 'p', NULL},
+	{"mykey", 'o', 0, 0, &RC4_mykey, 'p', NULL},
 };
 static const As3MethodInfo methods_RC4[] = {
 	{"encrypt", (void *)RC4_encrypt, thunk_RC4_encrypt, true, 2, 0},
@@ -14198,6 +14720,12 @@ static Any thunk_RegExp_fold(void *self, int argc, const Any *argv)
 	return any_num(RegExp_fold((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
 }
 
+static Any thunk_RegExp_sameFolded(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(RegExp_sameFolded((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF))));
+}
+
 static Any thunk_RegExp_inClass(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -14238,6 +14766,12 @@ static Any thunk_RegExp_matchRepeat(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
 	return any_num(RegExp_matchRepeat((RegExp *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 4 ? argv[4] : ANY_UNDEF)));
+}
+
+static Any thunk_RegExp_captureIndices(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(RegExp_captureIndices((RegExp *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF)))));
 }
 
 static Any thunk_RegExp_copyCaps(void *self, int argc, const Any *argv)
@@ -14307,18 +14841,19 @@ static Any thunk_RegExp_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_RegExp[] = {
-	{"source", 's', 0, offsetof(RegExp, source), NULL, 0},
-	{"global", 'b', 0, offsetof(RegExp, global), NULL, 0},
-	{"ignoreCase", 'b', 0, offsetof(RegExp, ignoreCase), NULL, 0},
-	{"multiline", 'b', 0, offsetof(RegExp, multiline), NULL, 0},
-	{"dotall", 'b', 0, offsetof(RegExp, dotall), NULL, 0},
-	{"extended", 'b', 0, offsetof(RegExp, extended), NULL, 0},
-	{"lastIndex", 'i', 0, offsetof(RegExp, lastIndex), NULL, 0},
-	{"_tree", 'o', 0, offsetof(RegExp, _tree), NULL, 'p'},
-	{"_groups", 'i', 0, offsetof(RegExp, _groups), NULL, 'p'},
-	{"_p", 'i', 0, offsetof(RegExp, _p), NULL, 'p'},
-	{"_s", 's', 0, offsetof(RegExp, _s), NULL, 'p'},
-	{"_caps", 'o', 0, offsetof(RegExp, _caps), NULL, 'p'},
+	{"source", 's', 0, offsetof(RegExp, source), NULL, 0, NULL},
+	{"global", 'b', 0, offsetof(RegExp, global), NULL, 0, NULL},
+	{"ignoreCase", 'b', 0, offsetof(RegExp, ignoreCase), NULL, 0, NULL},
+	{"multiline", 'b', 0, offsetof(RegExp, multiline), NULL, 0, NULL},
+	{"dotall", 'b', 0, offsetof(RegExp, dotall), NULL, 0, NULL},
+	{"extended", 'b', 0, offsetof(RegExp, extended), NULL, 0, NULL},
+	{"lastIndex", 'i', 0, offsetof(RegExp, lastIndex), NULL, 0, NULL},
+	{"_tree", 'o', 0, offsetof(RegExp, _tree), NULL, 'p', NULL},
+	{"_groups", 'i', 0, offsetof(RegExp, _groups), NULL, 'p', NULL},
+	{"_p", 'i', 0, offsetof(RegExp, _p), NULL, 'p', NULL},
+	{"_s", 's', 0, offsetof(RegExp, _s), NULL, 'p', NULL},
+	{"_caps", 'o', 0, offsetof(RegExp, _caps), NULL, 'p', NULL},
+	{"FOLD", 'o', 0, 0, &RegExp_FOLD, 'p', NULL},
 };
 static const As3MethodInfo methods_RegExp[] = {
 	{"flagText", (void *)RegExp_flagText, thunk_RegExp_flagText, false, 0, 'p'},
@@ -14337,6 +14872,7 @@ static const As3MethodInfo methods_RegExp[] = {
 	{"parseClass", (void *)RegExp_parseClass, thunk_RegExp_parseClass, false, 0, 'p'},
 	{"complement", (void *)RegExp_complement, thunk_RegExp_complement, true, 1, 'p'},
 	{"fold", (void *)RegExp_fold, thunk_RegExp_fold, true, 1, 'p'},
+	{"sameFolded", (void *)RegExp_sameFolded, thunk_RegExp_sameFolded, true, 2, 'p'},
 	{"inClass", (void *)RegExp_inClass, thunk_RegExp_inClass, false, 2, 'p'},
 	{"isWord", (void *)RegExp_isWord, thunk_RegExp_isWord, false, 1, 'p'},
 	{"isLineEnd", (void *)RegExp_isLineEnd, thunk_RegExp_isLineEnd, false, 1, 'p'},
@@ -14344,6 +14880,7 @@ static const As3MethodInfo methods_RegExp[] = {
 	{"matchSeq", (void *)RegExp_matchSeq, thunk_RegExp_matchSeq, false, 4, 'p'},
 	{"matchGroup", (void *)RegExp_matchGroup, thunk_RegExp_matchGroup, false, 3, 'p'},
 	{"matchRepeat", (void *)RegExp_matchRepeat, thunk_RegExp_matchRepeat, false, 5, 'p'},
+	{"captureIndices", (void *)RegExp_captureIndices, thunk_RegExp_captureIndices, false, 2, 'p'},
 	{"copyCaps", (void *)RegExp_copyCaps, thunk_RegExp_copyCaps, false, 0, 'p'},
 	{"run", (void *)RegExp_run, thunk_RegExp_run, false, 2, 'p'},
 	{"result", (void *)RegExp_result, thunk_RegExp_result, false, 2, 'p'},
@@ -14363,7 +14900,7 @@ static Any thunk_RemoveTintPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_RemoveTintPlugin[] = {
-	{"API", 'n', 0, 0, &RemoveTintPlugin_API, 0},
+	{"API", 'n', 0, 0, &RemoveTintPlugin_API, 0, NULL},
 };
 static const As3MethodInfo methods_RemoveTintPlugin[] = {
 	{"$new", (void *)RemoveTintPlugin_new, thunk_RemoveTintPlugin_new, true, 0},
@@ -14402,8 +14939,8 @@ static Any thunk_RoundPropsPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_RoundPropsPlugin[] = {
-	{"API", 'n', 0, 0, &RoundPropsPlugin_API, 0},
-	{"_tween", 'o', 0, offsetof(RoundPropsPlugin, _tween), NULL, 'o'},
+	{"API", 'n', 0, 0, &RoundPropsPlugin_API, 0, NULL},
+	{"_tween", 'o', 0, offsetof(RoundPropsPlugin, _tween), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_RoundPropsPlugin[] = {
 	{"onInitTween", (void *)RoundPropsPlugin_onInitTween, thunk_RoundPropsPlugin_onInitTween, false, 3, 0},
@@ -14425,9 +14962,9 @@ static Any thunk_SampleDataEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SampleDataEvent[] = {
-	{"SAMPLE_DATA", 's', 0, 0, &SampleDataEvent_SAMPLE_DATA, 0},
-	{"position", 'n', 0, offsetof(SampleDataEvent, position), NULL, 0},
-	{"data", 'o', 0, offsetof(SampleDataEvent, data), NULL, 0},
+	{"SAMPLE_DATA", 's', 0, 0, &SampleDataEvent_SAMPLE_DATA, 0, NULL},
+	{"position", 'n', 0, offsetof(SampleDataEvent, position), NULL, 0, NULL},
+	{"data", 'o', 0, offsetof(SampleDataEvent, data), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_SampleDataEvent[] = {
 	{"clone", (void *)SampleDataEvent_clone, thunk_SampleDataEvent_clone, false, 0, 0},
@@ -14751,43 +15288,43 @@ static Any thunk_SaveFile_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SaveFile[] = {
-	{"_currentFile", 'o', 0, 0, &SaveFile__currentFile, 'p'},
-	{"ICON_WIDTH", 'u', 0, 0, &SaveFile_ICON_WIDTH, 0},
-	{"ICON_HEIGHT", 'u', 0, 0, &SaveFile_ICON_HEIGHT, 0},
-	{"DEFAULT_ICON", 'o', 0, 0, &SaveFile_DEFAULT_ICON, 0},
-	{"STATUS_PRIVATE", 'u', 0, 0, &SaveFile_STATUS_PRIVATE, 'p'},
-	{"STATUS_SHARED", 'u', 0, 0, &SaveFile_STATUS_SHARED, 'p'},
-	{"STATUS_UNAPPROVED", 'u', 0, 0, &SaveFile_STATUS_UNAPPROVED, 'p'},
-	{"STATUS_APPROVED", 'u', 0, 0, &SaveFile_STATUS_APPROVED, 'p'},
-	{"_imageFilePath", 's', 0, 0, &SaveFile__imageFilePath, 'o'},
-	{"_saveFilePath", 's', 0, 0, &SaveFile__saveFilePath, 'o'},
-	{"_group", 'o', 0, offsetof(SaveFile, _group), NULL, 'p'},
-	{"_name", 's', 0, offsetof(SaveFile, _name), NULL, 'p'},
-	{"_id", 'u', 0, offsetof(SaveFile, _id), NULL, 'p'},
-	{"_description", 's', 0, offsetof(SaveFile, _description), NULL, 'p'},
-	{"_authorId", 'u', 0, offsetof(SaveFile, _authorId), NULL, 'p'},
-	{"_authorName", 's', 0, offsetof(SaveFile, _authorName), NULL, 'p'},
-	{"_createdDate", 's', 0, offsetof(SaveFile, _createdDate), NULL, 'p'},
-	{"_modifiedDate", 's', 0, offsetof(SaveFile, _modifiedDate), NULL, 'p'},
-	{"_views", 'u', 0, offsetof(SaveFile, _views), NULL, 'p'},
-	{"_readOnly", 'b', 0, offsetof(SaveFile, _readOnly), NULL, 'p'},
-	{"_public", 'b', 0, offsetof(SaveFile, _public), NULL, 'p'},
-	{"_approved", 'b', 0, offsetof(SaveFile, _approved), NULL, 'p'},
-	{"_draft", 'b', 0, offsetof(SaveFile, _draft), NULL, 'p'},
-	{"_iconLoader", 'o', 0, offsetof(SaveFile, _iconLoader), NULL, 'p'},
-	{"_keys", 'a', 0, offsetof(SaveFile, _keys), NULL, 'p'},
-	{"_ratings", 'a', 0, offsetof(SaveFile, _ratings), NULL, 'p'},
-	{"_numVotes", 'a', 0, offsetof(SaveFile, _numVotes), NULL, 'p'},
-	{"_dataURL", 's', 0, offsetof(SaveFile, _dataURL), NULL, 'p'},
-	{"_data", 'a', 0, offsetof(SaveFile, _data), NULL, 'p'},
-	{"_dataLoaded", 'b', 0, offsetof(SaveFile, _dataLoaded), NULL, 'p'},
-	{"_encodedData", 'a', 0, offsetof(SaveFile, _encodedData), NULL, 'p'},
-	{"_encoderQueue", 'o', 0, offsetof(SaveFile, _encoderQueue), NULL, 'p'},
-	{"_encoding", 'b', 0, offsetof(SaveFile, _encoding), NULL, 'p'},
-	{"_encodingParent", 'a', 0, offsetof(SaveFile, _encodingParent), NULL, 'p'},
-	{"_encodingProperty", 's', 0, offsetof(SaveFile, _encodingProperty), NULL, 'p'},
-	{"_fileSize", 'u', 0, offsetof(SaveFile, _fileSize), NULL, 'p'},
-	{"_dataLoader", 'o', 0, offsetof(SaveFile, _dataLoader), NULL, 'p'},
+	{"_currentFile", 'o', 0, 0, &SaveFile__currentFile, 'p', NULL},
+	{"ICON_WIDTH", 'u', 0, 0, &SaveFile_ICON_WIDTH, 0, NULL},
+	{"ICON_HEIGHT", 'u', 0, 0, &SaveFile_ICON_HEIGHT, 0, NULL},
+	{"DEFAULT_ICON", 'o', 0, 0, &SaveFile_DEFAULT_ICON, 0, NULL},
+	{"STATUS_PRIVATE", 'u', 0, 0, &SaveFile_STATUS_PRIVATE, 'p', NULL},
+	{"STATUS_SHARED", 'u', 0, 0, &SaveFile_STATUS_SHARED, 'p', NULL},
+	{"STATUS_UNAPPROVED", 'u', 0, 0, &SaveFile_STATUS_UNAPPROVED, 'p', NULL},
+	{"STATUS_APPROVED", 'u', 0, 0, &SaveFile_STATUS_APPROVED, 'p', NULL},
+	{"_imageFilePath", 's', 0, 0, &SaveFile__imageFilePath, 'o', NULL},
+	{"_saveFilePath", 's', 0, 0, &SaveFile__saveFilePath, 'o', NULL},
+	{"_group", 'o', 0, offsetof(SaveFile, _group), NULL, 'p', NULL},
+	{"_name", 's', 0, offsetof(SaveFile, _name), NULL, 'p', NULL},
+	{"_id", 'u', 0, offsetof(SaveFile, _id), NULL, 'p', NULL},
+	{"_description", 's', 0, offsetof(SaveFile, _description), NULL, 'p', NULL},
+	{"_authorId", 'u', 0, offsetof(SaveFile, _authorId), NULL, 'p', NULL},
+	{"_authorName", 's', 0, offsetof(SaveFile, _authorName), NULL, 'p', NULL},
+	{"_createdDate", 's', 0, offsetof(SaveFile, _createdDate), NULL, 'p', NULL},
+	{"_modifiedDate", 's', 0, offsetof(SaveFile, _modifiedDate), NULL, 'p', NULL},
+	{"_views", 'u', 0, offsetof(SaveFile, _views), NULL, 'p', NULL},
+	{"_readOnly", 'b', 0, offsetof(SaveFile, _readOnly), NULL, 'p', NULL},
+	{"_public", 'b', 0, offsetof(SaveFile, _public), NULL, 'p', NULL},
+	{"_approved", 'b', 0, offsetof(SaveFile, _approved), NULL, 'p', NULL},
+	{"_draft", 'b', 0, offsetof(SaveFile, _draft), NULL, 'p', NULL},
+	{"_iconLoader", 'o', 0, offsetof(SaveFile, _iconLoader), NULL, 'p', NULL},
+	{"_keys", 'a', 0, offsetof(SaveFile, _keys), NULL, 'p', NULL},
+	{"_ratings", 'a', 0, offsetof(SaveFile, _ratings), NULL, 'p', NULL},
+	{"_numVotes", 'a', 0, offsetof(SaveFile, _numVotes), NULL, 'p', NULL},
+	{"_dataURL", 's', 0, offsetof(SaveFile, _dataURL), NULL, 'p', NULL},
+	{"_data", 'a', 0, offsetof(SaveFile, _data), NULL, 'p', NULL},
+	{"_dataLoaded", 'b', 0, offsetof(SaveFile, _dataLoaded), NULL, 'p', NULL},
+	{"_encodedData", 'a', 0, offsetof(SaveFile, _encodedData), NULL, 'p', NULL},
+	{"_encoderQueue", 'o', 0, offsetof(SaveFile, _encoderQueue), NULL, 'p', NULL},
+	{"_encoding", 'b', 0, offsetof(SaveFile, _encoding), NULL, 'p', NULL},
+	{"_encodingParent", 'a', 0, offsetof(SaveFile, _encodingParent), NULL, 'p', NULL},
+	{"_encodingProperty", 's', 0, offsetof(SaveFile, _encodingProperty), NULL, 'p', NULL},
+	{"_fileSize", 'u', 0, offsetof(SaveFile, _fileSize), NULL, 'p', NULL},
+	{"_dataLoader", 'o', 0, offsetof(SaveFile, _dataLoader), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_SaveFile[] = {
 	{"get_currentFile", (void *)SaveFile_get_currentFile, thunk_SaveFile_get_currentFile, true, 0, 0},
@@ -14913,18 +15450,18 @@ static Any thunk_SaveGroup_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SaveGroup[] = {
-	{"TYPE_SYSTEM", 'u', 0, 0, &SaveGroup_TYPE_SYSTEM, 0},
-	{"TYPE_PRIVATE", 'u', 0, 0, &SaveGroup_TYPE_PRIVATE, 0},
-	{"TYPE_PUBLIC", 'u', 0, 0, &SaveGroup_TYPE_PUBLIC, 0},
-	{"TYPE_MODERATED", 'u', 0, 0, &SaveGroup_TYPE_MODERATED, 0},
-	{"_connection", 'o', 0, offsetof(SaveGroup, _connection), NULL, 'p'},
-	{"_name", 's', 0, offsetof(SaveGroup, _name), NULL, 'p'},
-	{"_id", 'u', 0, offsetof(SaveGroup, _id), NULL, 'p'},
-	{"_type", 'u', 0, offsetof(SaveGroup, _type), NULL, 'p'},
-	{"_keysArray", 'o', 0, offsetof(SaveGroup, _keysArray), NULL, 'p'},
-	{"_ratingsArray", 'o', 0, offsetof(SaveGroup, _ratingsArray), NULL, 'p'},
-	{"_keys", 'a', 0, offsetof(SaveGroup, _keys), NULL, 'p'},
-	{"_ratings", 'a', 0, offsetof(SaveGroup, _ratings), NULL, 'p'},
+	{"TYPE_SYSTEM", 'u', 0, 0, &SaveGroup_TYPE_SYSTEM, 0, NULL},
+	{"TYPE_PRIVATE", 'u', 0, 0, &SaveGroup_TYPE_PRIVATE, 0, NULL},
+	{"TYPE_PUBLIC", 'u', 0, 0, &SaveGroup_TYPE_PUBLIC, 0, NULL},
+	{"TYPE_MODERATED", 'u', 0, 0, &SaveGroup_TYPE_MODERATED, 0, NULL},
+	{"_connection", 'o', 0, offsetof(SaveGroup, _connection), NULL, 'p', NULL},
+	{"_name", 's', 0, offsetof(SaveGroup, _name), NULL, 'p', NULL},
+	{"_id", 'u', 0, offsetof(SaveGroup, _id), NULL, 'p', NULL},
+	{"_type", 'u', 0, offsetof(SaveGroup, _type), NULL, 'p', NULL},
+	{"_keysArray", 'o', 0, offsetof(SaveGroup, _keysArray), NULL, 'p', NULL},
+	{"_ratingsArray", 'o', 0, offsetof(SaveGroup, _ratingsArray), NULL, 'p', NULL},
+	{"_keys", 'a', 0, offsetof(SaveGroup, _keys), NULL, 'p', NULL},
+	{"_ratings", 'a', 0, offsetof(SaveGroup, _ratings), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_SaveGroup[] = {
 	{"get_connection", (void *)SaveGroup_get_connection, thunk_SaveGroup_get_connection, false, 0, 0},
@@ -14977,13 +15514,13 @@ static Any thunk_SaveKey_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SaveKey[] = {
-	{"TYPE_FLOAT", 'u', 0, 0, &SaveKey_TYPE_FLOAT, 0},
-	{"TYPE_INTEGER", 'u', 0, 0, &SaveKey_TYPE_INTEGER, 0},
-	{"TYPE_STRING", 'u', 0, 0, &SaveKey_TYPE_STRING, 0},
-	{"TYPE_BOOLEAN", 'u', 0, 0, &SaveKey_TYPE_BOOLEAN, 0},
-	{"_name", 's', 0, offsetof(SaveKey, _name), NULL, 'p'},
-	{"_id", 'u', 0, offsetof(SaveKey, _id), NULL, 'p'},
-	{"_type", 'u', 0, offsetof(SaveKey, _type), NULL, 'p'},
+	{"TYPE_FLOAT", 'u', 0, 0, &SaveKey_TYPE_FLOAT, 0, NULL},
+	{"TYPE_INTEGER", 'u', 0, 0, &SaveKey_TYPE_INTEGER, 0, NULL},
+	{"TYPE_STRING", 'u', 0, 0, &SaveKey_TYPE_STRING, 0, NULL},
+	{"TYPE_BOOLEAN", 'u', 0, 0, &SaveKey_TYPE_BOOLEAN, 0, NULL},
+	{"_name", 's', 0, offsetof(SaveKey, _name), NULL, 'p', NULL},
+	{"_id", 'u', 0, offsetof(SaveKey, _id), NULL, 'p', NULL},
+	{"_type", 'u', 0, offsetof(SaveKey, _type), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_SaveKey[] = {
 	{"get_name", (void *)SaveKey_get_name, thunk_SaveKey_get_name, false, 0, 0},
@@ -15113,43 +15650,43 @@ static Any thunk_SaveQuery_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SaveQuery[] = {
-	{"FILE_ID", 's', 0, 0, &SaveQuery_FILE_ID, 0},
-	{"AUTHOR_ID", 's', 0, 0, &SaveQuery_AUTHOR_ID, 0},
-	{"AUTHOR_NAME", 's', 0, 0, &SaveQuery_AUTHOR_NAME, 0},
-	{"FILE_NAME", 's', 0, 0, &SaveQuery_FILE_NAME, 0},
-	{"CREATED_ON", 's', 0, 0, &SaveQuery_CREATED_ON, 0},
-	{"UPDATED_ON", 's', 0, 0, &SaveQuery_UPDATED_ON, 0},
-	{"FILE_VIEWS", 's', 0, 0, &SaveQuery_FILE_VIEWS, 0},
-	{"FILE_STATUS", 's', 0, 0, &SaveQuery_FILE_STATUS, 0},
-	{"FILE_FIELDS", 'o', 0, 0, &SaveQuery_FILE_FIELDS, 'p'},
-	{"OPERATOR_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_EQUAL, 0},
-	{"OPERATOR_LESS_THAN", 's', 0, 0, &SaveQuery_OPERATOR_LESS_THAN, 0},
-	{"OPERATOR_GREATER_THAN", 's', 0, 0, &SaveQuery_OPERATOR_GREATER_THAN, 0},
-	{"OPERATOR_NOT_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_NOT_EQUAL, 0},
-	{"OPERATOR_LESS_OR_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_LESS_OR_EQUAL, 0},
-	{"OPERATOR_GREATER_OR_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_GREATER_OR_EQUAL, 0},
-	{"OPERATOR_CONTAINS", 's', 0, 0, &SaveQuery_OPERATOR_CONTAINS, 0},
-	{"OPERATOR_NOT_CONTAINS", 's', 0, 0, &SaveQuery_OPERATOR_NOT_CONTAINS, 0},
-	{"OPERATOR_NOT_BEGINS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_NOT_BEGINS_WITH, 0},
-	{"OPERATOR_NOT_ENDS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_NOT_ENDS_WITH, 0},
-	{"OPERATOR_BEGINS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_BEGINS_WITH, 0},
-	{"OPERATOR_ENDS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_ENDS_WITH, 0},
-	{"TABLE_FILES", 'u', 0, 0, &SaveQuery_TABLE_FILES, 'p'},
-	{"TABLE_KEYS", 'u', 0, 0, &SaveQuery_TABLE_KEYS, 'p'},
-	{"TABLE_RATINGS", 'u', 0, 0, &SaveQuery_TABLE_RATINGS, 'p'},
-	{"_connection", 'o', 0, offsetof(SaveQuery, _connection), NULL, 'p'},
-	{"_group", 'o', 0, offsetof(SaveQuery, _group), NULL, 'p'},
-	{"_page", 'u', 0, offsetof(SaveQuery, _page), NULL, 'p'},
-	{"_resultsPerPage", 'u', 0, offsetof(SaveQuery, _resultsPerPage), NULL, 'p'},
-	{"_isRandomized", 'b', 0, offsetof(SaveQuery, _isRandomized), NULL, 'p'},
-	{"_files", 'o', 0, offsetof(SaveQuery, _files), NULL, 'p'},
-	{"_totalResults", 'u', 0, offsetof(SaveQuery, _totalResults), NULL, 'p'},
-	{"_lookupKeys", 'o', 0, offsetof(SaveQuery, _lookupKeys), NULL, 'p'},
-	{"_lookupRatings", 'o', 0, offsetof(SaveQuery, _lookupRatings), NULL, 'p'},
-	{"_fileConditions", 'o', 0, offsetof(SaveQuery, _fileConditions), NULL, 'p'},
-	{"_keyConditions", 'o', 0, offsetof(SaveQuery, _keyConditions), NULL, 'p'},
-	{"_ratingConditions", 'o', 0, offsetof(SaveQuery, _ratingConditions), NULL, 'p'},
-	{"_sortFields", 'o', 0, offsetof(SaveQuery, _sortFields), NULL, 'p'},
+	{"FILE_ID", 's', 0, 0, &SaveQuery_FILE_ID, 0, NULL},
+	{"AUTHOR_ID", 's', 0, 0, &SaveQuery_AUTHOR_ID, 0, NULL},
+	{"AUTHOR_NAME", 's', 0, 0, &SaveQuery_AUTHOR_NAME, 0, NULL},
+	{"FILE_NAME", 's', 0, 0, &SaveQuery_FILE_NAME, 0, NULL},
+	{"CREATED_ON", 's', 0, 0, &SaveQuery_CREATED_ON, 0, NULL},
+	{"UPDATED_ON", 's', 0, 0, &SaveQuery_UPDATED_ON, 0, NULL},
+	{"FILE_VIEWS", 's', 0, 0, &SaveQuery_FILE_VIEWS, 0, NULL},
+	{"FILE_STATUS", 's', 0, 0, &SaveQuery_FILE_STATUS, 0, NULL},
+	{"FILE_FIELDS", 'o', 0, 0, &SaveQuery_FILE_FIELDS, 'p', NULL},
+	{"OPERATOR_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_EQUAL, 0, NULL},
+	{"OPERATOR_LESS_THAN", 's', 0, 0, &SaveQuery_OPERATOR_LESS_THAN, 0, NULL},
+	{"OPERATOR_GREATER_THAN", 's', 0, 0, &SaveQuery_OPERATOR_GREATER_THAN, 0, NULL},
+	{"OPERATOR_NOT_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_NOT_EQUAL, 0, NULL},
+	{"OPERATOR_LESS_OR_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_LESS_OR_EQUAL, 0, NULL},
+	{"OPERATOR_GREATER_OR_EQUAL", 's', 0, 0, &SaveQuery_OPERATOR_GREATER_OR_EQUAL, 0, NULL},
+	{"OPERATOR_CONTAINS", 's', 0, 0, &SaveQuery_OPERATOR_CONTAINS, 0, NULL},
+	{"OPERATOR_NOT_CONTAINS", 's', 0, 0, &SaveQuery_OPERATOR_NOT_CONTAINS, 0, NULL},
+	{"OPERATOR_NOT_BEGINS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_NOT_BEGINS_WITH, 0, NULL},
+	{"OPERATOR_NOT_ENDS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_NOT_ENDS_WITH, 0, NULL},
+	{"OPERATOR_BEGINS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_BEGINS_WITH, 0, NULL},
+	{"OPERATOR_ENDS_WITH", 's', 0, 0, &SaveQuery_OPERATOR_ENDS_WITH, 0, NULL},
+	{"TABLE_FILES", 'u', 0, 0, &SaveQuery_TABLE_FILES, 'p', NULL},
+	{"TABLE_KEYS", 'u', 0, 0, &SaveQuery_TABLE_KEYS, 'p', NULL},
+	{"TABLE_RATINGS", 'u', 0, 0, &SaveQuery_TABLE_RATINGS, 'p', NULL},
+	{"_connection", 'o', 0, offsetof(SaveQuery, _connection), NULL, 'p', NULL},
+	{"_group", 'o', 0, offsetof(SaveQuery, _group), NULL, 'p', NULL},
+	{"_page", 'u', 0, offsetof(SaveQuery, _page), NULL, 'p', NULL},
+	{"_resultsPerPage", 'u', 0, offsetof(SaveQuery, _resultsPerPage), NULL, 'p', NULL},
+	{"_isRandomized", 'b', 0, offsetof(SaveQuery, _isRandomized), NULL, 'p', NULL},
+	{"_files", 'o', 0, offsetof(SaveQuery, _files), NULL, 'p', NULL},
+	{"_totalResults", 'u', 0, offsetof(SaveQuery, _totalResults), NULL, 'p', NULL},
+	{"_lookupKeys", 'o', 0, offsetof(SaveQuery, _lookupKeys), NULL, 'p', NULL},
+	{"_lookupRatings", 'o', 0, offsetof(SaveQuery, _lookupRatings), NULL, 'p', NULL},
+	{"_fileConditions", 'o', 0, offsetof(SaveQuery, _fileConditions), NULL, 'p', NULL},
+	{"_keyConditions", 'o', 0, offsetof(SaveQuery, _keyConditions), NULL, 'p', NULL},
+	{"_ratingConditions", 'o', 0, offsetof(SaveQuery, _ratingConditions), NULL, 'p', NULL},
+	{"_sortFields", 'o', 0, offsetof(SaveQuery, _sortFields), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_SaveQuery[] = {
 	{"get_group", (void *)SaveQuery_get_group, thunk_SaveQuery_get_group, false, 0, 0},
@@ -15220,11 +15757,11 @@ static Any thunk_SaveRating_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SaveRating[] = {
-	{"_name", 's', 0, offsetof(SaveRating, _name), NULL, 'p'},
-	{"_id", 'u', 0, offsetof(SaveRating, _id), NULL, 'p'},
-	{"_isFloat", 'b', 0, offsetof(SaveRating, _isFloat), NULL, 'p'},
-	{"_minimum", 'n', 0, offsetof(SaveRating, _minimum), NULL, 'p'},
-	{"_maximum", 'n', 0, offsetof(SaveRating, _maximum), NULL, 'p'},
+	{"_name", 's', 0, offsetof(SaveRating, _name), NULL, 'p', NULL},
+	{"_id", 'u', 0, offsetof(SaveRating, _id), NULL, 'p', NULL},
+	{"_isFloat", 'b', 0, offsetof(SaveRating, _isFloat), NULL, 'p', NULL},
+	{"_minimum", 'n', 0, offsetof(SaveRating, _minimum), NULL, 'p', NULL},
+	{"_maximum", 'n', 0, offsetof(SaveRating, _maximum), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_SaveRating[] = {
 	{"get_name", (void *)SaveRating_get_name, thunk_SaveRating_get_name, false, 0, 0},
@@ -15279,11 +15816,11 @@ static Any thunk_Score_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Score[] = {
-	{"_numericValue", 'n', 0, offsetof(Score, _numericValue), NULL, 'p'},
-	{"_rank", 'u', 0, offsetof(Score, _rank), NULL, 'p'},
-	{"_username", 's', 0, offsetof(Score, _username), NULL, 'p'},
-	{"_score", 's', 0, offsetof(Score, _score), NULL, 'p'},
-	{"_tag", 's', 0, offsetof(Score, _tag), NULL, 'p'},
+	{"_numericValue", 'n', 0, offsetof(Score, _numericValue), NULL, 'p', NULL},
+	{"_rank", 'u', 0, offsetof(Score, _rank), NULL, 'p', NULL},
+	{"_username", 's', 0, offsetof(Score, _username), NULL, 'p', NULL},
+	{"_score", 's', 0, offsetof(Score, _score), NULL, 'p', NULL},
+	{"_tag", 's', 0, offsetof(Score, _tag), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Score[] = {
 	{"get_numericValue", (void *)Score_get_numericValue, thunk_Score_get_numericValue, false, 0, 0},
@@ -15419,19 +15956,19 @@ static Any thunk_ScoreBoard_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ScoreBoard[] = {
-	{"TODAY", 's', 0, 0, &ScoreBoard_TODAY, 0},
-	{"THIS_WEEK", 's', 0, 0, &ScoreBoard_THIS_WEEK, 0},
-	{"THIS_MONTH", 's', 0, 0, &ScoreBoard_THIS_MONTH, 0},
-	{"THIS_YEAR", 's', 0, 0, &ScoreBoard_THIS_YEAR, 0},
-	{"ALL_TIME", 's', 0, 0, &ScoreBoard_ALL_TIME, 0},
-	{"_connection", 'o', 0, offsetof(ScoreBoard, _connection), NULL, 'p'},
-	{"_name", 's', 0, offsetof(ScoreBoard, _name), NULL, 'p'},
-	{"_id", 'u', 0, offsetof(ScoreBoard, _id), NULL, 'p'},
-	{"_period", 's', 0, offsetof(ScoreBoard, _period), NULL, 'p'},
-	{"_firstResult", 'u', 0, offsetof(ScoreBoard, _firstResult), NULL, 'p'},
-	{"_numResults", 'u', 0, offsetof(ScoreBoard, _numResults), NULL, 'p'},
-	{"_tag", 's', 0, offsetof(ScoreBoard, _tag), NULL, 'p'},
-	{"_scores", 'o', 0, offsetof(ScoreBoard, _scores), NULL, 'p'},
+	{"TODAY", 's', 0, 0, &ScoreBoard_TODAY, 0, NULL},
+	{"THIS_WEEK", 's', 0, 0, &ScoreBoard_THIS_WEEK, 0, NULL},
+	{"THIS_MONTH", 's', 0, 0, &ScoreBoard_THIS_MONTH, 0, NULL},
+	{"THIS_YEAR", 's', 0, 0, &ScoreBoard_THIS_YEAR, 0, NULL},
+	{"ALL_TIME", 's', 0, 0, &ScoreBoard_ALL_TIME, 0, NULL},
+	{"_connection", 'o', 0, offsetof(ScoreBoard, _connection), NULL, 'p', NULL},
+	{"_name", 's', 0, offsetof(ScoreBoard, _name), NULL, 'p', NULL},
+	{"_id", 'u', 0, offsetof(ScoreBoard, _id), NULL, 'p', NULL},
+	{"_period", 's', 0, offsetof(ScoreBoard, _period), NULL, 'p', NULL},
+	{"_firstResult", 'u', 0, offsetof(ScoreBoard, _firstResult), NULL, 'p', NULL},
+	{"_numResults", 'u', 0, offsetof(ScoreBoard, _numResults), NULL, 'p', NULL},
+	{"_tag", 's', 0, offsetof(ScoreBoard, _tag), NULL, 'p', NULL},
+	{"_scores", 'o', 0, offsetof(ScoreBoard, _scores), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_ScoreBoard[] = {
 	{"get_name", (void *)ScoreBoard_get_name, thunk_ScoreBoard_get_name, false, 0, 0},
@@ -15533,23 +16070,23 @@ static Any thunk_ScoreBrowser_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ScoreBrowser[] = {
-	{"period", 's', 0, offsetof(ScoreBrowser, period), NULL, 0},
-	{"_listItems", 'o', 0, offsetof(ScoreBrowser, _listItems), NULL, 0},
-	{"nextButton", 'a', 0, offsetof(ScoreBrowser, nextButton), NULL, 0},
-	{"_numScores", 'u', 0, offsetof(ScoreBrowser, _numScores), NULL, 0},
-	{"scoreClip", 'o', 0, offsetof(ScoreBrowser, scoreClip), NULL, 0},
-	{"prevButton", 'a', 0, offsetof(ScoreBrowser, prevButton), NULL, 0},
-	{"listBox", 'o', 0, offsetof(ScoreBrowser, listBox), NULL, 0},
-	{"scoreContainer", 'o', 0, offsetof(ScoreBrowser, scoreContainer), NULL, 0},
-	{"_scoreBoard", 'o', 0, offsetof(ScoreBrowser, _scoreBoard), NULL, 0},
-	{"title", 's', 0, offsetof(ScoreBrowser, title), NULL, 0},
-	{"pageText", 'o', 0, offsetof(ScoreBrowser, pageText), NULL, 0},
-	{"scoreBoardName", 's', 0, offsetof(ScoreBrowser, scoreBoardName), NULL, 0},
-	{"score", 'o', 0, offsetof(ScoreBrowser, score), NULL, 0},
-	{"titleText", 'o', 0, offsetof(ScoreBrowser, titleText), NULL, 0},
-	{"i", 'u', 0, offsetof(ScoreBrowser, i), NULL, 0},
-	{"reloadButton", 'a', 0, offsetof(ScoreBrowser, reloadButton), NULL, 0},
-	{"_loading", 'b', 0, offsetof(ScoreBrowser, _loading), NULL, 0},
+	{"period", 's', 0, offsetof(ScoreBrowser, period), NULL, 0, NULL},
+	{"_listItems", 'o', 0, offsetof(ScoreBrowser, _listItems), NULL, 0, NULL},
+	{"nextButton", 'o', 0, offsetof(ScoreBrowser, nextButton), NULL, 0, NULL},
+	{"_numScores", 'u', 0, offsetof(ScoreBrowser, _numScores), NULL, 0, NULL},
+	{"scoreClip", 'o', 0, offsetof(ScoreBrowser, scoreClip), NULL, 0, NULL},
+	{"prevButton", 'o', 0, offsetof(ScoreBrowser, prevButton), NULL, 0, NULL},
+	{"listBox", 'o', 0, offsetof(ScoreBrowser, listBox), NULL, 0, NULL},
+	{"scoreContainer", 'o', 0, offsetof(ScoreBrowser, scoreContainer), NULL, 0, NULL},
+	{"_scoreBoard", 'o', 0, offsetof(ScoreBrowser, _scoreBoard), NULL, 0, NULL},
+	{"title", 's', 0, offsetof(ScoreBrowser, title), NULL, 0, NULL},
+	{"pageText", 'o', 0, offsetof(ScoreBrowser, pageText), NULL, 0, NULL},
+	{"scoreBoardName", 's', 0, offsetof(ScoreBrowser, scoreBoardName), NULL, 0, NULL},
+	{"score", 'o', 0, offsetof(ScoreBrowser, score), NULL, 0, NULL},
+	{"titleText", 'o', 0, offsetof(ScoreBrowser, titleText), NULL, 0, NULL},
+	{"i", 'u', 0, offsetof(ScoreBrowser, i), NULL, 0, NULL},
+	{"reloadButton", 'o', 0, offsetof(ScoreBrowser, reloadButton), NULL, 0, NULL},
+	{"_loading", 'b', 0, offsetof(ScoreBrowser, _loading), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_ScoreBrowser[] = {
 	{"frame11", (void *)ScoreBrowser_frame11, thunk_ScoreBrowser_frame11, false, 0, 'o'},
@@ -15600,13 +16137,13 @@ static Any thunk_Security_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Security[] = {
-	{"APPLICATION", 's', 0, 0, &Security_APPLICATION, 0},
-	{"LOCAL_TRUSTED", 's', 0, 0, &Security_LOCAL_TRUSTED, 0},
-	{"LOCAL_WITH_FILE", 's', 0, 0, &Security_LOCAL_WITH_FILE, 0},
-	{"LOCAL_WITH_NETWORK", 's', 0, 0, &Security_LOCAL_WITH_NETWORK, 0},
-	{"REMOTE", 's', 0, 0, &Security_REMOTE, 0},
-	{"exactSettings", 'b', 0, 0, &Security_exactSettings, 0},
-	{"sandboxType", 's', 0, 0, &Security_sandboxType, 0},
+	{"APPLICATION", 's', 0, 0, &Security_APPLICATION, 0, NULL},
+	{"LOCAL_TRUSTED", 's', 0, 0, &Security_LOCAL_TRUSTED, 0, NULL},
+	{"LOCAL_WITH_FILE", 's', 0, 0, &Security_LOCAL_WITH_FILE, 0, NULL},
+	{"LOCAL_WITH_NETWORK", 's', 0, 0, &Security_LOCAL_WITH_NETWORK, 0, NULL},
+	{"REMOTE", 's', 0, 0, &Security_REMOTE, 0, NULL},
+	{"exactSettings", 'b', 0, 0, &Security_exactSettings, 0, NULL},
+	{"sandboxType", 's', 0, 0, &Security_sandboxType, 0, NULL},
 };
 static const As3MethodInfo methods_Security[] = {
 	{"allowDomain", (void *)Security_allowDomain, thunk_Security_allowDomain, true, 0, 0},
@@ -15628,8 +16165,8 @@ static Any thunk_SecurityDomain_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SecurityDomain[] = {
-	{"_current", 'o', 0, 0, &SecurityDomain__current, 'p'},
-	{"domainID", 's', 0, offsetof(SecurityDomain, domainID), NULL, 0},
+	{"_current", 'o', 0, 0, &SecurityDomain__current, 'p', NULL},
+	{"domainID", 's', 0, offsetof(SecurityDomain, domainID), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_SecurityDomain[] = {
 	{"get_currentDomain", (void *)SecurityDomain_get_currentDomain, thunk_SecurityDomain_get_currentDomain, true, 0, 0},
@@ -15657,7 +16194,7 @@ static Any thunk_SecurityErrorEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SecurityErrorEvent[] = {
-	{"SECURITY_ERROR", 's', 0, 0, &SecurityErrorEvent_SECURITY_ERROR, 0},
+	{"SECURITY_ERROR", 's', 0, 0, &SecurityErrorEvent_SECURITY_ERROR, 0, NULL},
 };
 static const As3MethodInfo methods_SecurityErrorEvent[] = {
 	{"clone", (void *)SecurityErrorEvent_clone, thunk_SecurityErrorEvent_clone, false, 0, 0},
@@ -15677,9 +16214,9 @@ static Any thunk_Shader_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Shader[] = {
-	{"data", 'o', 0, offsetof(Shader, data), NULL, 0},
-	{"precisionHint", 's', 0, offsetof(Shader, precisionHint), NULL, 0},
-	{"_byteCode", 'o', 0, offsetof(Shader, _byteCode), NULL, 'p'},
+	{"data", 'o', 0, offsetof(Shader, data), NULL, 0, NULL},
+	{"precisionHint", 's', 0, offsetof(Shader, precisionHint), NULL, 0, NULL},
+	{"_byteCode", 'o', 0, offsetof(Shader, _byteCode), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Shader[] = {
 	{"set_byteCode", (void *)Shader_set_byteCode, thunk_Shader_set_byteCode, false, 1, 0},
@@ -15738,7 +16275,7 @@ static Any thunk_Shape_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Shape[] = {
-	{"_graphics", 'o', 0, offsetof(Shape, _graphics), NULL, 'p'},
+	{"_graphics", 'o', 0, offsetof(Shape, _graphics), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Shape[] = {
 	{"get_graphics", (void *)Shape_get_graphics, thunk_Shape_get_graphics, false, 0, 0},
@@ -15864,15 +16401,15 @@ static Any thunk_SharedObject_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SharedObject[] = {
-	{"aliases", 'a', 0, 0, &SharedObject_aliases, 0},
-	{"defaultObjectEncoding", 'u', 0, 0, &SharedObject_defaultObjectEncoding, 0},
-	{"_open", 'a', 0, 0, &SharedObject__open, 'p'},
-	{"HEX", 's', 0, 0, &SharedObject_HEX, 'p'},
-	{"data", 'a', 0, offsetof(SharedObject, data), NULL, 0},
-	{"objectEncoding", 'u', 0, offsetof(SharedObject, objectEncoding), NULL, 0},
-	{"client", 'a', 0, offsetof(SharedObject, client), NULL, 0},
-	{"fps", 'n', 0, offsetof(SharedObject, fps), NULL, 0},
-	{"_name", 's', 0, offsetof(SharedObject, _name), NULL, 'p'},
+	{"aliases", 'a', 0, 0, &SharedObject_aliases, 0, NULL},
+	{"defaultObjectEncoding", 'u', 0, 0, &SharedObject_defaultObjectEncoding, 0, NULL},
+	{"_open", 'a', 0, 0, &SharedObject__open, 'p', NULL},
+	{"HEX", 's', 0, 0, &SharedObject_HEX, 'p', NULL},
+	{"data", 'a', 0, offsetof(SharedObject, data), NULL, 0, NULL},
+	{"objectEncoding", 'u', 0, offsetof(SharedObject, objectEncoding), NULL, 0, NULL},
+	{"client", 'a', 0, offsetof(SharedObject, client), NULL, 0, NULL},
+	{"fps", 'n', 0, offsetof(SharedObject, fps), NULL, 0, NULL},
+	{"_name", 's', 0, offsetof(SharedObject, _name), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_SharedObject[] = {
 	{"fileName", (void *)SharedObject_fileName, thunk_SharedObject_fileName, true, 2, 0},
@@ -15901,8 +16438,8 @@ static Any thunk_SharedObjectFlushStatus_new(void *self, int argc, const Any *ar
 }
 
 static const As3FieldInfo fields_SharedObjectFlushStatus[] = {
-	{"FLUSHED", 's', 0, 0, &SharedObjectFlushStatus_FLUSHED, 0},
-	{"PENDING", 's', 0, 0, &SharedObjectFlushStatus_PENDING, 0},
+	{"FLUSHED", 's', 0, 0, &SharedObjectFlushStatus_FLUSHED, 0, NULL},
+	{"PENDING", 's', 0, 0, &SharedObjectFlushStatus_PENDING, 0, NULL},
 };
 static const As3MethodInfo methods_SharedObjectFlushStatus[] = {
 	{"$new", (void *)SharedObjectFlushStatus_new, thunk_SharedObjectFlushStatus_new, true, 0},
@@ -15927,12 +16464,107 @@ static Any thunk_ShortRotationPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ShortRotationPlugin[] = {
-	{"API", 'n', 0, 0, &ShortRotationPlugin_API, 0},
+	{"API", 'n', 0, 0, &ShortRotationPlugin_API, 0, NULL},
 };
 static const As3MethodInfo methods_ShortRotationPlugin[] = {
 	{"onInitTween", (void *)ShortRotationPlugin_onInitTween, thunk_ShortRotationPlugin_onInitTween, false, 3, 0},
 	{"initRotation", (void *)ShortRotationPlugin_initRotation, thunk_ShortRotationPlugin_initRotation, false, 5, 0},
 	{"$new", (void *)ShortRotationPlugin_new, thunk_ShortRotationPlugin_new, true, 0},
+};
+static Any thunk_SimpleButton_get_enabled(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(SimpleButton_get_enabled((SimpleButton *)self));
+}
+
+static Any thunk_SimpleButton_set_enabled(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	SimpleButton_set_enabled((SimpleButton *)self, (argc > 0 ? any_to_bool(argv[0]) : any_to_bool(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_SimpleButton_currentState(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(SimpleButton_currentState((SimpleButton *)self));
+}
+
+static Any thunk_SimpleButton_stateThrough(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(SimpleButton_stateThrough((SimpleButton *)self, (argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : ((DisplayObject *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF)))));
+}
+
+static Any thunk_SimpleButton_hitTestPoint(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(SimpleButton_hitTestPoint((SimpleButton *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_bool(argv[2]) : false)));
+}
+
+static Any thunk_SimpleButton_mouseHitTest(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(SimpleButton_mouseHitTest((SimpleButton *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
+static Any thunk_SimpleButton_addBounds(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	SimpleButton_addBounds((SimpleButton *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF)), (argc > 2 ? any_to_num(argv[2]) : any_to_num(ANY_UNDEF)), (argc > 3 ? any_to_num(argv[3]) : any_to_num(ANY_UNDEF)), (argc > 4 ? any_to_num(argv[4]) : any_to_num(ANY_UNDEF)), (argc > 5 ? any_to_num(argv[5]) : any_to_num(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_SimpleButton_renderContent(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	SimpleButton_renderContent((SimpleButton *)self, (argc > 0 ? ((BitmapData *)any_to_obj(argv[0])) : ((BitmapData *)any_to_obj(ANY_UNDEF))), (argc > 1 ? ((As3List *)any_to_obj(argv[1])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 2 ? ((As3List *)any_to_obj(argv[2])) : ((As3List *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_SimpleButton_dispatchEvent(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(SimpleButton_dispatchEvent((SimpleButton *)self, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF)))));
+}
+
+static Any thunk_SimpleButton_pointer(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	SimpleButton_pointer((SimpleButton *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : any_to_bool(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_SimpleButton_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(SimpleButton_new((argc > 0 ? ((DisplayObject *)any_to_obj(argv[0])) : NULL), (argc > 1 ? ((DisplayObject *)any_to_obj(argv[1])) : NULL), (argc > 2 ? ((DisplayObject *)any_to_obj(argv[2])) : NULL), (argc > 3 ? ((DisplayObject *)any_to_obj(argv[3])) : NULL)));
+}
+
+static const As3FieldInfo fields_SimpleButton[] = {
+	{"upState", 'o', 0, offsetof(SimpleButton, upState), NULL, 0, NULL},
+	{"overState", 'o', 0, offsetof(SimpleButton, overState), NULL, 0, NULL},
+	{"downState", 'o', 0, offsetof(SimpleButton, downState), NULL, 0, NULL},
+	{"hitTestState", 'o', 0, offsetof(SimpleButton, hitTestState), NULL, 0, NULL},
+	{"useHandCursor", 'b', 0, offsetof(SimpleButton, useHandCursor), NULL, 0, NULL},
+	{"trackAsMenu", 'b', 0, offsetof(SimpleButton, trackAsMenu), NULL, 0, NULL},
+	{"soundTransform", 'a', 0, offsetof(SimpleButton, soundTransform), NULL, 0, NULL},
+	{"_enabled", 'b', 0, offsetof(SimpleButton, _enabled), NULL, 'p', NULL},
+	{"over", 'b', 0, offsetof(SimpleButton, over), NULL, 'p', NULL},
+	{"pressed", 'b', 0, offsetof(SimpleButton, pressed), NULL, 'p', NULL},
+};
+static const As3MethodInfo methods_SimpleButton[] = {
+	{"get_enabled", (void *)SimpleButton_get_enabled, thunk_SimpleButton_get_enabled, false, 0, 0},
+	{"set_enabled", (void *)SimpleButton_set_enabled, thunk_SimpleButton_set_enabled, false, 1, 0},
+	{"currentState", (void *)SimpleButton_currentState, thunk_SimpleButton_currentState, false, 0, 'p'},
+	{"stateThrough", (void *)SimpleButton_stateThrough, thunk_SimpleButton_stateThrough, false, 2, 'p'},
+	{"hitTestPoint", (void *)SimpleButton_hitTestPoint, thunk_SimpleButton_hitTestPoint, false, 3, 0},
+	{"mouseHitTest", (void *)SimpleButton_mouseHitTest, thunk_SimpleButton_mouseHitTest, false, 2, 0},
+	{"addBounds", (void *)SimpleButton_addBounds, thunk_SimpleButton_addBounds, false, 6, 0},
+	{"renderContent", (void *)SimpleButton_renderContent, thunk_SimpleButton_renderContent, false, 3, 0},
+	{"dispatchEvent", (void *)SimpleButton_dispatchEvent, thunk_SimpleButton_dispatchEvent, false, 1, 0},
+	{"pointer", (void *)SimpleButton_pointer, thunk_SimpleButton_pointer, false, 2, 'p'},
+	{"$new", (void *)SimpleButton_new, thunk_SimpleButton_new, true, 0},
 };
 static Any thunk_SimpleTimeline_insert(void *self, int argc, const Any *argv)
 {
@@ -15967,9 +16599,9 @@ static Any thunk_SimpleTimeline_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SimpleTimeline[] = {
-	{"_firstChild", 'o', 0, offsetof(SimpleTimeline, _firstChild), NULL, 'o'},
-	{"_lastChild", 'o', 0, offsetof(SimpleTimeline, _lastChild), NULL, 'o'},
-	{"autoRemoveChildren", 'b', 0, offsetof(SimpleTimeline, autoRemoveChildren), NULL, 0},
+	{"_firstChild", 'o', 0, offsetof(SimpleTimeline, _firstChild), NULL, 'o', NULL},
+	{"_lastChild", 'o', 0, offsetof(SimpleTimeline, _lastChild), NULL, 'o', NULL},
+	{"autoRemoveChildren", 'b', 0, offsetof(SimpleTimeline, autoRemoveChildren), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_SimpleTimeline[] = {
 	{"insert", (void *)SimpleTimeline_insert, thunk_SimpleTimeline_insert, false, 2, 0},
@@ -16003,13 +16635,32 @@ static Any thunk_Sine_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Sine[] = {
-	{"_HALF_PI", 'n', 0, 0, &Sine__HALF_PI, 'p'},
+	{"_HALF_PI", 'n', 0, 0, &Sine__HALF_PI, 'p', NULL},
 };
 static const As3MethodInfo methods_Sine[] = {
 	{"easeIn", (void *)Sine_easeIn, thunk_Sine_easeIn, true, 4, 0},
 	{"easeOut", (void *)Sine_easeOut, thunk_Sine_easeOut, true, 4, 0},
 	{"easeInOut", (void *)Sine_easeInOut, thunk_Sine_easeInOut, true, 4, 0},
 	{"$new", (void *)Sine_new, thunk_Sine_new, true, 0},
+};
+static Any thunk_SoftKeyboard_ask(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_str(SoftKeyboard_ask((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? any_coerce_str(argv[2]) : any_coerce_str(ANY_UNDEF))));
+}
+
+static Any thunk_SoftKeyboard_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(SoftKeyboard_new());
+}
+
+static const As3FieldInfo fields_SoftKeyboard[] = {
+	{"answer", 'a', 0, 0, &SoftKeyboard_answer, 0, NULL},
+};
+static const As3MethodInfo methods_SoftKeyboard[] = {
+	{"ask", (void *)SoftKeyboard_ask, thunk_SoftKeyboard_ask, true, 3, 0},
+	{"$new", (void *)SoftKeyboard_new, thunk_SoftKeyboard_new, true, 0},
 };
 static Any thunk_Sound_loadEmbedded(void *self, int argc, const Any *argv)
 {
@@ -16095,16 +16746,16 @@ static Any thunk_Sound_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Sound[] = {
-	{"SAMPLED_MAX", 'i', 0, 0, &Sound_SAMPLED_MAX, 'p'},
-	{"_id", 'i', 0, offsetof(Sound, _id), NULL, 'p'},
-	{"_pcm", 'o', 0, offsetof(Sound, _pcm), NULL, 'p'},
-	{"_pcmRate", 'i', 0, offsetof(Sound, _pcmRate), NULL, 'p'},
-	{"_pcmChannels", 'i', 0, offsetof(Sound, _pcmChannels), NULL, 'p'},
-	{"url", 's', 0, offsetof(Sound, url), NULL, 0},
-	{"isBuffering", 'b', 0, offsetof(Sound, isBuffering), NULL, 0},
-	{"isURLInaccessible", 'b', 0, offsetof(Sound, isURLInaccessible), NULL, 0},
-	{"id3", 'a', 0, offsetof(Sound, id3), NULL, 0},
-	{"extracted", 'o', 0, 0, &Sound_extracted, 'p'},
+	{"SAMPLED_MAX", 'i', 0, 0, &Sound_SAMPLED_MAX, 'p', NULL},
+	{"_id", 'i', 0, offsetof(Sound, _id), NULL, 'p', NULL},
+	{"_pcm", 'o', 0, offsetof(Sound, _pcm), NULL, 'p', NULL},
+	{"_pcmRate", 'i', 0, offsetof(Sound, _pcmRate), NULL, 'p', NULL},
+	{"_pcmChannels", 'i', 0, offsetof(Sound, _pcmChannels), NULL, 'p', NULL},
+	{"url", 's', 0, offsetof(Sound, url), NULL, 0, NULL},
+	{"isBuffering", 'b', 0, offsetof(Sound, isBuffering), NULL, 0, NULL},
+	{"isURLInaccessible", 'b', 0, offsetof(Sound, isURLInaccessible), NULL, 0, NULL},
+	{"id3", 'a', 0, offsetof(Sound, id3), NULL, 0, NULL},
+	{"extracted", 'o', 0, 0, &Sound_extracted, 'p', NULL},
 };
 static const As3MethodInfo methods_Sound[] = {
 	{"loadEmbedded", (void *)Sound_loadEmbedded, thunk_Sound_loadEmbedded, false, 1, 0},
@@ -16128,7 +16779,7 @@ static Any thunk_SoundAsset_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SoundAsset[] = {
-	{"VERSION", 's', 0, 0, &SoundAsset_VERSION, 0},
+	{"VERSION", 's', 0, 0, &SoundAsset_VERSION, 0, NULL},
 };
 static const As3MethodInfo methods_SoundAsset[] = {
 	{"$new", (void *)SoundAsset_new, thunk_SoundAsset_new, true, 0},
@@ -16193,13 +16844,13 @@ static Any thunk_SoundChannel_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SoundChannel[] = {
-	{"_live", 'o', 0, 0, &SoundChannel__live, 'p'},
-	{"_voice", 'i', 0, offsetof(SoundChannel, _voice), NULL, 'p'},
-	{"_transform", 'o', 0, offsetof(SoundChannel, _transform), NULL, 'p'},
-	{"_sentVolume", 'n', 0, offsetof(SoundChannel, _sentVolume), NULL, 'p'},
-	{"_sentPan", 'n', 0, offsetof(SoundChannel, _sentPan), NULL, 'p'},
-	{"leftPeak", 'n', 0, offsetof(SoundChannel, leftPeak), NULL, 0},
-	{"rightPeak", 'n', 0, offsetof(SoundChannel, rightPeak), NULL, 0},
+	{"_live", 'o', 0, 0, &SoundChannel__live, 'p', NULL},
+	{"_voice", 'i', 0, offsetof(SoundChannel, _voice), NULL, 'p', NULL},
+	{"_transform", 'o', 0, offsetof(SoundChannel, _transform), NULL, 'p', NULL},
+	{"_sentVolume", 'n', 0, offsetof(SoundChannel, _sentVolume), NULL, 'p', NULL},
+	{"_sentPan", 'n', 0, offsetof(SoundChannel, _sentPan), NULL, 'p', NULL},
+	{"leftPeak", 'n', 0, offsetof(SoundChannel, leftPeak), NULL, 0, NULL},
+	{"rightPeak", 'n', 0, offsetof(SoundChannel, rightPeak), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_SoundChannel[] = {
 	{"start", (void *)SoundChannel_start, thunk_SoundChannel_start, true, 2, 0},
@@ -16219,8 +16870,8 @@ static Any thunk_SoundLoaderContext_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SoundLoaderContext[] = {
-	{"bufferTime", 'n', 0, offsetof(SoundLoaderContext, bufferTime), NULL, 0},
-	{"checkPolicyFile", 'b', 0, offsetof(SoundLoaderContext, checkPolicyFile), NULL, 0},
+	{"bufferTime", 'n', 0, offsetof(SoundLoaderContext, bufferTime), NULL, 0, NULL},
+	{"checkPolicyFile", 'b', 0, offsetof(SoundLoaderContext, checkPolicyFile), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_SoundLoaderContext[] = {
 	{"$new", (void *)SoundLoaderContext_new, thunk_SoundLoaderContext_new, true, 0},
@@ -16265,10 +16916,10 @@ static Any thunk_SoundMixer_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SoundMixer[] = {
-	{"_transform", 'o', 0, 0, &SoundMixer__transform, 'p'},
-	{"bufferTime", 'i', 0, 0, &SoundMixer_bufferTime, 0},
-	{"audioPlaybackMode", 's', 0, 0, &SoundMixer_audioPlaybackMode, 0},
-	{"useSpeakerphoneForVoice", 'b', 0, 0, &SoundMixer_useSpeakerphoneForVoice, 0},
+	{"_transform", 'o', 0, 0, &SoundMixer__transform, 'p', NULL},
+	{"bufferTime", 'i', 0, 0, &SoundMixer_bufferTime, 0, NULL},
+	{"audioPlaybackMode", 's', 0, 0, &SoundMixer_audioPlaybackMode, 0, NULL},
+	{"useSpeakerphoneForVoice", 'b', 0, 0, &SoundMixer_useSpeakerphoneForVoice, 0, NULL},
 };
 static const As3MethodInfo methods_SoundMixer[] = {
 	{"get_soundTransform", (void *)SoundMixer_get_soundTransform, thunk_SoundMixer_get_soundTransform, true, 0, 0},
@@ -16285,12 +16936,12 @@ static Any thunk_SoundTransform_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SoundTransform[] = {
-	{"volume", 'n', 0, offsetof(SoundTransform, volume), NULL, 0},
-	{"pan", 'n', 0, offsetof(SoundTransform, pan), NULL, 0},
-	{"leftToLeft", 'n', 0, offsetof(SoundTransform, leftToLeft), NULL, 0},
-	{"leftToRight", 'n', 0, offsetof(SoundTransform, leftToRight), NULL, 0},
-	{"rightToLeft", 'n', 0, offsetof(SoundTransform, rightToLeft), NULL, 0},
-	{"rightToRight", 'n', 0, offsetof(SoundTransform, rightToRight), NULL, 0},
+	{"volume", 'n', 0, offsetof(SoundTransform, volume), NULL, 0, NULL},
+	{"pan", 'n', 0, offsetof(SoundTransform, pan), NULL, 0, NULL},
+	{"leftToLeft", 'n', 0, offsetof(SoundTransform, leftToLeft), NULL, 0, NULL},
+	{"leftToRight", 'n', 0, offsetof(SoundTransform, leftToRight), NULL, 0, NULL},
+	{"rightToLeft", 'n', 0, offsetof(SoundTransform, rightToLeft), NULL, 0, NULL},
+	{"rightToRight", 'n', 0, offsetof(SoundTransform, rightToRight), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_SoundTransform[] = {
 	{"$new", (void *)SoundTransform_new, thunk_SoundTransform_new, true, 0},
@@ -16353,11 +17004,11 @@ static Any thunk_Sprite_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Sprite[] = {
-	{"buttonMode", 'b', 0, offsetof(Sprite, buttonMode), NULL, 0},
-	{"useHandCursor", 'b', 0, offsetof(Sprite, useHandCursor), NULL, 0},
-	{"hitArea", 'o', 0, offsetof(Sprite, hitArea), NULL, 0},
-	{"soundTransform", 'a', 0, offsetof(Sprite, soundTransform), NULL, 0},
-	{"_graphics", 'o', 0, offsetof(Sprite, _graphics), NULL, 'p'},
+	{"buttonMode", 'b', 0, offsetof(Sprite, buttonMode), NULL, 0, NULL},
+	{"useHandCursor", 'b', 0, offsetof(Sprite, useHandCursor), NULL, 0, NULL},
+	{"hitArea", 'o', 0, offsetof(Sprite, hitArea), NULL, 0, NULL},
+	{"soundTransform", 'a', 0, offsetof(Sprite, soundTransform), NULL, 0, NULL},
+	{"_graphics", 'o', 0, offsetof(Sprite, _graphics), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Sprite[] = {
 	{"get_graphics", (void *)Sprite_get_graphics, thunk_Sprite_get_graphics, false, 0, 0},
@@ -16404,33 +17055,33 @@ static Any thunk_Stage_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Stage[] = {
-	{"stageWidth", 'i', 0, offsetof(Stage, stageWidth), NULL, 0},
-	{"stageHeight", 'i', 0, offsetof(Stage, stageHeight), NULL, 0},
-	{"frameRate", 'n', 0, offsetof(Stage, frameRate), NULL, 0},
-	{"color", 'u', 0, offsetof(Stage, color), NULL, 0},
-	{"scaleMode", 's', 0, offsetof(Stage, scaleMode), NULL, 0},
-	{"align", 's', 0, offsetof(Stage, align), NULL, 0},
-	{"quality", 's', 0, offsetof(Stage, quality), NULL, 0},
-	{"displayState", 's', 0, offsetof(Stage, displayState), NULL, 0},
-	{"focus", 'o', 0, offsetof(Stage, focus), NULL, 0},
-	{"stageFocusRect", 'b', 0, offsetof(Stage, stageFocusRect), NULL, 0},
-	{"fullScreenWidth", 'i', 0, offsetof(Stage, fullScreenWidth), NULL, 0},
-	{"fullScreenHeight", 'i', 0, offsetof(Stage, fullScreenHeight), NULL, 0},
-	{"fullScreenSourceRect", 'a', 0, offsetof(Stage, fullScreenSourceRect), NULL, 0},
-	{"mouseChildrenEnabled", 'b', 0, offsetof(Stage, mouseChildrenEnabled), NULL, 0},
-	{"showDefaultContextMenu", 'b', 0, offsetof(Stage, showDefaultContextMenu), NULL, 0},
-	{"allowsFullScreen", 'b', 0, offsetof(Stage, allowsFullScreen), NULL, 0},
-	{"allowsFullScreenInteractive", 'b', 0, offsetof(Stage, allowsFullScreenInteractive), NULL, 0},
-	{"contentsScaleFactor", 'n', 0, offsetof(Stage, contentsScaleFactor), NULL, 0},
-	{"orientation", 's', 0, offsetof(Stage, orientation), NULL, 0},
-	{"deviceOrientation", 's', 0, offsetof(Stage, deviceOrientation), NULL, 0},
-	{"autoOrients", 'b', 0, offsetof(Stage, autoOrients), NULL, 0},
-	{"softKeyboardRect", 'a', 0, offsetof(Stage, softKeyboardRect), NULL, 0},
-	{"wmodeGPU", 'b', 0, offsetof(Stage, wmodeGPU), NULL, 0},
-	{"colorCorrection", 's', 0, offsetof(Stage, colorCorrection), NULL, 0},
-	{"colorCorrectionSupport", 's', 0, offsetof(Stage, colorCorrectionSupport), NULL, 0},
-	{"stage3Ds", 'o', 0, offsetof(Stage, stage3Ds), NULL, 0},
-	{"invalidated", 'b', 0, offsetof(Stage, invalidated), NULL, 'p'},
+	{"stageWidth", 'i', 0, offsetof(Stage, stageWidth), NULL, 0, NULL},
+	{"stageHeight", 'i', 0, offsetof(Stage, stageHeight), NULL, 0, NULL},
+	{"frameRate", 'n', 0, offsetof(Stage, frameRate), NULL, 0, NULL},
+	{"color", 'u', 0, offsetof(Stage, color), NULL, 0, NULL},
+	{"scaleMode", 's', 0, offsetof(Stage, scaleMode), NULL, 0, NULL},
+	{"align", 's', 0, offsetof(Stage, align), NULL, 0, NULL},
+	{"quality", 's', 0, offsetof(Stage, quality), NULL, 0, NULL},
+	{"displayState", 's', 0, offsetof(Stage, displayState), NULL, 0, NULL},
+	{"focus", 'o', 0, offsetof(Stage, focus), NULL, 0, NULL},
+	{"stageFocusRect", 'b', 0, offsetof(Stage, stageFocusRect), NULL, 0, NULL},
+	{"fullScreenWidth", 'i', 0, offsetof(Stage, fullScreenWidth), NULL, 0, NULL},
+	{"fullScreenHeight", 'i', 0, offsetof(Stage, fullScreenHeight), NULL, 0, NULL},
+	{"fullScreenSourceRect", 'a', 0, offsetof(Stage, fullScreenSourceRect), NULL, 0, NULL},
+	{"mouseChildrenEnabled", 'b', 0, offsetof(Stage, mouseChildrenEnabled), NULL, 0, NULL},
+	{"showDefaultContextMenu", 'b', 0, offsetof(Stage, showDefaultContextMenu), NULL, 0, NULL},
+	{"allowsFullScreen", 'b', 0, offsetof(Stage, allowsFullScreen), NULL, 0, NULL},
+	{"allowsFullScreenInteractive", 'b', 0, offsetof(Stage, allowsFullScreenInteractive), NULL, 0, NULL},
+	{"contentsScaleFactor", 'n', 0, offsetof(Stage, contentsScaleFactor), NULL, 0, NULL},
+	{"orientation", 's', 0, offsetof(Stage, orientation), NULL, 0, NULL},
+	{"deviceOrientation", 's', 0, offsetof(Stage, deviceOrientation), NULL, 0, NULL},
+	{"autoOrients", 'b', 0, offsetof(Stage, autoOrients), NULL, 0, NULL},
+	{"softKeyboardRect", 'a', 0, offsetof(Stage, softKeyboardRect), NULL, 0, NULL},
+	{"wmodeGPU", 'b', 0, offsetof(Stage, wmodeGPU), NULL, 0, NULL},
+	{"colorCorrection", 's', 0, offsetof(Stage, colorCorrection), NULL, 0, NULL},
+	{"colorCorrectionSupport", 's', 0, offsetof(Stage, colorCorrectionSupport), NULL, 0, NULL},
+	{"stage3Ds", 'o', 0, offsetof(Stage, stage3Ds), NULL, 0, NULL},
+	{"invalidated", 'b', 0, offsetof(Stage, invalidated), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Stage[] = {
 	{"holdsMethodsWeakly", (void *)Stage_holdsMethodsWeakly, thunk_Stage_holdsMethodsWeakly, false, 0, 0},
@@ -16439,6 +17090,37 @@ static const As3MethodInfo methods_Stage[] = {
 	{"invalidate", (void *)Stage_invalidate, thunk_Stage_invalidate, false, 0, 0},
 	{"$new", (void *)Stage_new, thunk_Stage_new, true, 0},
 };
+static Any thunk_Stage3D_requestContext3D(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Stage3D_requestContext3D((Stage3D *)self, (argc > 0 ? any_coerce_str(argv[0]) : NULL), (argc > 1 ? any_coerce_str(argv[1]) : NULL));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Stage3D_requestContext3DMatchingProfiles(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Stage3D_requestContext3DMatchingProfiles((Stage3D *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Stage3D_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Stage3D_new());
+}
+
+static const As3FieldInfo fields_Stage3D[] = {
+	{"context3D", 'o', 0, offsetof(Stage3D, context3D), NULL, 0, NULL},
+	{"x", 'n', 0, offsetof(Stage3D, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(Stage3D, y), NULL, 0, NULL},
+	{"visible", 'b', 0, offsetof(Stage3D, visible), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_Stage3D[] = {
+	{"requestContext3D", (void *)Stage3D_requestContext3D, thunk_Stage3D_requestContext3D, false, 2, 0},
+	{"requestContext3DMatchingProfiles", (void *)Stage3D_requestContext3DMatchingProfiles, thunk_Stage3D_requestContext3DMatchingProfiles, false, 1, 0},
+	{"$new", (void *)Stage3D_new, thunk_Stage3D_new, true, 0},
+};
 static Any thunk_StageAlign_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -16446,14 +17128,14 @@ static Any thunk_StageAlign_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_StageAlign[] = {
-	{"TOP", 's', 0, 0, &StageAlign_TOP, 0},
-	{"BOTTOM", 's', 0, 0, &StageAlign_BOTTOM, 0},
-	{"LEFT", 's', 0, 0, &StageAlign_LEFT, 0},
-	{"RIGHT", 's', 0, 0, &StageAlign_RIGHT, 0},
-	{"TOP_LEFT", 's', 0, 0, &StageAlign_TOP_LEFT, 0},
-	{"TOP_RIGHT", 's', 0, 0, &StageAlign_TOP_RIGHT, 0},
-	{"BOTTOM_LEFT", 's', 0, 0, &StageAlign_BOTTOM_LEFT, 0},
-	{"BOTTOM_RIGHT", 's', 0, 0, &StageAlign_BOTTOM_RIGHT, 0},
+	{"TOP", 's', 0, 0, &StageAlign_TOP, 0, NULL},
+	{"BOTTOM", 's', 0, 0, &StageAlign_BOTTOM, 0, NULL},
+	{"LEFT", 's', 0, 0, &StageAlign_LEFT, 0, NULL},
+	{"RIGHT", 's', 0, 0, &StageAlign_RIGHT, 0, NULL},
+	{"TOP_LEFT", 's', 0, 0, &StageAlign_TOP_LEFT, 0, NULL},
+	{"TOP_RIGHT", 's', 0, 0, &StageAlign_TOP_RIGHT, 0, NULL},
+	{"BOTTOM_LEFT", 's', 0, 0, &StageAlign_BOTTOM_LEFT, 0, NULL},
+	{"BOTTOM_RIGHT", 's', 0, 0, &StageAlign_BOTTOM_RIGHT, 0, NULL},
 };
 static const As3MethodInfo methods_StageAlign[] = {
 	{"$new", (void *)StageAlign_new, thunk_StageAlign_new, true, 0},
@@ -16465,10 +17147,10 @@ static Any thunk_StageScaleMode_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_StageScaleMode[] = {
-	{"EXACT_FIT", 's', 0, 0, &StageScaleMode_EXACT_FIT, 0},
-	{"NO_BORDER", 's', 0, 0, &StageScaleMode_NO_BORDER, 0},
-	{"NO_SCALE", 's', 0, 0, &StageScaleMode_NO_SCALE, 0},
-	{"SHOW_ALL", 's', 0, 0, &StageScaleMode_SHOW_ALL, 0},
+	{"EXACT_FIT", 's', 0, 0, &StageScaleMode_EXACT_FIT, 0, NULL},
+	{"NO_BORDER", 's', 0, 0, &StageScaleMode_NO_BORDER, 0, NULL},
+	{"NO_SCALE", 's', 0, 0, &StageScaleMode_NO_SCALE, 0, NULL},
+	{"SHOW_ALL", 's', 0, 0, &StageScaleMode_SHOW_ALL, 0, NULL},
 };
 static const As3MethodInfo methods_StageScaleMode[] = {
 	{"$new", (void *)StageScaleMode_new, thunk_StageScaleMode_new, true, 0},
@@ -16486,9 +17168,9 @@ static Any thunk_StatusEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_StatusEvent[] = {
-	{"STATUS", 's', 0, 0, &StatusEvent_STATUS, 0},
-	{"code", 's', 0, offsetof(StatusEvent, code), NULL, 0},
-	{"level", 's', 0, offsetof(StatusEvent, level), NULL, 0},
+	{"STATUS", 's', 0, 0, &StatusEvent_STATUS, 0, NULL},
+	{"code", 's', 0, offsetof(StatusEvent, code), NULL, 0, NULL},
+	{"level", 's', 0, offsetof(StatusEvent, level), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_StatusEvent[] = {
 	{"clone", (void *)StatusEvent_clone, thunk_StatusEvent_clone, false, 0, 0},
@@ -16550,8 +17232,8 @@ static Any thunk_SwfSound_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_SwfSound[] = {
-	{"_id", 'i', 0, offsetof(SwfSound, _id), NULL, 'p'},
-	{"_loops", 'i', 0, offsetof(SwfSound, _loops), NULL, 'p'},
+	{"_id", 'i', 0, offsetof(SwfSound, _id), NULL, 'p', NULL},
+	{"_loops", 'i', 0, offsetof(SwfSound, _loops), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_SwfSound[] = {
 	{"start", (void *)SwfSound_start, thunk_SwfSound_start, false, 0, 0},
@@ -16646,7 +17328,7 @@ static Any thunk_System_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_System[] = {
-	{"useCodePage", 'b', 0, 0, &System_useCodePage, 0},
+	{"useCodePage", 'b', 0, 0, &System_useCodePage, 0, NULL},
 };
 static const As3MethodInfo methods_System[] = {
 	{"get_totalMemory", (void *)System_get_totalMemory, thunk_System_get_totalMemory, true, 0, 0},
@@ -16674,9 +17356,9 @@ static Any thunk_TextEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TextEvent[] = {
-	{"LINK", 's', 0, 0, &TextEvent_LINK, 0},
-	{"TEXT_INPUT", 's', 0, 0, &TextEvent_TEXT_INPUT, 0},
-	{"text", 's', 0, offsetof(TextEvent, text), NULL, 0},
+	{"LINK", 's', 0, 0, &TextEvent_LINK, 0, NULL},
+	{"TEXT_INPUT", 's', 0, 0, &TextEvent_TEXT_INPUT, 0, NULL},
+	{"text", 's', 0, offsetof(TextEvent, text), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_TextEvent[] = {
 	{"clone", (void *)TextEvent_clone, thunk_TextEvent_clone, false, 0, 0},
@@ -16998,6 +17680,99 @@ static Any thunk_TextField_get_caretIndex(void *self, int argc, const Any *argv)
 	return any_num(TextField_get_caretIndex((TextField *)self));
 }
 
+static Any thunk_TextField_keyDown(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_keyDown((TextField *)self, (argc > 0 ? ((KeyboardEvent *)any_to_obj(argv[0])) : ((KeyboardEvent *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_lineOf(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(TextField_lineOf((TextField *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_TextField_ensureCaretVisible(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_ensureCaretVisible((TextField *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_caretPoint(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_point(TextField_caretPoint((TextField *)self));
+}
+
+static Any thunk_TextField_indexAt(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(TextField_indexAt((TextField *)self, (argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? any_to_num(argv[1]) : any_to_num(ANY_UNDEF))));
+}
+
+static Any thunk_TextField_mouseDown(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_mouseDown((TextField *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_mouseMove(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_mouseMove((TextField *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_mouseUp(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_mouseUp((TextField *)self, (argc > 0 ? ((MouseEvent *)any_to_obj(argv[0])) : ((MouseEvent *)any_to_obj(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_requestKeyboard(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_requestKeyboard((TextField *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_edited(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_edited((TextField *)self, (argc > 0 ? any_to_bool(argv[0]) : any_to_bool(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_moveCaret(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_moveCaret((TextField *)self, (argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_insert(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	TextField_insert((TextField *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_TextField_allowed(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(TextField_allowed((TextField *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
+}
+
+static Any thunk_TextField_allowedOne(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(TextField_allowedOne((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_coerce_str(argv[1]) : any_coerce_str(ANY_UNDEF))));
+}
+
 static Any thunk_TextField_lineX(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -17037,37 +17812,41 @@ static Any thunk_TextField_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TextField[] = {
-	{"antiAliasType", 's', 0, offsetof(TextField, antiAliasType), NULL, 0},
-	{"gridFitType", 's', 0, offsetof(TextField, gridFitType), NULL, 0},
-	{"sharpness", 'n', 0, offsetof(TextField, sharpness), NULL, 0},
-	{"thickness", 'n', 0, offsetof(TextField, thickness), NULL, 0},
-	{"embedFonts", 'b', 0, offsetof(TextField, embedFonts), NULL, 0},
-	{"selectable", 'b', 0, offsetof(TextField, selectable), NULL, 0},
-	{"type", 's', 0, offsetof(TextField, type), NULL, 0},
-	{"background", 'b', 0, offsetof(TextField, background), NULL, 0},
-	{"backgroundColor", 'u', 0, offsetof(TextField, backgroundColor), NULL, 0},
-	{"border", 'b', 0, offsetof(TextField, border), NULL, 0},
-	{"borderColor", 'u', 0, offsetof(TextField, borderColor), NULL, 0},
-	{"maxChars", 'i', 0, offsetof(TextField, maxChars), NULL, 0},
-	{"restrict", 's', 0, offsetof(TextField, restrict_), NULL, 0},
-	{"displayAsPassword", 'b', 0, offsetof(TextField, displayAsPassword), NULL, 0},
-	{"condenseWhite", 'b', 0, offsetof(TextField, condenseWhite), NULL, 0},
-	{"mouseWheelEnabled", 'b', 0, offsetof(TextField, mouseWheelEnabled), NULL, 0},
-	{"alwaysShowSelection", 'b', 0, offsetof(TextField, alwaysShowSelection), NULL, 0},
-	{"useRichTextClipboard", 'b', 0, offsetof(TextField, useRichTextClipboard), NULL, 0},
-	{"styleSheet", 'a', 0, offsetof(TextField, styleSheet), NULL, 0},
-	{"scrollH", 'i', 0, offsetof(TextField, scrollH), NULL, 0},
-	{"_text", 's', 0, offsetof(TextField, _text), NULL, 'p'},
-	{"_format", 'o', 0, offsetof(TextField, _format), NULL, 'p'},
-	{"_default", 'o', 0, offsetof(TextField, _default), NULL, 'p'},
-	{"_formatIsDefault", 'b', 0, offsetof(TextField, _formatIsDefault), NULL, 'p'},
-	{"_autoSize", 's', 0, offsetof(TextField, _autoSize), NULL, 'p'},
-	{"_wordWrap", 'b', 0, offsetof(TextField, _wordWrap), NULL, 'p'},
-	{"_multiline", 'b', 0, offsetof(TextField, _multiline), NULL, 'p'},
-	{"_width", 'n', 0, offsetof(TextField, _width), NULL, 'p'},
-	{"_height", 'n', 0, offsetof(TextField, _height), NULL, 'p'},
-	{"_scrollV", 'i', 0, offsetof(TextField, _scrollV), NULL, 'p'},
-	{"_lines", 'o', 0, offsetof(TextField, _lines), NULL, 'p'},
+	{"antiAliasType", 's', 0, offsetof(TextField, antiAliasType), NULL, 0, NULL},
+	{"gridFitType", 's', 0, offsetof(TextField, gridFitType), NULL, 0, NULL},
+	{"sharpness", 'n', 0, offsetof(TextField, sharpness), NULL, 0, NULL},
+	{"thickness", 'n', 0, offsetof(TextField, thickness), NULL, 0, NULL},
+	{"embedFonts", 'b', 0, offsetof(TextField, embedFonts), NULL, 0, NULL},
+	{"selectable", 'b', 0, offsetof(TextField, selectable), NULL, 0, NULL},
+	{"type", 's', 0, offsetof(TextField, type), NULL, 0, NULL},
+	{"background", 'b', 0, offsetof(TextField, background), NULL, 0, NULL},
+	{"backgroundColor", 'u', 0, offsetof(TextField, backgroundColor), NULL, 0, NULL},
+	{"border", 'b', 0, offsetof(TextField, border), NULL, 0, NULL},
+	{"borderColor", 'u', 0, offsetof(TextField, borderColor), NULL, 0, NULL},
+	{"maxChars", 'i', 0, offsetof(TextField, maxChars), NULL, 0, NULL},
+	{"restrict", 's', 0, offsetof(TextField, restrict_), NULL, 0, NULL},
+	{"displayAsPassword", 'b', 0, offsetof(TextField, displayAsPassword), NULL, 0, NULL},
+	{"condenseWhite", 'b', 0, offsetof(TextField, condenseWhite), NULL, 0, NULL},
+	{"mouseWheelEnabled", 'b', 0, offsetof(TextField, mouseWheelEnabled), NULL, 0, NULL},
+	{"alwaysShowSelection", 'b', 0, offsetof(TextField, alwaysShowSelection), NULL, 0, NULL},
+	{"useRichTextClipboard", 'b', 0, offsetof(TextField, useRichTextClipboard), NULL, 0, NULL},
+	{"styleSheet", 'a', 0, offsetof(TextField, styleSheet), NULL, 0, NULL},
+	{"scrollH", 'i', 0, offsetof(TextField, scrollH), NULL, 0, NULL},
+	{"_text", 's', 0, offsetof(TextField, _text), NULL, 'p', NULL},
+	{"_format", 'o', 0, offsetof(TextField, _format), NULL, 'p', NULL},
+	{"_default", 'o', 0, offsetof(TextField, _default), NULL, 'p', NULL},
+	{"_formatIsDefault", 'b', 0, offsetof(TextField, _formatIsDefault), NULL, 'p', NULL},
+	{"_autoSize", 's', 0, offsetof(TextField, _autoSize), NULL, 'p', NULL},
+	{"_wordWrap", 'b', 0, offsetof(TextField, _wordWrap), NULL, 'p', NULL},
+	{"_multiline", 'b', 0, offsetof(TextField, _multiline), NULL, 'p', NULL},
+	{"_width", 'n', 0, offsetof(TextField, _width), NULL, 'p', NULL},
+	{"_height", 'n', 0, offsetof(TextField, _height), NULL, 'p', NULL},
+	{"_scrollV", 'i', 0, offsetof(TextField, _scrollV), NULL, 'p', NULL},
+	{"_lines", 'o', 0, offsetof(TextField, _lines), NULL, 'p', NULL},
+	{"_selBegin", 'i', 0, offsetof(TextField, _selBegin), NULL, 'p', NULL},
+	{"_selEnd", 'i', 0, offsetof(TextField, _selEnd), NULL, 'p', NULL},
+	{"_anchor", 'i', 0, offsetof(TextField, _anchor), NULL, 'p', NULL},
+	{"_dragging", 'b', 0, offsetof(TextField, _dragging), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_TextField[] = {
 	{"get_defaultTextFormat", (void *)TextField_get_defaultTextFormat, thunk_TextField_get_defaultTextFormat, false, 0, 0},
@@ -17120,6 +17899,20 @@ static const As3MethodInfo methods_TextField[] = {
 	{"get_selectionBeginIndex", (void *)TextField_get_selectionBeginIndex, thunk_TextField_get_selectionBeginIndex, false, 0, 0},
 	{"get_selectionEndIndex", (void *)TextField_get_selectionEndIndex, thunk_TextField_get_selectionEndIndex, false, 0, 0},
 	{"get_caretIndex", (void *)TextField_get_caretIndex, thunk_TextField_get_caretIndex, false, 0, 0},
+	{"keyDown", (void *)TextField_keyDown, thunk_TextField_keyDown, false, 1, 'p'},
+	{"lineOf", (void *)TextField_lineOf, thunk_TextField_lineOf, false, 1, 'p'},
+	{"ensureCaretVisible", (void *)TextField_ensureCaretVisible, thunk_TextField_ensureCaretVisible, false, 0, 'p'},
+	{"caretPoint", (void *)TextField_caretPoint, thunk_TextField_caretPoint, false, 0, 'p'},
+	{"indexAt", (void *)TextField_indexAt, thunk_TextField_indexAt, false, 2, 'p'},
+	{"mouseDown", (void *)TextField_mouseDown, thunk_TextField_mouseDown, false, 1, 'p'},
+	{"mouseMove", (void *)TextField_mouseMove, thunk_TextField_mouseMove, false, 1, 'p'},
+	{"mouseUp", (void *)TextField_mouseUp, thunk_TextField_mouseUp, false, 1, 'p'},
+	{"requestKeyboard", (void *)TextField_requestKeyboard, thunk_TextField_requestKeyboard, false, 0, 0},
+	{"edited", (void *)TextField_edited, thunk_TextField_edited, false, 1, 'p'},
+	{"moveCaret", (void *)TextField_moveCaret, thunk_TextField_moveCaret, false, 1, 'p'},
+	{"insert", (void *)TextField_insert, thunk_TextField_insert, false, 1, 'p'},
+	{"allowed", (void *)TextField_allowed, thunk_TextField_allowed, false, 1, 'p'},
+	{"allowedOne", (void *)TextField_allowedOne, thunk_TextField_allowedOne, true, 2, 'p'},
 	{"lineX", (void *)TextField_lineX, thunk_TextField_lineX, false, 1, 'p'},
 	{"pixelContent", (void *)TextField_pixelContent, thunk_TextField_pixelContent, false, 0, 0},
 	{"renderContent", (void *)TextField_renderContent, thunk_TextField_renderContent, false, 3, 0},
@@ -17134,8 +17927,8 @@ static Any thunk_TextFieldType_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TextFieldType[] = {
-	{"DYNAMIC", 's', 0, 0, &TextFieldType_DYNAMIC, 0},
-	{"INPUT", 's', 0, 0, &TextFieldType_INPUT, 0},
+	{"DYNAMIC", 's', 0, 0, &TextFieldType_DYNAMIC, 0, NULL},
+	{"INPUT", 's', 0, 0, &TextFieldType_INPUT, 0, NULL},
 };
 static const As3MethodInfo methods_TextFieldType[] = {
 	{"$new", (void *)TextFieldType_new, thunk_TextFieldType_new, true, 0},
@@ -17160,25 +17953,25 @@ static Any thunk_TextFormat_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TextFormat[] = {
-	{"font", 's', 0, offsetof(TextFormat, font), NULL, 0},
-	{"size", 'a', 0, offsetof(TextFormat, size), NULL, 0},
-	{"color", 'a', 0, offsetof(TextFormat, color), NULL, 0},
-	{"bold", 'a', 0, offsetof(TextFormat, bold), NULL, 0},
-	{"italic", 'a', 0, offsetof(TextFormat, italic), NULL, 0},
-	{"underline", 'a', 0, offsetof(TextFormat, underline), NULL, 0},
-	{"url", 's', 0, offsetof(TextFormat, url), NULL, 0},
-	{"target", 's', 0, offsetof(TextFormat, target), NULL, 0},
-	{"align", 's', 0, offsetof(TextFormat, align), NULL, 0},
-	{"leftMargin", 'a', 0, offsetof(TextFormat, leftMargin), NULL, 0},
-	{"rightMargin", 'a', 0, offsetof(TextFormat, rightMargin), NULL, 0},
-	{"indent", 'a', 0, offsetof(TextFormat, indent), NULL, 0},
-	{"leading", 'a', 0, offsetof(TextFormat, leading), NULL, 0},
-	{"letterSpacing", 'a', 0, offsetof(TextFormat, letterSpacing), NULL, 0},
-	{"kerning", 'a', 0, offsetof(TextFormat, kerning), NULL, 0},
-	{"blockIndent", 'a', 0, offsetof(TextFormat, blockIndent), NULL, 0},
-	{"bullet", 'a', 0, offsetof(TextFormat, bullet), NULL, 0},
-	{"tabStops", 'o', 0, offsetof(TextFormat, tabStops), NULL, 0},
-	{"display", 's', 0, offsetof(TextFormat, display), NULL, 0},
+	{"font", 's', 0, offsetof(TextFormat, font), NULL, 0, NULL},
+	{"size", 'a', 0, offsetof(TextFormat, size), NULL, 0, NULL},
+	{"color", 'a', 0, offsetof(TextFormat, color), NULL, 0, NULL},
+	{"bold", 'a', 0, offsetof(TextFormat, bold), NULL, 0, NULL},
+	{"italic", 'a', 0, offsetof(TextFormat, italic), NULL, 0, NULL},
+	{"underline", 'a', 0, offsetof(TextFormat, underline), NULL, 0, NULL},
+	{"url", 's', 0, offsetof(TextFormat, url), NULL, 0, NULL},
+	{"target", 's', 0, offsetof(TextFormat, target), NULL, 0, NULL},
+	{"align", 's', 0, offsetof(TextFormat, align), NULL, 0, NULL},
+	{"leftMargin", 'a', 0, offsetof(TextFormat, leftMargin), NULL, 0, NULL},
+	{"rightMargin", 'a', 0, offsetof(TextFormat, rightMargin), NULL, 0, NULL},
+	{"indent", 'a', 0, offsetof(TextFormat, indent), NULL, 0, NULL},
+	{"leading", 'a', 0, offsetof(TextFormat, leading), NULL, 0, NULL},
+	{"letterSpacing", 'a', 0, offsetof(TextFormat, letterSpacing), NULL, 0, NULL},
+	{"kerning", 'a', 0, offsetof(TextFormat, kerning), NULL, 0, NULL},
+	{"blockIndent", 'a', 0, offsetof(TextFormat, blockIndent), NULL, 0, NULL},
+	{"bullet", 'a', 0, offsetof(TextFormat, bullet), NULL, 0, NULL},
+	{"tabStops", 'o', 0, offsetof(TextFormat, tabStops), NULL, 0, NULL},
+	{"display", 's', 0, offsetof(TextFormat, display), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_TextFormat[] = {
 	{"mergeFrom", (void *)TextFormat_mergeFrom, thunk_TextFormat_mergeFrom, false, 1, 0},
@@ -17192,15 +17985,62 @@ static Any thunk_TextLineMetrics_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TextLineMetrics[] = {
-	{"x", 'n', 0, offsetof(TextLineMetrics, x), NULL, 0},
-	{"width", 'n', 0, offsetof(TextLineMetrics, width), NULL, 0},
-	{"height", 'n', 0, offsetof(TextLineMetrics, height), NULL, 0},
-	{"ascent", 'n', 0, offsetof(TextLineMetrics, ascent), NULL, 0},
-	{"descent", 'n', 0, offsetof(TextLineMetrics, descent), NULL, 0},
-	{"leading", 'n', 0, offsetof(TextLineMetrics, leading), NULL, 0},
+	{"x", 'n', 0, offsetof(TextLineMetrics, x), NULL, 0, NULL},
+	{"width", 'n', 0, offsetof(TextLineMetrics, width), NULL, 0, NULL},
+	{"height", 'n', 0, offsetof(TextLineMetrics, height), NULL, 0, NULL},
+	{"ascent", 'n', 0, offsetof(TextLineMetrics, ascent), NULL, 0, NULL},
+	{"descent", 'n', 0, offsetof(TextLineMetrics, descent), NULL, 0, NULL},
+	{"leading", 'n', 0, offsetof(TextLineMetrics, leading), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_TextLineMetrics[] = {
 	{"$new", (void *)TextLineMetrics_new, thunk_TextLineMetrics_new, true, 0},
+};
+static Any thunk_Texture_uploadFromBitmapData(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Texture_uploadFromBitmapData((Texture *)self, (argc > 0 ? ((BitmapData *)any_to_obj(argv[0])) : ((BitmapData *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : 0));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Texture_uploadFromByteArray(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Texture_uploadFromByteArray((Texture *)self, (argc > 0 ? ((As3Bytes *)any_to_obj(argv[0])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_UINT(any_to_num(argv[2])) : 0));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Texture_uploadCompressedTextureFromByteArray(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Texture_uploadCompressedTextureFromByteArray((Texture *)self, (argc > 0 ? ((As3Bytes *)any_to_obj(argv[0])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? any_to_bool(argv[2]) : false));
+	return ANY_UNDEF;
+}
+
+static Any thunk_Texture_dispose(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	Texture_dispose((Texture *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_Texture_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(Texture_new((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? any_coerce_str(argv[2]) : "bgra")));
+}
+
+static const As3FieldInfo fields_Texture[] = {
+	{"bitmapData", 'o', 0, offsetof(Texture, bitmapData), NULL, 0, NULL},
+	{"width", 'i', 0, offsetof(Texture, width), NULL, 0, NULL},
+	{"height", 'i', 0, offsetof(Texture, height), NULL, 0, NULL},
+	{"format", 's', 0, offsetof(Texture, format), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_Texture[] = {
+	{"uploadFromBitmapData", (void *)Texture_uploadFromBitmapData, thunk_Texture_uploadFromBitmapData, false, 2, 0},
+	{"uploadFromByteArray", (void *)Texture_uploadFromByteArray, thunk_Texture_uploadFromByteArray, false, 3, 0},
+	{"uploadCompressedTextureFromByteArray", (void *)Texture_uploadCompressedTextureFromByteArray, thunk_Texture_uploadCompressedTextureFromByteArray, false, 3, 0},
+	{"dispose", (void *)Texture_dispose, thunk_Texture_dispose, false, 0, 0},
+	{"$new", (void *)Texture_new, thunk_Texture_new, true, 0},
 };
 static Any thunk_Timer_get_delay(void *self, int argc, const Any *argv)
 {
@@ -17275,10 +18115,10 @@ static Any thunk_Timer_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Timer[] = {
-	{"_delay", 'n', 0, offsetof(Timer, _delay), NULL, 'p'},
-	{"_repeatCount", 'i', 0, offsetof(Timer, _repeatCount), NULL, 'p'},
-	{"_currentCount", 'i', 0, offsetof(Timer, _currentCount), NULL, 'p'},
-	{"_id", 'u', 0, offsetof(Timer, _id), NULL, 'p'},
+	{"_delay", 'n', 0, offsetof(Timer, _delay), NULL, 'p', NULL},
+	{"_repeatCount", 'i', 0, offsetof(Timer, _repeatCount), NULL, 'p', NULL},
+	{"_currentCount", 'i', 0, offsetof(Timer, _currentCount), NULL, 'p', NULL},
+	{"_id", 'u', 0, offsetof(Timer, _id), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Timer[] = {
 	{"get_delay", (void *)Timer_get_delay, thunk_Timer_get_delay, false, 0, 0},
@@ -17306,8 +18146,8 @@ static Any thunk_TimerEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TimerEvent[] = {
-	{"TIMER", 's', 0, 0, &TimerEvent_TIMER, 0},
-	{"TIMER_COMPLETE", 's', 0, 0, &TimerEvent_TIMER_COMPLETE, 0},
+	{"TIMER", 's', 0, 0, &TimerEvent_TIMER, 0, NULL},
+	{"TIMER_COMPLETE", 's', 0, 0, &TimerEvent_TIMER_COMPLETE, 0, NULL},
 };
 static const As3MethodInfo methods_TimerEvent[] = {
 	{"clone", (void *)TimerEvent_clone, thunk_TimerEvent_clone, false, 0, 0},
@@ -17355,7 +18195,7 @@ static Any thunk_TimerManager_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TimerManager[] = {
-	{"_timers", 'o', 0, offsetof(TimerManager, _timers), NULL, 'o'},
+	{"_timers", 'o', 0, offsetof(TimerManager, _timers), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_TimerManager[] = {
 	{"destroy", (void *)TimerManager_destroy, thunk_TimerManager_destroy, false, 0, 0},
@@ -17392,8 +18232,8 @@ static Any thunk_TimerQueue_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TimerQueue[] = {
-	{"_entries", 'o', 0, 0, &TimerQueue__entries, 'p'},
-	{"_nextId", 'u', 0, 0, &TimerQueue__nextId, 'p'},
+	{"_entries", 'o', 0, 0, &TimerQueue__entries, 'p', NULL},
+	{"_nextId", 'u', 0, 0, &TimerQueue__nextId, 'p', NULL},
 };
 static const As3MethodInfo methods_TimerQueue[] = {
 	{"add", (void *)TimerQueue_add, thunk_TimerQueue_add, true, 4, 0},
@@ -17428,9 +18268,9 @@ static Any thunk_TintPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TintPlugin[] = {
-	{"API", 'n', 0, 0, &TintPlugin_API, 0},
-	{"_props", 'o', 0, 0, &TintPlugin__props, 'o'},
-	{"_transform", 'o', 0, offsetof(TintPlugin, _transform), NULL, 'o'},
+	{"API", 'n', 0, 0, &TintPlugin_API, 0, NULL},
+	{"_props", 'o', 0, 0, &TintPlugin__props, 'o', NULL},
+	{"_transform", 'o', 0, offsetof(TintPlugin, _transform), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_TintPlugin[] = {
 	{"onInitTween", (void *)TintPlugin_onInitTween, thunk_TintPlugin_onInitTween, false, 3, 0},
@@ -17473,11 +18313,11 @@ static Any thunk_ToolTip_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_ToolTip[] = {
-	{"curobj", 'a', 0, offsetof(ToolTip, curobj), NULL, 0},
-	{"tip", 'o', 0, offsetof(ToolTip, tip), NULL, 0},
-	{"tip2", 'o', 0, offsetof(ToolTip, tip2), NULL, 0},
-	{"mpos", 'o', 0, offsetof(ToolTip, mpos), NULL, 0},
-	{"delay", 'i', 0, offsetof(ToolTip, delay), NULL, 0},
+	{"curobj", 'a', 0, offsetof(ToolTip, curobj), NULL, 0, NULL},
+	{"tip", 'o', 0, offsetof(ToolTip, tip), NULL, 0, NULL},
+	{"tip2", 'o', 0, offsetof(ToolTip, tip2), NULL, 0, NULL},
+	{"mpos", 'o', 0, offsetof(ToolTip, mpos), NULL, 0, NULL},
+	{"delay", 'i', 0, offsetof(ToolTip, delay), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_ToolTip[] = {
 	{"Reset", (void *)ToolTip_Reset, thunk_ToolTip_Reset, false, 0, 0},
@@ -17519,19 +18359,19 @@ static Any thunk_TooltipBtn_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TooltipBtn[] = {
-	{"_oy", 'n', 0, 0, &TooltipBtn__oy, 'p'},
-	{"t", 'u', 0, offsetof(TooltipBtn, t), NULL, 0},
-	{"w", 'u', 0, offsetof(TooltipBtn, w), NULL, 0},
-	{"h", 'u', 0, offsetof(TooltipBtn, h), NULL, 0},
-	{"gx", 'u', 0, offsetof(TooltipBtn, gx), NULL, 0},
-	{"gy", 'u', 0, offsetof(TooltipBtn, gy), NULL, 0},
-	{"gz", 'u', 0, offsetof(TooltipBtn, gz), NULL, 0},
-	{"s", 'o', 0, offsetof(TooltipBtn, s), NULL, 0},
-	{"mix", 'u', 0, offsetof(TooltipBtn, mix), NULL, 0},
-	{"state", 'u', 0, offsetof(TooltipBtn, state), NULL, 0},
-	{"usestate", 'b', 0, offsetof(TooltipBtn, usestate), NULL, 0},
-	{"Lock", 'b', 0, offsetof(TooltipBtn, Lock), NULL, 0},
-	{"Clickback", 'a', 0, offsetof(TooltipBtn, Clickback), NULL, 0},
+	{"_oy", 'n', 0, 0, &TooltipBtn__oy, 'p', NULL},
+	{"t", 'u', 0, offsetof(TooltipBtn, t), NULL, 0, NULL},
+	{"w", 'u', 0, offsetof(TooltipBtn, w), NULL, 0, NULL},
+	{"h", 'u', 0, offsetof(TooltipBtn, h), NULL, 0, NULL},
+	{"gx", 'u', 0, offsetof(TooltipBtn, gx), NULL, 0, NULL},
+	{"gy", 'u', 0, offsetof(TooltipBtn, gy), NULL, 0, NULL},
+	{"gz", 'u', 0, offsetof(TooltipBtn, gz), NULL, 0, NULL},
+	{"s", 'o', 0, offsetof(TooltipBtn, s), NULL, 0, NULL},
+	{"mix", 'u', 0, offsetof(TooltipBtn, mix), NULL, 0, NULL},
+	{"state", 'u', 0, offsetof(TooltipBtn, state), NULL, 0, NULL},
+	{"usestate", 'b', 0, offsetof(TooltipBtn, usestate), NULL, 0, NULL},
+	{"Lock", 'b', 0, offsetof(TooltipBtn, Lock), NULL, 0, NULL},
+	{"Clickback", 'a', 0, offsetof(TooltipBtn, Clickback), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_TooltipBtn[] = {
 	{"get_OY", (void *)TooltipBtn_get_OY, thunk_TooltipBtn_get_OY, true, 0, 0},
@@ -17623,9 +18463,9 @@ static Any thunk_Transform_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Transform[] = {
-	{"_o", 'o', 0, offsetof(Transform, _o), NULL, 'p'},
-	{"_m3", 'o', 0, offsetof(Transform, _m3), NULL, 'p'},
-	{"_pp", 'o', 0, offsetof(Transform, _pp), NULL, 'p'},
+	{"_o", 'o', 0, offsetof(Transform, _o), NULL, 'p', NULL},
+	{"_m3", 'o', 0, offsetof(Transform, _m3), NULL, 'p', NULL},
+	{"_pp", 'o', 0, offsetof(Transform, _pp), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_Transform[] = {
 	{"get_matrix3D", (void *)Transform_get_matrix3D, thunk_Transform_get_matrix3D, false, 0, 0},
@@ -17836,30 +18676,30 @@ static Any thunk_TweenCore_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TweenCore[] = {
-	{"_classInitted", 'b', 0, 0, &TweenCore__classInitted, 'o'},
-	{"version", 'n', 0, 0, &TweenCore_version, 0},
-	{"_delay", 'n', 0, offsetof(TweenCore, _delay), NULL, 'o'},
-	{"_hasUpdate", 'b', 0, offsetof(TweenCore, _hasUpdate), NULL, 'o'},
-	{"_rawPrevTime", 'n', 0, offsetof(TweenCore, _rawPrevTime), NULL, 'o'},
-	{"vars", 'a', 0, offsetof(TweenCore, vars), NULL, 0},
-	{"active", 'b', 0, offsetof(TweenCore, active), NULL, 0},
-	{"gc", 'b', 0, offsetof(TweenCore, gc), NULL, 0},
-	{"initted", 'b', 0, offsetof(TweenCore, initted), NULL, 0},
-	{"timeline", 'o', 0, offsetof(TweenCore, timeline), NULL, 0},
-	{"cachedStartTime", 'n', 0, offsetof(TweenCore, cachedStartTime), NULL, 0},
-	{"cachedTime", 'n', 0, offsetof(TweenCore, cachedTime), NULL, 0},
-	{"cachedTotalTime", 'n', 0, offsetof(TweenCore, cachedTotalTime), NULL, 0},
-	{"cachedDuration", 'n', 0, offsetof(TweenCore, cachedDuration), NULL, 0},
-	{"cachedTotalDuration", 'n', 0, offsetof(TweenCore, cachedTotalDuration), NULL, 0},
-	{"cachedTimeScale", 'n', 0, offsetof(TweenCore, cachedTimeScale), NULL, 0},
-	{"cachedPauseTime", 'n', 0, offsetof(TweenCore, cachedPauseTime), NULL, 0},
-	{"cachedReversed", 'b', 0, offsetof(TweenCore, cachedReversed), NULL, 0},
-	{"nextNode", 'o', 0, offsetof(TweenCore, nextNode), NULL, 0},
-	{"prevNode", 'o', 0, offsetof(TweenCore, prevNode), NULL, 0},
-	{"cachedOrphan", 'b', 0, offsetof(TweenCore, cachedOrphan), NULL, 0},
-	{"cacheIsDirty", 'b', 0, offsetof(TweenCore, cacheIsDirty), NULL, 0},
-	{"cachedPaused", 'b', 0, offsetof(TweenCore, cachedPaused), NULL, 0},
-	{"data", 'a', 0, offsetof(TweenCore, data), NULL, 0},
+	{"_classInitted", 'b', 0, 0, &TweenCore__classInitted, 'o', NULL},
+	{"version", 'n', 0, 0, &TweenCore_version, 0, NULL},
+	{"_delay", 'n', 0, offsetof(TweenCore, _delay), NULL, 'o', NULL},
+	{"_hasUpdate", 'b', 0, offsetof(TweenCore, _hasUpdate), NULL, 'o', NULL},
+	{"_rawPrevTime", 'n', 0, offsetof(TweenCore, _rawPrevTime), NULL, 'o', NULL},
+	{"vars", 'a', 0, offsetof(TweenCore, vars), NULL, 0, NULL},
+	{"active", 'b', 0, offsetof(TweenCore, active), NULL, 0, NULL},
+	{"gc", 'b', 0, offsetof(TweenCore, gc), NULL, 0, NULL},
+	{"initted", 'b', 0, offsetof(TweenCore, initted), NULL, 0, NULL},
+	{"timeline", 'o', 0, offsetof(TweenCore, timeline), NULL, 0, NULL},
+	{"cachedStartTime", 'n', 0, offsetof(TweenCore, cachedStartTime), NULL, 0, NULL},
+	{"cachedTime", 'n', 0, offsetof(TweenCore, cachedTime), NULL, 0, NULL},
+	{"cachedTotalTime", 'n', 0, offsetof(TweenCore, cachedTotalTime), NULL, 0, NULL},
+	{"cachedDuration", 'n', 0, offsetof(TweenCore, cachedDuration), NULL, 0, NULL},
+	{"cachedTotalDuration", 'n', 0, offsetof(TweenCore, cachedTotalDuration), NULL, 0, NULL},
+	{"cachedTimeScale", 'n', 0, offsetof(TweenCore, cachedTimeScale), NULL, 0, NULL},
+	{"cachedPauseTime", 'n', 0, offsetof(TweenCore, cachedPauseTime), NULL, 0, NULL},
+	{"cachedReversed", 'b', 0, offsetof(TweenCore, cachedReversed), NULL, 0, NULL},
+	{"nextNode", 'o', 0, offsetof(TweenCore, nextNode), NULL, 0, NULL},
+	{"prevNode", 'o', 0, offsetof(TweenCore, prevNode), NULL, 0, NULL},
+	{"cachedOrphan", 'b', 0, offsetof(TweenCore, cachedOrphan), NULL, 0, NULL},
+	{"cacheIsDirty", 'b', 0, offsetof(TweenCore, cacheIsDirty), NULL, 0, NULL},
+	{"cachedPaused", 'b', 0, offsetof(TweenCore, cachedPaused), NULL, 0, NULL},
+	{"data", 'a', 0, offsetof(TweenCore, data), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_TweenCore[] = {
 	{"play", (void *)TweenCore_play, thunk_TweenCore_play, false, 0, 0},
@@ -17905,13 +18745,13 @@ static Any thunk_TweenEvent_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TweenEvent[] = {
-	{"VERSION", 'n', 0, 0, &TweenEvent_VERSION, 0},
-	{"START", 's', 0, 0, &TweenEvent_START, 0},
-	{"UPDATE", 's', 0, 0, &TweenEvent_UPDATE, 0},
-	{"COMPLETE", 's', 0, 0, &TweenEvent_COMPLETE, 0},
-	{"REVERSE_COMPLETE", 's', 0, 0, &TweenEvent_REVERSE_COMPLETE, 0},
-	{"REPEAT", 's', 0, 0, &TweenEvent_REPEAT, 0},
-	{"INIT", 's', 0, 0, &TweenEvent_INIT, 0},
+	{"VERSION", 'n', 0, 0, &TweenEvent_VERSION, 0, NULL},
+	{"START", 's', 0, 0, &TweenEvent_START, 0, NULL},
+	{"UPDATE", 's', 0, 0, &TweenEvent_UPDATE, 0, NULL},
+	{"COMPLETE", 's', 0, 0, &TweenEvent_COMPLETE, 0, NULL},
+	{"REVERSE_COMPLETE", 's', 0, 0, &TweenEvent_REVERSE_COMPLETE, 0, NULL},
+	{"REPEAT", 's', 0, 0, &TweenEvent_REPEAT, 0, NULL},
+	{"INIT", 's', 0, 0, &TweenEvent_INIT, 0, NULL},
 };
 static const As3MethodInfo methods_TweenEvent[] = {
 	{"clone", (void *)TweenEvent_clone, thunk_TweenEvent_clone, false, 0, 0},
@@ -18009,28 +18849,28 @@ static Any thunk_TweenLite_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TweenLite[] = {
-	{"onPluginEvent", 'a', 0, 0, &TweenLite_onPluginEvent, 0},
-	{"overwriteManager", 'a', 0, 0, &TweenLite_overwriteManager, 0},
-	{"rootFrame", 'n', 0, 0, &TweenLite_rootFrame, 0},
-	{"rootTimeline", 'o', 0, 0, &TweenLite_rootTimeline, 0},
-	{"rootFramesTimeline", 'o', 0, 0, &TweenLite_rootFramesTimeline, 0},
-	{"version", 'n', 0, 0, &TweenLite_version, 0},
-	{"plugins", 'a', 0, 0, &TweenLite_plugins, 0},
-	{"fastEaseLookup", 'o', 0, 0, &TweenLite_fastEaseLookup, 0},
-	{"killDelayedCallsTo", 'a', 0, 0, &TweenLite_killDelayedCallsTo, 0},
-	{"defaultEase", 'a', 0, 0, &TweenLite_defaultEase, 0},
-	{"masterList", 'o', 0, 0, &TweenLite_masterList, 0},
-	{"_shape", 'o', 0, 0, &TweenLite__shape, 'p'},
-	{"_reservedProps", 'a', 0, 0, &TweenLite__reservedProps, 'o'},
-	{"target", 'a', 0, offsetof(TweenLite, target), NULL, 0},
-	{"propTweenLookup", 'a', 0, offsetof(TweenLite, propTweenLookup), NULL, 0},
-	{"ratio", 'n', 0, offsetof(TweenLite, ratio), NULL, 0},
-	{"cachedPT1", 'o', 0, offsetof(TweenLite, cachedPT1), NULL, 0},
-	{"_ease", 'a', 0, offsetof(TweenLite, _ease), NULL, 'o'},
-	{"_overwrite", 'i', 0, offsetof(TweenLite, _overwrite), NULL, 'o'},
-	{"_overwrittenProps", 'a', 0, offsetof(TweenLite, _overwrittenProps), NULL, 'o'},
-	{"_hasPlugins", 'b', 0, offsetof(TweenLite, _hasPlugins), NULL, 'o'},
-	{"_notifyPluginsOfEnabled", 'b', 0, offsetof(TweenLite, _notifyPluginsOfEnabled), NULL, 'o'},
+	{"onPluginEvent", 'a', 0, 0, &TweenLite_onPluginEvent, 0, NULL},
+	{"overwriteManager", 'a', 0, 0, &TweenLite_overwriteManager, 0, NULL},
+	{"rootFrame", 'n', 0, 0, &TweenLite_rootFrame, 0, NULL},
+	{"rootTimeline", 'o', 0, 0, &TweenLite_rootTimeline, 0, NULL},
+	{"rootFramesTimeline", 'o', 0, 0, &TweenLite_rootFramesTimeline, 0, NULL},
+	{"version", 'n', 0, 0, &TweenLite_version, 0, NULL},
+	{"plugins", 'a', 0, 0, &TweenLite_plugins, 0, NULL},
+	{"fastEaseLookup", 'o', 0, 0, &TweenLite_fastEaseLookup, 0, NULL},
+	{"killDelayedCallsTo", 'a', 0, 0, &TweenLite_killDelayedCallsTo, 0, NULL},
+	{"defaultEase", 'a', 0, 0, &TweenLite_defaultEase, 0, NULL},
+	{"masterList", 'o', 0, 0, &TweenLite_masterList, 0, NULL},
+	{"_shape", 'o', 0, 0, &TweenLite__shape, 'p', NULL},
+	{"_reservedProps", 'a', 0, 0, &TweenLite__reservedProps, 'o', NULL},
+	{"target", 'a', 0, offsetof(TweenLite, target), NULL, 0, NULL},
+	{"propTweenLookup", 'a', 0, offsetof(TweenLite, propTweenLookup), NULL, 0, NULL},
+	{"ratio", 'n', 0, offsetof(TweenLite, ratio), NULL, 0, NULL},
+	{"cachedPT1", 'o', 0, offsetof(TweenLite, cachedPT1), NULL, 0, NULL},
+	{"_ease", 'a', 0, offsetof(TweenLite, _ease), NULL, 'o', NULL},
+	{"_overwrite", 'i', 0, offsetof(TweenLite, _overwrite), NULL, 'o', NULL},
+	{"_overwrittenProps", 'a', 0, offsetof(TweenLite, _overwrittenProps), NULL, 'o', NULL},
+	{"_hasPlugins", 'b', 0, offsetof(TweenLite, _hasPlugins), NULL, 'o', NULL},
+	{"_notifyPluginsOfEnabled", 'b', 0, offsetof(TweenLite, _notifyPluginsOfEnabled), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_TweenLite[] = {
 	{"initClass", (void *)TweenLite_initClass, thunk_TweenLite_initClass, true, 0, 0},
@@ -18336,18 +19176,18 @@ static Any thunk_TweenMax_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TweenMax[] = {
-	{"version", 'n', 0, 0, &TweenMax_version, 0},
-	{"_overwriteMode", 'i', 0, 0, &TweenMax__overwriteMode, 'p'},
-	{"killTweensOf", 'a', 0, 0, &TweenMax_killTweensOf, 0},
-	{"killDelayedCallsTo", 'a', 0, 0, &TweenMax_killDelayedCallsTo, 0},
-	{"_dispatcher", 'o', 0, offsetof(TweenMax, _dispatcher), NULL, 'o'},
-	{"_hasUpdateListener", 'b', 0, offsetof(TweenMax, _hasUpdateListener), NULL, 'o'},
-	{"_repeat", 'i', 0, offsetof(TweenMax, _repeat), NULL, 'o'},
-	{"_repeatDelay", 'n', 0, offsetof(TweenMax, _repeatDelay), NULL, 'o'},
-	{"_cyclesComplete", 'i', 0, offsetof(TweenMax, _cyclesComplete), NULL, 'o'},
-	{"_easePower", 'i', 0, offsetof(TweenMax, _easePower), NULL, 'o'},
-	{"_easeType", 'i', 0, offsetof(TweenMax, _easeType), NULL, 'o'},
-	{"yoyo", 'b', 0, offsetof(TweenMax, yoyo), NULL, 0},
+	{"version", 'n', 0, 0, &TweenMax_version, 0, NULL},
+	{"_overwriteMode", 'i', 0, 0, &TweenMax__overwriteMode, 'p', NULL},
+	{"killTweensOf", 'a', 0, 0, &TweenMax_killTweensOf, 0, NULL},
+	{"killDelayedCallsTo", 'a', 0, 0, &TweenMax_killDelayedCallsTo, 0, NULL},
+	{"_dispatcher", 'o', 0, offsetof(TweenMax, _dispatcher), NULL, 'o', NULL},
+	{"_hasUpdateListener", 'b', 0, offsetof(TweenMax, _hasUpdateListener), NULL, 'o', NULL},
+	{"_repeat", 'i', 0, offsetof(TweenMax, _repeat), NULL, 'o', NULL},
+	{"_repeatDelay", 'n', 0, offsetof(TweenMax, _repeatDelay), NULL, 'o', NULL},
+	{"_cyclesComplete", 'i', 0, offsetof(TweenMax, _cyclesComplete), NULL, 'o', NULL},
+	{"_easePower", 'i', 0, offsetof(TweenMax, _easePower), NULL, 'o', NULL},
+	{"_easeType", 'i', 0, offsetof(TweenMax, _easeType), NULL, 'o', NULL},
+	{"yoyo", 'b', 0, offsetof(TweenMax, yoyo), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_TweenMax[] = {
 	{"to", (void *)TweenMax_to, thunk_TweenMax_to, true, 3, 0},
@@ -18454,19 +19294,19 @@ static Any thunk_TweenPlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_TweenPlugin[] = {
-	{"VERSION", 'n', 0, 0, &TweenPlugin_VERSION, 0},
-	{"API", 'n', 0, 0, &TweenPlugin_API, 0},
-	{"propName", 's', 0, offsetof(TweenPlugin, propName), NULL, 0},
-	{"overwriteProps", 'o', 0, offsetof(TweenPlugin, overwriteProps), NULL, 0},
-	{"round", 'b', 0, offsetof(TweenPlugin, round_), NULL, 0},
-	{"priority", 'i', 0, offsetof(TweenPlugin, priority), NULL, 0},
-	{"activeDisable", 'b', 0, offsetof(TweenPlugin, activeDisable), NULL, 0},
-	{"onInitAllProps", 'a', 0, offsetof(TweenPlugin, onInitAllProps), NULL, 0},
-	{"onComplete", 'a', 0, offsetof(TweenPlugin, onComplete), NULL, 0},
-	{"onEnable", 'a', 0, offsetof(TweenPlugin, onEnable), NULL, 0},
-	{"onDisable", 'a', 0, offsetof(TweenPlugin, onDisable), NULL, 0},
-	{"_tweens", 'o', 0, offsetof(TweenPlugin, _tweens), NULL, 'o'},
-	{"_changeFactor", 'n', 0, offsetof(TweenPlugin, _changeFactor), NULL, 'o'},
+	{"VERSION", 'n', 0, 0, &TweenPlugin_VERSION, 0, NULL},
+	{"API", 'n', 0, 0, &TweenPlugin_API, 0, NULL},
+	{"propName", 's', 0, offsetof(TweenPlugin, propName), NULL, 0, NULL},
+	{"overwriteProps", 'o', 0, offsetof(TweenPlugin, overwriteProps), NULL, 0, NULL},
+	{"round", 'b', 0, offsetof(TweenPlugin, round_), NULL, 0, NULL},
+	{"priority", 'i', 0, offsetof(TweenPlugin, priority), NULL, 0, NULL},
+	{"activeDisable", 'b', 0, offsetof(TweenPlugin, activeDisable), NULL, 0, NULL},
+	{"onInitAllProps", 'a', 0, offsetof(TweenPlugin, onInitAllProps), NULL, 0, NULL},
+	{"onComplete", 'a', 0, offsetof(TweenPlugin, onComplete), NULL, 0, NULL},
+	{"onEnable", 'a', 0, offsetof(TweenPlugin, onEnable), NULL, 0, NULL},
+	{"onDisable", 'a', 0, offsetof(TweenPlugin, onDisable), NULL, 0, NULL},
+	{"_tweens", 'o', 0, offsetof(TweenPlugin, _tweens), NULL, 'o', NULL},
+	{"_changeFactor", 'n', 0, offsetof(TweenPlugin, _changeFactor), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_TweenPlugin[] = {
 	{"onTweenEvent", (void *)TweenPlugin_onTweenEvent, thunk_TweenPlugin_onTweenEvent, true, 2, 'p'},
@@ -18531,7 +19371,7 @@ static Any thunk_URICodec_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_URICodec[] = {
-	{"HEX", 's', 0, 0, &URICodec_HEX, 'p'},
+	{"HEX", 's', 0, 0, &URICodec_HEX, 'p', NULL},
 };
 static const As3MethodInfo methods_URICodec[] = {
 	{"hex2", (void *)URICodec_hex2, thunk_URICodec_hex2, true, 1, 'p'},
@@ -18578,11 +19418,11 @@ static Any thunk_URLLoader_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_URLLoader[] = {
-	{"data", 'a', 0, offsetof(URLLoader, data), NULL, 0},
-	{"dataFormat", 's', 0, offsetof(URLLoader, dataFormat), NULL, 0},
-	{"bytesLoaded", 'u', 0, offsetof(URLLoader, bytesLoaded), NULL, 0},
-	{"bytesTotal", 'u', 0, offsetof(URLLoader, bytesTotal), NULL, 0},
-	{"_loading", 'i', 0, offsetof(URLLoader, _loading), NULL, 'p'},
+	{"data", 'a', 0, offsetof(URLLoader, data), NULL, 0, NULL},
+	{"dataFormat", 's', 0, offsetof(URLLoader, dataFormat), NULL, 0, NULL},
+	{"bytesLoaded", 'u', 0, offsetof(URLLoader, bytesLoaded), NULL, 0, NULL},
+	{"bytesTotal", 'u', 0, offsetof(URLLoader, bytesTotal), NULL, 0, NULL},
+	{"_loading", 'i', 0, offsetof(URLLoader, _loading), NULL, 'p', NULL},
 };
 static const As3MethodInfo methods_URLLoader[] = {
 	{"isLocal", (void *)URLLoader_isLocal, thunk_URLLoader_isLocal, true, 1, 0},
@@ -18597,9 +19437,9 @@ static Any thunk_URLLoaderDataFormat_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_URLLoaderDataFormat[] = {
-	{"BINARY", 's', 0, 0, &URLLoaderDataFormat_BINARY, 0},
-	{"TEXT", 's', 0, 0, &URLLoaderDataFormat_TEXT, 0},
-	{"VARIABLES", 's', 0, 0, &URLLoaderDataFormat_VARIABLES, 0},
+	{"BINARY", 's', 0, 0, &URLLoaderDataFormat_BINARY, 0, NULL},
+	{"TEXT", 's', 0, 0, &URLLoaderDataFormat_TEXT, 0, NULL},
+	{"VARIABLES", 's', 0, 0, &URLLoaderDataFormat_VARIABLES, 0, NULL},
 };
 static const As3MethodInfo methods_URLLoaderDataFormat[] = {
 	{"$new", (void *)URLLoaderDataFormat_new, thunk_URLLoaderDataFormat_new, true, 0},
@@ -18611,19 +19451,19 @@ static Any thunk_URLRequest_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_URLRequest[] = {
-	{"url", 's', 0, offsetof(URLRequest, url), NULL, 0},
-	{"method", 's', 0, offsetof(URLRequest, method), NULL, 0},
-	{"data", 'a', 0, offsetof(URLRequest, data), NULL, 0},
-	{"contentType", 's', 0, offsetof(URLRequest, contentType), NULL, 0},
-	{"requestHeaders", 'o', 0, offsetof(URLRequest, requestHeaders), NULL, 0},
-	{"digest", 's', 0, offsetof(URLRequest, digest), NULL, 0},
-	{"followRedirects", 'b', 0, offsetof(URLRequest, followRedirects), NULL, 0},
-	{"cacheResponse", 'b', 0, offsetof(URLRequest, cacheResponse), NULL, 0},
-	{"useCache", 'b', 0, offsetof(URLRequest, useCache), NULL, 0},
-	{"manageCookies", 'b', 0, offsetof(URLRequest, manageCookies), NULL, 0},
-	{"idleTimeout", 'n', 0, offsetof(URLRequest, idleTimeout), NULL, 0},
-	{"userAgent", 's', 0, offsetof(URLRequest, userAgent), NULL, 0},
-	{"authenticate", 'b', 0, offsetof(URLRequest, authenticate), NULL, 0},
+	{"url", 's', 0, offsetof(URLRequest, url), NULL, 0, NULL},
+	{"method", 's', 0, offsetof(URLRequest, method), NULL, 0, NULL},
+	{"data", 'a', 0, offsetof(URLRequest, data), NULL, 0, NULL},
+	{"contentType", 's', 0, offsetof(URLRequest, contentType), NULL, 0, NULL},
+	{"requestHeaders", 'o', 0, offsetof(URLRequest, requestHeaders), NULL, 0, NULL},
+	{"digest", 's', 0, offsetof(URLRequest, digest), NULL, 0, NULL},
+	{"followRedirects", 'b', 0, offsetof(URLRequest, followRedirects), NULL, 0, NULL},
+	{"cacheResponse", 'b', 0, offsetof(URLRequest, cacheResponse), NULL, 0, NULL},
+	{"useCache", 'b', 0, offsetof(URLRequest, useCache), NULL, 0, NULL},
+	{"manageCookies", 'b', 0, offsetof(URLRequest, manageCookies), NULL, 0, NULL},
+	{"idleTimeout", 'n', 0, offsetof(URLRequest, idleTimeout), NULL, 0, NULL},
+	{"userAgent", 's', 0, offsetof(URLRequest, userAgent), NULL, 0, NULL},
+	{"authenticate", 'b', 0, offsetof(URLRequest, authenticate), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_URLRequest[] = {
 	{"$new", (void *)URLRequest_new, thunk_URLRequest_new, true, 0},
@@ -18635,12 +19475,12 @@ static Any thunk_URLRequestMethod_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_URLRequestMethod[] = {
-	{"GET", 's', 0, 0, &URLRequestMethod_GET, 0},
-	{"POST", 's', 0, 0, &URLRequestMethod_POST, 0},
-	{"PUT", 's', 0, 0, &URLRequestMethod_PUT, 0},
-	{"DELETE", 's', 0, 0, &URLRequestMethod_DELETE, 0},
-	{"HEAD", 's', 0, 0, &URLRequestMethod_HEAD, 0},
-	{"OPTIONS", 's', 0, 0, &URLRequestMethod_OPTIONS, 0},
+	{"GET", 's', 0, 0, &URLRequestMethod_GET, 0, NULL},
+	{"POST", 's', 0, 0, &URLRequestMethod_POST, 0, NULL},
+	{"PUT", 's', 0, 0, &URLRequestMethod_PUT, 0, NULL},
+	{"DELETE", 's', 0, 0, &URLRequestMethod_DELETE, 0, NULL},
+	{"HEAD", 's', 0, 0, &URLRequestMethod_HEAD, 0, NULL},
+	{"OPTIONS", 's', 0, 0, &URLRequestMethod_OPTIONS, 0, NULL},
 };
 static const As3MethodInfo methods_URLRequestMethod[] = {
 	{"$new", (void *)URLRequestMethod_new, thunk_URLRequestMethod_new, true, 0},
@@ -18697,10 +19537,10 @@ static Any thunk_URLStream_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_URLStream[] = {
-	{"_bytes", 'o', 0, offsetof(URLStream, _bytes), NULL, 'p'},
-	{"connected", 'b', 0, offsetof(URLStream, connected), NULL, 0},
-	{"endian", 's', 0, offsetof(URLStream, endian), NULL, 0},
-	{"objectEncoding", 'u', 0, offsetof(URLStream, objectEncoding), NULL, 0},
+	{"_bytes", 'o', 0, offsetof(URLStream, _bytes), NULL, 'p', NULL},
+	{"connected", 'b', 0, offsetof(URLStream, connected), NULL, 0, NULL},
+	{"endian", 's', 0, offsetof(URLStream, endian), NULL, 0, NULL},
+	{"objectEncoding", 'u', 0, offsetof(URLStream, objectEncoding), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_URLStream[] = {
 	{"load", (void *)URLStream_load, thunk_URLStream_load, false, 1, 0},
@@ -18931,41 +19771,41 @@ static Any thunk_VCR_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_VCR[] = {
-	{"FILE_TYPES", 'o', 0, 0, &VCR_FILE_TYPES, 'o'},
-	{"DEFAULT_FILE_NAME", 's', 0, 0, &VCR_DEFAULT_FILE_NAME, 'o'},
-	{"ImgOpen", 'o', 0, offsetof(VCR, ImgOpen), NULL, 'o'},
-	{"ImgRecordOff", 'o', 0, offsetof(VCR, ImgRecordOff), NULL, 'o'},
-	{"ImgRecordOn", 'o', 0, offsetof(VCR, ImgRecordOn), NULL, 'o'},
-	{"ImgStop", 'o', 0, offsetof(VCR, ImgStop), NULL, 'o'},
-	{"ImgFlixel", 'o', 0, offsetof(VCR, ImgFlixel), NULL, 'o'},
-	{"ImgRestart", 'o', 0, offsetof(VCR, ImgRestart), NULL, 'o'},
-	{"ImgPause", 'o', 0, offsetof(VCR, ImgPause), NULL, 'o'},
-	{"ImgPlay", 'o', 0, offsetof(VCR, ImgPlay), NULL, 'o'},
-	{"ImgStep", 'o', 0, offsetof(VCR, ImgStep), NULL, 'o'},
-	{"paused", 'b', 0, offsetof(VCR, paused), NULL, 0},
-	{"stepRequested", 'b', 0, offsetof(VCR, stepRequested), NULL, 0},
-	{"_open", 'o', 0, offsetof(VCR, _open), NULL, 'o'},
-	{"_recordOff", 'o', 0, offsetof(VCR, _recordOff), NULL, 'o'},
-	{"_recordOn", 'o', 0, offsetof(VCR, _recordOn), NULL, 'o'},
-	{"_stop", 'o', 0, offsetof(VCR, _stop), NULL, 'o'},
-	{"_flixel", 'o', 0, offsetof(VCR, _flixel), NULL, 'o'},
-	{"_restart", 'o', 0, offsetof(VCR, _restart), NULL, 'o'},
-	{"_pause", 'o', 0, offsetof(VCR, _pause), NULL, 'o'},
-	{"_play", 'o', 0, offsetof(VCR, _play), NULL, 'o'},
-	{"_step", 'o', 0, offsetof(VCR, _step), NULL, 'o'},
-	{"_overOpen", 'b', 0, offsetof(VCR, _overOpen), NULL, 'o'},
-	{"_overRecord", 'b', 0, offsetof(VCR, _overRecord), NULL, 'o'},
-	{"_overRestart", 'b', 0, offsetof(VCR, _overRestart), NULL, 'o'},
-	{"_overPause", 'b', 0, offsetof(VCR, _overPause), NULL, 'o'},
-	{"_overStep", 'b', 0, offsetof(VCR, _overStep), NULL, 'o'},
-	{"_pressingOpen", 'b', 0, offsetof(VCR, _pressingOpen), NULL, 'o'},
-	{"_pressingRecord", 'b', 0, offsetof(VCR, _pressingRecord), NULL, 'o'},
-	{"_pressingRestart", 'b', 0, offsetof(VCR, _pressingRestart), NULL, 'o'},
-	{"_pressingPause", 'b', 0, offsetof(VCR, _pressingPause), NULL, 'o'},
-	{"_pressingStep", 'b', 0, offsetof(VCR, _pressingStep), NULL, 'o'},
-	{"_file", 'o', 0, offsetof(VCR, _file), NULL, 'o'},
-	{"_runtimeDisplay", 'o', 0, offsetof(VCR, _runtimeDisplay), NULL, 'o'},
-	{"_runtime", 'u', 0, offsetof(VCR, _runtime), NULL, 'o'},
+	{"FILE_TYPES", 'o', 0, 0, &VCR_FILE_TYPES, 'o', NULL},
+	{"DEFAULT_FILE_NAME", 's', 0, 0, &VCR_DEFAULT_FILE_NAME, 'o', NULL},
+	{"ImgOpen", 'o', 0, offsetof(VCR, ImgOpen), NULL, 'o', NULL},
+	{"ImgRecordOff", 'o', 0, offsetof(VCR, ImgRecordOff), NULL, 'o', NULL},
+	{"ImgRecordOn", 'o', 0, offsetof(VCR, ImgRecordOn), NULL, 'o', NULL},
+	{"ImgStop", 'o', 0, offsetof(VCR, ImgStop), NULL, 'o', NULL},
+	{"ImgFlixel", 'o', 0, offsetof(VCR, ImgFlixel), NULL, 'o', NULL},
+	{"ImgRestart", 'o', 0, offsetof(VCR, ImgRestart), NULL, 'o', NULL},
+	{"ImgPause", 'o', 0, offsetof(VCR, ImgPause), NULL, 'o', NULL},
+	{"ImgPlay", 'o', 0, offsetof(VCR, ImgPlay), NULL, 'o', NULL},
+	{"ImgStep", 'o', 0, offsetof(VCR, ImgStep), NULL, 'o', NULL},
+	{"paused", 'b', 0, offsetof(VCR, paused), NULL, 0, NULL},
+	{"stepRequested", 'b', 0, offsetof(VCR, stepRequested), NULL, 0, NULL},
+	{"_open", 'o', 0, offsetof(VCR, _open), NULL, 'o', NULL},
+	{"_recordOff", 'o', 0, offsetof(VCR, _recordOff), NULL, 'o', NULL},
+	{"_recordOn", 'o', 0, offsetof(VCR, _recordOn), NULL, 'o', NULL},
+	{"_stop", 'o', 0, offsetof(VCR, _stop), NULL, 'o', NULL},
+	{"_flixel", 'o', 0, offsetof(VCR, _flixel), NULL, 'o', NULL},
+	{"_restart", 'o', 0, offsetof(VCR, _restart), NULL, 'o', NULL},
+	{"_pause", 'o', 0, offsetof(VCR, _pause), NULL, 'o', NULL},
+	{"_play", 'o', 0, offsetof(VCR, _play), NULL, 'o', NULL},
+	{"_step", 'o', 0, offsetof(VCR, _step), NULL, 'o', NULL},
+	{"_overOpen", 'b', 0, offsetof(VCR, _overOpen), NULL, 'o', NULL},
+	{"_overRecord", 'b', 0, offsetof(VCR, _overRecord), NULL, 'o', NULL},
+	{"_overRestart", 'b', 0, offsetof(VCR, _overRestart), NULL, 'o', NULL},
+	{"_overPause", 'b', 0, offsetof(VCR, _overPause), NULL, 'o', NULL},
+	{"_overStep", 'b', 0, offsetof(VCR, _overStep), NULL, 'o', NULL},
+	{"_pressingOpen", 'b', 0, offsetof(VCR, _pressingOpen), NULL, 'o', NULL},
+	{"_pressingRecord", 'b', 0, offsetof(VCR, _pressingRecord), NULL, 'o', NULL},
+	{"_pressingRestart", 'b', 0, offsetof(VCR, _pressingRestart), NULL, 'o', NULL},
+	{"_pressingPause", 'b', 0, offsetof(VCR, _pressingPause), NULL, 'o', NULL},
+	{"_pressingStep", 'b', 0, offsetof(VCR, _pressingStep), NULL, 'o', NULL},
+	{"_file", 'o', 0, offsetof(VCR, _file), NULL, 'o', NULL},
+	{"_runtimeDisplay", 'o', 0, offsetof(VCR, _runtimeDisplay), NULL, 'o', NULL},
+	{"_runtime", 'u', 0, offsetof(VCR, _runtime), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_VCR[] = {
 	{"destroy", (void *)VCR_destroy, thunk_VCR_destroy, false, 0, 0},
@@ -19212,13 +20052,13 @@ static Any thunk_Vector3D_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Vector3D[] = {
-	{"X_AXIS", 'o', 0, 0, &Vector3D_X_AXIS, 0},
-	{"Y_AXIS", 'o', 0, 0, &Vector3D_Y_AXIS, 0},
-	{"Z_AXIS", 'o', 0, 0, &Vector3D_Z_AXIS, 0},
-	{"x", 'n', 0, offsetof(Vector3D, x), NULL, 0},
-	{"y", 'n', 0, offsetof(Vector3D, y), NULL, 0},
-	{"z", 'n', 0, offsetof(Vector3D, z), NULL, 0},
-	{"w", 'n', 0, offsetof(Vector3D, w), NULL, 0},
+	{"X_AXIS", 'o', 0, 0, &Vector3D_X_AXIS, 0, NULL},
+	{"Y_AXIS", 'o', 0, 0, &Vector3D_Y_AXIS, 0, NULL},
+	{"Z_AXIS", 'o', 0, 0, &Vector3D_Z_AXIS, 0, NULL},
+	{"x", 'n', 0, offsetof(Vector3D, x), NULL, 0, NULL},
+	{"y", 'n', 0, offsetof(Vector3D, y), NULL, 0, NULL},
+	{"z", 'n', 0, offsetof(Vector3D, z), NULL, 0, NULL},
+	{"w", 'n', 0, offsetof(Vector3D, w), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Vector3D[] = {
 	{"get_length", (void *)Vector3D_get_length, thunk_Vector3D_get_length, false, 0, 0},
@@ -19242,6 +20082,44 @@ static const As3MethodInfo methods_Vector3D[] = {
 	{"distance", (void *)Vector3D_distance, thunk_Vector3D_distance, true, 2, 0},
 	{"toString", (void *)Vector3D_toString, thunk_Vector3D_toString, false, 0, 0},
 	{"$new", (void *)Vector3D_new, thunk_Vector3D_new, true, 0},
+};
+static Any thunk_VertexBuffer3D_uploadFromVector(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	VertexBuffer3D_uploadFromVector((VertexBuffer3D *)self, (argc > 0 ? ((As3List *)any_to_obj(argv[0])) : ((As3List *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_VertexBuffer3D_uploadFromByteArray(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	VertexBuffer3D_uploadFromByteArray((VertexBuffer3D *)self, (argc > 0 ? ((As3Bytes *)any_to_obj(argv[0])) : ((As3Bytes *)any_to_obj(ANY_UNDEF))), (argc > 1 ? AS3_UINT(any_to_num(argv[1])) : AS3_UINT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_VertexBuffer3D_dispose(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	VertexBuffer3D_dispose((VertexBuffer3D *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_VertexBuffer3D_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(VertexBuffer3D_new((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static const As3FieldInfo fields_VertexBuffer3D[] = {
+	{"data", 'o', 0, offsetof(VertexBuffer3D, data), NULL, 0, NULL},
+	{"numVertices", 'i', 0, offsetof(VertexBuffer3D, numVertices), NULL, 0, NULL},
+	{"data32PerVertex", 'i', 0, offsetof(VertexBuffer3D, data32PerVertex), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_VertexBuffer3D[] = {
+	{"uploadFromVector", (void *)VertexBuffer3D_uploadFromVector, thunk_VertexBuffer3D_uploadFromVector, false, 3, 0},
+	{"uploadFromByteArray", (void *)VertexBuffer3D_uploadFromByteArray, thunk_VertexBuffer3D_uploadFromByteArray, false, 4, 0},
+	{"dispose", (void *)VertexBuffer3D_dispose, thunk_VertexBuffer3D_dispose, false, 0, 0},
+	{"$new", (void *)VertexBuffer3D_new, thunk_VertexBuffer3D_new, true, 0},
 };
 static Any thunk_Video_attachNetStream(void *self, int argc, const Any *argv)
 {
@@ -19271,12 +20149,10 @@ static Any thunk_Video_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Video[] = {
-	{"deblocking", 'i', 0, offsetof(Video, deblocking), NULL, 0},
-	{"smoothing", 'b', 0, offsetof(Video, smoothing), NULL, 0},
-	{"videoWidth", 'i', 0, offsetof(Video, videoWidth), NULL, 0},
-	{"videoHeight", 'i', 0, offsetof(Video, videoHeight), NULL, 0},
-	{"w", 'n', 0, offsetof(Video, w), NULL, 'p'},
-	{"h", 'n', 0, offsetof(Video, h), NULL, 'p'},
+	{"deblocking", 'i', 0, offsetof(Video, deblocking), NULL, 0, NULL},
+	{"smoothing", 'b', 0, offsetof(Video, smoothing), NULL, 0, NULL},
+	{"videoWidth", 'i', 0, offsetof(Video, videoWidth), NULL, 0, NULL},
+	{"videoHeight", 'i', 0, offsetof(Video, videoHeight), NULL, 0, NULL},
 };
 static const As3MethodInfo methods_Video[] = {
 	{"attachNetStream", (void *)Video_attachNetStream, thunk_Video_attachNetStream, false, 1, 0},
@@ -19353,10 +20229,10 @@ static Any thunk_Vis_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Vis[] = {
-	{"ImgBounds", 'o', 0, offsetof(Vis, ImgBounds), NULL, 'o'},
-	{"_bounds", 'o', 0, offsetof(Vis, _bounds), NULL, 'o'},
-	{"_overBounds", 'b', 0, offsetof(Vis, _overBounds), NULL, 'o'},
-	{"_pressingBounds", 'b', 0, offsetof(Vis, _pressingBounds), NULL, 'o'},
+	{"ImgBounds", 'o', 0, offsetof(Vis, ImgBounds), NULL, 'o', NULL},
+	{"_bounds", 'o', 0, offsetof(Vis, _bounds), NULL, 'o', NULL},
+	{"_overBounds", 'b', 0, offsetof(Vis, _overBounds), NULL, 'o', NULL},
+	{"_pressingBounds", 'b', 0, offsetof(Vis, _pressingBounds), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_Vis[] = {
 	{"destroy", (void *)Vis_destroy, thunk_Vis_destroy, false, 0, 0},
@@ -19399,11 +20275,11 @@ static Any thunk_VisiblePlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_VisiblePlugin[] = {
-	{"API", 'n', 0, 0, &VisiblePlugin_API, 0},
-	{"_target", 'a', 0, offsetof(VisiblePlugin, _target), NULL, 'o'},
-	{"_tween", 'o', 0, offsetof(VisiblePlugin, _tween), NULL, 'o'},
-	{"_visible", 'b', 0, offsetof(VisiblePlugin, _visible), NULL, 'o'},
-	{"_initVal", 'b', 0, offsetof(VisiblePlugin, _initVal), NULL, 'o'},
+	{"API", 'n', 0, 0, &VisiblePlugin_API, 0, NULL},
+	{"_target", 'a', 0, offsetof(VisiblePlugin, _target), NULL, 'o', NULL},
+	{"_tween", 'o', 0, offsetof(VisiblePlugin, _tween), NULL, 'o', NULL},
+	{"_visible", 'b', 0, offsetof(VisiblePlugin, _visible), NULL, 'o', NULL},
+	{"_initVal", 'b', 0, offsetof(VisiblePlugin, _initVal), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_VisiblePlugin[] = {
 	{"onInitTween", (void *)VisiblePlugin_onInitTween, thunk_VisiblePlugin_onInitTween, false, 3, 0},
@@ -19430,9 +20306,9 @@ static Any thunk_VolumePlugin_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_VolumePlugin[] = {
-	{"API", 'n', 0, 0, &VolumePlugin_API, 0},
-	{"_target", 'a', 0, offsetof(VolumePlugin, _target), NULL, 'o'},
-	{"_st", 'o', 0, offsetof(VolumePlugin, _st), NULL, 'o'},
+	{"API", 'n', 0, 0, &VolumePlugin_API, 0, NULL},
+	{"_target", 'a', 0, offsetof(VolumePlugin, _target), NULL, 'o', NULL},
+	{"_st", 'o', 0, offsetof(VolumePlugin, _st), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_VolumePlugin[] = {
 	{"onInitTween", (void *)VolumePlugin_onInitTween, thunk_VolumePlugin_onInitTween, false, 3, 0},
@@ -19495,12 +20371,12 @@ static Any thunk_Watch_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_Watch[] = {
-	{"MAX_LOG_LINES", 'u', 0, 0, &Watch_MAX_LOG_LINES, 'o'},
-	{"LINE_HEIGHT", 'u', 0, 0, &Watch_LINE_HEIGHT, 'o'},
-	{"editing", 'b', 0, offsetof(Watch, editing), NULL, 0},
-	{"_names", 'o', 0, offsetof(Watch, _names), NULL, 'o'},
-	{"_values", 'o', 0, offsetof(Watch, _values), NULL, 'o'},
-	{"_watching", 'o', 0, offsetof(Watch, _watching), NULL, 'o'},
+	{"MAX_LOG_LINES", 'u', 0, 0, &Watch_MAX_LOG_LINES, 'o', NULL},
+	{"LINE_HEIGHT", 'u', 0, 0, &Watch_LINE_HEIGHT, 'o', NULL},
+	{"editing", 'b', 0, offsetof(Watch, editing), NULL, 0, NULL},
+	{"_names", 'o', 0, offsetof(Watch, _names), NULL, 'o', NULL},
+	{"_values", 'o', 0, offsetof(Watch, _values), NULL, 'o', NULL},
+	{"_watching", 'o', 0, offsetof(Watch, _watching), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_Watch[] = {
 	{"destroy", (void *)Watch_destroy, thunk_Watch_destroy, false, 0, 0},
@@ -19581,15 +20457,15 @@ static Any thunk_WatchEntry_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_WatchEntry[] = {
-	{"object", 'a', 0, offsetof(WatchEntry, object), NULL, 0},
-	{"field", 's', 0, offsetof(WatchEntry, field), NULL, 0},
-	{"custom", 's', 0, offsetof(WatchEntry, custom), NULL, 0},
-	{"nameDisplay", 'o', 0, offsetof(WatchEntry, nameDisplay), NULL, 0},
-	{"valueDisplay", 'o', 0, offsetof(WatchEntry, valueDisplay), NULL, 0},
-	{"editing", 'b', 0, offsetof(WatchEntry, editing), NULL, 0},
-	{"oldValue", 'a', 0, offsetof(WatchEntry, oldValue), NULL, 0},
-	{"_whiteText", 'o', 0, offsetof(WatchEntry, _whiteText), NULL, 'o'},
-	{"_blackText", 'o', 0, offsetof(WatchEntry, _blackText), NULL, 'o'},
+	{"object", 'a', 0, offsetof(WatchEntry, object), NULL, 0, NULL},
+	{"field", 's', 0, offsetof(WatchEntry, field), NULL, 0, NULL},
+	{"custom", 's', 0, offsetof(WatchEntry, custom), NULL, 0, NULL},
+	{"nameDisplay", 'o', 0, offsetof(WatchEntry, nameDisplay), NULL, 0, NULL},
+	{"valueDisplay", 'o', 0, offsetof(WatchEntry, valueDisplay), NULL, 0, NULL},
+	{"editing", 'b', 0, offsetof(WatchEntry, editing), NULL, 0, NULL},
+	{"oldValue", 'a', 0, offsetof(WatchEntry, oldValue), NULL, 0, NULL},
+	{"_whiteText", 'o', 0, offsetof(WatchEntry, _whiteText), NULL, 'o', NULL},
+	{"_blackText", 'o', 0, offsetof(WatchEntry, _blackText), NULL, 'o', NULL},
 };
 static const As3MethodInfo methods_WatchEntry[] = {
 	{"destroy", (void *)WatchEntry_destroy, thunk_WatchEntry_destroy, false, 0, 0},
@@ -19639,112 +20515,112 @@ static Any thunk_flash_ui_Keyboard_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_flash_ui_Keyboard[] = {
-	{"BACKSPACE", 'u', 0, 0, &flash_ui_Keyboard_BACKSPACE, 0},
-	{"TAB", 'u', 0, 0, &flash_ui_Keyboard_TAB, 0},
-	{"ENTER", 'u', 0, 0, &flash_ui_Keyboard_ENTER, 0},
-	{"COMMAND", 'u', 0, 0, &flash_ui_Keyboard_COMMAND, 0},
-	{"SHIFT", 'u', 0, 0, &flash_ui_Keyboard_SHIFT, 0},
-	{"CONTROL", 'u', 0, 0, &flash_ui_Keyboard_CONTROL, 0},
-	{"ALTERNATE", 'u', 0, 0, &flash_ui_Keyboard_ALTERNATE, 0},
-	{"CAPS_LOCK", 'u', 0, 0, &flash_ui_Keyboard_CAPS_LOCK, 0},
-	{"NUMPAD", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD, 0},
-	{"ESCAPE", 'u', 0, 0, &flash_ui_Keyboard_ESCAPE, 0},
-	{"SPACE", 'u', 0, 0, &flash_ui_Keyboard_SPACE, 0},
-	{"PAGE_UP", 'u', 0, 0, &flash_ui_Keyboard_PAGE_UP, 0},
-	{"PAGE_DOWN", 'u', 0, 0, &flash_ui_Keyboard_PAGE_DOWN, 0},
-	{"END", 'u', 0, 0, &flash_ui_Keyboard_END, 0},
-	{"HOME", 'u', 0, 0, &flash_ui_Keyboard_HOME, 0},
-	{"LEFT", 'u', 0, 0, &flash_ui_Keyboard_LEFT, 0},
-	{"UP", 'u', 0, 0, &flash_ui_Keyboard_UP, 0},
-	{"RIGHT", 'u', 0, 0, &flash_ui_Keyboard_RIGHT, 0},
-	{"DOWN", 'u', 0, 0, &flash_ui_Keyboard_DOWN, 0},
-	{"INSERT", 'u', 0, 0, &flash_ui_Keyboard_INSERT, 0},
-	{"DELETE", 'u', 0, 0, &flash_ui_Keyboard_DELETE, 0},
-	{"SEMICOLON", 'u', 0, 0, &flash_ui_Keyboard_SEMICOLON, 0},
-	{"EQUAL", 'u', 0, 0, &flash_ui_Keyboard_EQUAL, 0},
-	{"COMMA", 'u', 0, 0, &flash_ui_Keyboard_COMMA, 0},
-	{"MINUS", 'u', 0, 0, &flash_ui_Keyboard_MINUS, 0},
-	{"PERIOD", 'u', 0, 0, &flash_ui_Keyboard_PERIOD, 0},
-	{"SLASH", 'u', 0, 0, &flash_ui_Keyboard_SLASH, 0},
-	{"BACKQUOTE", 'u', 0, 0, &flash_ui_Keyboard_BACKQUOTE, 0},
-	{"LEFTBRACKET", 'u', 0, 0, &flash_ui_Keyboard_LEFTBRACKET, 0},
-	{"BACKSLASH", 'u', 0, 0, &flash_ui_Keyboard_BACKSLASH, 0},
-	{"RIGHTBRACKET", 'u', 0, 0, &flash_ui_Keyboard_RIGHTBRACKET, 0},
-	{"QUOTE", 'u', 0, 0, &flash_ui_Keyboard_QUOTE, 0},
-	{"NUMPAD_MULTIPLY", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_MULTIPLY, 0},
-	{"NUMPAD_ADD", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_ADD, 0},
-	{"NUMPAD_ENTER", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_ENTER, 0},
-	{"NUMPAD_SUBTRACT", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_SUBTRACT, 0},
-	{"NUMPAD_DECIMAL", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_DECIMAL, 0},
-	{"NUMPAD_DIVIDE", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_DIVIDE, 0},
-	{"BACK", 'u', 0, 0, &flash_ui_Keyboard_BACK, 0},
-	{"MENU", 'u', 0, 0, &flash_ui_Keyboard_MENU, 0},
-	{"SEARCH", 'u', 0, 0, &flash_ui_Keyboard_SEARCH, 0},
-	{"A", 'u', 0, 0, &flash_ui_Keyboard_A, 0},
-	{"B", 'u', 0, 0, &flash_ui_Keyboard_B, 0},
-	{"C", 'u', 0, 0, &flash_ui_Keyboard_C, 0},
-	{"D", 'u', 0, 0, &flash_ui_Keyboard_D, 0},
-	{"E", 'u', 0, 0, &flash_ui_Keyboard_E, 0},
-	{"F", 'u', 0, 0, &flash_ui_Keyboard_F, 0},
-	{"G", 'u', 0, 0, &flash_ui_Keyboard_G, 0},
-	{"H", 'u', 0, 0, &flash_ui_Keyboard_H, 0},
-	{"I", 'u', 0, 0, &flash_ui_Keyboard_I, 0},
-	{"J", 'u', 0, 0, &flash_ui_Keyboard_J, 0},
-	{"K", 'u', 0, 0, &flash_ui_Keyboard_K, 0},
-	{"L", 'u', 0, 0, &flash_ui_Keyboard_L, 0},
-	{"M", 'u', 0, 0, &flash_ui_Keyboard_M, 0},
-	{"N", 'u', 0, 0, &flash_ui_Keyboard_N, 0},
-	{"O", 'u', 0, 0, &flash_ui_Keyboard_O, 0},
-	{"P", 'u', 0, 0, &flash_ui_Keyboard_P, 0},
-	{"Q", 'u', 0, 0, &flash_ui_Keyboard_Q, 0},
-	{"R", 'u', 0, 0, &flash_ui_Keyboard_R, 0},
-	{"S", 'u', 0, 0, &flash_ui_Keyboard_S, 0},
-	{"T", 'u', 0, 0, &flash_ui_Keyboard_T, 0},
-	{"U", 'u', 0, 0, &flash_ui_Keyboard_U, 0},
-	{"V", 'u', 0, 0, &flash_ui_Keyboard_V, 0},
-	{"W", 'u', 0, 0, &flash_ui_Keyboard_W, 0},
-	{"X", 'u', 0, 0, &flash_ui_Keyboard_X, 0},
-	{"Y", 'u', 0, 0, &flash_ui_Keyboard_Y, 0},
-	{"Z", 'u', 0, 0, &flash_ui_Keyboard_Z, 0},
-	{"NUMBER_0", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_0, 0},
-	{"NUMBER_1", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_1, 0},
-	{"NUMBER_2", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_2, 0},
-	{"NUMBER_3", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_3, 0},
-	{"NUMBER_4", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_4, 0},
-	{"NUMBER_5", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_5, 0},
-	{"NUMBER_6", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_6, 0},
-	{"NUMBER_7", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_7, 0},
-	{"NUMBER_8", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_8, 0},
-	{"NUMBER_9", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_9, 0},
-	{"NUMPAD_0", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_0, 0},
-	{"NUMPAD_1", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_1, 0},
-	{"NUMPAD_2", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_2, 0},
-	{"NUMPAD_3", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_3, 0},
-	{"NUMPAD_4", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_4, 0},
-	{"NUMPAD_5", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_5, 0},
-	{"NUMPAD_6", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_6, 0},
-	{"NUMPAD_7", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_7, 0},
-	{"NUMPAD_8", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_8, 0},
-	{"NUMPAD_9", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_9, 0},
-	{"F1", 'u', 0, 0, &flash_ui_Keyboard_F1, 0},
-	{"F2", 'u', 0, 0, &flash_ui_Keyboard_F2, 0},
-	{"F3", 'u', 0, 0, &flash_ui_Keyboard_F3, 0},
-	{"F4", 'u', 0, 0, &flash_ui_Keyboard_F4, 0},
-	{"F5", 'u', 0, 0, &flash_ui_Keyboard_F5, 0},
-	{"F6", 'u', 0, 0, &flash_ui_Keyboard_F6, 0},
-	{"F7", 'u', 0, 0, &flash_ui_Keyboard_F7, 0},
-	{"F8", 'u', 0, 0, &flash_ui_Keyboard_F8, 0},
-	{"F9", 'u', 0, 0, &flash_ui_Keyboard_F9, 0},
-	{"F10", 'u', 0, 0, &flash_ui_Keyboard_F10, 0},
-	{"F11", 'u', 0, 0, &flash_ui_Keyboard_F11, 0},
-	{"F12", 'u', 0, 0, &flash_ui_Keyboard_F12, 0},
-	{"F13", 'u', 0, 0, &flash_ui_Keyboard_F13, 0},
-	{"F14", 'u', 0, 0, &flash_ui_Keyboard_F14, 0},
-	{"F15", 'u', 0, 0, &flash_ui_Keyboard_F15, 0},
-	{"capsLock", 'b', 0, 0, &flash_ui_Keyboard_capsLock, 0},
-	{"numLock", 'b', 0, 0, &flash_ui_Keyboard_numLock, 0},
-	{"hasVirtualKeyboard", 'b', 0, 0, &flash_ui_Keyboard_hasVirtualKeyboard, 0},
-	{"physicalKeyboardType", 's', 0, 0, &flash_ui_Keyboard_physicalKeyboardType, 0},
+	{"BACKSPACE", 'u', 0, 0, &flash_ui_Keyboard_BACKSPACE, 0, NULL},
+	{"TAB", 'u', 0, 0, &flash_ui_Keyboard_TAB, 0, NULL},
+	{"ENTER", 'u', 0, 0, &flash_ui_Keyboard_ENTER, 0, NULL},
+	{"COMMAND", 'u', 0, 0, &flash_ui_Keyboard_COMMAND, 0, NULL},
+	{"SHIFT", 'u', 0, 0, &flash_ui_Keyboard_SHIFT, 0, NULL},
+	{"CONTROL", 'u', 0, 0, &flash_ui_Keyboard_CONTROL, 0, NULL},
+	{"ALTERNATE", 'u', 0, 0, &flash_ui_Keyboard_ALTERNATE, 0, NULL},
+	{"CAPS_LOCK", 'u', 0, 0, &flash_ui_Keyboard_CAPS_LOCK, 0, NULL},
+	{"NUMPAD", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD, 0, NULL},
+	{"ESCAPE", 'u', 0, 0, &flash_ui_Keyboard_ESCAPE, 0, NULL},
+	{"SPACE", 'u', 0, 0, &flash_ui_Keyboard_SPACE, 0, NULL},
+	{"PAGE_UP", 'u', 0, 0, &flash_ui_Keyboard_PAGE_UP, 0, NULL},
+	{"PAGE_DOWN", 'u', 0, 0, &flash_ui_Keyboard_PAGE_DOWN, 0, NULL},
+	{"END", 'u', 0, 0, &flash_ui_Keyboard_END, 0, NULL},
+	{"HOME", 'u', 0, 0, &flash_ui_Keyboard_HOME, 0, NULL},
+	{"LEFT", 'u', 0, 0, &flash_ui_Keyboard_LEFT, 0, NULL},
+	{"UP", 'u', 0, 0, &flash_ui_Keyboard_UP, 0, NULL},
+	{"RIGHT", 'u', 0, 0, &flash_ui_Keyboard_RIGHT, 0, NULL},
+	{"DOWN", 'u', 0, 0, &flash_ui_Keyboard_DOWN, 0, NULL},
+	{"INSERT", 'u', 0, 0, &flash_ui_Keyboard_INSERT, 0, NULL},
+	{"DELETE", 'u', 0, 0, &flash_ui_Keyboard_DELETE, 0, NULL},
+	{"SEMICOLON", 'u', 0, 0, &flash_ui_Keyboard_SEMICOLON, 0, NULL},
+	{"EQUAL", 'u', 0, 0, &flash_ui_Keyboard_EQUAL, 0, NULL},
+	{"COMMA", 'u', 0, 0, &flash_ui_Keyboard_COMMA, 0, NULL},
+	{"MINUS", 'u', 0, 0, &flash_ui_Keyboard_MINUS, 0, NULL},
+	{"PERIOD", 'u', 0, 0, &flash_ui_Keyboard_PERIOD, 0, NULL},
+	{"SLASH", 'u', 0, 0, &flash_ui_Keyboard_SLASH, 0, NULL},
+	{"BACKQUOTE", 'u', 0, 0, &flash_ui_Keyboard_BACKQUOTE, 0, NULL},
+	{"LEFTBRACKET", 'u', 0, 0, &flash_ui_Keyboard_LEFTBRACKET, 0, NULL},
+	{"BACKSLASH", 'u', 0, 0, &flash_ui_Keyboard_BACKSLASH, 0, NULL},
+	{"RIGHTBRACKET", 'u', 0, 0, &flash_ui_Keyboard_RIGHTBRACKET, 0, NULL},
+	{"QUOTE", 'u', 0, 0, &flash_ui_Keyboard_QUOTE, 0, NULL},
+	{"NUMPAD_MULTIPLY", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_MULTIPLY, 0, NULL},
+	{"NUMPAD_ADD", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_ADD, 0, NULL},
+	{"NUMPAD_ENTER", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_ENTER, 0, NULL},
+	{"NUMPAD_SUBTRACT", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_SUBTRACT, 0, NULL},
+	{"NUMPAD_DECIMAL", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_DECIMAL, 0, NULL},
+	{"NUMPAD_DIVIDE", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_DIVIDE, 0, NULL},
+	{"BACK", 'u', 0, 0, &flash_ui_Keyboard_BACK, 0, NULL},
+	{"MENU", 'u', 0, 0, &flash_ui_Keyboard_MENU, 0, NULL},
+	{"SEARCH", 'u', 0, 0, &flash_ui_Keyboard_SEARCH, 0, NULL},
+	{"A", 'u', 0, 0, &flash_ui_Keyboard_A, 0, NULL},
+	{"B", 'u', 0, 0, &flash_ui_Keyboard_B, 0, NULL},
+	{"C", 'u', 0, 0, &flash_ui_Keyboard_C, 0, NULL},
+	{"D", 'u', 0, 0, &flash_ui_Keyboard_D, 0, NULL},
+	{"E", 'u', 0, 0, &flash_ui_Keyboard_E, 0, NULL},
+	{"F", 'u', 0, 0, &flash_ui_Keyboard_F, 0, NULL},
+	{"G", 'u', 0, 0, &flash_ui_Keyboard_G, 0, NULL},
+	{"H", 'u', 0, 0, &flash_ui_Keyboard_H, 0, NULL},
+	{"I", 'u', 0, 0, &flash_ui_Keyboard_I, 0, NULL},
+	{"J", 'u', 0, 0, &flash_ui_Keyboard_J, 0, NULL},
+	{"K", 'u', 0, 0, &flash_ui_Keyboard_K, 0, NULL},
+	{"L", 'u', 0, 0, &flash_ui_Keyboard_L, 0, NULL},
+	{"M", 'u', 0, 0, &flash_ui_Keyboard_M, 0, NULL},
+	{"N", 'u', 0, 0, &flash_ui_Keyboard_N, 0, NULL},
+	{"O", 'u', 0, 0, &flash_ui_Keyboard_O, 0, NULL},
+	{"P", 'u', 0, 0, &flash_ui_Keyboard_P, 0, NULL},
+	{"Q", 'u', 0, 0, &flash_ui_Keyboard_Q, 0, NULL},
+	{"R", 'u', 0, 0, &flash_ui_Keyboard_R, 0, NULL},
+	{"S", 'u', 0, 0, &flash_ui_Keyboard_S, 0, NULL},
+	{"T", 'u', 0, 0, &flash_ui_Keyboard_T, 0, NULL},
+	{"U", 'u', 0, 0, &flash_ui_Keyboard_U, 0, NULL},
+	{"V", 'u', 0, 0, &flash_ui_Keyboard_V, 0, NULL},
+	{"W", 'u', 0, 0, &flash_ui_Keyboard_W, 0, NULL},
+	{"X", 'u', 0, 0, &flash_ui_Keyboard_X, 0, NULL},
+	{"Y", 'u', 0, 0, &flash_ui_Keyboard_Y, 0, NULL},
+	{"Z", 'u', 0, 0, &flash_ui_Keyboard_Z, 0, NULL},
+	{"NUMBER_0", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_0, 0, NULL},
+	{"NUMBER_1", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_1, 0, NULL},
+	{"NUMBER_2", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_2, 0, NULL},
+	{"NUMBER_3", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_3, 0, NULL},
+	{"NUMBER_4", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_4, 0, NULL},
+	{"NUMBER_5", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_5, 0, NULL},
+	{"NUMBER_6", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_6, 0, NULL},
+	{"NUMBER_7", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_7, 0, NULL},
+	{"NUMBER_8", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_8, 0, NULL},
+	{"NUMBER_9", 'u', 0, 0, &flash_ui_Keyboard_NUMBER_9, 0, NULL},
+	{"NUMPAD_0", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_0, 0, NULL},
+	{"NUMPAD_1", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_1, 0, NULL},
+	{"NUMPAD_2", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_2, 0, NULL},
+	{"NUMPAD_3", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_3, 0, NULL},
+	{"NUMPAD_4", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_4, 0, NULL},
+	{"NUMPAD_5", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_5, 0, NULL},
+	{"NUMPAD_6", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_6, 0, NULL},
+	{"NUMPAD_7", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_7, 0, NULL},
+	{"NUMPAD_8", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_8, 0, NULL},
+	{"NUMPAD_9", 'u', 0, 0, &flash_ui_Keyboard_NUMPAD_9, 0, NULL},
+	{"F1", 'u', 0, 0, &flash_ui_Keyboard_F1, 0, NULL},
+	{"F2", 'u', 0, 0, &flash_ui_Keyboard_F2, 0, NULL},
+	{"F3", 'u', 0, 0, &flash_ui_Keyboard_F3, 0, NULL},
+	{"F4", 'u', 0, 0, &flash_ui_Keyboard_F4, 0, NULL},
+	{"F5", 'u', 0, 0, &flash_ui_Keyboard_F5, 0, NULL},
+	{"F6", 'u', 0, 0, &flash_ui_Keyboard_F6, 0, NULL},
+	{"F7", 'u', 0, 0, &flash_ui_Keyboard_F7, 0, NULL},
+	{"F8", 'u', 0, 0, &flash_ui_Keyboard_F8, 0, NULL},
+	{"F9", 'u', 0, 0, &flash_ui_Keyboard_F9, 0, NULL},
+	{"F10", 'u', 0, 0, &flash_ui_Keyboard_F10, 0, NULL},
+	{"F11", 'u', 0, 0, &flash_ui_Keyboard_F11, 0, NULL},
+	{"F12", 'u', 0, 0, &flash_ui_Keyboard_F12, 0, NULL},
+	{"F13", 'u', 0, 0, &flash_ui_Keyboard_F13, 0, NULL},
+	{"F14", 'u', 0, 0, &flash_ui_Keyboard_F14, 0, NULL},
+	{"F15", 'u', 0, 0, &flash_ui_Keyboard_F15, 0, NULL},
+	{"capsLock", 'b', 0, 0, &flash_ui_Keyboard_capsLock, 0, NULL},
+	{"numLock", 'b', 0, 0, &flash_ui_Keyboard_numLock, 0, NULL},
+	{"hasVirtualKeyboard", 'b', 0, 0, &flash_ui_Keyboard_hasVirtualKeyboard, 0, NULL},
+	{"physicalKeyboardType", 's', 0, 0, &flash_ui_Keyboard_physicalKeyboardType, 0, NULL},
 };
 static const As3MethodInfo methods_flash_ui_Keyboard[] = {
 	{"isAccessible", (void *)flash_ui_Keyboard_isAccessible, thunk_flash_ui_Keyboard_isAccessible, true, 0, 0},
@@ -19791,10 +20667,10 @@ static Any thunk_flash_ui_Mouse_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_flash_ui_Mouse[] = {
-	{"cursor", 's', 0, 0, &flash_ui_Mouse_cursor, 0},
-	{"supportsCursor", 'b', 0, 0, &flash_ui_Mouse_supportsCursor, 0},
-	{"supportsNativeCursor", 'b', 0, 0, &flash_ui_Mouse_supportsNativeCursor, 0},
-	{"_hidden", 'b', 0, 0, &flash_ui_Mouse__hidden, 'p'},
+	{"cursor", 's', 0, 0, &flash_ui_Mouse_cursor, 0, NULL},
+	{"supportsCursor", 'b', 0, 0, &flash_ui_Mouse_supportsCursor, 0, NULL},
+	{"supportsNativeCursor", 'b', 0, 0, &flash_ui_Mouse_supportsNativeCursor, 0, NULL},
+	{"_hidden", 'b', 0, 0, &flash_ui_Mouse__hidden, 'p', NULL},
 };
 static const As3MethodInfo methods_flash_ui_Mouse[] = {
 	{"hide", (void *)flash_ui_Mouse_hide, thunk_flash_ui_Mouse_hide, true, 0, 0},
@@ -19803,6 +20679,22 @@ static const As3MethodInfo methods_flash_ui_Mouse[] = {
 	{"registerCursor", (void *)flash_ui_Mouse_registerCursor, thunk_flash_ui_Mouse_registerCursor, true, 2, 0},
 	{"unregisterCursor", (void *)flash_ui_Mouse_unregisterCursor, thunk_flash_ui_Mouse_unregisterCursor, true, 1, 0},
 	{"$new", (void *)flash_ui_Mouse_new, thunk_flash_ui_Mouse_new, true, 0},
+};
+static Any thunk_pkgfn_casi32_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_casi32_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 2 ? AS3_INT(any_to_num(argv[2])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_casi32_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_casi32_new());
+}
+
+static const As3MethodInfo methods_pkgfn_casi32[] = {
+	{"call", (void *)pkgfn_casi32_call, thunk_pkgfn_casi32_call, true, 3, 0},
+	{"$new", (void *)pkgfn_casi32_new, thunk_pkgfn_casi32_new, true, 0},
 };
 static Any thunk_pkgfn_decodeURI_call(void *self, int argc, const Any *argv)
 {
@@ -19835,6 +20727,22 @@ static Any thunk_pkgfn_decodeURIComponent_new(void *self, int argc, const Any *a
 static const As3MethodInfo methods_pkgfn_decodeURIComponent[] = {
 	{"call", (void *)pkgfn_decodeURIComponent_call, thunk_pkgfn_decodeURIComponent_call, true, 1, 0},
 	{"$new", (void *)pkgfn_decodeURIComponent_new, thunk_pkgfn_decodeURIComponent_new, true, 0},
+};
+static Any thunk_pkgfn_domain_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_domain_call());
+}
+
+static Any thunk_pkgfn_domain_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_domain_new());
+}
+
+static const As3MethodInfo methods_pkgfn_domain[] = {
+	{"call", (void *)pkgfn_domain_call, thunk_pkgfn_domain_call, true, 0, 0},
+	{"$new", (void *)pkgfn_domain_new, thunk_pkgfn_domain_new, true, 0},
 };
 static Any thunk_pkgfn_encodeURI_call(void *self, int argc, const Any *argv)
 {
@@ -19900,6 +20808,103 @@ static const As3MethodInfo methods_pkgfn_initDecodeJson[] = {
 	{"call", (void *)pkgfn_initDecodeJson_call, thunk_pkgfn_initDecodeJson_call, true, 0, 0},
 	{"$new", (void *)pkgfn_initDecodeJson_new, thunk_pkgfn_initDecodeJson_new, true, 0},
 };
+static Any thunk_pkgfn_lf32_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_lf32_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_lf32_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_lf32_new());
+}
+
+static const As3MethodInfo methods_pkgfn_lf32[] = {
+	{"call", (void *)pkgfn_lf32_call, thunk_pkgfn_lf32_call, true, 1, 0},
+	{"$new", (void *)pkgfn_lf32_new, thunk_pkgfn_lf32_new, true, 0},
+};
+static Any thunk_pkgfn_lf64_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_lf64_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_lf64_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_lf64_new());
+}
+
+static const As3MethodInfo methods_pkgfn_lf64[] = {
+	{"call", (void *)pkgfn_lf64_call, thunk_pkgfn_lf64_call, true, 1, 0},
+	{"$new", (void *)pkgfn_lf64_new, thunk_pkgfn_lf64_new, true, 0},
+};
+static Any thunk_pkgfn_li16_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_li16_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_li16_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_li16_new());
+}
+
+static const As3MethodInfo methods_pkgfn_li16[] = {
+	{"call", (void *)pkgfn_li16_call, thunk_pkgfn_li16_call, true, 1, 0},
+	{"$new", (void *)pkgfn_li16_new, thunk_pkgfn_li16_new, true, 0},
+};
+static Any thunk_pkgfn_li32_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_li32_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_li32_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_li32_new());
+}
+
+static const As3MethodInfo methods_pkgfn_li32[] = {
+	{"call", (void *)pkgfn_li32_call, thunk_pkgfn_li32_call, true, 1, 0},
+	{"$new", (void *)pkgfn_li32_new, thunk_pkgfn_li32_new, true, 0},
+};
+static Any thunk_pkgfn_li8_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_li8_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_li8_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_li8_new());
+}
+
+static const As3MethodInfo methods_pkgfn_li8[] = {
+	{"call", (void *)pkgfn_li8_call, thunk_pkgfn_li8_call, true, 1, 0},
+	{"$new", (void *)pkgfn_li8_new, thunk_pkgfn_li8_new, true, 0},
+};
+static Any thunk_pkgfn_mfence_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	pkgfn_mfence_call();
+	return ANY_UNDEF;
+}
+
+static Any thunk_pkgfn_mfence_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_mfence_new());
+}
+
+static const As3MethodInfo methods_pkgfn_mfence[] = {
+	{"call", (void *)pkgfn_mfence_call, thunk_pkgfn_mfence_call, true, 0, 0},
+	{"$new", (void *)pkgfn_mfence_new, thunk_pkgfn_mfence_new, true, 0},
+};
 static Any thunk_pkgfn_navigateToURL_call(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -19917,6 +20922,155 @@ static const As3MethodInfo methods_pkgfn_navigateToURL[] = {
 	{"call", (void *)pkgfn_navigateToURL_call, thunk_pkgfn_navigateToURL_call, true, 2, 0},
 	{"$new", (void *)pkgfn_navigateToURL_new, thunk_pkgfn_navigateToURL_new, true, 0},
 };
+static Any thunk_pkgfn_scratch_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_scratch_call());
+}
+
+static Any thunk_pkgfn_scratch_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_scratch_new());
+}
+
+static const As3MethodInfo methods_pkgfn_scratch[] = {
+	{"call", (void *)pkgfn_scratch_call, thunk_pkgfn_scratch_call, true, 0, 0},
+	{"$new", (void *)pkgfn_scratch_new, thunk_pkgfn_scratch_new, true, 0},
+};
+static Any thunk_pkgfn_sf32_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	pkgfn_sf32_call((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_pkgfn_sf32_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_sf32_new());
+}
+
+static const As3MethodInfo methods_pkgfn_sf32[] = {
+	{"call", (void *)pkgfn_sf32_call, thunk_pkgfn_sf32_call, true, 2, 0},
+	{"$new", (void *)pkgfn_sf32_new, thunk_pkgfn_sf32_new, true, 0},
+};
+static Any thunk_pkgfn_sf64_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	pkgfn_sf64_call((argc > 0 ? any_to_num(argv[0]) : any_to_num(ANY_UNDEF)), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_pkgfn_sf64_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_sf64_new());
+}
+
+static const As3MethodInfo methods_pkgfn_sf64[] = {
+	{"call", (void *)pkgfn_sf64_call, thunk_pkgfn_sf64_call, true, 2, 0},
+	{"$new", (void *)pkgfn_sf64_new, thunk_pkgfn_sf64_new, true, 0},
+};
+static Any thunk_pkgfn_si16_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	pkgfn_si16_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_pkgfn_si16_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_si16_new());
+}
+
+static const As3MethodInfo methods_pkgfn_si16[] = {
+	{"call", (void *)pkgfn_si16_call, thunk_pkgfn_si16_call, true, 2, 0},
+	{"$new", (void *)pkgfn_si16_new, thunk_pkgfn_si16_new, true, 0},
+};
+static Any thunk_pkgfn_si32_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	pkgfn_si32_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_pkgfn_si32_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_si32_new());
+}
+
+static const As3MethodInfo methods_pkgfn_si32[] = {
+	{"call", (void *)pkgfn_si32_call, thunk_pkgfn_si32_call, true, 2, 0},
+	{"$new", (void *)pkgfn_si32_new, thunk_pkgfn_si32_new, true, 0},
+};
+static Any thunk_pkgfn_si8_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	pkgfn_si8_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF))), (argc > 1 ? AS3_INT(any_to_num(argv[1])) : AS3_INT(any_to_num(ANY_UNDEF))));
+	return ANY_UNDEF;
+}
+
+static Any thunk_pkgfn_si8_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_si8_new());
+}
+
+static const As3MethodInfo methods_pkgfn_si8[] = {
+	{"call", (void *)pkgfn_si8_call, thunk_pkgfn_si8_call, true, 2, 0},
+	{"$new", (void *)pkgfn_si8_new, thunk_pkgfn_si8_new, true, 0},
+};
+static Any thunk_pkgfn_sxi1_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_sxi1_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_sxi1_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_sxi1_new());
+}
+
+static const As3MethodInfo methods_pkgfn_sxi1[] = {
+	{"call", (void *)pkgfn_sxi1_call, thunk_pkgfn_sxi1_call, true, 1, 0},
+	{"$new", (void *)pkgfn_sxi1_new, thunk_pkgfn_sxi1_new, true, 0},
+};
+static Any thunk_pkgfn_sxi16_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_sxi16_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_sxi16_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_sxi16_new());
+}
+
+static const As3MethodInfo methods_pkgfn_sxi16[] = {
+	{"call", (void *)pkgfn_sxi16_call, thunk_pkgfn_sxi16_call, true, 1, 0},
+	{"$new", (void *)pkgfn_sxi16_new, thunk_pkgfn_sxi16_new, true, 0},
+};
+static Any thunk_pkgfn_sxi8_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_num(pkgfn_sxi8_call((argc > 0 ? AS3_INT(any_to_num(argv[0])) : AS3_INT(any_to_num(ANY_UNDEF)))));
+}
+
+static Any thunk_pkgfn_sxi8_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_sxi8_new());
+}
+
+static const As3MethodInfo methods_pkgfn_sxi8[] = {
+	{"call", (void *)pkgfn_sxi8_call, thunk_pkgfn_sxi8_call, true, 1, 0},
+	{"$new", (void *)pkgfn_sxi8_new, thunk_pkgfn_sxi8_new, true, 0},
+};
 static Any thunk_pkgfn_unescape_call(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -19933,6 +21087,18 @@ static const As3MethodInfo methods_pkgfn_unescape[] = {
 	{"call", (void *)pkgfn_unescape_call, thunk_pkgfn_unescape_call, true, 1, 0},
 	{"$new", (void *)pkgfn_unescape_new, thunk_pkgfn_unescape_new, true, 0},
 };
+static Any thunk_pkgvar__scratch_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgvar__scratch_new());
+}
+
+static const As3FieldInfo fields_pkgvar__scratch[] = {
+	{"value", 'o', 0, 0, &pkgvar__scratch_value, 0, NULL},
+};
+static const As3MethodInfo methods_pkgvar__scratch[] = {
+	{"$new", (void *)pkgvar__scratch_new, thunk_pkgvar__scratch_new, true, 0},
+};
 static Any thunk_pkgvar_decodeJson_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -19940,7 +21106,7 @@ static Any thunk_pkgvar_decodeJson_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_pkgvar_decodeJson[] = {
-	{"value", 'a', 0, 0, &pkgvar_decodeJson_value, 0},
+	{"value", 'a', 0, 0, &pkgvar_decodeJson_value, 0, NULL},
 };
 static const As3MethodInfo methods_pkgvar_decodeJson[] = {
 	{"$new", (void *)pkgvar_decodeJson_new, thunk_pkgvar_decodeJson_new, true, 0},
@@ -19952,7 +21118,7 @@ static Any thunk_pkgvar_encodeJson_new(void *self, int argc, const Any *argv)
 }
 
 static const As3FieldInfo fields_pkgvar_encodeJson[] = {
-	{"value", 'a', 0, 0, &pkgvar_encodeJson_value, 0},
+	{"value", 'a', 0, 0, &pkgvar_encodeJson_value, 0, NULL},
 };
 static const As3MethodInfo methods_pkgvar_encodeJson[] = {
 	{"$new", (void *)pkgvar_encodeJson_new, thunk_pkgvar_encodeJson_new, true, 0},
@@ -19990,6 +21156,11 @@ const As3ClassInfo As3_reflect[] = {
 	{&ColorMatrixFilterPlugin_class, fields_ColorMatrixFilterPlugin, 8, methods_ColorMatrixFilterPlugin, 10, 0, ColorMatrixFilterPlugin_static_init},
 	{&ColorTransformPlugin_class, fields_ColorTransformPlugin, 1, methods_ColorTransformPlugin, 2, 0, ColorTransformPlugin_static_init},
 	{&ContentDisplay_class, fields_ContentDisplay, 16, methods_ContentDisplay, 25, 0, ContentDisplay_static_init},
+	{&Context3D_class, fields_Context3D, 15, methods_Context3D, 25, 0, Context3D_static_init},
+	{&Context3DBlendFactor_class, fields_Context3DBlendFactor, 10, methods_Context3DBlendFactor, 1, 0, Context3DBlendFactor_static_init},
+	{&Context3DProgramType_class, fields_Context3DProgramType, 2, methods_Context3DProgramType, 1, 0, Context3DProgramType_static_init},
+	{&Context3DTriangleFace_class, fields_Context3DTriangleFace, 4, methods_Context3DTriangleFace, 1, 0, Context3DTriangleFace_static_init},
+	{&Context3DVertexBufferFormat_class, fields_Context3DVertexBufferFormat, 5, methods_Context3DVertexBufferFormat, 1, 0, Context3DVertexBufferFormat_static_init},
 	{&Core_class, fields_Core, 123, methods_Core, 23, 0, Core_static_init},
 	{&Core_bMed1_class, NULL, 0, methods_Core_bMed1, 1, 0, Core_bMed1_static_init},
 	{&Core_bMed2_class, NULL, 0, methods_Core_bMed2, 1, 0, Core_bMed2_static_init},
@@ -20070,10 +21241,10 @@ const As3ClassInfo As3_reflect[] = {
 	{&Core_tUpgrades_class, NULL, 0, methods_Core_tUpgrades, 1, 0, Core_tUpgrades_static_init},
 	{&Core_tYWU_class, NULL, 0, methods_Core_tYWU, 1, 0, Core_tYWU_static_init},
 	{&Core_tYes_class, NULL, 0, methods_Core_tYes, 1, 0, Core_tYes_static_init},
-	{&Date_class, fields_Date, 4, methods_Date, 93, (uint32_t)offsetof(Date, _dyn), Date_static_init},
+	{&Date_class, fields_Date, 4, methods_Date, 100, (uint32_t)offsetof(Date, _dyn), Date_static_init},
 	{&DebugPathDisplay_class, fields_DebugPathDisplay, 1, methods_DebugPathDisplay, 7, 0, DebugPathDisplay_static_init},
 	{&DefaultMedalIcon_class, NULL, 0, methods_DefaultMedalIcon, 1, (uint32_t)offsetof(DefaultMedalIcon, _dyn), DefaultMedalIcon_static_init},
-	{&DisplayObject_class, fields_DisplayObject, 67, methods_DisplayObject, 64, 0, DisplayObject_static_init},
+	{&DisplayObject_class, fields_DisplayObject, 66, methods_DisplayObject, 65, 0, DisplayObject_static_init},
 	{&DisplayObjectContainer_class, fields_DisplayObjectContainer, 3, methods_DisplayObjectContainer, 20, 0, DisplayObjectContainer_static_init},
 	{&DisplayObjectLoader_class, fields_DisplayObjectLoader, 9, methods_DisplayObjectLoader, 16, 0, DisplayObjectLoader_static_init},
 	{&DropShadowFilter_class, fields_DropShadowFilter, 11, methods_DropShadowFilter, 3, 0, DropShadowFilter_static_init},
@@ -20140,7 +21311,13 @@ const As3ClassInfo As3_reflect[] = {
 	{&Girl_class, fields_Girl, 28, methods_Girl, 8, 0, Girl_static_init},
 	{&GlowFilter_class, fields_GlowFilter, 8, methods_GlowFilter, 3, 0, GlowFilter_static_init},
 	{&GlowFilterPlugin_class, fields_GlowFilterPlugin, 2, methods_GlowFilterPlugin, 2, 0, GlowFilterPlugin_static_init},
-	{&Graphics_class, fields_Graphics, 9, methods_Graphics, 30, 0, Graphics_static_init},
+	{&Graphics_class, fields_Graphics, 9, methods_Graphics, 32, 0, Graphics_static_init},
+	{&GraphicsBitmapFill_class, fields_GraphicsBitmapFill, 4, methods_GraphicsBitmapFill, 1, 0, GraphicsBitmapFill_static_init},
+	{&GraphicsEndFill_class, NULL, 0, methods_GraphicsEndFill, 1, 0, GraphicsEndFill_static_init},
+	{&GraphicsPath_class, fields_GraphicsPath, 3, methods_GraphicsPath, 1, 0, GraphicsPath_static_init},
+	{&GraphicsPathCommand_class, fields_GraphicsPathCommand, 6, methods_GraphicsPathCommand, 1, 0, GraphicsPathCommand_static_init},
+	{&GraphicsSolidFill_class, fields_GraphicsSolidFill, 2, methods_GraphicsSolidFill, 1, 0, GraphicsSolidFill_static_init},
+	{&GraphicsStroke_class, fields_GraphicsStroke, 7, methods_GraphicsStroke, 1, 0, GraphicsStroke_static_init},
 	{&GridFitType_class, fields_GridFitType, 3, methods_GridFitType, 1, 0, GridFitType_static_init},
 	{&HPBar_class, fields_HPBar, 5, methods_HPBar, 5, 0, HPBar_static_init},
 	{&HTTPStatusEvent_class, fields_HTTPStatusEvent, 6, methods_HTTPStatusEvent, 2, 0, HTTPStatusEvent_static_init},
@@ -20149,6 +21326,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&IOError_class, NULL, 0, methods_IOError, 1, (uint32_t)offsetof(IOError, _dyn), IOError_static_init},
 	{&IOErrorEvent_class, fields_IOErrorEvent, 6, methods_IOErrorEvent, 2, 0, IOErrorEvent_static_init},
 	{&ImageLoader_class, fields_ImageLoader, 1, methods_ImageLoader, 3, 0, ImageLoader_static_init},
+	{&IndexBuffer3D_class, fields_IndexBuffer3D, 2, methods_IndexBuffer3D, 4, 0, IndexBuffer3D_static_init},
 	{&Input_class, fields_Input, 3, methods_Input, 13, 0, Input_static_init},
 	{&InteractiveObject_class, fields_InteractiveObject, 7, methods_InteractiveObject, 1, 0, InteractiveObject_static_init},
 	{&JSON_class, fields_JSON, 1, methods_JSON, 7, 0, JSON_static_init},
@@ -20160,7 +21338,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&KongregateOfflinePart_class, NULL, 0, methods_KongregateOfflinePart, 13, (uint32_t)offsetof(KongregateOfflinePart, _dyn), KongregateOfflinePart_static_init},
 	{&Linear_class, fields_Linear, 1, methods_Linear, 5, 0, Linear_static_init},
 	{&ListenerEntry_class, fields_ListenerEntry, 4, methods_ListenerEntry, 3, 0, ListenerEntry_static_init},
-	{&Loader_class, fields_Loader, 5, methods_Loader, 17, 0, Loader_static_init},
+	{&Loader_class, fields_Loader, 5, methods_Loader, 18, 0, Loader_static_init},
 	{&LoaderContext_class, fields_LoaderContext, 8, methods_LoaderContext, 1, 0, LoaderContext_static_init},
 	{&LoaderCore_class, fields_LoaderCore, 23, methods_LoaderCore, 30, 0, LoaderCore_static_init},
 	{&LoaderEvent_class, fields_LoaderEvent, 22, methods_LoaderEvent, 3, 0, LoaderEvent_static_init},
@@ -20173,7 +21351,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&Logger_class, fields_Logger, 9, methods_Logger, 7, 0, Logger_static_init},
 	{&MD5_class, fields_MD5, 2, methods_MD5, 17, 0, MD5_static_init},
 	{&Main_class, NULL, 0, methods_Main, 2, 0, Main_static_init},
-	{&Matrix3D_class, fields_Matrix3D, 1, methods_Matrix3D, 28, 0, Matrix3D_static_init},
+	{&Matrix3D_class, fields_Matrix3D, 1, methods_Matrix3D, 29, 0, Matrix3D_static_init},
 	{&Medal_class, fields_Medal, 18, methods_Medal, 14, 0, Medal_static_init},
 	{&MedalHUD_class, fields_MedalHUD, 8, methods_MedalHUD, 4, 0, MedalHUD_static_init},
 	{&MedalPopup_class, fields_MedalPopup, 8, methods_MedalPopup, 9, (uint32_t)offsetof(MedalPopup, _dyn), MedalPopup_static_init},
@@ -20191,13 +21369,14 @@ const As3ClassInfo As3_reflect[] = {
 	{&Perf_class, fields_Perf, 13, methods_Perf, 8, 0, Perf_static_init},
 	{&PerspectiveProjection_class, fields_PerspectiveProjection, 2, methods_PerspectiveProjection, 4, 0, PerspectiveProjection_static_init},
 	{&Preloader_class, NULL, 0, methods_Preloader, 1, (uint32_t)offsetof(Preloader, _dyn), Preloader_static_init},
+	{&Program3D_class, fields_Program3D, 2, methods_Program3D, 3, 0, Program3D_static_init},
 	{&ProgressEvent_class, fields_ProgressEvent, 7, methods_ProgressEvent, 2, 0, ProgressEvent_static_init},
 	{&PropTween_class, fields_PropTween, 9, methods_PropTween, 1, 0, PropTween_static_init},
 	{&Quad_class, fields_Quad, 1, methods_Quad, 4, 0, Quad_static_init},
 	{&RC4_class, fields_RC4, 2, methods_RC4, 10, 0, RC4_static_init},
 	{&RangeError_class, NULL, 0, methods_RangeError, 1, (uint32_t)offsetof(RangeError, _dyn), RangeError_static_init},
 	{&ReferenceError_class, NULL, 0, methods_ReferenceError, 1, (uint32_t)offsetof(ReferenceError, _dyn), ReferenceError_static_init},
-	{&RegExp_class, fields_RegExp, 12, methods_RegExp, 34, (uint32_t)offsetof(RegExp, _dyn), RegExp_static_init},
+	{&RegExp_class, fields_RegExp, 13, methods_RegExp, 36, (uint32_t)offsetof(RegExp, _dyn), RegExp_static_init},
 	{&RemoveTintPlugin_class, fields_RemoveTintPlugin, 1, methods_RemoveTintPlugin, 1, 0, RemoveTintPlugin_static_init},
 	{&RoundPropsPlugin_class, fields_RoundPropsPlugin, 2, methods_RoundPropsPlugin, 5, 0, RoundPropsPlugin_static_init},
 	{&SampleDataEvent_class, fields_SampleDataEvent, 3, methods_SampleDataEvent, 2, 0, SampleDataEvent_static_init},
@@ -20219,8 +21398,10 @@ const As3ClassInfo As3_reflect[] = {
 	{&SharedObject_class, fields_SharedObject, 9, methods_SharedObject, 18, 0, SharedObject_static_init},
 	{&SharedObjectFlushStatus_class, fields_SharedObjectFlushStatus, 2, methods_SharedObjectFlushStatus, 1, 0, SharedObjectFlushStatus_static_init},
 	{&ShortRotationPlugin_class, fields_ShortRotationPlugin, 1, methods_ShortRotationPlugin, 3, 0, ShortRotationPlugin_static_init},
+	{&SimpleButton_class, fields_SimpleButton, 10, methods_SimpleButton, 11, 0, SimpleButton_static_init},
 	{&SimpleTimeline_class, fields_SimpleTimeline, 3, methods_SimpleTimeline, 5, 0, SimpleTimeline_static_init},
 	{&Sine_class, fields_Sine, 1, methods_Sine, 4, 0, Sine_static_init},
+	{&SoftKeyboard_class, fields_SoftKeyboard, 1, methods_SoftKeyboard, 2, 0, SoftKeyboard_static_init},
 	{&Sound_class, fields_Sound, 10, methods_Sound, 13, 0, Sound_static_init},
 	{&SoundAsset_class, fields_SoundAsset, 1, methods_SoundAsset, 1, 0, SoundAsset_static_init},
 	{&SoundChannel_class, fields_SoundChannel, 7, methods_SoundChannel, 9, 0, SoundChannel_static_init},
@@ -20229,6 +21410,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&SoundTransform_class, fields_SoundTransform, 6, methods_SoundTransform, 1, 0, SoundTransform_static_init},
 	{&Sprite_class, fields_Sprite, 5, methods_Sprite, 9, 0, Sprite_static_init},
 	{&Stage_class, fields_Stage, 27, methods_Stage, 5, 0, Stage_static_init},
+	{&Stage3D_class, fields_Stage3D, 4, methods_Stage3D, 3, 0, Stage3D_static_init},
 	{&StageAlign_class, fields_StageAlign, 8, methods_StageAlign, 1, 0, StageAlign_static_init},
 	{&StageScaleMode_class, fields_StageScaleMode, 4, methods_StageScaleMode, 1, 0, StageScaleMode_static_init},
 	{&StatusEvent_class, fields_StatusEvent, 3, methods_StatusEvent, 2, 0, StatusEvent_static_init},
@@ -20236,10 +21418,11 @@ const As3ClassInfo As3_reflect[] = {
 	{&SyntaxError_class, NULL, 0, methods_SyntaxError, 1, (uint32_t)offsetof(SyntaxError, _dyn), SyntaxError_static_init},
 	{&System_class, fields_System, 1, methods_System, 11, 0, System_static_init},
 	{&TextEvent_class, fields_TextEvent, 3, methods_TextEvent, 2, 0, TextEvent_static_init},
-	{&TextField_class, fields_TextField, 31, methods_TextField, 56, 0, TextField_static_init},
+	{&TextField_class, fields_TextField, 35, methods_TextField, 70, 0, TextField_static_init},
 	{&TextFieldType_class, fields_TextFieldType, 2, methods_TextFieldType, 1, 0, TextFieldType_static_init},
 	{&TextFormat_class, fields_TextFormat, 19, methods_TextFormat, 3, 0, TextFormat_static_init},
 	{&TextLineMetrics_class, fields_TextLineMetrics, 6, methods_TextLineMetrics, 1, 0, TextLineMetrics_static_init},
+	{&Texture_class, fields_Texture, 4, methods_Texture, 5, 0, Texture_static_init},
 	{&Timer_class, fields_Timer, 4, methods_Timer, 11, 0, Timer_static_init},
 	{&TimerEvent_class, fields_TimerEvent, 2, methods_TimerEvent, 2, 0, TimerEvent_static_init},
 	{&TimerManager_class, fields_TimerManager, 1, methods_TimerManager, 6, 0, TimerManager_static_init},
@@ -20273,7 +21456,8 @@ const As3ClassInfo As3_reflect[] = {
 	{&VCR_ImgStep_class, NULL, 0, methods_VCR_ImgStep, 1, 0, VCR_ImgStep_static_init},
 	{&VCR_ImgStop_class, NULL, 0, methods_VCR_ImgStop, 1, 0, VCR_ImgStop_static_init},
 	{&Vector3D_class, fields_Vector3D, 7, methods_Vector3D, 21, 0, Vector3D_static_init},
-	{&Video_class, fields_Video, 6, methods_Video, 4, 0, Video_static_init},
+	{&VertexBuffer3D_class, fields_VertexBuffer3D, 3, methods_VertexBuffer3D, 4, 0, VertexBuffer3D_static_init},
+	{&Video_class, fields_Video, 4, methods_Video, 4, 0, Video_static_init},
 	{&Vis_class, fields_Vis, 4, methods_Vis, 10, 0, Vis_static_init},
 	{&Vis_ImgBounds_class, NULL, 0, methods_Vis_ImgBounds, 1, 0, Vis_ImgBounds_static_init},
 	{&VisiblePlugin_class, fields_VisiblePlugin, 5, methods_VisiblePlugin, 3, 0, VisiblePlugin_static_init},
@@ -20283,14 +21467,32 @@ const As3ClassInfo As3_reflect[] = {
 	{&com_newgrounds_encoders_json_JSON_class, NULL, 0, methods_com_newgrounds_encoders_json_JSON, 3, 0, com_newgrounds_encoders_json_JSON_static_init},
 	{&flash_ui_Keyboard_class, fields_flash_ui_Keyboard, 106, methods_flash_ui_Keyboard, 2, 0, flash_ui_Keyboard_static_init},
 	{&flash_ui_Mouse_class, fields_flash_ui_Mouse, 4, methods_flash_ui_Mouse, 6, 0, flash_ui_Mouse_static_init},
+	{&pkgfn_casi32_class, NULL, 0, methods_pkgfn_casi32, 2, 0, pkgfn_casi32_static_init},
 	{&pkgfn_decodeURI_class, NULL, 0, methods_pkgfn_decodeURI, 2, 0, pkgfn_decodeURI_static_init},
 	{&pkgfn_decodeURIComponent_class, NULL, 0, methods_pkgfn_decodeURIComponent, 2, 0, pkgfn_decodeURIComponent_static_init},
+	{&pkgfn_domain_class, NULL, 0, methods_pkgfn_domain, 2, 0, pkgfn_domain_static_init},
 	{&pkgfn_encodeURI_class, NULL, 0, methods_pkgfn_encodeURI, 2, 0, pkgfn_encodeURI_static_init},
 	{&pkgfn_encodeURIComponent_class, NULL, 0, methods_pkgfn_encodeURIComponent, 2, 0, pkgfn_encodeURIComponent_static_init},
 	{&pkgfn_escape_class, NULL, 0, methods_pkgfn_escape, 2, 0, pkgfn_escape_static_init},
 	{&pkgfn_initDecodeJson_class, NULL, 0, methods_pkgfn_initDecodeJson, 2, 0, pkgfn_initDecodeJson_static_init},
+	{&pkgfn_lf32_class, NULL, 0, methods_pkgfn_lf32, 2, 0, pkgfn_lf32_static_init},
+	{&pkgfn_lf64_class, NULL, 0, methods_pkgfn_lf64, 2, 0, pkgfn_lf64_static_init},
+	{&pkgfn_li16_class, NULL, 0, methods_pkgfn_li16, 2, 0, pkgfn_li16_static_init},
+	{&pkgfn_li32_class, NULL, 0, methods_pkgfn_li32, 2, 0, pkgfn_li32_static_init},
+	{&pkgfn_li8_class, NULL, 0, methods_pkgfn_li8, 2, 0, pkgfn_li8_static_init},
+	{&pkgfn_mfence_class, NULL, 0, methods_pkgfn_mfence, 2, 0, pkgfn_mfence_static_init},
 	{&pkgfn_navigateToURL_class, NULL, 0, methods_pkgfn_navigateToURL, 2, 0, pkgfn_navigateToURL_static_init},
+	{&pkgfn_scratch_class, NULL, 0, methods_pkgfn_scratch, 2, 0, pkgfn_scratch_static_init},
+	{&pkgfn_sf32_class, NULL, 0, methods_pkgfn_sf32, 2, 0, pkgfn_sf32_static_init},
+	{&pkgfn_sf64_class, NULL, 0, methods_pkgfn_sf64, 2, 0, pkgfn_sf64_static_init},
+	{&pkgfn_si16_class, NULL, 0, methods_pkgfn_si16, 2, 0, pkgfn_si16_static_init},
+	{&pkgfn_si32_class, NULL, 0, methods_pkgfn_si32, 2, 0, pkgfn_si32_static_init},
+	{&pkgfn_si8_class, NULL, 0, methods_pkgfn_si8, 2, 0, pkgfn_si8_static_init},
+	{&pkgfn_sxi1_class, NULL, 0, methods_pkgfn_sxi1, 2, 0, pkgfn_sxi1_static_init},
+	{&pkgfn_sxi16_class, NULL, 0, methods_pkgfn_sxi16, 2, 0, pkgfn_sxi16_static_init},
+	{&pkgfn_sxi8_class, NULL, 0, methods_pkgfn_sxi8, 2, 0, pkgfn_sxi8_static_init},
 	{&pkgfn_unescape_class, NULL, 0, methods_pkgfn_unescape, 2, 0, pkgfn_unescape_static_init},
+	{&pkgvar__scratch_class, fields_pkgvar__scratch, 1, methods_pkgvar__scratch, 1, 0, pkgvar__scratch_static_init},
 	{&pkgvar_decodeJson_class, fields_pkgvar_decodeJson, 1, methods_pkgvar_decodeJson, 1, 0, pkgvar_decodeJson_static_init},
 	{&pkgvar_encodeJson_class, fields_pkgvar_encodeJson, 1, methods_pkgvar_encodeJson, 1, 0, pkgvar_encodeJson_static_init},
 	{NULL, NULL, 0, NULL, 0, 0, NULL},

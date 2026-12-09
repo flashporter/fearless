@@ -1,6 +1,20 @@
 /* com/greensock/loading/core/DisplayObjectLoader.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+
 Sprite *DisplayObjectLoader__gcDispatcher;
 bool DisplayObjectLoader_defaultAutoForceGC = true;
 uint32_t DisplayObjectLoader__gcCycles = 0;
@@ -9,8 +23,8 @@ static const GameVT DisplayObjectLoader_gvt = {
 	.EventDispatcher_addEventListener = (void *)LoaderCore_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)LoaderCore_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -105,13 +119,11 @@ void DisplayObjectLoader_setContentDisplay(DisplayObjectLoader *self, Sprite *pa
 
 void DisplayObjectLoader__load(DisplayObjectLoader *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	ApplicationDomain *_t1;
 	AS3_SELF(self);
 	LoaderItem__prepRequest((LoaderItem *)self);
-	if (as3_is(any_to_inst(dyn_get_site(&_ds1, NULL, self->vars, "context")), &LoaderContext_class)) {
-		AS3_STORE_WB(LoaderContext *, self->_context, ((LoaderContext *)any_to_obj(dyn_get_site(&_ds2, NULL, self->vars, "context"))));
+	if (as3_is(any_to_inst(dyn_get_site(&_dx1, NULL, self->vars, "context")), &LoaderContext_class)) {
+		AS3_STORE_WB(LoaderContext *, self->_context, ((LoaderContext *)any_to_obj(dyn_get_site(&_dx2, NULL, self->vars, "context"))));
 	} else if (self->_context == NULL) {
 		if (LoaderMax_defaultContext != NULL) {
 			AS3_STORE_WB(LoaderContext *, self->_context, LoaderMax_defaultContext);
@@ -210,12 +222,6 @@ void DisplayObjectLoader__auditStreamHandler(DisplayObjectLoader *self, Event *p
 
 void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	AS3_SELF(self);
 	if (self->_loader != NULL) {
 		if (self->_status == LoaderStatus_LOADING) {
@@ -244,7 +250,7 @@ void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile
 		V_EventDispatcher_removeEventListener(Loader_get_contentLoaderInfo(self->_loader), "httpStatus", any_fn(self, (void *)LoaderItem__httpStatusHandler), false);
 		V_EventDispatcher_removeEventListener(Loader_get_contentLoaderInfo(self->_loader), Event_INIT, any_fn(self, (void *)VF_DisplayObjectLoader__initHandler(self)), false);
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->_loader), any_str("uncaughtErrorEvents"))) {
-			dyn_callv_site(&_ds1, NULL, dyn_get_site(&_ds2, NULL, any_obj(self->_loader), "uncaughtErrorEvents"), "removeEventListener", 2, (Any[]){any_str("uncaughtError"), any_fn(self, (void *)LoaderCore__errorHandler)});
+			dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(self->_loader), "uncaughtErrorEvents"), "removeEventListener", 2, (Any[]){any_str("uncaughtError"), any_fn(self, (void *)LoaderCore__errorHandler)});
 		}
 		if (param1) {
 			{
@@ -256,7 +262,7 @@ void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile
 						DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_sprite, (DisplayObject *)self->_loader);
 					}
 					if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->_loader), any_str("unloadAndStop"))) {
-						dyn_callv_site(&_ds3, NULL, (any_obj(self->_loader)), "unloadAndStop", 0, NULL);
+						dyn_callv_site(&_dx5, NULL, (any_obj(self->_loader)), "unloadAndStop", 0, NULL);
 					} else {
 						Loader_unload((Loader *)self->_loader);
 					}
@@ -274,7 +280,7 @@ void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile
 			if (DisplayObject_get_parent((DisplayObject *)self->_loader) != NULL) {
 				DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self->_loader)), (DisplayObject *)self->_loader);
 			}
-			if (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("autoForceGC")) ? dyn_bool_site(&_ds4, NULL, self->vars, "autoForceGC") : DisplayObjectLoader_defaultAutoForceGC) {
+			if (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("autoForceGC")) ? dyn_bool_site(&_dx6, NULL, self->vars, "autoForceGC") : DisplayObjectLoader_defaultAutoForceGC) {
 				DisplayObjectLoader_forceGC(AS3_UINT((dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self), any_str("getClass")) ? 3 : 1)));
 			}
 		}
@@ -288,25 +294,22 @@ void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), "httpStatus", any_fn(self, (void *)LoaderItem__httpStatusHandler), false, 0, true);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), Event_INIT, any_fn(self, (void *)VF_DisplayObjectLoader__initHandler(self)), false, 0, true);
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->_loader), any_str("uncaughtErrorEvents"))) {
-		dyn_callv_site(&_ds5, NULL, dyn_get_site(&_ds6, NULL, any_obj(self->_loader), "uncaughtErrorEvents"), "addEventListener", 5, (Any[]){any_str("uncaughtError"), any_fn(self, (void *)LoaderCore__errorHandler), any_bool(false), any_num(0), any_bool(true)});
+		dyn_callv_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, any_obj(self->_loader), "uncaughtErrorEvents"), "addEventListener", 5, (Any[]){any_str("uncaughtError"), any_fn(self, (void *)LoaderCore__errorHandler), any_bool(false), any_num(0), any_bool(true)});
 	}
 }
 
 void DisplayObjectLoader__dump(DisplayObjectLoader *self, int32_t param1, int32_t param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	if (!self->_stealthMode) {
 		DisplayObjectLoader__refreshLoader((DisplayObjectLoader *)self, (param1 != 2));
 	}
 	if (param1 == 1) {
-		dyn_set_site(&_ds1, NULL, (any_obj(self->_sprite)), "rawContent", any_obj(NULL));
+		dyn_set_site(&_dx9, NULL, (any_obj(self->_sprite)), "rawContent", any_obj(NULL));
 	} else if (param1 == 2) {
-		dyn_set_site(&_ds2, NULL, (any_obj(self->_sprite)), "loader", any_obj(NULL));
+		dyn_set_site(&_dx10, NULL, (any_obj(self->_sprite)), "loader", any_obj(NULL));
 	} else if (param1 == 3) {
-		dyn_callv_site(&_ds3, NULL, (any_obj(self->_sprite)), "dispose", 2, (Any[]){any_bool(false), any_bool(false)});
+		dyn_callv_site(&_dx11, NULL, (any_obj(self->_sprite)), "dispose", 2, (Any[]){any_bool(false), any_bool(false)});
 	}
 	SUPER(LoaderItem__dump((LoaderItem *)self, param1, param2, param3));
 }
@@ -324,9 +327,8 @@ void DisplayObjectLoader__determineScriptAccess(DisplayObjectLoader *self)
 
 void DisplayObjectLoader__securityErrorHandler(DisplayObjectLoader *self, ErrorEvent *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	if (((self->_context != NULL) && AS3_NN(LoaderContext *, self->_context)->checkPolicyFile) && !(as3_is(any_to_inst(dyn_get_site(&_ds1, NULL, self->vars, "context")), &LoaderContext_class))) {
+	if (((self->_context != NULL) && AS3_NN(LoaderContext *, self->_context)->checkPolicyFile) && !(as3_is(any_to_inst(dyn_get_site(&_dx12, NULL, self->vars, "context")), &LoaderContext_class))) {
 		AS3_STORE_WB(LoaderContext *, self->_context, LoaderContext_new(false, NULL, any_obj(NULL)));
 		self->_scriptAccessDenied = true;
 		V_EventDispatcher_dispatchEvent(self, (Event *)LoaderEvent_new(LoaderEvent_SCRIPT_ACCESS_DENIED, any_obj(self), AS3_NN(ErrorEvent *, param1)->text, any_obj(NULL)));
@@ -339,14 +341,13 @@ void DisplayObjectLoader__securityErrorHandler(DisplayObjectLoader *self, ErrorE
 
 void DisplayObjectLoader__initHandler(DisplayObjectLoader *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (!self->_initted) {
 		self->_initted = true;
 		if (any_is_null(self->_content)) {
 			AS3_STORE_WB_ANY(self->_content, any_obj((self->_scriptAccessDenied ? (DisplayObject *)self->_loader : Loader_get_content(self->_loader))));
 		}
-		dyn_set_site(&_ds1, NULL, (any_obj(self->_sprite)), "rawContent", any_obj(AS3_AS(any_to_inst(self->_content), DisplayObject)));
+		dyn_set_site(&_dx13, NULL, (any_obj(self->_sprite)), "rawContent", any_obj(AS3_AS(any_to_inst(self->_content), DisplayObject)));
 		V_EventDispatcher_dispatchEvent(self, (Event *)LoaderEvent_new(LoaderEvent_INIT, any_obj(self), "", any_obj(NULL)));
 	}
 }

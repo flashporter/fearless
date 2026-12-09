@@ -1,6 +1,34 @@
 /* com/newgrounds/APICommand.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+
 static Timer *APICommand_fn1(void *_penv);
 static Any APICommand_fn1_thunk(void *_penv, int argc, const Any *argv);
 
@@ -22,8 +50,8 @@ static const GameVT APICommand_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)APIEventDispatcher_dispatchEvent,
@@ -77,9 +105,6 @@ void APICommand_stopPendingCommands(void)
 
 void APICommand_onThrottleTimer(Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Any _loc2_ = ANY_NULL;
 	_loc2_ = any_obj(NULL);
 	if ((int64_t)((int64_t)(as3_getTimer()) - APICommand__throttleTimestamp) >= (int64_t)APICommand_THROTTLE_INTERVAL) {
@@ -87,7 +112,7 @@ void APICommand_onThrottleTimer(Any param1)
 		APICommand__throttleCount = 0;
 		while ((AS3_NN(As3List *, APICommand__commandQueue)->length != 0) && ((int64_t)APICommand__throttleCount < (int64_t)APICommand_THROTTLE_THRESHOLD)) {
 			_loc2_ = List_shift(AS3_NN(As3List *, APICommand__commandQueue));
-			dyn_callv_site(&_ds1, &APICommand_class, dyn_get_site(&_ds2, &APICommand_class, _loc2_, "command"), "send", 1, (Any[]){dyn_get_site(&_ds3, &APICommand_class, _loc2_, "connection")});
+			dyn_callv_site(&_dx4, &APICommand_class, dyn_get_site(&_dx3, &APICommand_class, _loc2_, "command"), "send", 1, (Any[]){dyn_get_site(&_dx5, &APICommand_class, _loc2_, "connection")});
 			++APICommand__throttleCount;
 		}
 	}
@@ -278,9 +303,6 @@ void APICommand_close(APICommand *self)
 
 void APICommand_loadInBrowser(APICommand *self, APIConnection *param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	const char *_loc4_ = NULL;
 	const char *_loc5_ = NULL;
 	const char *_loc3_ = NULL;
@@ -290,10 +312,10 @@ void APICommand_loadInBrowser(APICommand *self, APIConnection *param1, bool para
 	AS3_SELF(self);
 	_loc4_ = NULL;
 	_loc5_ = NULL;
-	dyn_set_site(&_ds1, &APICommand_class, self->_parameters, "command_id", any_str(self->_command));
-	dyn_set_site(&_ds2, &APICommand_class, self->_parameters, "tracker_id", (as3_str_truthy(AS3_NN(APIConnection *, param1)->apiId) ? any_str(AS3_NN(APIConnection *, param1)->apiId) : any_num(1)));
+	dyn_set_site(&_dx6, &APICommand_class, self->_parameters, "command_id", any_str(self->_command));
+	dyn_set_site(&_dx7, &APICommand_class, self->_parameters, "tracker_id", (as3_str_truthy(AS3_NN(APIConnection *, param1)->apiId) ? any_str(AS3_NN(APIConnection *, param1)->apiId) : any_num(1)));
 	if (AS3_NN(APIConnection *, param1)->debug) {
-		dyn_set_site(&_ds3, &APICommand_class, self->_parameters, "debug", any_num(1));
+		dyn_set_site(&_dx8, &APICommand_class, self->_parameters, "debug", any_num(1));
 	}
 	_loc3_ = AS3_CAT(AS3_NN(APIConnection *, param1)->apiURL, "?host=", pkgfn_escape_call(AS3_NN(APIConnection *, param1)->hostDomain));
 	for (_l1 = any_keys(self->_parameters), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
@@ -320,18 +342,6 @@ void APICommand_send(APICommand *self, APIConnection *param1)
 
 void APICommand_sendInternal(APICommand *self, APIConnection *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	Any _loc2_ = ANY_NULL;
 	const char *_loc3_ = NULL;
 	Any _loc4_ = ANY_UNDEF;
@@ -370,13 +380,13 @@ void APICommand_sendInternal(APICommand *self, APIConnection *param1)
 	_loc10_ = NULL;
 	_loc11_ = NULL;
 	_loc2_ = any_obj(URLVariables_new(NULL));
-	dyn_set_site(&_ds1, &APICommand_class, _loc2_, "command_id", any_str(self->_command));
-	dyn_set_site(&_ds2, &APICommand_class, _loc2_, "tracker_id", any_str(AS3_NN(APIConnection *, param1)->apiId));
+	dyn_set_site(&_dx9, &APICommand_class, _loc2_, "command_id", any_str(self->_command));
+	dyn_set_site(&_dx10, &APICommand_class, _loc2_, "tracker_id", any_str(AS3_NN(APIConnection *, param1)->apiId));
 	if (AS3_NN(APIConnection *, param1)->debug) {
-		dyn_set_site(&_ds3, &APICommand_class, _loc2_, "debug", any_num(1));
+		dyn_set_site(&_dx11, &APICommand_class, _loc2_, "debug", any_num(1));
 	}
 	if (self->_preventCache) {
-		dyn_set_site(&_ds4, &APICommand_class, _loc2_, "seed", any_num(Math_random()));
+		dyn_set_site(&_dx12, &APICommand_class, _loc2_, "seed", any_num(Math_random()));
 	}
 	for (_l1 = any_keys(self->_parameters), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
@@ -408,16 +418,16 @@ void APICommand_sendInternal(APICommand *self, APIConnection *param1)
 			_loc8_ = AS3_CAT(_loc8_, as3_str_charAt(AS3_NN(const char *, APICommand_ENCRYPTOR_RADIX), (Number)(AS3_UINT((Math_random() * as3_strlen(AS3_NN(const char *, APICommand_ENCRYPTOR_RADIX)))))));
 			_loc5_++;
 		}
-		dyn_set_site(&_ds5, &APICommand_class, _loc2_, "command_id", any_str("securePacket"));
-		dyn_set_site(&_ds6, &APICommand_class, _loc7_, "command_id", any_str(self->_command));
-		dyn_set_site(&_ds7, &APICommand_class, _loc7_, "as_version", any_num(3));
-		dyn_set_site(&_ds8, &APICommand_class, _loc7_, "session_id", any_str(AS3_NN(APIConnection *, param1)->sessionId));
-		dyn_set_site(&_ds9, &APICommand_class, _loc7_, "user_email", any_str(AS3_NN(APIConnection *, param1)->userEmail));
-		dyn_set_site(&_ds10, &APICommand_class, _loc7_, "publisher_id", any_num(AS3_NN(APIConnection *, param1)->publisherId));
-		dyn_set_site(&_ds11, &APICommand_class, _loc7_, "seed", any_str(_loc8_));
+		dyn_set_site(&_dx13, &APICommand_class, _loc2_, "command_id", any_str("securePacket"));
+		dyn_set_site(&_dx14, &APICommand_class, _loc7_, "command_id", any_str(self->_command));
+		dyn_set_site(&_dx15, &APICommand_class, _loc7_, "as_version", any_num(3));
+		dyn_set_site(&_dx16, &APICommand_class, _loc7_, "session_id", any_str(AS3_NN(APIConnection *, param1)->sessionId));
+		dyn_set_site(&_dx17, &APICommand_class, _loc7_, "user_email", any_str(AS3_NN(APIConnection *, param1)->userEmail));
+		dyn_set_site(&_dx18, &APICommand_class, _loc7_, "publisher_id", any_num(AS3_NN(APIConnection *, param1)->publisherId));
+		dyn_set_site(&_dx19, &APICommand_class, _loc7_, "seed", any_str(_loc8_));
 		_loc9_ = MD5_hash(_loc8_);
 		_loc10_ = (_t9 = com_newgrounds_encoders_json_JSON_encode(_loc7_), ((RC4_inited ? (void)0 : RC4_static_init()), RC4_encrypt(_t9, AS3_NN(APIConnection *, param1)->encryptionKey)));
-		dyn_set_site(&_ds12, &APICommand_class, _loc2_, "secure", any_str(APICommand_encryptHex(AS3_CAT(_loc9_, _loc10_))));
+		dyn_set_site(&_dx20, &APICommand_class, _loc2_, "secure", any_str(APICommand_encryptHex(AS3_CAT(_loc9_, _loc10_))));
 	}
 	(Logger_inited ? (void)0 : Logger_static_init()), Logger_logInternal(LIST(any_str("Sending packet:"), _loc2_));
 	if (any_to_bool(self->_files)) {
@@ -462,8 +472,6 @@ void APICommand_onError(APICommand *self, const char *param1)
 
 void APICommand_onComplete(APICommand *self, const char *volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	Any volatile response = ANY_NULL;
 	const char *volatile data = NULL;
 	const char *_t2;
@@ -484,9 +492,9 @@ void APICommand_onComplete(APICommand *self, const char *volatile param1)
 			if (!(any_to_bool(response))) {
 				as3_throw(any_obj(Error_new("", 0)));
 			}
-			V_EventDispatcher_dispatchEvent(self, (Event *)(_t2 = APIEvent_COMMAND_COMPLETE, _t3 = response, APIEvent_new(_t2, _t3, ((any_to_bool(response) && dyn_bool_site(&_ds1, &APICommand_class, response, "success")) ? APIEvent_ERROR_NONE : APIEvent_ERROR_COMMAND_FAILED))));
+			V_EventDispatcher_dispatchEvent(self, (Event *)(_t2 = APIEvent_COMMAND_COMPLETE, _t3 = response, APIEvent_new(_t2, _t3, ((any_to_bool(response) && dyn_bool_site(&_dx21, &APICommand_class, response, "success")) ? APIEvent_ERROR_NONE : APIEvent_ERROR_COMMAND_FAILED))));
 			if (APICommand_bridge != NULL) {
-				Bridge_sendEvent((Bridge *)APICommand_bridge, any_coerce_str(dyn_get_site(&_ds2, &APICommand_class, response, "command_id")), response);
+				Bridge_sendEvent((Bridge *)APICommand_bridge, any_coerce_str(dyn_get_site(&_dx22, &APICommand_class, response, "command_id")), response);
 			}
 			as3_try_leave();
 		}
@@ -570,11 +578,6 @@ void APICommand_as3ErrorHandler(APICommand *self, Event *param1)
 
 As3Bytes *APICommand_buildMultipartData(APICommand *self, const char *param1, Any param2, Any param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	const char *_loc5_ = NULL;
 	Any _loc6_ = ANY_NULL;
 	As3Bytes *_loc4_ = NULL;
@@ -603,12 +606,12 @@ As3Bytes *APICommand_buildMultipartData(APICommand *self, const char *param1, An
 			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT(param1, APICommand_CRLF));
 			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT("Content-Disposition: form-data; name=\"Filename\"", APICommand_CRLF));
 			As3Bytes_writeUTFBytes(_loc4_, APICommand_CRLF);
-			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT(as3_any_add_str(dyn_get_site(&_ds1, &APICommand_class, _loc6_, "filename"), APICommand_CRLF)));
+			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT(as3_any_add_str(dyn_get_site(&_dx23, &APICommand_class, _loc6_, "filename"), APICommand_CRLF)));
 			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT(param1, APICommand_CRLF));
-			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT("Content-Disposition: form-data; name=\"", any_to_str(dyn_get_site(&_ds2, &APICommand_class, _loc6_, "dataField")), "\"; filename=\"", any_to_str(dyn_get_site(&_ds3, &APICommand_class, _loc6_, "filename")), "\"", APICommand_CRLF));
-			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT("Content-Type: ", any_to_str(dyn_get_site(&_ds4, &APICommand_class, _loc6_, "contentType")), APICommand_CRLF));
+			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT("Content-Disposition: form-data; name=\"", any_to_str(dyn_get_site(&_dx24, &APICommand_class, _loc6_, "dataField")), "\"; filename=\"", any_to_str(dyn_get_site(&_dx25, &APICommand_class, _loc6_, "filename")), "\"", APICommand_CRLF));
+			As3Bytes_writeUTFBytes(_loc4_, AS3_CAT("Content-Type: ", any_to_str(dyn_get_site(&_dx26, &APICommand_class, _loc6_, "contentType")), APICommand_CRLF));
 			As3Bytes_writeUTFBytes(_loc4_, APICommand_CRLF);
-			As3Bytes_writeBytes(_loc4_, ((As3Bytes *)any_to_obj(dyn_get_site(&_ds5, &APICommand_class, _loc6_, "data"))), 0, 0);
+			As3Bytes_writeBytes(_loc4_, ((As3Bytes *)any_to_obj(dyn_get_site(&_dx27, &APICommand_class, _loc6_, "data"))), 0, 0);
 			As3Bytes_writeUTFBytes(_loc4_, APICommand_CRLF);
 		}
 		As3Bytes_writeUTFBytes(_loc4_, AS3_CAT(param1, APICommand_CRLF));
@@ -640,8 +643,8 @@ static Timer *APICommand_fn1(void *_penv)
 	(void)_penv;
 	Any _loc1_ = ANY_UNDEF;
 	_loc1_ = any_obj(Timer_new((Number)(APICommand_THROTTLE_TICK_INTERVAL), 0));
-	dyn_callv_in(&APICommand_class, _loc1_, "addEventListener", 2, (Any[]){any_str(TimerEvent_TIMER), any_fn(NULL, (void *)APICommand_onThrottleTimer)});
-	dyn_callv_in(&APICommand_class, _loc1_, "start", 0, NULL);
+	dyn_callv_site(&_dx1, &APICommand_class, _loc1_, "addEventListener", 2, (Any[]){any_str(TimerEvent_TIMER), any_fn(NULL, (void *)APICommand_onThrottleTimer)});
+	dyn_callv_site(&_dx2, &APICommand_class, _loc1_, "start", 0, NULL);
 	return ((Timer *)any_to_obj(_loc1_));
 	return NULL;
 	return NULL;

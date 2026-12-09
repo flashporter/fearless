@@ -1,6 +1,57 @@
 /* com/greensock/TweenLite.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+static As3DynSite _dx48; /* a dynamic access's site */
+static As3DynSite _dx49; /* a dynamic access's site */
+static As3DynSite _dx50; /* a dynamic access's site */
+
 Any TweenLite_onPluginEvent = {.tag = ANY_T_NULL};
 Any TweenLite_overwriteManager = {.tag = ANY_T_NULL};
 Number TweenLite_rootFrame = NAN;
@@ -57,13 +108,6 @@ TweenLite *TweenLite_new(Any param1, Number param2, Any param3)
 
 void TweenLite_ctor(TweenLite *self, Any param1, Number param2, Any param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	TweenLite *_loc5_ = NULL;
 	As3List *_loc4_ = NULL;
 	uint32_t _i1;
@@ -74,12 +118,12 @@ void TweenLite_ctor(TweenLite *self, Any param1, Number param2, Any param3)
 		as3_throw(any_obj(Error_new("Cannot tween a null object.", 0)));
 	}
 	AS3_STORE_WB_ANY(self->target, param1);
-	if (as3_is(any_to_inst(self->target), &TweenCore_class) && dyn_bool_site(&_ds1, &TweenLite_class, self->vars, "timeScale")) {
+	if (as3_is(any_to_inst(self->target), &TweenCore_class) && dyn_bool_site(&_dx1, &TweenLite_class, self->vars, "timeScale")) {
 		self->cachedTimeScale = 1;
 	}
 	AS3_STORE_WB_ANY(self->propTweenLookup, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->_ease, TweenLite_defaultEase);
-	self->_overwrite = (((any_to_num(dyn_get_site(&_ds2, &TweenLite_class, param3, "overwrite")) <= (-1)) || (!(dyn_bool_site(&_ds3, &TweenLite_class, TweenLite_overwriteManager, "enabled")) && (any_to_num(dyn_get_site(&_ds4, &TweenLite_class, param3, "overwrite")) > 1))) ? AS3_INT(any_to_num(dyn_get_site(&_ds5, &TweenLite_class, TweenLite_overwriteManager, "mode"))) : AS3_INT(any_to_num(dyn_get_site(&_ds6, &TweenLite_class, param3, "overwrite"))));
+	self->_overwrite = (((any_to_num(dyn_get_site(&_dx4, &TweenLite_class, param3, "overwrite")) <= (-1)) || (!(dyn_bool_site(&_dx5, &TweenLite_class, TweenLite_overwriteManager, "enabled")) && (any_to_num(dyn_get_site(&_dx6, &TweenLite_class, param3, "overwrite")) > 1))) ? AS3_INT(any_to_num(dyn_get_site(&_dx2, &TweenLite_class, TweenLite_overwriteManager, "mode"))) : AS3_INT(any_to_num(dyn_get_site(&_dx3, &TweenLite_class, param3, "overwrite"))));
 	_loc4_ = ((As3List *)any_to_obj(Dict_get(TweenLite_masterList, param1)));
 	if (!(_loc4_ != NULL)) {
 		Dict_set(TweenLite_masterList, param1, any_obj(LIST(any_obj(self))));
@@ -96,7 +140,7 @@ void TweenLite_ctor(TweenLite *self, Any param1, Number param2, Any param3)
 	} else {
 		List_set(_loc4_, (int32_t)(AS3_NN(As3List *, _loc4_)->length), any_obj(self));
 	}
-	if (self->active || dyn_bool_site(&_ds7, &TweenLite_class, self->vars, "immediateRender")) {
+	if (self->active || dyn_bool_site(&_dx7, &TweenLite_class, self->vars, "immediateRender")) {
 		V_TweenCore_renderTime(self, 0, false, true);
 	}
 }
@@ -124,16 +168,12 @@ TweenLite *TweenLite_to(Any param1, Number param2, Any param3)
 
 TweenLite *TweenLite_from(Any param1, Number param2, Any param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	if (dyn_bool_site(&_ds1, &TweenLite_class, param3, "isGSVars")) {
-		param3 = dyn_get_site(&_ds2, &TweenLite_class, param3, "vars");
+	if (dyn_bool_site(&_dx8, &TweenLite_class, param3, "isGSVars")) {
+		param3 = dyn_get_site(&_dx9, &TweenLite_class, param3, "vars");
 	}
-	dyn_set_site(&_ds3, &TweenLite_class, param3, "runBackwards", any_bool(true));
+	dyn_set_site(&_dx10, &TweenLite_class, param3, "runBackwards", any_bool(true));
 	if (!(dyn_has_in(AS3_SCOPE_PUBLIC, param3, any_str("immediateRender")))) {
-		dyn_set_site(&_ds4, &TweenLite_class, param3, "immediateRender", any_bool(true));
+		dyn_set_site(&_dx11, &TweenLite_class, param3, "immediateRender", any_bool(true));
 	}
 	return TweenLite_new(param1, param2, param3);
 	return NULL;
@@ -218,28 +258,6 @@ Number TweenLite_easeOut(Number param1, Number param2, Number param3, Number par
 
 void TweenLite_init(TweenLite *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
 	const char *_loc1_ = NULL;
 	int32_t _loc2_ = 0;
 	Any _loc3_ = ANY_UNDEF;
@@ -259,14 +277,14 @@ void TweenLite_init(TweenLite *self)
 	_loc4_ = false;
 	_loc5_ = NULL;
 	_loc6_ = NULL;
-	if (dyn_bool_site(&_ds1, &TweenLite_class, self->vars, "onInit")) {
-		dyn_callv_site(&_ds2, &TweenLite_class, dyn_get_site(&_ds3, &TweenLite_class, self->vars, "onInit"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds4, &TweenLite_class, self->vars, "onInitParams")});
+	if (dyn_bool_site(&_dx12, &TweenLite_class, self->vars, "onInit")) {
+		dyn_callv_site(&_dx14, &TweenLite_class, dyn_get_site(&_dx13, &TweenLite_class, self->vars, "onInit"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx15, &TweenLite_class, self->vars, "onInitParams")});
 	}
-	if (as3_streq(any_typeof(dyn_get_site(&_ds5, &TweenLite_class, self->vars, "ease")), "function")) {
-		AS3_STORE_WB_ANY(self->_ease, dyn_get_site(&_ds6, &TweenLite_class, self->vars, "ease"));
+	if (as3_streq(any_typeof(dyn_get_site(&_dx16, &TweenLite_class, self->vars, "ease")), "function")) {
+		AS3_STORE_WB_ANY(self->_ease, dyn_get_site(&_dx17, &TweenLite_class, self->vars, "ease"));
 	}
-	if (dyn_bool_site(&_ds7, &TweenLite_class, self->vars, "easeParams")) {
-		dyn_set_site(&_ds8, &TweenLite_class, self->vars, "proxiedEase", self->_ease);
+	if (dyn_bool_site(&_dx18, &TweenLite_class, self->vars, "easeParams")) {
+		dyn_set_site(&_dx19, &TweenLite_class, self->vars, "proxiedEase", self->_ease);
 		AS3_STORE_WB_ANY(self->_ease, any_fn(self, (void *)TweenLite_easeProxy));
 	}
 	AS3_STORE_WB(PropTween *, self->cachedPT1, NULL);
@@ -274,21 +292,21 @@ void TweenLite_init(TweenLite *self)
 	for (_l1 = any_keys(self->vars), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		if (!((dyn_has_in(AS3_SCOPE_PUBLIC, TweenLite__reservedProps, any_str(_loc1_)) && !((as3_streq(_loc1_, "timeScale") && as3_is(any_to_inst(self->target), &TweenCore_class)))))) {
-			if (dyn_has_in(AS3_SCOPE_PUBLIC, TweenLite_plugins, any_str(_loc1_)) && any_to_bool(dyn_callv_site(&_ds9, &TweenLite_class, ((_loc3_ = as3_newv((any_to_classref(dyn_index_in(&TweenLite_class, TweenLite_plugins, any_str(_loc1_)))), 0, NULL))), "onInitTween", 3, (Any[]){self->target, dyn_index_in(&TweenLite_class, self->vars, any_str(_loc1_)), any_obj(self)}))) {
-				AS3_STORE_WB(PropTween *, self->cachedPT1, PropTween_new(_loc3_, "changeFactor", 0, 1, any_coerce_str((any_eq(dyn_get_site(&_ds10, &TweenLite_class, dyn_get_site(&_ds11, &TweenLite_class, _loc3_, "overwriteProps"), "length"), any_num(1)) ? dyn_index_in(&TweenLite_class, dyn_get_site(&_ds12, &TweenLite_class, _loc3_, "overwriteProps"), any_num(0)) : any_str("_MULTIPLE_"))), true, self->cachedPT1, 0));
+			if (dyn_has_in(AS3_SCOPE_PUBLIC, TweenLite_plugins, any_str(_loc1_)) && any_to_bool(dyn_callv_site(&_dx20, &TweenLite_class, ((_loc3_ = as3_newv((any_to_classref(dyn_index_in(&TweenLite_class, TweenLite_plugins, any_str(_loc1_)))), 0, NULL))), "onInitTween", 3, (Any[]){self->target, dyn_index_in(&TweenLite_class, self->vars, any_str(_loc1_)), any_obj(self)}))) {
+				AS3_STORE_WB(PropTween *, self->cachedPT1, PropTween_new(_loc3_, "changeFactor", 0, 1, any_coerce_str((any_eq(dyn_get_site(&_dx23, &TweenLite_class, dyn_get_site(&_dx22, &TweenLite_class, _loc3_, "overwriteProps"), "length"), any_num(1)) ? dyn_index_in(&TweenLite_class, dyn_get_site(&_dx21, &TweenLite_class, _loc3_, "overwriteProps"), any_num(0)) : any_str("_MULTIPLE_"))), true, self->cachedPT1, 0));
 				if (as3_streq(AS3_NN(PropTween *, self->cachedPT1)->name, "_MULTIPLE_")) {
-					_loc2_ = AS3_INT(any_to_num(dyn_get_site(&_ds13, &TweenLite_class, dyn_get_site(&_ds14, &TweenLite_class, _loc3_, "overwriteProps"), "length")));
+					_loc2_ = AS3_INT(any_to_num(dyn_get_site(&_dx25, &TweenLite_class, dyn_get_site(&_dx24, &TweenLite_class, _loc3_, "overwriteProps"), "length")));
 					while (--_loc2_ > (-1)) {
-						dyn_index_set_in(&TweenLite_class, self->propTweenLookup, dyn_index_in(&TweenLite_class, dyn_get_site(&_ds15, &TweenLite_class, _loc3_, "overwriteProps"), any_num(_loc2_)), any_obj(self->cachedPT1));
+						dyn_index_set_in(&TweenLite_class, self->propTweenLookup, dyn_index_in(&TweenLite_class, dyn_get_site(&_dx26, &TweenLite_class, _loc3_, "overwriteProps"), any_num(_loc2_)), any_obj(self->cachedPT1));
 					}
 				} else {
 					dyn_index_set_in(&TweenLite_class, self->propTweenLookup, any_str(AS3_NN(PropTween *, self->cachedPT1)->name), any_obj(self->cachedPT1));
 				}
-				if (dyn_bool_site(&_ds16, &TweenLite_class, _loc3_, "priority")) {
-					AS3_NN(PropTween *, self->cachedPT1)->priority = AS3_INT(any_to_num(dyn_get_site(&_ds17, &TweenLite_class, _loc3_, "priority")));
+				if (dyn_bool_site(&_dx27, &TweenLite_class, _loc3_, "priority")) {
+					AS3_NN(PropTween *, self->cachedPT1)->priority = AS3_INT(any_to_num(dyn_get_site(&_dx28, &TweenLite_class, _loc3_, "priority")));
 					_loc4_ = true;
 				}
-				if (dyn_bool_site(&_ds18, &TweenLite_class, _loc3_, "onDisable") || dyn_bool_site(&_ds19, &TweenLite_class, _loc3_, "onEnable")) {
+				if (dyn_bool_site(&_dx29, &TweenLite_class, _loc3_, "onDisable") || dyn_bool_site(&_dx30, &TweenLite_class, _loc3_, "onEnable")) {
 					self->_notifyPluginsOfEnabled = true;
 				}
 				self->_hasPlugins = true;
@@ -301,7 +319,7 @@ void TweenLite_init(TweenLite *self)
 	if (_loc4_) {
 		any_callv(TweenLite_onPluginEvent, 2, (Any[]){any_str("onInitAllProps"), any_obj(self)});
 	}
-	if (dyn_bool_site(&_ds20, &TweenLite_class, self->vars, "runBackwards")) {
+	if (dyn_bool_site(&_dx31, &TweenLite_class, self->vars, "runBackwards")) {
 		_loc6_ = self->cachedPT1;
 		while (_loc6_ != NULL) {
 			AS3_NN(PropTween *, _loc6_)->start += AS3_NN(PropTween *, _loc6_)->change;
@@ -309,7 +327,7 @@ void TweenLite_init(TweenLite *self)
 			_loc6_ = AS3_NN(PropTween *, _loc6_)->nextNode;
 		}
 	}
-	self->_hasUpdate = !any_is_null(dyn_get_site(&_ds21, &TweenLite_class, self->vars, "onUpdate"));
+	self->_hasUpdate = !any_is_null(dyn_get_site(&_dx32, &TweenLite_class, self->vars, "onUpdate"));
 	if (any_to_bool(self->_overwrittenProps)) {
 		TweenLite_killVars((TweenLite *)self, self->_overwrittenProps, true);
 		if (self->cachedPT1 == NULL) {
@@ -317,7 +335,7 @@ void TweenLite_init(TweenLite *self)
 		}
 	}
 	if ((((self->_overwrite > 1) && (self->cachedPT1 != NULL)) && (((_loc5_ = ((As3List *)any_to_obj(Dict_get(TweenLite_masterList, self->target)))) != NULL))) && ((int64_t)(AS3_NN(As3List *, _loc5_)->length) > (int64_t)1)) {
-		if (any_to_bool(dyn_callv_site(&_ds22, &TweenLite_class, TweenLite_overwriteManager, "manageOverwrites", 4, (Any[]){any_obj(self), self->propTweenLookup, any_obj(_loc5_), any_num(self->_overwrite)}))) {
+		if (any_to_bool(dyn_callv_site(&_dx33, &TweenLite_class, TweenLite_overwriteManager, "manageOverwrites", 4, (Any[]){any_obj(self), self->propTweenLookup, any_obj(_loc5_), any_num(self->_overwrite)}))) {
 			V_TweenLite_init(self);
 		}
 	}
@@ -326,13 +344,6 @@ void TweenLite_init(TweenLite *self)
 
 void TweenLite_renderTime(TweenLite *self, Number param1, bool param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	bool _loc4_ = false;
 	Number _loc5_ = NAN;
 	PropTween *_loc6_ = NULL;
@@ -380,8 +391,8 @@ void TweenLite_renderTime(TweenLite *self, Number param1, bool param2, bool para
 	if (!self->active && !self->cachedPaused) {
 		self->active = true;
 	}
-	if ((((_loc5_ == 0) && dyn_bool_site(&_ds1, &TweenLite_class, self->vars, "onStart")) && (((self->cachedTime != 0) || (self->cachedDuration == 0)))) && !param2) {
-		dyn_callv_site(&_ds2, &TweenLite_class, dyn_get_site(&_ds3, &TweenLite_class, self->vars, "onStart"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds4, &TweenLite_class, self->vars, "onStartParams")});
+	if ((((_loc5_ == 0) && dyn_bool_site(&_dx34, &TweenLite_class, self->vars, "onStart")) && (((self->cachedTime != 0) || (self->cachedDuration == 0)))) && !param2) {
+		dyn_callv_site(&_dx36, &TweenLite_class, dyn_get_site(&_dx35, &TweenLite_class, self->vars, "onStart"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx37, &TweenLite_class, self->vars, "onStartParams")});
 	}
 	_loc6_ = self->cachedPT1;
 	while (_loc6_ != NULL) {
@@ -389,7 +400,7 @@ void TweenLite_renderTime(TweenLite *self, Number param1, bool param2, bool para
 		_loc6_ = AS3_NN(PropTween *, _loc6_)->nextNode;
 	}
 	if (self->_hasUpdate && !param2) {
-		dyn_callv_site(&_ds5, &TweenLite_class, dyn_get_site(&_ds6, &TweenLite_class, self->vars, "onUpdate"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds7, &TweenLite_class, self->vars, "onUpdateParams")});
+		dyn_callv_site(&_dx39, &TweenLite_class, dyn_get_site(&_dx38, &TweenLite_class, self->vars, "onUpdate"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx40, &TweenLite_class, self->vars, "onUpdateParams")});
 	}
 	if (_loc4_ && !self->gc) {
 		if (self->_hasPlugins && (self->cachedPT1 != NULL)) {
@@ -401,13 +412,6 @@ void TweenLite_renderTime(TweenLite *self, Number param1, bool param2, bool para
 
 bool TweenLite_killVars(TweenLite *self, Any param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	const char *_loc3_ = NULL;
 	PropTween *_loc4_ = NULL;
 	bool _loc5_ = false;
@@ -425,11 +429,11 @@ bool TweenLite_killVars(TweenLite *self, Any param1, bool param2)
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, self->propTweenLookup, any_str(_loc3_))) {
 			_loc4_ = ((PropTween *)any_to_obj(dyn_index_in(&TweenLite_class, self->propTweenLookup, any_str(_loc3_))));
 			if (AS3_NN(PropTween *, _loc4_)->isPlugin && as3_streq(AS3_NN(PropTween *, _loc4_)->name, "_MULTIPLE_")) {
-				dyn_callv_site(&_ds1, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "killProps", 1, (Any[]){param1});
-				if (any_eq(dyn_get_site(&_ds2, &TweenLite_class, dyn_get_site(&_ds3, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "overwriteProps"), "length"), any_num(0))) {
+				dyn_callv_site(&_dx41, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "killProps", 1, (Any[]){param1});
+				if (any_eq(dyn_get_site(&_dx43, &TweenLite_class, dyn_get_site(&_dx42, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "overwriteProps"), "length"), any_num(0))) {
 					AS3_STORE_WB(const char *, AS3_NN(PropTween *, _loc4_)->name, "");
 				}
-				if (!as3_streq(_loc3_, any_to_str(dyn_get_site(&_ds4, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "propName"))) || as3_streq(AS3_NN(PropTween *, _loc4_)->name, "")) {
+				if (!as3_streq(_loc3_, any_to_str(dyn_get_site(&_dx44, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "propName"))) || as3_streq(AS3_NN(PropTween *, _loc4_)->name, "")) {
 					dyn_delete(self->propTweenLookup, any_str(_loc3_));
 				}
 			}
@@ -442,9 +446,9 @@ bool TweenLite_killVars(TweenLite *self, Any param1, bool param2)
 				} else if (self->cachedPT1 == _loc4_) {
 					AS3_STORE_WB(PropTween *, self->cachedPT1, AS3_NN(PropTween *, _loc4_)->nextNode);
 				}
-				if (AS3_NN(PropTween *, _loc4_)->isPlugin && dyn_bool_site(&_ds5, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "onDisable")) {
-					dyn_callv_site(&_ds6, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "onDisable", 0, NULL);
-					if (dyn_bool_site(&_ds7, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "activeDisable")) {
+				if (AS3_NN(PropTween *, _loc4_)->isPlugin && dyn_bool_site(&_dx45, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "onDisable")) {
+					dyn_callv_site(&_dx46, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "onDisable", 0, NULL);
+					if (dyn_bool_site(&_dx47, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "activeDisable")) {
 						_loc5_ = true;
 					}
 				}
@@ -494,9 +498,6 @@ bool TweenLite_setEnabled(TweenLite *self, bool param1, bool param2)
 
 Number TweenLite_easeProxy(TweenLite *self, Number param1, Number param2, Number param3, Number param4)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	int32_t _argc = as3_argc;
 	const Any *_argv = as3_argv;
@@ -506,7 +507,7 @@ Number TweenLite_easeProxy(TweenLite *self, Number param1, Number param2, Number
 	for (int32_t _a = 4; _argv != NULL && _a < _argc; _a++) {
 		List_push(arguments, _argv[_a]);
 	}
-	return any_to_num(dyn_callv_site(&_ds1, &TweenLite_class, dyn_get_site(&_ds2, &TweenLite_class, self->vars, "proxiedEase"), "apply", 2, (Any[]){any_obj(NULL), any_obj(List_concat(AS3_NN(As3List *, arguments), dyn_get_site(&_ds3, &TweenLite_class, self->vars, "easeParams")))}));
+	return any_to_num(dyn_callv_site(&_dx49, &TweenLite_class, dyn_get_site(&_dx48, &TweenLite_class, self->vars, "proxiedEase"), "apply", 2, (Any[]){any_obj(NULL), any_obj(List_concat(AS3_NN(As3List *, arguments), dyn_get_site(&_dx50, &TweenLite_class, self->vars, "easeParams")))}));
 	return NAN;
 }
 

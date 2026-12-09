@@ -1,6 +1,8 @@
 /* com/greensock/plugins/BlurFilterPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 Number BlurFilterPlugin_API = 1;
 As3List *BlurFilterPlugin__propNames;
 
@@ -40,14 +42,13 @@ void BlurFilterPlugin_ctor(BlurFilterPlugin *self)
 
 bool BlurFilterPlugin_onInitTween(BlurFilterPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
 	Any _t1;
 	int32_t _t2;
 	BitmapFilter *_t3;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
 	AS3_STORE_WB(const void *, self->_type, &BlurFilter_class);
-	_t1 = param2, _t3 = (BitmapFilter *)BlurFilter_new(0, 0, ((_t2 = AS3_INT(any_to_num(dyn_get_site(&_ds1, &BlurFilterPlugin_class, param2, "quality")))), (_t2 != 0) ? _t2 : 2)), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t3, BlurFilterPlugin__propNames);
+	_t1 = param2, _t3 = (BitmapFilter *)BlurFilter_new(0, 0, ((_t2 = AS3_INT(any_to_num(dyn_get_site(&_dx1, &BlurFilterPlugin_class, param2, "quality")))), (_t2 != 0) ? _t2 : 2)), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t3, BlurFilterPlugin__propNames);
 	return true;
 	return false;
 }

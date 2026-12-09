@@ -25,12 +25,14 @@ static const GameVT Video_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -67,8 +69,6 @@ Video *Video_new(int32_t width, int32_t height)
 void Video_ctor(Video *self, int32_t width, int32_t height)
 {
 	SUPER(DisplayObject_ctor((DisplayObject *)self));
-	self->w = width;
-	self->h = height;
 }
 
 void Video_attachNetStream(Video *self, Any netStream)
@@ -93,8 +93,6 @@ void Video_fields(Video *self)
 	self->smoothing = false;
 	self->videoWidth = 0;
 	self->videoHeight = 0;
-	self->w = NAN;
-	self->h = NAN;
 }
 
 bool Video_inited;

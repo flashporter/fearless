@@ -1,6 +1,28 @@
 /* com/greensock/core/TweenCore.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+
 bool TweenCore__classInitted;
 Number TweenCore_version = 1.693;
 
@@ -38,31 +60,18 @@ TweenCore *TweenCore_new(Number param1, Any param2)
 
 void TweenCore_ctor(TweenCore *self, Number param1, Any param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
 	SimpleTimeline *_loc3_ = NULL;
 	/* super() */ (void)0;
 	AS3_STORE_WB_ANY(self->vars, (!any_is_null(param2) ? param2 : any_obj(Dict_new())));
-	if (dyn_bool_site(&_ds1, NULL, self->vars, "isGSVars")) {
-		AS3_STORE_WB_ANY(self->vars, dyn_get_site(&_ds2, NULL, self->vars, "vars"));
+	if (dyn_bool_site(&_dx1, NULL, self->vars, "isGSVars")) {
+		AS3_STORE_WB_ANY(self->vars, dyn_get_site(&_dx2, NULL, self->vars, "vars"));
 	}
 	self->cachedDuration = (self->cachedTotalDuration = param1);
-	self->_delay = (dyn_bool_site(&_ds3, NULL, self->vars, "delay") ? any_to_num(dyn_get_site(&_ds4, NULL, self->vars, "delay")) : 0);
-	self->cachedTimeScale = (dyn_bool_site(&_ds5, NULL, self->vars, "timeScale") ? any_to_num(dyn_get_site(&_ds6, NULL, self->vars, "timeScale")) : 1);
-	self->active = (((param1 == 0) && (self->_delay == 0)) && !any_eq(dyn_get_site(&_ds7, NULL, self->vars, "immediateRender"), any_bool(false)));
+	self->_delay = (dyn_bool_site(&_dx4, NULL, self->vars, "delay") ? any_to_num(dyn_get_site(&_dx3, NULL, self->vars, "delay")) : 0);
+	self->cachedTimeScale = (dyn_bool_site(&_dx6, NULL, self->vars, "timeScale") ? any_to_num(dyn_get_site(&_dx5, NULL, self->vars, "timeScale")) : 1);
+	self->active = (((param1 == 0) && (self->_delay == 0)) && !any_eq(dyn_get_site(&_dx7, NULL, self->vars, "immediateRender"), any_bool(false)));
 	self->cachedTotalTime = (self->cachedTime = 0);
-	AS3_STORE_WB_ANY(self->data, dyn_get_site(&_ds8, NULL, self->vars, "data"));
+	AS3_STORE_WB_ANY(self->data, dyn_get_site(&_dx8, NULL, self->vars, "data"));
 	if (!TweenCore__classInitted) {
 		if (!(isnan(TweenLite_rootFrame))) {
 			return;
@@ -70,12 +79,12 @@ void TweenCore_ctor(TweenCore *self, Number param1, Any param2)
 		(TweenLite_inited ? (void)0 : TweenLite_static_init()), TweenLite_initClass();
 		TweenCore__classInitted = true;
 	}
-	_loc3_ = ((SimpleTimeline *)any_to_obj((as3_is(any_to_inst(dyn_get_site(&_ds9, NULL, self->vars, "timeline")), &SimpleTimeline_class) ? dyn_get_site(&_ds10, NULL, self->vars, "timeline") : any_obj(((dyn_bool_site(&_ds11, NULL, self->vars, "useFrames") ? TweenLite_rootFramesTimeline : TweenLite_rootTimeline))))));
+	_loc3_ = ((SimpleTimeline *)any_to_obj((as3_is(any_to_inst(dyn_get_site(&_dx11, NULL, self->vars, "timeline")), &SimpleTimeline_class) ? dyn_get_site(&_dx9, NULL, self->vars, "timeline") : any_obj(((dyn_bool_site(&_dx10, NULL, self->vars, "useFrames") ? TweenLite_rootFramesTimeline : TweenLite_rootTimeline))))));
 	SimpleTimeline_insert((SimpleTimeline *)_loc3_, self, any_num(AS3_NN(SimpleTimeline *, _loc3_)->cachedTotalTime));
-	if (dyn_bool_site(&_ds12, NULL, self->vars, "reversed")) {
+	if (dyn_bool_site(&_dx12, NULL, self->vars, "reversed")) {
 		self->cachedReversed = true;
 	}
-	if (dyn_bool_site(&_ds13, NULL, self->vars, "paused")) {
+	if (dyn_bool_site(&_dx13, NULL, self->vars, "paused")) {
 		TweenCore_set_paused(self, true);
 	}
 }
@@ -125,14 +134,6 @@ void TweenCore_renderTime(TweenCore *self, Number param1, bool param2, bool para
 
 void TweenCore_complete(TweenCore *self, bool param1, bool param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	AS3_SELF(self);
 	if (!param1) {
 		V_TweenCore_renderTime(self, V_TweenCore_get_totalDuration(self), param2, false);
@@ -144,10 +145,10 @@ void TweenCore_complete(TweenCore *self, bool param1, bool param2)
 		self->active = false;
 	}
 	if (!param2) {
-		if ((dyn_bool_site(&_ds1, NULL, self->vars, "onComplete") && (self->cachedTotalTime >= self->cachedTotalDuration)) && !self->cachedReversed) {
-			dyn_callv_site(&_ds2, NULL, dyn_get_site(&_ds3, NULL, self->vars, "onComplete"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds4, NULL, self->vars, "onCompleteParams")});
-		} else if ((self->cachedReversed && (self->cachedTotalTime == 0)) && dyn_bool_site(&_ds5, NULL, self->vars, "onReverseComplete")) {
-			dyn_callv_site(&_ds6, NULL, dyn_get_site(&_ds7, NULL, self->vars, "onReverseComplete"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_ds8, NULL, self->vars, "onReverseCompleteParams")});
+		if ((dyn_bool_site(&_dx14, NULL, self->vars, "onComplete") && (self->cachedTotalTime >= self->cachedTotalDuration)) && !self->cachedReversed) {
+			dyn_callv_site(&_dx16, NULL, dyn_get_site(&_dx15, NULL, self->vars, "onComplete"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx17, NULL, self->vars, "onCompleteParams")});
+		} else if ((self->cachedReversed && (self->cachedTotalTime == 0)) && dyn_bool_site(&_dx18, NULL, self->vars, "onReverseComplete")) {
+			dyn_callv_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, self->vars, "onReverseComplete"), "apply", 2, (Any[]){any_obj(NULL), dyn_get_site(&_dx21, NULL, self->vars, "onReverseCompleteParams")});
 		}
 	}
 }

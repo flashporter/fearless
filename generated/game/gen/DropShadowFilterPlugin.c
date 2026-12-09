@@ -1,6 +1,11 @@
 /* com/greensock/plugins/DropShadowFilterPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 Number DropShadowFilterPlugin_API = 1;
 As3List *DropShadowFilterPlugin__propNames;
 
@@ -40,10 +45,6 @@ void DropShadowFilterPlugin_ctor(DropShadowFilterPlugin *self)
 
 bool DropShadowFilterPlugin_onInitTween(DropShadowFilterPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _t1;
 	int32_t _t2;
 	int32_t _t3;
@@ -51,7 +52,7 @@ bool DropShadowFilterPlugin_onInitTween(DropShadowFilterPlugin *self, Any param1
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
 	AS3_STORE_WB(const void *, self->_type, &DropShadowFilter_class);
-	_t1 = param2, _t4 = (BitmapFilter *)(_t3 = ((_t2 = AS3_INT(any_to_num(dyn_get_site(&_ds1, &DropShadowFilterPlugin_class, param2, "quality")))), (_t2 != 0) ? _t2 : 2), DropShadowFilter_new(0, 45, 0, 0, 0, 0, 1, _t3, dyn_bool_site(&_ds2, &DropShadowFilterPlugin_class, param2, "inner"), dyn_bool_site(&_ds3, &DropShadowFilterPlugin_class, param2, "knockout"), dyn_bool_site(&_ds4, &DropShadowFilterPlugin_class, param2, "hideObject"))), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t4, DropShadowFilterPlugin__propNames);
+	_t1 = param2, _t4 = (BitmapFilter *)(_t3 = ((_t2 = AS3_INT(any_to_num(dyn_get_site(&_dx1, &DropShadowFilterPlugin_class, param2, "quality")))), (_t2 != 0) ? _t2 : 2), DropShadowFilter_new(0, 45, 0, 0, 0, 0, 1, _t3, dyn_bool_site(&_dx2, &DropShadowFilterPlugin_class, param2, "inner"), dyn_bool_site(&_dx3, &DropShadowFilterPlugin_class, param2, "knockout"), dyn_bool_site(&_dx4, &DropShadowFilterPlugin_class, param2, "hideObject"))), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t4, DropShadowFilterPlugin__propNames);
 	return true;
 	return false;
 }

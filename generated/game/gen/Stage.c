@@ -25,12 +25,14 @@ static const GameVT Stage_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)Stage_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)Stage_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -71,6 +73,9 @@ void Stage_ctor(Stage *self, int32_t width, int32_t height)
 	SUPER(DisplayObjectContainer_ctor((DisplayObjectContainer *)self));
 	self->stageWidth = width;
 	self->stageHeight = height;
+	/* one Stage3D slot, as Starling's Stage.stage3Ds[0] expects (the 3D context is made by */
+	/* Stage3D.requestContext3D) */
+	List_push(AS3_NN(As3List *, self->stage3Ds), any_obj(Stage3D_new()));
 	/* the SWF's size (its LoaderInfo, shared by the program's objects): it was 0 x 0, and a game that */
 	/* lays itself out by loaderInfo.width did so for nothing (code scan KS-69) */
 	AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo((DisplayObject *)self))->width = width;

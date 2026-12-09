@@ -1,6 +1,23 @@
 /* com/greensock/loading/display/ContentDisplay.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+
 static Number ContentDisplay__DisplayObject_get_x(void *self);
 static Number ContentDisplay__DisplayObject_get_y(void *self);
 static Number ContentDisplay__DisplayObject_get_z(void *self);
@@ -27,12 +44,14 @@ static const GameVT ContentDisplay_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -101,12 +120,6 @@ void ContentDisplay_dispose(ContentDisplay *self, bool param1, bool param2)
 
 void ContentDisplay__update(ContentDisplay *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	Any _loc5_ = ANY_NULL;
 	Number _loc6_ = NAN;
 	Number _loc7_ = NAN;
@@ -159,8 +172,8 @@ void ContentDisplay__update(ContentDisplay *self)
 		} else {
 			_loc5_ = any_rect(DisplayObject_getBounds((DisplayObject *)_loc3_, _loc3_));
 		}
-		_loc6_ = (_t1 = (any_to_num(dyn_get_site(&_ds1, NULL, _loc5_, "width")) * Math_abs(_loc4_->a)), (_t1 + (any_to_num(dyn_get_site(&_ds2, NULL, _loc5_, "height")) * Math_abs(_loc4_->b))));
-		_loc7_ = (_t2 = (any_to_num(dyn_get_site(&_ds3, NULL, _loc5_, "width")) * Math_abs(_loc4_->c)), (_t2 + (any_to_num(dyn_get_site(&_ds4, NULL, _loc5_, "height")) * Math_abs(_loc4_->d))));
+		_loc6_ = (_t1 = (any_to_num(dyn_get_site(&_dx1, NULL, _loc5_, "width")) * Math_abs(_loc4_->a)), (_t1 + (any_to_num(dyn_get_site(&_dx2, NULL, _loc5_, "height")) * Math_abs(_loc4_->b))));
+		_loc7_ = (_t2 = (any_to_num(dyn_get_site(&_dx3, NULL, _loc5_, "width")) * Math_abs(_loc4_->c)), (_t2 + (any_to_num(dyn_get_site(&_dx4, NULL, _loc5_, "height")) * Math_abs(_loc4_->d))));
 	}
 	if ((self->_fitWidth > 0) && (self->_fitHeight > 0)) {
 		_loc8_ = self->_fitWidth;
@@ -169,7 +182,7 @@ void ContentDisplay__update(ContentDisplay *self)
 		_loc11_ = (_loc9_ - _loc7_);
 		if (!as3_streq(self->_scaleMode, "none")) {
 			_loc12_ = ((Number)_loc8_ / _loc9_);
-			_loc13_ = ((Number)(any_to_num(dyn_get_site(&_ds5, NULL, _loc5_, "width"))) / (any_to_num(dyn_get_site(&_ds6, NULL, _loc5_, "height"))));
+			_loc13_ = ((Number)(any_to_num(dyn_get_site(&_dx5, NULL, _loc5_, "width"))) / (any_to_num(dyn_get_site(&_dx6, NULL, _loc5_, "height"))));
 			if (((_loc13_ < _loc12_) && as3_streq(self->_scaleMode, "proportionalInside")) || ((_loc13_ > _loc12_) && as3_streq(self->_scaleMode, "proportionalOutside"))) {
 				_loc8_ = (_loc9_ * _loc13_);
 			}
@@ -388,16 +401,6 @@ LoaderItem *ContentDisplay_get_loader(ContentDisplay *self)
 
 void ContentDisplay_set_loader(ContentDisplay *self, LoaderItem *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
 	const char *_loc2_ = NULL;
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
@@ -422,18 +425,18 @@ void ContentDisplay_set_loader(ContentDisplay *self, LoaderItem *param1)
 			_t2 = _loc3_, _t3 = (as3_streq(_loc2_, "number") ? any_num(any_to_num(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_)))) : ((as3_streq(_loc2_, "string") ? any_str(any_String(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_)))) : any_bool(any_to_bool(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_))))))), dyn_index_set_in(NULL, any_obj(self), any_str(_t2), _t3);
 		}
 	}
-	self->_bgColor = AS3_UINT(any_to_num(dyn_get_site(&_ds1, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgColor")));
-	self->_bgAlpha = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgAlpha")) ? any_to_num(dyn_get_site(&_ds2, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgAlpha")) : ((dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgColor")) ? 1 : 0)));
-	self->_fitWidth = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitWidth")) ? any_to_num(dyn_get_site(&_ds3, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitWidth")) : any_to_num(dyn_get_site(&_ds4, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "width")));
-	self->_fitHeight = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitHeight")) ? any_to_num(dyn_get_site(&_ds5, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitHeight")) : any_to_num(dyn_get_site(&_ds6, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "height")));
+	self->_bgColor = AS3_UINT(any_to_num(dyn_get_site(&_dx7, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgColor")));
+	self->_bgAlpha = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgAlpha")) ? any_to_num(dyn_get_site(&_dx8, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgAlpha")) : ((dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgColor")) ? 1 : 0)));
+	self->_fitWidth = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitWidth")) ? any_to_num(dyn_get_site(&_dx9, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitWidth")) : any_to_num(dyn_get_site(&_dx10, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "width")));
+	self->_fitHeight = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitHeight")) ? any_to_num(dyn_get_site(&_dx11, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitHeight")) : any_to_num(dyn_get_site(&_dx12, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "height")));
 	ContentDisplay__update((ContentDisplay *)self);
-	if (as3_is(any_to_inst(dyn_get_site(&_ds7, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), &DisplayObjectContainer_class)) {
-		DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_AS(any_to_inst(dyn_get_site(&_ds8, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), DisplayObjectContainer)), (DisplayObject *)self);
+	if (as3_is(any_to_inst(dyn_get_site(&_dx13, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), &DisplayObjectContainer_class)) {
+		DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_AS(any_to_inst(dyn_get_site(&_dx14, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), DisplayObjectContainer)), (DisplayObject *)self);
 	}
 	if (!any_eq(V_LoaderCore_get_content(self->_loader), any_obj(self))) {
-		dyn_callv_site(&_ds9, NULL, (any_obj(self->_loader)), "setContentDisplay", 1, (Any[]){any_obj(self)});
+		dyn_callv_site(&_dx15, NULL, (any_obj(self->_loader)), "setContentDisplay", 1, (Any[]){any_obj(self)});
 	}
-	ContentDisplay_set_rawContent(self, dyn_get_site(&_ds10, NULL, (any_obj(self->_loader)), "rawContent"));
+	ContentDisplay_set_rawContent(self, dyn_get_site(&_dx16, NULL, (any_obj(self->_loader)), "rawContent"));
 }
 
 bool ContentDisplay_inited;

@@ -1,6 +1,10 @@
 /* com/greensock/plugins/AutoAlphaPlugin.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 Number AutoAlphaPlugin_API = 1;
 
 static const GameVT AutoAlphaPlugin_gvt = {
@@ -37,10 +41,9 @@ void AutoAlphaPlugin_ctor(AutoAlphaPlugin *self)
 
 bool AutoAlphaPlugin_onInitTween(AutoAlphaPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	TweenPlugin_addTween((TweenPlugin *)self, param1, "alpha", any_to_num(dyn_get_site(&_ds1, NULL, param1, "alpha")), param2, "alpha");
+	TweenPlugin_addTween((TweenPlugin *)self, param1, "alpha", any_to_num(dyn_get_site(&_dx1, NULL, param1, "alpha")), param2, "alpha");
 	return true;
 	return false;
 }
@@ -54,12 +57,10 @@ void AutoAlphaPlugin_killProps(AutoAlphaPlugin *self, Any param1)
 
 void AutoAlphaPlugin_set_changeFactor(AutoAlphaPlugin *self, Number param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	TweenPlugin_updateTweens((TweenPlugin *)self, param1);
 	if (!self->_ignoreVisible) {
-		dyn_set_site(&_ds1, NULL, self->_target, "visible", any_bool(!any_eq(dyn_get_site(&_ds2, NULL, self->_target, "alpha"), any_num(0))));
+		dyn_set_site(&_dx3, NULL, self->_target, "visible", any_bool(!any_eq(dyn_get_site(&_dx2, NULL, self->_target, "alpha"), any_num(0))));
 	}
 }
 

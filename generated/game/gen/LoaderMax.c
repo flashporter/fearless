@@ -1,6 +1,27 @@
 /* com/greensock/loading/LoaderMax.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+
 LoaderContext *LoaderMax_defaultContext;
 const void *LoaderMax_contentDisplayClass;
 Number LoaderMax_version = 1.921;
@@ -11,8 +32,8 @@ static const GameVT LoaderMax_gvt = {
 	.EventDispatcher_addEventListener = (void *)LoaderCore_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)LoaderCore_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -47,28 +68,20 @@ LoaderMax *LoaderMax_new(Any param1)
 
 void LoaderMax_ctor(LoaderMax *self, Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	int32_t _loc2_ = 0;
 	_loc2_ = 0;
 	SUPER(LoaderCore_ctor((LoaderCore *)self, param1));
 	AS3_STORE_WB(const char *, self->_type, "LoaderMax");
 	AS3_STORE_WB(As3List *, self->_loaders, List_new());
 	AS3_STORE_WB(As3Dict *, self->_activeLoaders, Dict_new());
-	self->skipFailed = !any_eq(dyn_get_site(&_ds1, NULL, self->vars, "skipFailed"), any_bool(false));
-	self->skipPaused = !any_eq(dyn_get_site(&_ds2, NULL, self->vars, "skipPaused"), any_bool(false));
-	self->autoLoad = any_eq(dyn_get_site(&_ds3, NULL, self->vars, "autoLoad"), any_bool(true));
-	self->maxConnections = AS3_UINT((dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("maxConnections")) ? (Number)(AS3_UINT(any_to_num(dyn_get_site(&_ds4, NULL, self->vars, "maxConnections")))) : 2));
-	if (as3_is(any_to_inst(dyn_get_site(&_ds5, NULL, self->vars, "loaders")), &As3List_class)) {
+	self->skipFailed = !any_eq(dyn_get_site(&_dx1, NULL, self->vars, "skipFailed"), any_bool(false));
+	self->skipPaused = !any_eq(dyn_get_site(&_dx2, NULL, self->vars, "skipPaused"), any_bool(false));
+	self->autoLoad = any_eq(dyn_get_site(&_dx3, NULL, self->vars, "autoLoad"), any_bool(true));
+	self->maxConnections = AS3_UINT((dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("maxConnections")) ? (Number)(AS3_UINT(any_to_num(dyn_get_site(&_dx4, NULL, self->vars, "maxConnections")))) : 2));
+	if (as3_is(any_to_inst(dyn_get_site(&_dx5, NULL, self->vars, "loaders")), &As3List_class)) {
 		_loc2_ = 0;
-		while (_loc2_ < any_to_num(dyn_get_site(&_ds6, NULL, dyn_get_site(&_ds7, NULL, self->vars, "loaders"), "length"))) {
-			LoaderMax_insert((LoaderMax *)self, ((LoaderCore *)any_to_obj(dyn_index_in(NULL, dyn_get_site(&_ds8, NULL, self->vars, "loaders"), any_num(_loc2_)))), AS3_UINT(_loc2_));
+		while (_loc2_ < any_to_num(dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, self->vars, "loaders"), "length"))) {
+			LoaderMax_insert((LoaderMax *)self, ((LoaderCore *)any_to_obj(dyn_index_in(NULL, dyn_get_site(&_dx8, NULL, self->vars, "loaders"), any_num(_loc2_)))), AS3_UINT(_loc2_));
 			_loc2_++;
 		}
 	}
@@ -76,7 +89,6 @@ void LoaderMax_ctor(LoaderMax *self, Any param1)
 
 Any LoaderMax_parse(Any param1, Any param2, Any param3)
 {
-	static As3DynSite _ds1;
 	LoaderMax *_loc4_ = NULL;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
@@ -87,7 +99,7 @@ Any LoaderMax_parse(Any param1, Any param2, Any param3)
 	_loc7_ = NULL;
 	if (as3_is(any_to_inst(param1), &As3List_class)) {
 		_loc4_ = LoaderMax_new(param2);
-		_loc5_ = AS3_INT(any_to_num(dyn_get_site(&_ds1, NULL, param1, "length")));
+		_loc5_ = AS3_INT(any_to_num(dyn_get_site(&_dx9, NULL, param1, "length")));
 		_loc6_ = 0;
 		while (_loc6_ < _loc5_) {
 			LoaderMax_append((LoaderMax *)_loc4_, ((LoaderCore *)any_to_obj(LoaderMax_parse(dyn_index_in(NULL, param1, any_num(_loc6_)), param3, any_obj(NULL)))));
@@ -245,16 +257,14 @@ void LoaderMax_empty(LoaderMax *self, bool param1, bool param2)
 
 void LoaderMax__dump(LoaderMax *self, int32_t param1, int32_t param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc4_ = 0;
 	AS3_SELF(self);
 	_loc4_ = 0;
 	if (param2 == LoaderStatus_DISPOSED) {
 		self->_status = LoaderStatus_DISPOSED;
 		LoaderMax_empty((LoaderMax *)self, true, (param1 == 3));
-		if (as3_is(any_to_inst(dyn_get_site(&_ds1, NULL, self->vars, "requireWithRoot")), &DisplayObject_class)) {
-			dyn_delete(any_obj((*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__rootLookup))), dyn_get_site(&_ds2, NULL, self->vars, "requireWithRoot"));
+		if (as3_is(any_to_inst(dyn_get_site(&_dx10, NULL, self->vars, "requireWithRoot")), &DisplayObject_class)) {
+			dyn_delete(any_obj((*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__rootLookup))), dyn_get_site(&_dx11, NULL, self->vars, "requireWithRoot"));
 		}
 		AS3_STORE_WB(As3Dict *, self->_activeLoaders, NULL);
 	}
@@ -364,7 +374,6 @@ Any LoaderMax_getChildAt(LoaderMax *self, int32_t param1)
 
 As3List *LoaderMax_getChildren(LoaderMax *self, bool param1, bool param2)
 {
-	static As3DynSite _ds1;
 	As3List *_loc3_ = NULL;
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
@@ -377,7 +386,7 @@ As3List *LoaderMax_getChildren(LoaderMax *self, bool param1, bool param2)
 			List_push(AS3_NN(As3List *, _loc3_), List_get(self->_loaders, _loc5_));
 		}
 		if (param1 && dyn_has_in(AS3_SCOPE_PUBLIC, List_get(self->_loaders, _loc5_), any_str("getChildren"))) {
-			_loc3_ = List_concat(AS3_NN(As3List *, _loc3_), dyn_callv_site(&_ds1, NULL, List_get(self->_loaders, _loc5_), "getChildren", 2, (Any[]){any_bool(true), any_bool(param2)}));
+			_loc3_ = List_concat(AS3_NN(As3List *, _loc3_), dyn_callv_site(&_dx12, NULL, List_get(self->_loaders, _loc5_), "getChildren", 2, (Any[]){any_bool(true), any_bool(param2)}));
 		}
 		_loc5_++;
 	}
@@ -399,10 +408,6 @@ void LoaderMax_prependURLs(LoaderMax *self, const char *param1, bool param2)
 
 void LoaderMax_replaceURLText(LoaderMax *self, const char *param1, const char *param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	LoaderItem *_loc5_ = NULL;
 	As3List *_loc4_ = NULL;
 	int32_t _loc6_ = 0;
@@ -414,7 +419,7 @@ void LoaderMax_replaceURLText(LoaderMax *self, const char *param1, const char *p
 		_loc5_ = ((LoaderItem *)List_getObj(_loc4_, _loc6_));
 		LoaderItem_set_url(_loc5_, List_join(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, LoaderItem_get_url(_loc5_)), param1, 0x7fffffff)), param2));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, _loc5_)->vars, any_str("alternateURL"))) {
-			dyn_set_site(&_ds1, NULL, AS3_NN(LoaderItem *, _loc5_)->vars, "alternateURL", dyn_callv_site(&_ds2, NULL, dyn_callv_site(&_ds3, NULL, dyn_get_site(&_ds4, NULL, AS3_NN(LoaderItem *, _loc5_)->vars, "alternateURL"), "split", 1, (Any[]){any_str(param1)}), "join", 1, (Any[]){any_str(param2)}));
+			dyn_set_site(&_dx16, NULL, AS3_NN(LoaderItem *, _loc5_)->vars, "alternateURL", dyn_callv_site(&_dx15, NULL, dyn_callv_site(&_dx14, NULL, dyn_get_site(&_dx13, NULL, AS3_NN(LoaderItem *, _loc5_)->vars, "alternateURL"), "split", 1, (Any[]){any_str(param1)}), "join", 1, (Any[]){any_str(param2)}));
 		}
 	}
 }
@@ -427,7 +432,6 @@ Any LoaderMax_getLoader_static(const char *param1)
 
 Any LoaderMax_getLoader(LoaderMax *self, const char *param1)
 {
-	static As3DynSite _ds1;
 	LoaderCore *_loc3_ = NULL;
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
@@ -439,7 +443,7 @@ Any LoaderMax_getLoader(LoaderMax *self, const char *param1)
 			return any_obj(_loc3_);
 		}
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(_loc3_), any_str("getLoader"))) {
-			_loc3_ = AS3_AS(any_to_inst(dyn_callv_site(&_ds1, NULL, (any_obj(_loc3_)), "getLoader", 1, (Any[]){any_str(param1)})), LoaderCore);
+			_loc3_ = AS3_AS(any_to_inst(dyn_callv_site(&_dx17, NULL, (any_obj(_loc3_)), "getLoader", 1, (Any[]){any_str(param1)})), LoaderCore);
 			if (_loc3_ != NULL) {
 				return any_obj(_loc3_);
 			}
@@ -488,8 +492,6 @@ void LoaderMax_auditSize(LoaderMax *self)
 
 void LoaderMax__auditSize(LoaderMax *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	LoaderCore *_loc4_ = NULL;
 	bool _loc5_ = false;
 	uint32_t _loc2_ = 0;
@@ -499,8 +501,8 @@ void LoaderMax__auditSize(LoaderMax *self, Event *param1)
 	_loc4_ = NULL;
 	_loc5_ = false;
 	if (param1 != NULL) {
-		dyn_callv_site(&_ds1, NULL, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str("auditedSize"), any_fn(self, (void *)LoaderMax__auditSize)});
-		dyn_callv_site(&_ds2, NULL, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str(LoaderEvent_FAIL), any_fn(self, (void *)LoaderMax__auditSize)});
+		dyn_callv_site(&_dx18, NULL, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str("auditedSize"), any_fn(self, (void *)LoaderMax__auditSize)});
+		dyn_callv_site(&_dx19, NULL, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str(LoaderEvent_FAIL), any_fn(self, (void *)LoaderMax__auditSize)});
 	}
 	_loc2_ = AS3_NN(As3List *, self->_loaders)->length;
 	_loc3_ = (self->skipPaused ? LoaderStatus_COMPLETED : LoaderStatus_PAUSED);
@@ -527,7 +529,6 @@ void LoaderMax__auditSize(LoaderMax *self, Event *param1)
 
 void LoaderMax__loadNext(LoaderMax *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	bool _loc2_ = false;
 	LoaderCore *_loc3_ = NULL;
 	As3List *_loc4_ = NULL;
@@ -553,7 +554,7 @@ void LoaderMax__loadNext(LoaderMax *self, Event *param1)
 		_t1 = ((LoaderCore *)any_cast(AS3_NN(Event *, param1)->target, &LoaderCore_class)), LoaderMax__removeLoaderListeners((LoaderMax *)self, _t1, false);
 	}
 	if (self->_status == LoaderStatus_LOADING) {
-		_loc2_ = (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("auditSize")) ? dyn_bool_site(&_ds1, NULL, self->vars, "auditSize") : LoaderMax_defaultAuditSize);
+		_loc2_ = (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("auditSize")) ? dyn_bool_site(&_dx20, NULL, self->vars, "auditSize") : LoaderMax_defaultAuditSize);
 		if (_loc2_ && !(V_LoaderCore_get_auditedSize(self))) {
 			LoaderMax__auditSize((LoaderMax *)self, NULL);
 			return;

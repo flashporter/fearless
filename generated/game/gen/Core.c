@@ -1,6 +1,54 @@
 /* Core.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+static As3DynSite _dx30; /* a dynamic access's site */
+static As3DynSite _dx31; /* a dynamic access's site */
+static As3DynSite _dx32; /* a dynamic access's site */
+static As3DynSite _dx33; /* a dynamic access's site */
+static As3DynSite _dx34; /* a dynamic access's site */
+static As3DynSite _dx35; /* a dynamic access's site */
+static As3DynSite _dx36; /* a dynamic access's site */
+static As3DynSite _dx37; /* a dynamic access's site */
+static As3DynSite _dx38; /* a dynamic access's site */
+static As3DynSite _dx39; /* a dynamic access's site */
+static As3DynSite _dx40; /* a dynamic access's site */
+static As3DynSite _dx41; /* a dynamic access's site */
+static As3DynSite _dx42; /* a dynamic access's site */
+static As3DynSite _dx43; /* a dynamic access's site */
+static As3DynSite _dx44; /* a dynamic access's site */
+static As3DynSite _dx45; /* a dynamic access's site */
+static As3DynSite _dx46; /* a dynamic access's site */
+static As3DynSite _dx47; /* a dynamic access's site */
+
 static Number Core__DisplayObject_get_x(void *self);
 static Number Core__DisplayObject_get_y(void *self);
 static Number Core__DisplayObject_get_z(void *self);
@@ -150,12 +198,14 @@ static const GameVT Core_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
-	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
@@ -311,100 +361,60 @@ void Core_LoadDefaults(void)
 
 void Core_Load(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	static As3DynSite _ds17;
-	static As3DynSite _ds18;
-	static As3DynSite _ds19;
-	static As3DynSite _ds20;
-	static As3DynSite _ds21;
-	static As3DynSite _ds22;
-	Core_Coins = AS3_UINT(any_to_num(dyn_get_site(&_ds1, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Coins")));
-	Core_Upgrades = ((As3List *)any_to_obj(dyn_callv_site(&_ds2, &Core_class, dyn_get_site(&_ds3, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Upgrades"), "slice", 0, NULL)));
-	Core_Medals = ((As3List *)any_to_obj(dyn_callv_site(&_ds4, &Core_class, dyn_get_site(&_ds5, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals"), "slice", 0, NULL)));
-	Core_vDist = AS3_UINT(any_to_num(dyn_get_site(&_ds6, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vDist")));
-	Core_vTime = AS3_UINT(any_to_num(dyn_get_site(&_ds7, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vTime")));
-	Core_totalDist = AS3_UINT(any_to_num(dyn_get_site(&_ds8, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDist")));
-	Core_firstDist = AS3_UINT(any_to_num(dyn_get_site(&_ds9, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "firstDist")));
-	Core_totalDeaths = AS3_UINT(any_to_num(dyn_get_site(&_ds10, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDeaths")));
-	Core_totalFox = AS3_UINT(any_to_num(dyn_get_site(&_ds11, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFox")));
-	Core_totalWolf = AS3_UINT(any_to_num(dyn_get_site(&_ds12, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalWolf")));
-	Core_totalBear = AS3_UINT(any_to_num(dyn_get_site(&_ds13, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalBear")));
-	Core_totalFires = AS3_UINT(any_to_num(dyn_get_site(&_ds14, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFires")));
-	Core_totalMush = AS3_UINT(any_to_num(dyn_get_site(&_ds15, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalMush")));
-	Core_totalObs = AS3_UINT(any_to_num(dyn_get_site(&_ds16, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalObs")));
-	Core_WonGame = dyn_bool_site(&_ds17, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "WonGame");
-	Core_Quality = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_ds18, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(0))));
-	Core_RetroON = any_to_bool(dyn_index_in(&Core_class, dyn_get_site(&_ds19, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(1)));
-	Core_iJump = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_ds20, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(2))));
-	Core_iAtk = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_ds21, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(3))));
-	Core_TutorialON = any_to_bool(dyn_index_in(&Core_class, dyn_get_site(&_ds22, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(4)));
+	Core_Coins = AS3_UINT(any_to_num(dyn_get_site(&_dx1, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Coins")));
+	Core_Upgrades = ((As3List *)any_to_obj(dyn_callv_site(&_dx3, &Core_class, dyn_get_site(&_dx2, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Upgrades"), "slice", 0, NULL)));
+	Core_Medals = ((As3List *)any_to_obj(dyn_callv_site(&_dx5, &Core_class, dyn_get_site(&_dx4, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals"), "slice", 0, NULL)));
+	Core_vDist = AS3_UINT(any_to_num(dyn_get_site(&_dx6, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vDist")));
+	Core_vTime = AS3_UINT(any_to_num(dyn_get_site(&_dx7, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vTime")));
+	Core_totalDist = AS3_UINT(any_to_num(dyn_get_site(&_dx8, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDist")));
+	Core_firstDist = AS3_UINT(any_to_num(dyn_get_site(&_dx9, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "firstDist")));
+	Core_totalDeaths = AS3_UINT(any_to_num(dyn_get_site(&_dx10, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDeaths")));
+	Core_totalFox = AS3_UINT(any_to_num(dyn_get_site(&_dx11, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFox")));
+	Core_totalWolf = AS3_UINT(any_to_num(dyn_get_site(&_dx12, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalWolf")));
+	Core_totalBear = AS3_UINT(any_to_num(dyn_get_site(&_dx13, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalBear")));
+	Core_totalFires = AS3_UINT(any_to_num(dyn_get_site(&_dx14, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFires")));
+	Core_totalMush = AS3_UINT(any_to_num(dyn_get_site(&_dx15, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalMush")));
+	Core_totalObs = AS3_UINT(any_to_num(dyn_get_site(&_dx16, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalObs")));
+	Core_WonGame = dyn_bool_site(&_dx17, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "WonGame");
+	Core_Quality = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_dx18, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(0))));
+	Core_RetroON = any_to_bool(dyn_index_in(&Core_class, dyn_get_site(&_dx19, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(1)));
+	Core_iJump = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_dx20, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(2))));
+	Core_iAtk = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_dx21, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(3))));
+	Core_TutorialON = any_to_bool(dyn_index_in(&Core_class, dyn_get_site(&_dx22, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(4)));
 }
 
 void Core_Save(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
-	static As3DynSite _ds13;
-	static As3DynSite _ds14;
-	static As3DynSite _ds15;
-	static As3DynSite _ds16;
-	dyn_set_site(&_ds1, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Coins", any_num(Core_Coins));
-	dyn_set_site(&_ds2, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Upgrades", any_obj(List_slice(AS3_NN(As3List *, Core_Upgrades), 0, 16777215)));
-	dyn_set_site(&_ds3, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals", any_obj(List_slice(AS3_NN(As3List *, Core_Medals), 0, 16777215)));
-	dyn_set_site(&_ds4, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vDist", any_num(Core_vDist));
-	dyn_set_site(&_ds5, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vTime", any_num(Core_vTime));
-	dyn_set_site(&_ds6, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDist", any_num(Core_totalDist));
-	dyn_set_site(&_ds7, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "firstDist", any_num(Core_firstDist));
-	dyn_set_site(&_ds8, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDeaths", any_num(Core_totalDeaths));
-	dyn_set_site(&_ds9, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFox", any_num(Core_totalFox));
-	dyn_set_site(&_ds10, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalWolf", any_num(Core_totalWolf));
-	dyn_set_site(&_ds11, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalBear", any_num(Core_totalBear));
-	dyn_set_site(&_ds12, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFires", any_num(Core_totalFires));
-	dyn_set_site(&_ds13, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalMush", any_num(Core_totalMush));
-	dyn_set_site(&_ds14, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalObs", any_num(Core_totalObs));
-	dyn_set_site(&_ds15, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "WonGame", any_bool(Core_WonGame));
-	dyn_set_site(&_ds16, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options", any_obj(LIST(any_num(Core_Quality), any_bool(Core_RetroON), any_num(Core_iJump), any_num(Core_iAtk), any_bool(Core_TutorialON))));
+	dyn_set_site(&_dx23, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Coins", any_num(Core_Coins));
+	dyn_set_site(&_dx24, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Upgrades", any_obj(List_slice(AS3_NN(As3List *, Core_Upgrades), 0, 16777215)));
+	dyn_set_site(&_dx25, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals", any_obj(List_slice(AS3_NN(As3List *, Core_Medals), 0, 16777215)));
+	dyn_set_site(&_dx26, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vDist", any_num(Core_vDist));
+	dyn_set_site(&_dx27, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vTime", any_num(Core_vTime));
+	dyn_set_site(&_dx28, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDist", any_num(Core_totalDist));
+	dyn_set_site(&_dx29, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "firstDist", any_num(Core_firstDist));
+	dyn_set_site(&_dx30, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDeaths", any_num(Core_totalDeaths));
+	dyn_set_site(&_dx31, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFox", any_num(Core_totalFox));
+	dyn_set_site(&_dx32, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalWolf", any_num(Core_totalWolf));
+	dyn_set_site(&_dx33, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalBear", any_num(Core_totalBear));
+	dyn_set_site(&_dx34, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFires", any_num(Core_totalFires));
+	dyn_set_site(&_dx35, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalMush", any_num(Core_totalMush));
+	dyn_set_site(&_dx36, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalObs", any_num(Core_totalObs));
+	dyn_set_site(&_dx37, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "WonGame", any_bool(Core_WonGame));
+	dyn_set_site(&_dx38, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options", any_obj(LIST(any_num(Core_Quality), any_bool(Core_RetroON), any_num(Core_iJump), any_num(Core_iAtk), any_bool(Core_TutorialON))));
 	FlxSave_flush((FlxSave *)Core_file, 0, any_obj(NULL));
 }
 
 void Core_Play(uint32_t param1, bool param2)
 {
-	static As3DynSite _ds1;
-	dyn_callv_site(&_ds1, &Core_class, List_get(Core_sfx, (int32_t)(param1)), "play", 1, (Any[]){any_bool(param2)});
+	dyn_callv_site(&_dx39, &Core_class, List_get(Core_sfx, (int32_t)(param1)), "play", 1, (Any[]){any_bool(param2)});
 }
 
 void Core_Init(void)
 {
-	static As3DynSite _ds1;
 	TweenPlugin_activate(LIST(any_class(&HexColorsAPlugin_class)));
 	Core_music = LIST(any_classref(Core_musicMenu_), any_classref(Core_musicMain_));
 	Core_file = FlxSave_new();
-	if (!(FlxSave_bind((FlxSave *)Core_file, "ab_fearless_save")) || any_eq(dyn_get_site(&_ds1, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals"), ANY_UNDEF)) {
+	if (!(FlxSave_bind((FlxSave *)Core_file, "ab_fearless_save")) || any_eq(dyn_get_site(&_dx40, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals"), ANY_UNDEF)) {
 		Core_LoadDefaults();
 	} else {
 		Core_Load();
@@ -413,13 +423,6 @@ void Core_Init(void)
 
 void Core_poststateload(void)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	Any _t1;
@@ -438,11 +441,11 @@ void Core_poststateload(void)
 	Core_SetJumpKey(_loc1_, true);
 	Core_SetAtkKey(_loc2_, true);
 	Core_sfx = (_t1 = any_obj(FlxG_loadSound(Core_sfxMedal_, 1, false, false, false, NULL)), _t2 = any_obj(FlxG_loadSound(Core_sfxHurt_, 1, false, false, false, NULL)), _t3 = any_obj(FlxG_loadSound(Core_sfxSword_, 1, false, false, false, NULL)), _t4 = any_obj(FlxG_loadSound(Core_sfxDeath_, 1, false, false, false, NULL)), _t5 = any_obj(FlxG_loadSound(Core_sfxBurn_, 1, false, false, false, NULL)), _t6 = any_obj(FlxG_loadSound(Core_sfxEndPop_, 1, false, false, false, NULL)), _t7 = any_obj(FlxG_loadSound(Core_sfxCoin_, 1, false, false, false, NULL)), _t8 = any_obj(FlxG_loadSound(Core_sfxJump1_, 1, false, false, false, NULL)), _t9 = any_obj(FlxG_loadSound(Core_sfxJump2_, 1, false, false, false, NULL)), LIST(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, any_obj(FlxG_loadSound(Core_sfxJump3_, 1, false, false, false, NULL))));
-	dyn_set_site(&_ds1, &Core_class, List_get(Core_sfx, 0), "volume", any_num(0.9));
-	dyn_set_site(&_ds2, &Core_class, List_get(Core_sfx, 2), "volume", any_num(0.6));
-	dyn_set_site(&_ds3, &Core_class, List_get(Core_sfx, 4), "volume", any_num(0.8));
-	dyn_set_site(&_ds4, &Core_class, List_get(Core_sfx, 6), "volume", any_num(0.5));
-	dyn_set_site(&_ds5, &Core_class, List_get(Core_sfx, 7), "volume", dyn_set_site(&_ds6, &Core_class, List_get(Core_sfx, 8), "volume", dyn_set_site(&_ds7, &Core_class, List_get(Core_sfx, 9), "volume", any_num(0.5))));
+	dyn_set_site(&_dx41, &Core_class, List_get(Core_sfx, 0), "volume", any_num(0.9));
+	dyn_set_site(&_dx42, &Core_class, List_get(Core_sfx, 2), "volume", any_num(0.6));
+	dyn_set_site(&_dx43, &Core_class, List_get(Core_sfx, 4), "volume", any_num(0.8));
+	dyn_set_site(&_dx44, &Core_class, List_get(Core_sfx, 6), "volume", any_num(0.5));
+	dyn_set_site(&_dx47, &Core_class, List_get(Core_sfx, 7), "volume", dyn_set_site(&_dx46, &Core_class, List_get(Core_sfx, 8), "volume", dyn_set_site(&_dx45, &Core_class, List_get(Core_sfx, 9), "volume", any_num(0.5))));
 }
 
 void Core_NGReport(void)
