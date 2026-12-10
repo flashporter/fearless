@@ -1,0 +1,7 @@
+EscapeState.ChangeControl#1	 Jump: A
+EscapeState.ChangeControl#10	Press Any Button
+EscapeState.ChangeControl#11	Press Any Button
+EscapeState.ChangeControl#3	Sword: B
+EscapeState.ChangeControl#6	 Jump: A
+EscapeState.ChangeControl#8	Sword: B
+EscapeState.CreateMenu#27	Tap to Spend

@@ -123,6 +123,7 @@ void EscapeState_CreateMenu(EscapeState *self)
 	Number _loc6_ = NAN;
 	const char *_t1;
 	const char *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = NULL;
@@ -199,7 +200,7 @@ void EscapeState_CreateMenu(EscapeState *self)
 	FlxGroup_add((FlxGroup *)self->gupgrades, (FlxBasic *)_loc4_);
 	AS3_STORE_FIELD(FlxTextAuto *, self, self->ubank, _loc3_);
 	AS3_STORE_FIELD(FlxSpriteAuto *, self, self->ucoinbank, _loc4_);
-	_loc3_ = FlxTextAuto_hasState((FlxTextAuto *)(FlxTextAuto_new(0, 144, 130, "Tap to Spend", self->mstripe)), 2);
+	_loc3_ = FlxTextAuto_hasState((FlxTextAuto *)(_t2 = NativeText_lang("EscapeState.CreateMenu#27", "Click to Spend"), FlxTextAuto_new(0, 144, 130, _t2, self->mstripe)), 2);
 	FlxText_setFormat((FlxText *)_loc3_, NULL, 8, 16052955, "right", 0, 0, false);
 	FlxGroup_add((FlxGroup *)self->gupgrades, (FlxBasic *)_loc3_);
 	AS3_STORE_FIELD(FlxGroup *, self, self->gmedals, FlxGroup_new(0));
@@ -383,7 +384,7 @@ void EscapeState_CreateMenu(EscapeState *self)
 	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12)), 15, true);
 	FlxSprite_play((FlxSprite *)_loc4_, "spin", false, 0);
 	FlxGroup_add((FlxGroup *)self->gresults, (FlxBasic *)_loc4_);
-	AS3_STORE_FIELD(FlxTextAuto *, self, self->rbank, (_loc3_ = FlxTextAuto_hasState((FlxTextAuto *)(_t2 = as3_num_toString(Core_Coins, 10), FlxTextAuto_new(0, 109, 138, _t2, self->mstripe)), 5)));
+	AS3_STORE_FIELD(FlxTextAuto *, self, self->rbank, (_loc3_ = FlxTextAuto_hasState((FlxTextAuto *)(_t3 = as3_num_toString(Core_Coins, 10), FlxTextAuto_new(0, 109, 138, _t3, self->mstripe)), 5)));
 	FlxText_setFormat((FlxText *)_loc3_, NULL, 16, 16052955, "center", 0, 0, false);
 	FlxGroup_add((FlxGroup *)self->gresults, (FlxBasic *)_loc3_);
 	FlxSprite_loadGraphic((FlxSprite *)(AS3_STORE_FIELD(FlxSpriteAuto *, self, self->rcoin, (_loc4_ = FlxSpriteAuto_hasState((FlxSpriteAuto *)(FlxSpriteAuto_new(100, 110, self->mstripe)), 5)))), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), true, false, 23, 21, false);
@@ -1012,13 +1013,17 @@ void EscapeState_EraseData(EscapeState *self)
 
 void EscapeState_ChangeControl(EscapeState *self, uint32_t param1)
 {
+	Any _t1;
+	Any _t2;
+	Any _t3;
+	Any _t4;
 	AS3_SELF(self);
 	if ((int64_t)param1 >= (int64_t)3) {
 		(Core_inited ? (void)0 : Core_static_init()), Core_SetJumpKey(90, true);
 		(Core_inited ? (void)0 : Core_static_init()), Core_SetAtkKey(88, true);
 		self->modified = true;
-		FlxText_set_text((FlxText *)self->ojump, AS3_CAT(" Jump: ", ((((int64_t)Core_iJump == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iJump, true)))));
-		FlxText_set_text((FlxText *)self->oatk, AS3_CAT("Sword: ", ((((int64_t)Core_iAtk == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iAtk, true)))));
+		FlxText_set_text((FlxText *)self->ojump, (_t1 = any_obj(LIST(any_str(" Jump: "), any_str(((((int64_t)Core_iJump == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iJump, true)))))), NativeText_langParts("EscapeState.ChangeControl#1", _t1, "LV")));
+		FlxText_set_text((FlxText *)self->oatk, (_t2 = any_obj(LIST(any_str("Sword: "), any_str(((((int64_t)Core_iAtk == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iAtk, true)))))), NativeText_langParts("EscapeState.ChangeControl#3", _t2, "LV")));
 	} else {
 		self->ctrlid = param1;
 		if ((int64_t)param1 == (int64_t)0) {
@@ -1027,15 +1032,15 @@ void EscapeState_ChangeControl(EscapeState *self, uint32_t param1)
 			MenuBtn_Set((MenuBtn *)self->oaset, false);
 			AS3_NN(MenuBtn *, self->oaset)->visible = (AS3_NN(FlxTextAuto *, self->oaasn)->visible = (AS3_NN(MenuBtn *, self->odef)->visible = true));
 			FlxText_set_text((FlxText *)self->otdef, "Restore Defaults");
-			FlxText_set_text((FlxText *)self->ojump, AS3_CAT(" Jump: ", ((((int64_t)Core_iJump == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iJump, true)))));
-			FlxText_set_text((FlxText *)self->oatk, AS3_CAT("Sword: ", ((((int64_t)Core_iAtk == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iAtk, true)))));
+			FlxText_set_text((FlxText *)self->ojump, (_t3 = any_obj(LIST(any_str(" Jump: "), any_str(((((int64_t)Core_iJump == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iJump, true)))))), NativeText_langParts("EscapeState.ChangeControl#6", _t3, "LV")));
+			FlxText_set_text((FlxText *)self->oatk, (_t4 = any_obj(LIST(any_str("Sword: "), any_str(((((int64_t)Core_iAtk == (int64_t)32) ? "sp" : Keyboard_strAtIx((Keyboard *)FlxG_keys, Core_iAtk, true)))))), NativeText_langParts("EscapeState.ChangeControl#8", _t4, "LV")));
 		} else if ((int64_t)param1 == (int64_t)1) {
 			MenuBtn_Set((MenuBtn *)self->ojset, true);
-			FlxText_set_text((FlxText *)self->otdef, "Press Any Key");
+			FlxText_set_text((FlxText *)self->otdef, NativeText_lang("EscapeState.ChangeControl#10", "Press Any Key"));
 			AS3_NN(MenuBtn *, self->oaset)->visible = (AS3_NN(FlxTextAuto *, self->oaasn)->visible = (AS3_NN(MenuBtn *, self->odef)->visible = false));
 		} else if ((int64_t)param1 == (int64_t)2) {
 			MenuBtn_Set((MenuBtn *)self->oaset, true);
-			FlxText_set_text((FlxText *)self->otdef, "Press Any Key");
+			FlxText_set_text((FlxText *)self->otdef, NativeText_lang("EscapeState.ChangeControl#11", "Press Any Key"));
 			AS3_NN(MenuBtn *, self->ojset)->visible = (AS3_NN(FlxTextAuto *, self->ojasn)->visible = (AS3_NN(MenuBtn *, self->odef)->visible = false));
 		}
 	}
