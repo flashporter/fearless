@@ -45,7 +45,7 @@ ScoreBoard *ScoreBoard_new(APIConnection *param1, const char *param2, uint32_t p
 	ScoreBoard *self = as3_alloc_obj(sizeof *self);
 	self->klass = &ScoreBoard_class;
 	EventDispatcher_fields((EventDispatcher *)self);
-	AS3_STORE_WB(const char *, self->_period, "All-Time");
+	AS3_STORE_FIELD(const char *, self, self->_period, "All-Time");
 	self->_firstResult = 1;
 	self->_numResults = 10;
 	ScoreBoard_ctor(self, param1, param2, param3);
@@ -55,8 +55,8 @@ ScoreBoard *ScoreBoard_new(APIConnection *param1, const char *param2, uint32_t p
 void ScoreBoard_ctor(ScoreBoard *self, APIConnection *param1, const char *param2, uint32_t param3)
 {
 	SUPER(APIEventDispatcher_ctor((APIEventDispatcher *)self));
-	AS3_STORE_WB(APIConnection *, self->_connection, param1);
-	AS3_STORE_WB(const char *, self->_name, param2);
+	AS3_STORE_FIELD(APIConnection *, self, self->_connection, param1);
+	AS3_STORE_FIELD(const char *, self, self->_name, param2);
 	self->_id = param3;
 }
 
@@ -84,7 +84,7 @@ const char *ScoreBoard_get_period(ScoreBoard *self)
 void ScoreBoard_set_period(ScoreBoard *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_period, param1);
+	AS3_STORE_FIELD(const char *, self, self->_period, param1);
 }
 
 uint32_t ScoreBoard_get_firstResult(ScoreBoard *self)
@@ -123,7 +123,7 @@ const char *ScoreBoard_get_tag(ScoreBoard *self)
 void ScoreBoard_set_tag(ScoreBoard *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_tag, param1);
+	AS3_STORE_FIELD(const char *, self, self->_tag, param1);
 }
 
 uint32_t ScoreBoard_get_page(ScoreBoard *self)
@@ -179,7 +179,7 @@ void ScoreBoard_onScoresLoaded(ScoreBoard *self, APIEvent *param1)
 	_loc4_ = 0;
 	_loc5_ = any_obj(NULL);
 	_loc2_ = APIEvent_get_data(param1);
-	AS3_STORE_WB(As3List *, self->_scores, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_scores, List_new());
 	if (dyn_bool_site(&_dx1, &ScoreBoard_class, _loc2_, "first_result")) {
 		_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_dx2, &ScoreBoard_class, _loc2_, "first_result")));
 	} else {

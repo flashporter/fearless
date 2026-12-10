@@ -35,8 +35,8 @@ TintPlugin *TintPlugin_new(void)
 void TintPlugin_ctor(TintPlugin *self)
 {
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "tint");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("tint")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "tint");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("tint")));
 }
 
 bool TintPlugin_onInitTween(TintPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -51,7 +51,7 @@ bool TintPlugin_onInitTween(TintPlugin *self, Any param1, Any param2, TweenLite 
 	if (!any_is_null(param2) && !any_eq(dyn_get_site(&_dx1, NULL, AS3_NN(TweenLite *, param3)->vars, "removeTint"), any_bool(true))) {
 		ColorTransform_set_color(_loc4_, AS3_UINT(any_to_num(param2)));
 	}
-	AS3_STORE_WB(Transform *, self->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));
+	AS3_STORE_FIELD(Transform *, self, self->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));
 	_loc5_ = Transform_get_colorTransform(self->_transform);
 	_loc4_->alphaMultiplier = _loc5_->alphaMultiplier;
 	_loc4_->alphaOffset = _loc5_->alphaOffset;

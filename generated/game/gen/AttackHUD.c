@@ -27,18 +27,18 @@ AttackHUD *AttackHUD_new(void)
 
 void AttackHUD_ctor(AttackHUD *self)
 {
-	AS3_STORE_WB(As3List *, self->sfrm, LIST(any_num(41), any_num(36), any_num(31)));
-	AS3_STORE_WB(As3List *, self->upfrm, LIST(any_num(27), any_num(23), any_num(19), any_num(15), any_num(11), any_num(7)));
-	AS3_STORE_WB(As3List *, self->_fc, LIST(any_obj(LIST(any_num(128), any_num(0), any_num(0))), any_obj(LIST(any_num(128), any_num(128), any_num(0))), any_obj(LIST(any_num(0), any_num(128), any_num(0))), any_obj(LIST(any_num(0), any_num(128), any_num(128))), any_obj(LIST(any_num(0), any_num(0), any_num(128))), any_obj(LIST(any_num(128), any_num(0), any_num(128)))));
+	AS3_STORE_FIELD(As3List *, self, self->sfrm, LIST(any_num(41), any_num(36), any_num(31)));
+	AS3_STORE_FIELD(As3List *, self, self->upfrm, LIST(any_num(27), any_num(23), any_num(19), any_num(15), any_num(11), any_num(7)));
+	AS3_STORE_FIELD(As3List *, self, self->_fc, LIST(any_obj(LIST(any_num(128), any_num(0), any_num(0))), any_obj(LIST(any_num(128), any_num(128), any_num(0))), any_obj(LIST(any_num(0), any_num(128), any_num(0))), any_obj(LIST(any_num(0), any_num(128), any_num(128))), any_obj(LIST(any_num(0), any_num(0), any_num(128))), any_obj(LIST(any_num(128), any_num(0), any_num(128)))));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 4));
-	AS3_STORE_WB(FlxSprite *, self->sword, FlxSprite_new(0, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigSword_))));
-	AS3_STORE_WB(FlxSprite *, self->range, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(33, 10, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigRange_)), true, false, 90, 7, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sword, FlxSprite_new(0, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigSword_))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->range, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(33, 10, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigRange_)), true, false, 90, 7, false));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->range);
-	AS3_STORE_WB(FlxSprite *, self->cursor, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(34, 1, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigCursor_)), true, false, 9, 25, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->cursor, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(34, 1, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigCursor_)), true, false, 9, 25, false));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->cursor);
-	AS3_STORE_WB(FlxSprite *, self->text, FlxSprite_new(19, (-20), (*((Core_inited ? (void)0 : Core_static_init()), &Core_tAtk_))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->text, FlxSprite_new(19, (-20), (*((Core_inited ? (void)0 : Core_static_init()), &Core_tAtk_))));
 	AttackHUD_Reset((AttackHUD *)self);
-	AS3_STORE_WB(TweenMax *, self->curve, TweenMax_new(any_obj(self), 0.6, any_obj(Dict_of(4, "cpos", any_num(113.999), "ease", any_fn(NULL, (void *)Quad_easeInOut), "yoyo", any_bool(true), "repeat", any_num((-1))))));
+	AS3_STORE_FIELD(TweenMax *, self, self->curve, TweenMax_new(any_obj(self), 0.6, any_obj(Dict_of(4, "cpos", any_num(113.999), "ease", any_fn(NULL, (void *)Quad_easeInOut), "yoyo", any_bool(true), "repeat", any_num((-1))))));
 	TweenCore_pause((TweenCore *)self->curve);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->sword);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->range);

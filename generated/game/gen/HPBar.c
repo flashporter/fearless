@@ -38,7 +38,7 @@ void HPBar_ctor(HPBar *self, Number param1, Number param2, Number param3)
 {
 	uint32_t _loc4_ = 0;
 	FlxSprite *_loc5_ = NULL;
-	AS3_STORE_WB(As3List *, self->recoverrate, LIST(any_num(0), any_num(((Number)((Number)1 / 30) / 90)), any_num(((Number)((Number)1 / 30) / 60)), any_num(((Number)((Number)1 / 30) / 45)), any_num(((Number)((Number)1 / 30) / 30)), any_num(((Number)((Number)1 / 30) / 15))));
+	AS3_STORE_FIELD(As3List *, self, self->recoverrate, LIST(any_num(0), any_num(((Number)((Number)1 / 30) / 90)), any_num(((Number)((Number)1 / 30) / 60)), any_num(((Number)((Number)1 / 30) / 45)), any_num(((Number)((Number)1 / 30) / 30)), any_num(((Number)((Number)1 / 30) / 15))));
 	_loc4_ = 0;
 	_loc5_ = NULL;
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 4));

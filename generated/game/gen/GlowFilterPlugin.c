@@ -39,8 +39,8 @@ GlowFilterPlugin *GlowFilterPlugin_new(void)
 void GlowFilterPlugin_ctor(GlowFilterPlugin *self)
 {
 	SUPER(FilterPlugin_ctor((FilterPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "glowFilter");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("glowFilter")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "glowFilter");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("glowFilter")));
 }
 
 bool GlowFilterPlugin_onInitTween(GlowFilterPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -53,7 +53,7 @@ bool GlowFilterPlugin_onInitTween(GlowFilterPlugin *self, Any param1, Any param2
 	BitmapFilter *_t6;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_WB(const void *, self->_type, &GlowFilter_class);
+	AS3_STORE_FIELD(const void *, self, self->_type, &GlowFilter_class);
 	_t1 = param2, _t6 = (BitmapFilter *)(_t3 = ((_t2 = any_to_num(dyn_get_site(&_dx1, &GlowFilterPlugin_class, param2, "strength"))), as3_truthy(_t2) ? _t2 : 1), _t5 = ((_t4 = AS3_INT(any_to_num(dyn_get_site(&_dx2, &GlowFilterPlugin_class, param2, "quality")))), (_t4 != 0) ? _t4 : 2), GlowFilter_new(16777215, 0, 0, 0, _t3, _t5, dyn_bool_site(&_dx3, &GlowFilterPlugin_class, param2, "inner"), dyn_bool_site(&_dx4, &GlowFilterPlugin_class, param2, "knockout"))), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t6, GlowFilterPlugin__propNames);
 	return true;
 	return false;

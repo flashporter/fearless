@@ -46,7 +46,7 @@ TweenCore *SimpleTimeline_insert(SimpleTimeline *self, TweenCore *param1, Any pa
 	if (!(AS3_NN(TweenCore *, param1)->cachedOrphan) && (_loc3_ != NULL)) {
 		SimpleTimeline_remove((SimpleTimeline *)_loc3_, param1, true);
 	}
-	AS3_STORE_WB(SimpleTimeline *, AS3_NN(TweenCore *, param1)->timeline, self);
+	AS3_STORE_FIELD(SimpleTimeline *, AS3_NN(TweenCore *, param1), AS3_NN(TweenCore *, param1)->timeline, self);
 	AS3_NN(TweenCore *, param1)->cachedStartTime = (any_to_num(param2) + TweenCore_get_delay(param1));
 	if (AS3_NN(TweenCore *, param1)->gc) {
 		V_TweenCore_setEnabled(param1, true, true);
@@ -57,11 +57,11 @@ TweenCore *SimpleTimeline_insert(SimpleTimeline *self, TweenCore *param1, Any pa
 	if (self->_lastChild != NULL) {
 		AS3_STORE_WB(TweenCore *, AS3_NN(TweenCore *, self->_lastChild)->nextNode, param1);
 	} else {
-		AS3_STORE_WB(TweenCore *, self->_firstChild, param1);
+		AS3_STORE_FIELD(TweenCore *, self, self->_firstChild, param1);
 	}
-	AS3_STORE_WB(TweenCore *, AS3_NN(TweenCore *, param1)->prevNode, self->_lastChild);
-	AS3_STORE_WB(TweenCore *, self->_lastChild, param1);
-	AS3_STORE_WB(TweenCore *, AS3_NN(TweenCore *, param1)->nextNode, NULL);
+	AS3_STORE_FIELD(TweenCore *, AS3_NN(TweenCore *, param1), AS3_NN(TweenCore *, param1)->prevNode, self->_lastChild);
+	AS3_STORE_FIELD(TweenCore *, self, self->_lastChild, param1);
+	AS3_STORE_FIELD(TweenCore *, AS3_NN(TweenCore *, param1), AS3_NN(TweenCore *, param1)->nextNode, NULL);
 	AS3_NN(TweenCore *, param1)->cachedOrphan = false;
 	return param1;
 	return NULL;
@@ -79,12 +79,12 @@ void SimpleTimeline_remove(SimpleTimeline *self, TweenCore *param1, bool param2)
 	if (AS3_NN(TweenCore *, param1)->nextNode != NULL) {
 		AS3_STORE_WB(TweenCore *, AS3_NN(TweenCore *, AS3_NN(TweenCore *, param1)->nextNode)->prevNode, AS3_NN(TweenCore *, param1)->prevNode);
 	} else if (self->_lastChild == param1) {
-		AS3_STORE_WB(TweenCore *, self->_lastChild, AS3_NN(TweenCore *, param1)->prevNode);
+		AS3_STORE_FIELD(TweenCore *, self, self->_lastChild, AS3_NN(TweenCore *, param1)->prevNode);
 	}
 	if (AS3_NN(TweenCore *, param1)->prevNode != NULL) {
 		AS3_STORE_WB(TweenCore *, AS3_NN(TweenCore *, AS3_NN(TweenCore *, param1)->prevNode)->nextNode, AS3_NN(TweenCore *, param1)->nextNode);
 	} else if (self->_firstChild == param1) {
-		AS3_STORE_WB(TweenCore *, self->_firstChild, AS3_NN(TweenCore *, param1)->nextNode);
+		AS3_STORE_FIELD(TweenCore *, self, self->_firstChild, AS3_NN(TweenCore *, param1)->nextNode);
 	}
 	AS3_NN(TweenCore *, param1)->cachedOrphan = true;
 }

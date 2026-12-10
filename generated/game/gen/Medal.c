@@ -42,15 +42,15 @@ Medal *Medal_new(APIConnection *param1, uint32_t param2, const char *param3, con
 void Medal_ctor(Medal *self, APIConnection *param1, uint32_t param2, const char *param3, const char *param4, bool param5, bool param6, uint32_t param7, uint32_t param8, const char *param9)
 {
 	SUPER(APIEventDispatcher_ctor((APIEventDispatcher *)self));
-	AS3_STORE_WB(APIConnection *, self->_connection, param1);
+	AS3_STORE_FIELD(APIConnection *, self, self->_connection, param1);
 	self->_id = param2;
-	AS3_STORE_WB(const char *, self->_name, param3);
-	AS3_STORE_WB(const char *, self->_description, param4);
+	AS3_STORE_FIELD(const char *, self, self->_name, param3);
+	AS3_STORE_FIELD(const char *, self, self->_description, param4);
 	self->_secret = param5;
 	self->_unlocked = param6;
 	self->_value = param7;
-	AS3_STORE_WB(const char *, self->_difficulty, any_coerce_str(List_get(Medal_DIFFICULTIES, (int32_t)(param8))));
-	AS3_STORE_WB(BitmapLoader *, self->_iconLoader, BitmapLoader_new(Medal_DEFAULT_ICON, param9));
+	AS3_STORE_FIELD(const char *, self, self->_difficulty, any_coerce_str(List_get(Medal_DIFFICULTIES, (int32_t)(param8))));
+	AS3_STORE_FIELD(BitmapLoader *, self, self->_iconLoader, BitmapLoader_new(Medal_DEFAULT_ICON, param9));
 	BitmapLoader_load((BitmapLoader *)self->_iconLoader);
 }
 

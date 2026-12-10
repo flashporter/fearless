@@ -27,13 +27,13 @@ MedalHUD *MedalHUD_new(void)
 
 void MedalHUD_ctor(MedalHUD *self)
 {
-	AS3_STORE_WB(As3List *, self->queue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->queue, List_new());
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 5));
-	AS3_STORE_WB(FlxSprite *, self->bkgt, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
-	AS3_STORE_WB(FlxSprite *, self->bkgpre, FlxSprite_new(350, 18, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
-	AS3_STORE_WB(FlxSprite *, self->bkgm, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed1_))));
-	FlxText_setFormat((FlxText *)(AS3_STORE_WB(FlxTextAuto *, self->text, FlxTextAuto_new(9, 2, 165, "", self->bkgt))), NULL, 8, 16052955, NULL, 0, 0, false);
-	FlxSprite_loadGraphic((FlxSprite *)(AS3_STORE_WB(FlxSpriteAuto *, self->medal, FlxSpriteAuto_new(9, 1, self->bkgm))), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gMedals_)), true, false, 40, 40, false);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bkgt, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->bkgpre, FlxSprite_new(350, 18, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->bkgm, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed1_))));
+	FlxText_setFormat((FlxText *)(AS3_STORE_FIELD(FlxTextAuto *, self, self->text, FlxTextAuto_new(9, 2, 165, "", self->bkgt))), NULL, 8, 16052955, NULL, 0, 0, false);
+	FlxSprite_loadGraphic((FlxSprite *)(AS3_STORE_FIELD(FlxSpriteAuto *, self, self->medal, FlxSpriteAuto_new(9, 1, self->bkgm))), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gMedals_)), true, false, 40, 40, false);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->bkgt);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->text);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->bkgpre);

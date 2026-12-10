@@ -42,7 +42,7 @@ void Input_ctor(Input *self)
 {
 	/* super() */ (void)0;
 	AS3_STORE_WB_ANY(self->_lookup, any_obj(Dict_new()));
-	AS3_STORE_WB(As3List *, self->_map, List_newLength((Number)(self->_total)));
+	AS3_STORE_FIELD(As3List *, self, self->_map, List_newLength((Number)(self->_total)));
 }
 
 void Input_update(Input *self)
@@ -207,7 +207,7 @@ void Input_destroy(Input *self)
 {
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_lookup, any_obj(NULL));
-	AS3_STORE_WB(As3List *, self->_map, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_map, NULL);
 }
 
 void Input_static_init(void)

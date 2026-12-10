@@ -18,12 +18,12 @@ void FlxPath_ctor(FlxPath *self, As3List *param1)
 	DebugPathDisplay *_loc2_ = NULL;
 	/* super() */ (void)0;
 	if (param1 == NULL) {
-		AS3_STORE_WB(As3List *, self->nodes, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->nodes, List_new());
 	} else {
-		AS3_STORE_WB(As3List *, self->nodes, param1);
+		AS3_STORE_FIELD(As3List *, self, self->nodes, param1);
 	}
-	AS3_STORE_WB(FlxPoint *, self->_point, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->debugScrollFactor, FlxPoint_new(1, 1));
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->debugScrollFactor, FlxPoint_new(1, 1));
 	self->debugColor = 16777215;
 	self->ignoreDrawDebug = false;
 	_loc2_ = FlxPath_get_manager();
@@ -46,9 +46,9 @@ void FlxPath_destroy(FlxPath *self)
 	if (_loc1_ != NULL) {
 		DebugPathDisplay_remove((DebugPathDisplay *)_loc1_, self);
 	}
-	AS3_STORE_WB(FlxPoint *, self->debugScrollFactor, NULL);
-	AS3_STORE_WB(FlxPoint *, self->_point, NULL);
-	AS3_STORE_WB(As3List *, self->nodes, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->debugScrollFactor, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->nodes, NULL);
 }
 
 void FlxPath_add(FlxPath *self, Number param1, Number param2)

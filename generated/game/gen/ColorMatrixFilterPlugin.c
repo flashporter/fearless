@@ -54,8 +54,8 @@ ColorMatrixFilterPlugin *ColorMatrixFilterPlugin_new(void)
 void ColorMatrixFilterPlugin_ctor(ColorMatrixFilterPlugin *self)
 {
 	SUPER(FilterPlugin_ctor((FilterPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "colorMatrixFilter");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("colorMatrixFilter")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "colorMatrixFilter");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("colorMatrixFilter")));
 }
 
 As3List *ColorMatrixFilterPlugin_colorize(As3List *param1, Number param2, Number param3)
@@ -190,10 +190,10 @@ bool ColorMatrixFilterPlugin_onInitTween(ColorMatrixFilterPlugin *self, Any para
 	BitmapFilter *_t2;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_WB(const void *, self->_type, &ColorMatrixFilter_class);
+	AS3_STORE_FIELD(const void *, self, self->_type, &ColorMatrixFilter_class);
 	_loc4_ = param2;
 	_t1 = any_obj(Dict_of(3, "remove", dyn_get_site(&_dx1, &ColorMatrixFilterPlugin_class, param2, "remove"), "index", dyn_get_site(&_dx2, &ColorMatrixFilterPlugin_class, param2, "index"), "addFilter", dyn_get_site(&_dx3, &ColorMatrixFilterPlugin_class, param2, "addFilter"))), _t2 = (BitmapFilter *)ColorMatrixFilter_new(List_slice(AS3_NN(As3List *, ColorMatrixFilterPlugin__idMatrix), 0, 16777215)), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t2, ColorMatrixFilterPlugin__propNames);
-	AS3_STORE_WB(As3List *, self->_matrix, ColorMatrixFilter_get_matrix(((ColorMatrixFilter *)as3_cast((void *)self->_filter, &ColorMatrixFilter_class))));
+	AS3_STORE_FIELD(As3List *, self, self->_matrix, ColorMatrixFilter_get_matrix(((ColorMatrixFilter *)as3_cast((void *)self->_filter, &ColorMatrixFilter_class))));
 	_loc5_ = List_new();
 	if (!any_is_null(dyn_get_site(&_dx4, &ColorMatrixFilterPlugin_class, _loc4_, "matrix")) && as3_is(any_to_inst(dyn_get_site(&_dx5, &ColorMatrixFilterPlugin_class, _loc4_, "matrix")), &As3List_class)) {
 		_loc5_ = ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ColorMatrixFilterPlugin_class, _loc4_, "matrix")));
@@ -212,7 +212,7 @@ bool ColorMatrixFilterPlugin_onInitTween(ColorMatrixFilterPlugin *self, Any para
 			_loc5_ = ColorMatrixFilterPlugin_colorize(_loc5_, any_to_num(dyn_get_site(&_dx14, &ColorMatrixFilterPlugin_class, _loc4_, "colorize")), any_to_num(dyn_get_site(&_dx15, &ColorMatrixFilterPlugin_class, _loc4_, "amount")));
 		}
 	}
-	AS3_STORE_WB(EndArrayPlugin *, self->_matrixTween, EndArrayPlugin_new());
+	AS3_STORE_FIELD(EndArrayPlugin *, self, self->_matrixTween, EndArrayPlugin_new());
 	EndArrayPlugin_init((EndArrayPlugin *)self->_matrixTween, self->_matrix, _loc5_);
 	return true;
 	return false;

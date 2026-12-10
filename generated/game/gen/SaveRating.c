@@ -18,7 +18,7 @@ SaveRating *SaveRating_new(const char *param1, uint32_t param2, bool param3, Num
 void SaveRating_ctor(SaveRating *self, const char *param1, uint32_t param2, bool param3, Number param4, Number param5)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->_name, param1);
+	AS3_STORE_FIELD(const char *, self, self->_name, param1);
 	self->_id = param2;
 	self->_isFloat = param3;
 	self->_minimum = param4;

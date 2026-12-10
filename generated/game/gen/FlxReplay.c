@@ -23,7 +23,7 @@ void FlxReplay_ctor(FlxReplay *self)
 	self->frame = 0;
 	self->frameCount = 0;
 	self->finished = false;
-	AS3_STORE_WB(As3List *, self->_frames, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_frames, NULL);
 	self->_capacity = 0;
 	self->_marker = 0;
 }
@@ -41,7 +41,7 @@ void FlxReplay_destroy(FlxReplay *self)
 	while (_loc1_ >= 0) {
 		FrameRecord_destroy((FrameRecord *)(AS3_AS(any_to_inst((_t1 = self->_frames, _t2 = _loc1_--, List_get(_t1, AS3_INT(_t2)))), FrameRecord)));
 	}
-	AS3_STORE_WB(As3List *, self->_frames, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_frames, NULL);
 }
 
 void FlxReplay_create(FlxReplay *self, Number param1)
@@ -90,7 +90,7 @@ void FlxReplay_init(FlxReplay *self)
 {
 	AS3_SELF(self);
 	self->_capacity = 100;
-	AS3_STORE_WB(As3List *, self->_frames, List_newLength(self->_capacity));
+	AS3_STORE_FIELD(As3List *, self, self->_frames, List_newLength(self->_capacity));
 	self->frameCount = 0;
 }
 

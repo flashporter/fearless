@@ -35,15 +35,15 @@ VisiblePlugin *VisiblePlugin_new(void)
 void VisiblePlugin_ctor(VisiblePlugin *self)
 {
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "visible");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("visible")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "visible");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("visible")));
 }
 
 bool VisiblePlugin_onInitTween(VisiblePlugin *self, Any param1, Any param2, TweenLite *param3)
 {
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_WB(TweenLite *, self->_tween, param3);
+	AS3_STORE_FIELD(TweenLite *, self, self->_tween, param3);
 	self->_initVal = dyn_bool_site(&_dx1, NULL, self->_target, "visible");
 	self->_visible = any_to_bool(param2);
 	return true;

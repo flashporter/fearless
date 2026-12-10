@@ -32,7 +32,7 @@ RemoveTintPlugin *RemoveTintPlugin_new(void)
 void RemoveTintPlugin_ctor(RemoveTintPlugin *self)
 {
 	SUPER(TintPlugin_ctor((TintPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "removeTint");
+	AS3_STORE_FIELD(const char *, self, self->propName, "removeTint");
 }
 
 bool RemoveTintPlugin_inited;

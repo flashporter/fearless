@@ -13,8 +13,8 @@ APIConnection *APIConnection_new(void)
 {
 	APIConnection *self = as3_alloc_obj(sizeof *self);
 	self->klass = &APIConnection_class;
-	AS3_STORE_WB(const char *, self->connectionState, "notConnected");
-	AS3_STORE_WB(const char *, self->apiURL, "http://www.ngads.com/gateway_v2.php");
+	AS3_STORE_FIELD(const char *, self, self->connectionState, "notConnected");
+	AS3_STORE_FIELD(const char *, self, self->apiURL, "http://www.ngads.com/gateway_v2.php");
 	APIConnection_ctor(self);
 	return self;
 }
@@ -37,16 +37,16 @@ void APIConnection_set_hostURL(APIConnection *self, const char *param1)
 	As3List *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	AS3_STORE_WB(const char *, self->_hostURL, param1);
-	AS3_STORE_WB(const char *, self->hostDomain, NULL);
+	AS3_STORE_FIELD(const char *, self, self->_hostURL, param1);
+	AS3_STORE_FIELD(const char *, self, self->hostDomain, NULL);
 	if (as3_str_truthy(self->_hostURL)) {
 		_loc2_ = as3_str_split(AS3_NN(const char *, self->_hostURL), "/", 0x7fffffff);
 		if (!as3_streq(any_to_str(List_get(_loc2_, 0)), "file:") && !as3_streq(self->_hostURL, "localhost")) {
-			AS3_STORE_WB(const char *, self->hostDomain, List_join(AS3_NN(As3List *, List_splice(AS3_NN(As3List *, _loc2_), 0, 3, NULL)), "/"));
+			AS3_STORE_FIELD(const char *, self, self->hostDomain, List_join(AS3_NN(As3List *, List_splice(AS3_NN(As3List *, _loc2_), 0, 3, NULL)), "/"));
 		}
 	}
 	if (!(as3_str_truthy(self->hostDomain))) {
-		AS3_STORE_WB(const char *, self->hostDomain, "localhost");
+		AS3_STORE_FIELD(const char *, self, self->hostDomain, "localhost");
 	}
 }
 
@@ -94,11 +94,11 @@ bool APIConnection_get_connected(APIConnection *self)
 void APIConnection_reset(APIConnection *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->connectionState, APIConnection_NOT_CONNECTED);
-	AS3_STORE_WB(const char *, self->encryptionKey, NULL);
-	AS3_STORE_WB(const char *, self->sessionId, NULL);
-	AS3_STORE_WB(const char *, self->userEmail, NULL);
-	AS3_STORE_WB(const char *, self->username, NULL);
+	AS3_STORE_FIELD(const char *, self, self->connectionState, APIConnection_NOT_CONNECTED);
+	AS3_STORE_FIELD(const char *, self, self->encryptionKey, NULL);
+	AS3_STORE_FIELD(const char *, self, self->sessionId, NULL);
+	AS3_STORE_FIELD(const char *, self, self->userEmail, NULL);
+	AS3_STORE_FIELD(const char *, self, self->username, NULL);
 	self->userId = 0;
 	self->userpageFormat = 0;
 }

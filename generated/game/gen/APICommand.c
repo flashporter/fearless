@@ -80,10 +80,10 @@ APICommand *APICommand_new(const char *param1)
 void APICommand_ctor(APICommand *self, const char *param1)
 {
 	SUPER(APIEventDispatcher_ctor((APIEventDispatcher *)self));
-	AS3_STORE_WB(const char *, self->_command, param1);
+	AS3_STORE_FIELD(const char *, self, self->_command, param1);
 	AS3_STORE_WB_ANY(self->_parameters, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->_secureParameters, any_obj(Dict_new()));
-	AS3_STORE_WB(Timer *, self->_timeoutTimer, Timer_new((Number)(APICommand_TIMEOUT_INTERVAL), 1));
+	AS3_STORE_FIELD(Timer *, self, self->_timeoutTimer, Timer_new((Number)(APICommand_TIMEOUT_INTERVAL), 1));
 	V_EventDispatcher_addEventListener(self->_timeoutTimer, TimerEvent_TIMER, any_fn(self, (void *)APICommand_onTimeout), false, 0, false);
 	self->_hasTimeout = true;
 }
@@ -146,7 +146,7 @@ const char *APICommand_get_command(APICommand *self)
 void APICommand_set_command(APICommand *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_command, param1);
+	AS3_STORE_FIELD(const char *, self, self->_command, param1);
 }
 
 bool APICommand_get_hasTimeout(APICommand *self)
@@ -297,7 +297,7 @@ void APICommand_close(APICommand *self)
 			}
 			_loc1_++;
 		}
-		AS3_STORE_WB(URLLoader *, self->_loader, NULL);
+		AS3_STORE_FIELD(URLLoader *, self, self->_loader, NULL);
 	}
 }
 
@@ -524,9 +524,9 @@ void APICommand_startLoader(APICommand *self, const char *volatile param1, Any v
 	contentType = param3;
 	urlRequest = URLRequest_new(url);
 	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, urlRequest)->data, data);
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, urlRequest)->method, URLRequestMethod_POST);
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, urlRequest)->contentType, contentType);
-	AS3_STORE_WB(URLLoader *, self->_loader, URLLoader_new(NULL));
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, urlRequest), AS3_NN(URLRequest *, urlRequest)->method, URLRequestMethod_POST);
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, urlRequest), AS3_NN(URLRequest *, urlRequest)->contentType, contentType);
+	AS3_STORE_FIELD(URLLoader *, self, self->_loader, URLLoader_new(NULL));
 	V_EventDispatcher_addEventListener(self->_loader, Event_COMPLETE, any_fn(self, (void *)APICommand_as3CompleteHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_loader, Event_OPEN, any_fn(self, (void *)APICommand_as3UpdateHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_loader, ProgressEvent_PROGRESS, any_fn(self, (void *)APICommand_as3UpdateHandler), false, 0, false);

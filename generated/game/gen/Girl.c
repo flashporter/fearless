@@ -44,10 +44,10 @@ Girl *Girl_new(void)
 
 void Girl_ctor(Girl *self)
 {
-	AS3_STORE_WB(As3List *, self->hurtspd, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->hurtspd, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(4)));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 5));
 	Core_girl = self;
-	AS3_STORE_WB(FlxSprite *, self->girl, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirl_)), true, false, 54, 72, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->girl, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirl_)), true, false, 54, 72, false));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->girl);
 	FlxSprite_addAnimation((FlxSprite *)self->girl, "run", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 15, true);
 	FlxSprite_addAnimation((FlxSprite *)self->girl, "jump", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22)), 15, false);
@@ -57,17 +57,17 @@ void Girl_ctor(Girl *self)
 	FlxSprite_addAnimation((FlxSprite *)self->girl, "dizzy", LIST(any_num(26), any_num(27), any_num(28), any_num(29)), 15, true);
 	FlxSprite_addAnimation((FlxSprite *)self->girl, "attack", LIST(any_num(36), any_num(37), any_num(38), any_num(39), any_num(40), any_num(41), any_num(42)), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self->girl, any_fn(self, (void *)Girl_AnimFix));
-	AS3_STORE_WB(FlxRect *, self->rect, FlxRect_new(0, 0, 10, 37));
-	AS3_STORE_WB(FlxSprite *, self->ears, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlEars_)), true, false, 54, 72, false));
+	AS3_STORE_FIELD(FlxRect *, self, self->rect, FlxRect_new(0, 0, 10, 37));
+	AS3_STORE_FIELD(FlxSprite *, self, self->ears, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlEars_)), true, false, 54, 72, false));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->ears);
-	AS3_STORE_WB(FlxSprite *, self->sword, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlSword_)), true, false, 54, 72, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sword, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlSword_)), true, false, 54, 72, false));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->sword);
-	AS3_STORE_WB(FlxSprite *, self->fight, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlFight_)), true, false, 58, 76, false));
+	AS3_STORE_FIELD(FlxSprite *, self, self->fight, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlFight_)), true, false, 58, 76, false));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->fight);
 	AS3_NN(FlxSprite *, self->fight)->visible = false;
-	AS3_STORE_WB(AttackHUD *, self->atkhud, AttackHUD_new());
-	AS3_STORE_WB(HPBar *, self->hpbar, HPBar_new(20, 10, (1.5 + (0.5 * any_to_num(List_get(Core_Upgrades, 1))))));
-	AS3_STORE_WB(FlxSprite *, self->death, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gDeath_)), true, false, 101, 110, false));
+	AS3_STORE_FIELD(AttackHUD *, self, self->atkhud, AttackHUD_new());
+	AS3_STORE_FIELD(HPBar *, self, self->hpbar, HPBar_new(20, 10, (1.5 + (0.5 * any_to_num(List_get(Core_Upgrades, 1))))));
+	AS3_STORE_FIELD(FlxSprite *, self, self->death, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gDeath_)), true, false, 101, 110, false));
 	FlxSprite_addAnimation((FlxSprite *)self->death, "run", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, true);
 	FlxSprite_addAnimation((FlxSprite *)self->death, "kill", List_ofNums(_table2, 54), 30, false);
 	FlxSprite_addAnimation((FlxSprite *)self->death, "raise", LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 5, false);
@@ -89,7 +89,7 @@ void Girl_Reset(Girl *self)
 	Number _t6;
 	Number _t7;
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->curanim, NULL);
+	AS3_STORE_FIELD(const char *, self, self->curanim, NULL);
 	self->hurt = false;
 	self->Coins = 0;
 	AS3_NN(FlxSprite *, self->girl)->x = (AS3_NN(FlxSprite *, self->ears)->x = (AS3_NN(FlxSprite *, self->sword)->x = self->sx));
@@ -117,7 +117,7 @@ void Girl_Reset(Girl *self)
 void Girl_AnimFix(Girl *self, const char *param1, uint32_t param2, uint32_t param3)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->curanim, param1);
+	AS3_STORE_FIELD(const char *, self, self->curanim, param1);
 }
 
 void Girl_update(Girl *self)

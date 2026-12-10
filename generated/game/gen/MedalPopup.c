@@ -122,7 +122,7 @@ void MedalPopup_medalPopupEnterFrame(MedalPopup *self, Event *volatile param1)
 		Rectangle_offset((Rectangle *)self->_medalScrollRect, 2, 0);
 		AS3_STORE_WB(Rectangle *, AS3_NN(MovieClip *, self->medalNameClip)->scrollRect, self->_medalScrollRect);
 		if (Rectangle_get_left(self->_medalScrollRect) >= any_to_num(any_add(dyn_get_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, any_obj(self->medalNameClip), "textField"), "textWidth"), any_num(10)))) {
-			AS3_STORE_WB(Rectangle *, self->_medalScrollRect, NULL);
+			AS3_STORE_FIELD(Rectangle *, self, self->_medalScrollRect, NULL);
 			MovieClip_play((MovieClip *)self);
 		}
 	}
@@ -139,7 +139,7 @@ Any MedalPopup_frame15(MedalPopup *self)
 			TextField_set_text(self->medalPointsText, as3_num_toString(Medal_get_value(self->_unlockedMedal), 10));
 		}
 		if (any_to_num(dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(self->medalNameClip), "textField"), "textWidth")) > V_DisplayObject_get_width(self->medalNameClip)) {
-			AS3_STORE_WB(Rectangle *, self->_medalScrollRect, Rectangle_alloc((-(V_DisplayObject_get_width(self->medalNameClip))), 0, V_DisplayObject_get_width(self->medalNameClip), V_DisplayObject_get_height(self->medalNameClip)));
+			AS3_STORE_FIELD(Rectangle *, self, self->_medalScrollRect, Rectangle_alloc((-(V_DisplayObject_get_width(self->medalNameClip))), 0, V_DisplayObject_get_width(self->medalNameClip), V_DisplayObject_get_height(self->medalNameClip)));
 			dyn_set_site(&_dx9, NULL, dyn_get_site(&_dx8, NULL, any_obj(self->medalNameClip), "textField"), "width", any_num(1000));
 			AS3_STORE_WB(Rectangle *, AS3_NN(MovieClip *, self->medalNameClip)->scrollRect, self->_medalScrollRect);
 		}
@@ -173,7 +173,7 @@ Any MedalPopup_frame1(MedalPopup *self)
 	(API_inited ? (void)0 : API_static_init()), API_addEventListener(APIEvent_MEDAL_UNLOCKED, any_fn(self, (void *)MedalPopup_onMedalUnlocked), 0, true);
 	self->x = AS3_INT(self->x);
 	self->y = AS3_INT(self->y);
-	AS3_STORE_WB(As3List *, self->_medalQueue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_medalQueue, List_new());
 	self->_alwaysOnTop = true;
 	if (as3_str_truthy(self->alwaysOnTop)) {
 		self->_alwaysOnTop = as3_streq(self->alwaysOnTop, "true");
@@ -201,7 +201,7 @@ void MedalPopup_showNextUnlock(MedalPopup *self)
 		V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)MedalPopup_medalPopupEnterFrame), false);
 		return;
 	}
-	AS3_STORE_WB(Medal *, self->_unlockedMedal, ((Medal *)any_cast(List_shift(AS3_NN(As3List *, self->_medalQueue)), &Medal_class)));
+	AS3_STORE_FIELD(Medal *, self, self->_unlockedMedal, ((Medal *)any_cast(List_shift(AS3_NN(As3List *, self->_medalQueue)), &Medal_class)));
 	MovieClip_gotoAndPlay((MovieClip *)self, any_str("medalUnlocked"), NULL);
 }
 
@@ -209,7 +209,7 @@ Any MedalPopup_frame105(MedalPopup *self)
 {
 	AS3_SELF(self);
 	MovieClip_stop((MovieClip *)self);
-	AS3_STORE_WB(Medal *, self->_unlockedMedal, NULL);
+	AS3_STORE_FIELD(Medal *, self, self->_unlockedMedal, NULL);
 	MedalPopup_showNextUnlock((MedalPopup *)self);
 	return ANY_UNDEF;
 }

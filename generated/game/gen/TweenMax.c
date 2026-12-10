@@ -779,7 +779,7 @@ void TweenMax_initDispatcher(TweenMax *self)
 {
 	AS3_SELF(self);
 	if (self->_dispatcher == NULL) {
-		AS3_STORE_WB(EventDispatcher *, self->_dispatcher, EventDispatcher_new((void *)self));
+		AS3_STORE_FIELD(EventDispatcher *, self, self->_dispatcher, EventDispatcher_new((void *)self));
 	}
 	if (as3_is(any_to_inst(dyn_get_site(&_dx79, &TweenMax_class, self->vars, "onInitListener")), &As3Closure_class)) {
 		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_INIT, dyn_get_site(&_dx80, &TweenMax_class, self->vars, "onInitListener"), false, 0, true);

@@ -21,7 +21,7 @@ SaveKey *SaveKey_new(const char *param1, uint32_t param2, uint32_t param3)
 void SaveKey_ctor(SaveKey *self, const char *param1, uint32_t param2, uint32_t param3)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->_name, param1);
+	AS3_STORE_FIELD(const char *, self, self->_name, param1);
 	self->_id = param2;
 	self->_type = param3;
 }

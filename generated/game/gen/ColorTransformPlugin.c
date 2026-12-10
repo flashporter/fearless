@@ -41,7 +41,7 @@ ColorTransformPlugin *ColorTransformPlugin_new(void)
 void ColorTransformPlugin_ctor(ColorTransformPlugin *self)
 {
 	SUPER(TintPlugin_ctor((TintPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "colorTransform");
+	AS3_STORE_FIELD(const char *, self, self->propName, "colorTransform");
 }
 
 bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -58,7 +58,7 @@ bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, An
 	_loc7_ = NAN;
 	_loc5_ = as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform));
 	if (as3_is(any_to_inst(param1), &DisplayObject_class)) {
-		AS3_STORE_WB(Transform *, self->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));
+		AS3_STORE_FIELD(Transform *, self, self->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));
 		_loc4_ = Transform_get_colorTransform(self->_transform);
 	} else {
 		if (!((((void *)any_to_obj(param1)) != NULL))) {

@@ -72,27 +72,27 @@ FlxWindow *FlxWindow_new(const char *param1, Number param2, Number param3, bool 
 
 void FlxWindow_ctor(FlxWindow *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
-	AS3_STORE_WB(const void *, self->ImgHandle, &FlxWindow_ImgHandle_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgHandle, &FlxWindow_ImgHandle_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	self->_width = AS3_UINT(param2);
 	self->_height = AS3_UINT(param3);
-	AS3_STORE_WB(Rectangle *, self->_bounds, param5);
-	AS3_STORE_WB(Point *, self->minSize, Point_alloc(50, 30));
+	AS3_STORE_FIELD(Rectangle *, self, self->_bounds, param5);
+	AS3_STORE_FIELD(Point *, self, self->minSize, Point_alloc(50, 30));
 	if (self->_bounds != NULL) {
-		AS3_STORE_WB(Point *, self->maxSize, Point_alloc(self->_bounds->width, self->_bounds->height));
+		AS3_STORE_FIELD(Point *, self, self->maxSize, Point_alloc(self->_bounds->width, self->_bounds->height));
 	} else {
-		AS3_STORE_WB(Point *, self->maxSize, Point_alloc(1.7976931348623157e+308, 1.7976931348623157e+308));
+		AS3_STORE_FIELD(Point *, self, self->maxSize, Point_alloc(1.7976931348623157e+308, 1.7976931348623157e+308));
 	}
-	AS3_STORE_WB(Point *, self->_drag, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->_drag, Point_alloc(0, 0));
 	self->_resizable = param4;
-	AS3_STORE_WB(Bitmap *, self->_shadow, Bitmap_new(BitmapData_new(1, 2, true, 4278190080u), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->_shadow, Bitmap_new(BitmapData_new(1, 2, true, 4278190080u), "auto", false));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_shadow);
-	AS3_STORE_WB(Bitmap *, self->_background, Bitmap_new(BitmapData_new(1, 1, true, param6), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->_background, Bitmap_new(BitmapData_new(1, 1, true, param6), "auto", false));
 	AS3_NN(Bitmap *, self->_background)->y = 15;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_background);
-	AS3_STORE_WB(Bitmap *, self->_header, Bitmap_new(BitmapData_new(1, 15, true, param7), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->_header, Bitmap_new(BitmapData_new(1, 15, true, param7), "auto", false));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_header);
-	AS3_STORE_WB(TextField *, self->_title, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_title, TextField_new());
 	AS3_NN(TextField *, self->_title)->x = 2;
 	V_DisplayObject_set_height(self->_title, 16);
 	AS3_NN(TextField *, self->_title)->selectable = false;
@@ -101,7 +101,7 @@ void FlxWindow_ctor(FlxWindow *self, const char *param1, Number param2, Number p
 	TextField_set_text(self->_title, param1);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_title);
 	if (self->_resizable) {
-		AS3_STORE_WB(Bitmap *, self->_handle, ((Bitmap *)any_to_obj(as3_newv(self->ImgHandle, 0, NULL))));
+		AS3_STORE_FIELD(Bitmap *, self, self->_handle, ((Bitmap *)any_to_obj(as3_newv(self->ImgHandle, 0, NULL))));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_handle);
 	}
 	if (((int64_t)self->_width != (int64_t)0) || ((int64_t)self->_height != (int64_t)0)) {
@@ -114,22 +114,22 @@ void FlxWindow_ctor(FlxWindow *self, const char *param1, Number param2, Number p
 void FlxWindow_destroy(FlxWindow *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Point *, self->minSize, NULL);
-	AS3_STORE_WB(Point *, self->maxSize, NULL);
-	AS3_STORE_WB(Rectangle *, self->_bounds, NULL);
+	AS3_STORE_FIELD(Point *, self, self->minSize, NULL);
+	AS3_STORE_FIELD(Point *, self, self->maxSize, NULL);
+	AS3_STORE_FIELD(Rectangle *, self, self->_bounds, NULL);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_shadow);
-	AS3_STORE_WB(Bitmap *, self->_shadow, NULL);
+	AS3_STORE_FIELD(Bitmap *, self, self->_shadow, NULL);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_background);
-	AS3_STORE_WB(Bitmap *, self->_background, NULL);
+	AS3_STORE_FIELD(Bitmap *, self, self->_background, NULL);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_header);
-	AS3_STORE_WB(Bitmap *, self->_header, NULL);
+	AS3_STORE_FIELD(Bitmap *, self, self->_header, NULL);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_title);
-	AS3_STORE_WB(TextField *, self->_title, NULL);
+	AS3_STORE_FIELD(TextField *, self, self->_title, NULL);
 	if (self->_handle != NULL) {
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_handle);
 	}
-	AS3_STORE_WB(Bitmap *, self->_handle, NULL);
-	AS3_STORE_WB(Point *, self->_drag, NULL);
+	AS3_STORE_FIELD(Bitmap *, self, self->_handle, NULL);
+	AS3_STORE_FIELD(Point *, self, self->_drag, NULL);
 }
 
 void FlxWindow_resize(FlxWindow *self, Number param1, Number param2)

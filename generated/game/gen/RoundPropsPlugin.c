@@ -40,8 +40,8 @@ RoundPropsPlugin *RoundPropsPlugin_new(void)
 void RoundPropsPlugin_ctor(RoundPropsPlugin *self)
 {
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "roundProps");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("roundProps")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "roundProps");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("roundProps")));
 	self->round_ = true;
 	self->priority = (-1);
 	AS3_STORE_WB_ANY(self->onInitAllProps, any_fn(self, (void *)RoundPropsPlugin__initAllProps));
@@ -50,8 +50,8 @@ void RoundPropsPlugin_ctor(RoundPropsPlugin *self)
 bool RoundPropsPlugin_onInitTween(RoundPropsPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(TweenLite *, self->_tween, param3);
-	AS3_STORE_WB(As3List *, self->overwriteProps, List_concat(AS3_NN(As3List *, self->overwriteProps), any_obj(((As3List *)any_to_obj(param2)))));
+	AS3_STORE_FIELD(TweenLite *, self, self->_tween, param3);
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, List_concat(AS3_NN(As3List *, self->overwriteProps), any_obj(((As3List *)any_to_obj(param2)))));
 	return true;
 	return false;
 }

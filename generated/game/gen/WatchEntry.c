@@ -20,16 +20,16 @@ void WatchEntry_ctor(WatchEntry *self, Number param1, Number param2, Number para
 	/* super() */ (void)0;
 	self->editing = false;
 	AS3_STORE_WB_ANY(self->object, param4);
-	AS3_STORE_WB(const char *, self->field, param5);
-	AS3_STORE_WB(const char *, self->custom, param6);
-	AS3_STORE_WB(TextFormat *, self->_whiteText, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
-	AS3_STORE_WB(TextFormat *, self->_blackText, TextFormat_new("Courier", any_num(12), any_num(0), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
-	AS3_STORE_WB(TextField *, self->nameDisplay, TextField_new());
+	AS3_STORE_FIELD(const char *, self, self->field, param5);
+	AS3_STORE_FIELD(const char *, self, self->custom, param6);
+	AS3_STORE_FIELD(TextFormat *, self, self->_whiteText, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	AS3_STORE_FIELD(TextFormat *, self, self->_blackText, TextFormat_new("Courier", any_num(12), any_num(0), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	AS3_STORE_FIELD(TextField *, self, self->nameDisplay, TextField_new());
 	AS3_NN(TextField *, self->nameDisplay)->y = param1;
 	TextField_set_multiline(self->nameDisplay, false);
 	AS3_NN(TextField *, self->nameDisplay)->selectable = true;
 	TextField_set_defaultTextFormat(self->nameDisplay, self->_whiteText);
-	AS3_STORE_WB(TextField *, self->valueDisplay, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->valueDisplay, TextField_new());
 	AS3_NN(TextField *, self->valueDisplay)->y = param1;
 	V_DisplayObject_set_height(self->valueDisplay, 15);
 	TextField_set_multiline(self->valueDisplay, false);
@@ -48,12 +48,12 @@ void WatchEntry_destroy(WatchEntry *self)
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->object, any_obj(NULL));
 	AS3_STORE_WB_ANY(self->oldValue, any_obj(NULL));
-	AS3_STORE_WB(TextField *, self->nameDisplay, NULL);
-	AS3_STORE_WB(const char *, self->field, NULL);
-	AS3_STORE_WB(const char *, self->custom, NULL);
+	AS3_STORE_FIELD(TextField *, self, self->nameDisplay, NULL);
+	AS3_STORE_FIELD(const char *, self, self->field, NULL);
+	AS3_STORE_FIELD(const char *, self, self->custom, NULL);
 	V_EventDispatcher_removeEventListener(self->valueDisplay, MouseEvent_MOUSE_UP, any_fn(self, (void *)WatchEntry_onMouseUp), false);
 	V_EventDispatcher_removeEventListener(self->valueDisplay, KeyboardEvent_KEY_UP, any_fn(self, (void *)WatchEntry_onKeyUp), false);
-	AS3_STORE_WB(TextField *, self->valueDisplay, NULL);
+	AS3_STORE_FIELD(TextField *, self, self->valueDisplay, NULL);
 }
 
 void WatchEntry_setY(WatchEntry *self, Number param1)

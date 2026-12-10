@@ -74,8 +74,8 @@ SaveQuery *SaveQuery_new(SaveGroup *param1)
 void SaveQuery_ctor(SaveQuery *self, SaveGroup *param1)
 {
 	SUPER(APIEventDispatcher_ctor((APIEventDispatcher *)self));
-	AS3_STORE_WB(SaveGroup *, self->_group, param1);
-	AS3_STORE_WB(APIConnection *, self->_connection, SaveGroup_get_connection(param1));
+	AS3_STORE_FIELD(SaveGroup *, self, self->_group, param1);
+	AS3_STORE_FIELD(APIConnection *, self, self->_connection, SaveGroup_get_connection(param1));
 	SaveQuery_reset((SaveQuery *)self);
 }
 
@@ -150,13 +150,13 @@ void SaveQuery_reset(SaveQuery *self)
 	self->_page = 1;
 	self->_resultsPerPage = 10;
 	self->_isRandomized = false;
-	AS3_STORE_WB(As3List *, self->_lookupKeys, List_new());
-	AS3_STORE_WB(As3List *, self->_lookupRatings, List_new());
-	AS3_STORE_WB(As3List *, self->_fileConditions, List_new());
-	AS3_STORE_WB(As3List *, self->_keyConditions, List_new());
-	AS3_STORE_WB(As3List *, self->_ratingConditions, List_new());
-	AS3_STORE_WB(As3List *, self->_sortFields, List_new());
-	AS3_STORE_WB(As3List *, self->_files, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_lookupKeys, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_lookupRatings, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_fileConditions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_keyConditions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_ratingConditions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_sortFields, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_files, List_new());
 	SaveQuery_includeAllFields((SaveQuery *)self);
 }
 
@@ -168,11 +168,11 @@ SaveQuery *SaveQuery_clone(SaveQuery *self)
 	AS3_NN(SaveQuery *, _loc1_)->_page = self->_page;
 	AS3_NN(SaveQuery *, _loc1_)->_resultsPerPage = self->_resultsPerPage;
 	AS3_NN(SaveQuery *, _loc1_)->_isRandomized = self->_isRandomized;
-	AS3_STORE_WB(As3List *, AS3_NN(SaveQuery *, _loc1_)->_lookupKeys, List_slice(AS3_NN(As3List *, self->_lookupKeys), 0, 0x7fffffff));
-	AS3_STORE_WB(As3List *, AS3_NN(SaveQuery *, _loc1_)->_lookupRatings, List_slice(AS3_NN(As3List *, self->_lookupRatings), 0, 0x7fffffff));
-	AS3_STORE_WB(As3List *, AS3_NN(SaveQuery *, _loc1_)->_fileConditions, List_slice(AS3_NN(As3List *, self->_fileConditions), 0, 0x7fffffff));
-	AS3_STORE_WB(As3List *, AS3_NN(SaveQuery *, _loc1_)->_keyConditions, List_slice(AS3_NN(As3List *, self->_keyConditions), 0, 0x7fffffff));
-	AS3_STORE_WB(As3List *, AS3_NN(SaveQuery *, _loc1_)->_ratingConditions, List_slice(AS3_NN(As3List *, self->_ratingConditions), 0, 0x7fffffff));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_lookupKeys, List_slice(AS3_NN(As3List *, self->_lookupKeys), 0, 0x7fffffff));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_lookupRatings, List_slice(AS3_NN(As3List *, self->_lookupRatings), 0, 0x7fffffff));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_fileConditions, List_slice(AS3_NN(As3List *, self->_fileConditions), 0, 0x7fffffff));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_keyConditions, List_slice(AS3_NN(As3List *, self->_keyConditions), 0, 0x7fffffff));
+	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_ratingConditions, List_slice(AS3_NN(As3List *, self->_ratingConditions), 0, 0x7fffffff));
 	return _loc1_;
 	return NULL;
 }
@@ -308,7 +308,7 @@ void SaveQuery_onQueryComplete(SaveQuery *self, APIEvent *param1)
 	_loc4_ = NULL;
 	if (APIEvent_get_success(param1)) {
 		_loc2_ = APIEvent_get_data(param1);
-		AS3_STORE_WB(As3List *, self->_files, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->_files, List_new());
 		if (dyn_bool_site(&_dx10, &SaveQuery_class, _loc2_, "files")) {
 			_loc3_ = 0;
 			while (_loc3_ < any_to_num(dyn_get_site(&_dx12, &SaveQuery_class, dyn_get_site(&_dx11, &SaveQuery_class, _loc2_, "files"), "length"))) {

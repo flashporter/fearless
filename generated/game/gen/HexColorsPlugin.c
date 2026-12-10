@@ -30,9 +30,9 @@ HexColorsPlugin *HexColorsPlugin_new(void)
 void HexColorsPlugin_ctor(HexColorsPlugin *self)
 {
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "hexColors");
-	AS3_STORE_WB(As3List *, self->overwriteProps, List_new());
-	AS3_STORE_WB(As3List *, self->_colors, List_new());
+	AS3_STORE_FIELD(const char *, self, self->propName, "hexColors");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_colors, List_new());
 }
 
 bool HexColorsPlugin_onInitTween(HexColorsPlugin *self, Any param1, Any param2, TweenLite *param3)

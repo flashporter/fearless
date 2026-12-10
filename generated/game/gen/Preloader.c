@@ -71,7 +71,7 @@ Preloader *Preloader_new(void)
 	self->mochiPercent = 0;
 	self->startTime = 0;
 	AS3_STORE_WB_ANY(self->extobj, ANY_NULL);
-	AS3_STORE_WB(LoaderMax *, self->extqueue, NULL);
+	AS3_STORE_FIELD(LoaderMax *, self, self->extqueue, NULL);
 	self->extdone = true;
 	self->fct = 0;
 	Preloader_ctor(self);
@@ -80,9 +80,9 @@ Preloader *Preloader_new(void)
 
 void Preloader_ctor(Preloader *self)
 {
-	AS3_STORE_WB(const char *, self->className, "Main");
-	AS3_STORE_WB(const char *, self->myURL, "uploads.ungrounded.net");
-	AS3_STORE_WB(const char *, self->fullURL, "http://www.newgrounds.com/portal/view/619262");
+	AS3_STORE_FIELD(const char *, self, self->className, "Main");
+	AS3_STORE_FIELD(const char *, self, self->myURL, "uploads.ungrounded.net");
+	AS3_STORE_FIELD(const char *, self, self->fullURL, "http://www.newgrounds.com/portal/view/619262");
 	SUPER(FlxPreloader_ctor((FlxPreloader *)self));
 	self->minDisplayTime = 8;
 }

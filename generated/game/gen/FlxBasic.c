@@ -68,7 +68,7 @@ void FlxBasic_draw(FlxBasic *self)
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (self->cameras == NULL) {
-		AS3_STORE_WB(As3List *, self->cameras, FlxG_cameras);
+		AS3_STORE_FIELD(As3List *, self, self->cameras, FlxG_cameras);
 	}
 	_loc2_ = 0;
 	_loc3_ = AS3_NN(As3List *, self->cameras)->length;

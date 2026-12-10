@@ -54,7 +54,7 @@ ImageLoader *ImageLoader_new(Any param1, Any param2)
 void ImageLoader_ctor(ImageLoader *self, Any param1, Any param2)
 {
 	SUPER(DisplayObjectLoader_ctor((DisplayObjectLoader *)self, param1, param2));
-	AS3_STORE_WB(const char *, self->_type, "ImageLoader");
+	AS3_STORE_FIELD(const char *, self, self->_type, "ImageLoader");
 }
 
 void ImageLoader__load(ImageLoader *self)

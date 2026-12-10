@@ -50,7 +50,7 @@ Jumpable *Jumpable_new(void)
 	self->rox = NAN;
 	self->roy = NAN;
 	self->PitTime = 60;
-	AS3_STORE_WB(const char *, self->curanim, NULL);
+	AS3_STORE_FIELD(const char *, self, self->curanim, NULL);
 	Jumpable_ctor(self);
 	return self;
 }
@@ -58,7 +58,7 @@ Jumpable *Jumpable_new(void)
 void Jumpable_ctor(Jumpable *self)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(As3List *, self->anim, LIST(any_str("mushroom"), any_str("mushtrip"), any_str("tomb"), any_str("tombtrip"), any_str("skull"), any_str("skulltrip"), any_str("bunny"), any_str("bunnytrip"), any_str("pitglow"), any_str("pitburn")));
+	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("mushroom"), any_str("mushtrip"), any_str("tomb"), any_str("tombtrip"), any_str("skull"), any_str("skulltrip"), any_str("bunny"), any_str("bunnytrip"), any_str("pitglow"), any_str("pitburn")));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gJumpObj_)), true, false, 43, 49, false);
 	FlxSprite_setOriginToCorner((FlxSprite *)self);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST(any_num(0), any_num(1), any_num(2), any_num(1)), 15, true);
@@ -72,14 +72,14 @@ void Jumpable_ctor(Jumpable *self)
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 8)), LIST(any_num(38), any_num(39)), 10, true);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 9)), LIST(any_num(40), any_num(41), any_num(42), any_num(43), any_num(44), any_num(45), any_num(46), any_num(47)), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Jumpable_AnimFix));
-	AS3_STORE_WB(FlxRect *, self->rect, FlxRect_new(2, 25, 17, 16));
+	AS3_STORE_FIELD(FlxRect *, self, self->rect, FlxRect_new(2, 25, 17, 16));
 	self->exists = (self->alive = false);
 }
 
 void Jumpable_AnimFix(Jumpable *self, const char *param1, uint32_t param2, uint32_t param3)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->curanim, param1);
+	AS3_STORE_FIELD(const char *, self, self->curanim, param1);
 }
 
 Jumpable *Jumpable_Create(Jumpable *self, Number param1, uint32_t param2, uint32_t param3, int32_t param4)

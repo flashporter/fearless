@@ -34,7 +34,7 @@ BezierThroughPlugin *BezierThroughPlugin_new(void)
 void BezierThroughPlugin_ctor(BezierThroughPlugin *self)
 {
 	SUPER(BezierPlugin_ctor((BezierPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "bezierThrough");
+	AS3_STORE_FIELD(const char *, self, self->propName, "bezierThrough");
 }
 
 bool BezierThroughPlugin_onInitTween(BezierThroughPlugin *self, Any param1, Any param2, TweenLite *param3)

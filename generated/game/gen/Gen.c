@@ -79,9 +79,9 @@ void Gen_Reset(Gen *self)
 	uint32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc1_ = 0;
-	AS3_STORE_WB(FlxGroup *, self->jset, FlxGroup_new(32));
-	AS3_STORE_WB(FlxGroup *, self->eset, FlxGroup_new(3));
-	AS3_STORE_WB(FlxGroup *, self->cset, FlxGroup_new(10));
+	AS3_STORE_FIELD(FlxGroup *, self, self->jset, FlxGroup_new(32));
+	AS3_STORE_FIELD(FlxGroup *, self, self->eset, FlxGroup_new(3));
+	AS3_STORE_FIELD(FlxGroup *, self, self->cset, FlxGroup_new(10));
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)32) {
 		FlxGroup_add((FlxGroup *)self->jset, (FlxBasic *)Jumpable_new());
@@ -178,7 +178,7 @@ void Gen_Handle(Gen *self)
 	if (self->coinspin <= 0) {
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->cset)->length) {
-			AS3_STORE_WB(Coin *, self->c, ((Coin *)List_getObj(AS3_NN(FlxGroup *, self->cset)->members, _loc1_)));
+			AS3_STORE_FIELD(Coin *, self, self->c, ((Coin *)List_getObj(AS3_NN(FlxGroup *, self->cset)->members, _loc1_)));
 			if (AS3_NN(Coin *, self->c)->alive) {
 				FlxSprite_play((FlxSprite *)self->c, any_coerce_str(List_get(AS3_NN(Coin *, self->c)->anim, (int32_t)(uint32_t)(((int64_t)(AS3_NN(Coin *, self->c)->type) - 1)))), false, 0);
 			}
@@ -191,8 +191,8 @@ void Gen_Handle(Gen *self)
 Jumpable *Gen_get_NewJ(Gen *self)
 {
 	AS3_SELF(self);
-	if (NULL == (AS3_STORE_WB(Jumpable *, self->j, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->jset, NULL), Jumpable)))) {
-		FlxGroup_add((FlxGroup *)self->jset, (FlxBasic *)(AS3_STORE_WB(Jumpable *, self->j, Jumpable_new())));
+	if (NULL == (AS3_STORE_FIELD(Jumpable *, self, self->j, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->jset, NULL), Jumpable)))) {
+		FlxGroup_add((FlxGroup *)self->jset, (FlxBasic *)(AS3_STORE_FIELD(Jumpable *, self, self->j, Jumpable_new())));
 	}
 	return self->j;
 	return NULL;
@@ -201,8 +201,8 @@ Jumpable *Gen_get_NewJ(Gen *self)
 Enemy *Gen_get_NewE(Gen *self)
 {
 	AS3_SELF(self);
-	if (NULL == (AS3_STORE_WB(Enemy *, self->e, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->eset, NULL), Enemy)))) {
-		FlxGroup_add((FlxGroup *)self->eset, (FlxBasic *)(AS3_STORE_WB(Enemy *, self->e, Enemy_new())));
+	if (NULL == (AS3_STORE_FIELD(Enemy *, self, self->e, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->eset, NULL), Enemy)))) {
+		FlxGroup_add((FlxGroup *)self->eset, (FlxBasic *)(AS3_STORE_FIELD(Enemy *, self, self->e, Enemy_new())));
 	}
 	return self->e;
 	return NULL;
@@ -211,8 +211,8 @@ Enemy *Gen_get_NewE(Gen *self)
 Coin *Gen_get_NewC(Gen *self)
 {
 	AS3_SELF(self);
-	if (NULL == (AS3_STORE_WB(Coin *, self->c, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->cset, NULL), Coin)))) {
-		FlxGroup_add((FlxGroup *)self->cset, (FlxBasic *)(AS3_STORE_WB(Coin *, self->c, Coin_new())));
+	if (NULL == (AS3_STORE_FIELD(Coin *, self, self->c, AS3_AS((void *)FlxGroup_getFirstAvailable((FlxGroup *)self->cset, NULL), Coin)))) {
+		FlxGroup_add((FlxGroup *)self->cset, (FlxBasic *)(AS3_STORE_FIELD(Coin *, self, self->c, Coin_new())));
 	}
 	return self->c;
 	return NULL;
@@ -231,7 +231,7 @@ Enemy *Gen_CurrentEnemy(Gen *self)
 	_loc3_ = (-1);
 	_loc1_ = 0;
 	while (_loc1_ < AS3_NN(FlxGroup *, self->eset)->length) {
-		AS3_STORE_WB(Enemy *, self->e, ((Enemy *)List_getObj(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_))));
+		AS3_STORE_FIELD(Enemy *, self, self->e, ((Enemy *)List_getObj(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_))));
 		if ((AS3_NN(Enemy *, self->e)->alive && (AS3_NN(Enemy *, self->e)->x < _loc2_)) && ((AS3_NN(Enemy *, self->e)->x + 35) > AS3_NN(FlxSprite *, AS3_NN(Girl *, Core_girl)->girl)->x)) {
 			_loc2_ = AS3_NN(Enemy *, self->e)->x;
 			_loc3_ = (int32_t)(_loc1_);
@@ -305,7 +305,7 @@ void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 void Gen_PrepareGen(Gen *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->go, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->go, List_new());
 	AS3_STORE_WB_ANY(self->po, any_obj(Dict_new()));
 	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "mushroom", LIST(any_num(5), any_num(500), any_num(30), any_num(100))));
 	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "tombstone", LIST(any_num(0), any_num(10), any_num(30), any_num(100), any_num(60), any_num(10), any_num(180), any_num(200))));
@@ -313,7 +313,7 @@ void Gen_PrepareGen(Gen *self)
 	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "skull", LIST(any_num(60), any_num(0), any_num(90), any_num(200), any_num(120), any_num(50), any_num(180), any_num(10))));
 	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "pit", LIST(any_num(90), any_num(0), any_num(120), any_num(200), any_num(180), any_num(50), any_num(240), any_num(100))));
 	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "grave", LIST(any_num(60), any_num(0), any_num(70), any_num(10))));
-	AS3_STORE_WB(As3List *, self->ge, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->ge, List_new());
 	AS3_STORE_WB_ANY(self->pe, any_obj(Dict_new()));
 	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "fox", LIST(any_num(60), any_num(500), any_num(120), any_num(250), any_num(180), any_num(100))));
 	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "wolf", LIST(any_num(0), any_num(20), any_num(60), any_num(250), any_num(100), any_num(500), any_num(140), any_num(500), any_num(180), any_num(250))));

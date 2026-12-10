@@ -36,8 +36,8 @@ BlurFilterPlugin *BlurFilterPlugin_new(void)
 void BlurFilterPlugin_ctor(BlurFilterPlugin *self)
 {
 	SUPER(FilterPlugin_ctor((FilterPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "blurFilter");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("blurFilter")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "blurFilter");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("blurFilter")));
 }
 
 bool BlurFilterPlugin_onInitTween(BlurFilterPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -47,7 +47,7 @@ bool BlurFilterPlugin_onInitTween(BlurFilterPlugin *self, Any param1, Any param2
 	BitmapFilter *_t3;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_WB(const void *, self->_type, &BlurFilter_class);
+	AS3_STORE_FIELD(const void *, self, self->_type, &BlurFilter_class);
 	_t1 = param2, _t3 = (BitmapFilter *)BlurFilter_new(0, 0, ((_t2 = AS3_INT(any_to_num(dyn_get_site(&_dx1, &BlurFilterPlugin_class, param2, "quality")))), (_t2 != 0) ? _t2 : 2)), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t3, BlurFilterPlugin__propNames);
 	return true;
 	return false;

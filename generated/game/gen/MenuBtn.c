@@ -48,14 +48,14 @@ MenuBtn *MenuBtn_new(Number param1, Number param2, const void *param3, uint32_t 
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
 	AS3_STORE_WB_ANY(self->Clickback, ANY_NULL);
-	AS3_STORE_WB(const char *, self->url, NULL);
+	AS3_STORE_FIELD(const char *, self, self->url, NULL);
 	self->ox = NAN;
 	self->oy = NAN;
-	AS3_STORE_WB(FlxSprite *, self->bkg, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bkg, NULL);
 	self->auto_ = false;
 	self->listval = NAN;
 	self->mochi = 0;
-	AS3_STORE_WB(FlxText *, self->txt, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->txt, NULL);
 	MenuBtn_ctor(self, param1, param2, param3, param4, param5, param6);
 	return self;
 }
@@ -93,7 +93,7 @@ MenuBtn *MenuBtn_Mochi(MenuBtn *self, uint32_t param1)
 MenuBtn *MenuBtn_HTTP(MenuBtn *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->url, param1);
+	AS3_STORE_FIELD(const char *, self, self->url, param1);
 	return self;
 	return NULL;
 }
@@ -119,7 +119,7 @@ MenuBtn *MenuBtn_notState(MenuBtn *self, uint32_t param1)
 MenuBtn *MenuBtn_Text(MenuBtn *self, FlxText *param1, uint32_t param2, uint32_t param3, uint32_t param4)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxText *, self->txt, param1);
+	AS3_STORE_FIELD(FlxText *, self, self->txt, param1);
 	self->col = param2;
 	self->chov = param3;
 	self->csel = param4;
@@ -130,7 +130,7 @@ MenuBtn *MenuBtn_Text(MenuBtn *self, FlxText *param1, uint32_t param2, uint32_t 
 MenuBtn *MenuBtn_Auto(MenuBtn *self, FlxSprite *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->bkg, param1);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bkg, param1);
 	self->auto_ = true;
 	return self;
 	return NULL;

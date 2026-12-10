@@ -102,9 +102,9 @@ void URLStream_close(URLStream *self)
 /* the field initialisers of a library class: run by every X_new before the constructors */
 void URLStream_fields(URLStream *self)
 {
-	AS3_STORE_WB(As3Bytes *, self->_bytes, As3Bytes_new());
+	AS3_STORE_FIELD(As3Bytes *, self, self->_bytes, As3Bytes_new());
 	self->connected = false;
-	AS3_STORE_WB(const char *, self->endian, "bigEndian");
+	AS3_STORE_FIELD(const char *, self, self->endian, "bigEndian");
 	self->objectEncoding = 3;
 }
 

@@ -75,7 +75,7 @@ Log *Log_new(const char *param1, Number param2, Number param3, bool param4, Rect
 void Log_ctor(Log *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
 	SUPER(FlxWindow_ctor((FlxWindow *)self, param1, param2, param3, param4, param5, param6, param7));
-	AS3_STORE_WB(TextField *, self->_text, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_text, TextField_new());
 	AS3_NN(TextField *, self->_text)->x = 2;
 	AS3_NN(TextField *, self->_text)->y = 15;
 	TextField_set_multiline(self->_text, true);
@@ -83,15 +83,15 @@ void Log_ctor(Log *self, const char *param1, Number param2, Number param3, bool 
 	AS3_NN(TextField *, self->_text)->selectable = true;
 	TextField_set_defaultTextFormat(self->_text, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
-	AS3_STORE_WB(As3List *, self->_lines, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_lines, List_new());
 }
 
 void Log_destroy(Log *self)
 {
 	AS3_SELF(self);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
-	AS3_STORE_WB(TextField *, self->_text, NULL);
-	AS3_STORE_WB(As3List *, self->_lines, NULL);
+	AS3_STORE_FIELD(TextField *, self, self->_text, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_lines, NULL);
 	SUPER(FlxWindow_destroy((FlxWindow *)self));
 }
 

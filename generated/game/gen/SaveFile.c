@@ -111,8 +111,8 @@ SaveFile *SaveFile_new(SaveGroup *param1)
 void SaveFile_ctor(SaveFile *self, SaveGroup *param1)
 {
 	SUPER(APIEventDispatcher_ctor((APIEventDispatcher *)self));
-	AS3_STORE_WB(BitmapLoader *, self->_iconLoader, BitmapLoader_new(SaveFile_DEFAULT_ICON, NULL));
-	AS3_STORE_WB(SaveGroup *, self->_group, param1);
+	AS3_STORE_FIELD(BitmapLoader *, self, self->_iconLoader, BitmapLoader_new(SaveFile_DEFAULT_ICON, NULL));
+	AS3_STORE_FIELD(SaveGroup *, self, self->_group, param1);
 	AS3_STORE_WB_ANY(self->_keys, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->_ratings, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->_numVotes, any_obj(Dict_new()));
@@ -149,18 +149,18 @@ SaveFile *SaveFile_fromObject(SaveGroup *param1, Any param2)
 	_loc6_ = NULL;
 	_loc7_ = NULL;
 	_loc3_ = SaveFile_new(param1);
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc3_)->_name, any_coerce_str(dyn_get_site(&_dx1, &SaveFile_class, param2, "filename")));
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc3_)->_description, any_coerce_str(dyn_get_site(&_dx2, &SaveFile_class, param2, "description")));
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_name, any_coerce_str(dyn_get_site(&_dx1, &SaveFile_class, param2, "filename")));
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_description, any_coerce_str(dyn_get_site(&_dx2, &SaveFile_class, param2, "description")));
 	AS3_NN(SaveFile *, _loc3_)->_id = AS3_UINT(any_to_num(dyn_get_site(&_dx3, &SaveFile_class, param2, "save_id")));
 	AS3_NN(SaveFile *, _loc3_)->_authorId = AS3_UINT(any_to_num(dyn_get_site(&_dx4, &SaveFile_class, param2, "user_id")));
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc3_)->_authorName, any_coerce_str(dyn_get_site(&_dx5, &SaveFile_class, param2, "user_name")));
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc3_)->_createdDate, any_coerce_str(dyn_get_site(&_dx6, &SaveFile_class, param2, "created")));
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc3_)->_modifiedDate, any_coerce_str(dyn_get_site(&_dx7, &SaveFile_class, param2, "last_update")));
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_authorName, any_coerce_str(dyn_get_site(&_dx5, &SaveFile_class, param2, "user_name")));
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_createdDate, any_coerce_str(dyn_get_site(&_dx6, &SaveFile_class, param2, "created")));
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_modifiedDate, any_coerce_str(dyn_get_site(&_dx7, &SaveFile_class, param2, "last_update")));
 	AS3_NN(SaveFile *, _loc3_)->_views = AS3_UINT(any_to_num(dyn_get_site(&_dx8, &SaveFile_class, param2, "views")));
 	if (dyn_bool_site(&_dx9, &SaveFile_class, param2, "thumb") && !as3_streq(any_to_str(dyn_get_site(&_dx10, &SaveFile_class, param2, "thumb")), "")) {
 		BitmapLoader_set_url(AS3_NN(SaveFile *, _loc3_)->_iconLoader, AS3_CAT(as3_str_add_any(SaveFile__imageFilePath, dyn_get_site(&_dx11, &SaveFile_class, param2, "thumb"))));
 	}
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc3_)->_dataURL, AS3_CAT(as3_str_add_any(SaveFile__saveFilePath, dyn_get_site(&_dx12, &SaveFile_class, param2, "file"))));
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_dataURL, AS3_CAT(as3_str_add_any(SaveFile__saveFilePath, dyn_get_site(&_dx12, &SaveFile_class, param2, "file"))));
 	AS3_NN(SaveFile *, _loc3_)->_fileSize = AS3_UINT(any_to_num(dyn_get_site(&_dx13, &SaveFile_class, param2, "file_size")));
 	AS3_NN(SaveFile *, _loc3_)->_approved = !any_eq(dyn_get_site(&_dx14, &SaveFile_class, param2, "status"), any_num(SaveFile_STATUS_UNAPPROVED));
 	AS3_NN(SaveFile *, _loc3_)->_readOnly = false;
@@ -205,7 +205,7 @@ const char *SaveFile_get_name(SaveFile *self)
 void SaveFile_set_name(SaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_name, param1);
+	AS3_STORE_FIELD(const char *, self, self->_name, param1);
 }
 
 const char *SaveFile_get_description(SaveFile *self)
@@ -218,7 +218,7 @@ const char *SaveFile_get_description(SaveFile *self)
 void SaveFile_set_description(SaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_description, param1);
+	AS3_STORE_FIELD(const char *, self, self->_description, param1);
 }
 
 uint32_t SaveFile_get_id(SaveFile *self)
@@ -517,7 +517,7 @@ void SaveFile_doSave(SaveFile *self)
 void SaveFile_encodeData(SaveFile *self, bool param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_encoderQueue, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_encoderQueue, List_new());
 	self->_encoding = param1;
 	if (param1) {
 		AS3_STORE_WB_ANY(self->_encodedData, self->_data);
@@ -691,7 +691,7 @@ void SaveFile_onSaveComplete(SaveFile *self, APIEvent *param1)
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str(AS3_CAT("File \"", self->_name, "\" saved!"))));
 		if (any_to_bool(APIEvent_get_data(param1))) {
 			self->_id = AS3_UINT(any_to_num(dyn_get_site(&_dx53, &SaveFile_class, APIEvent_get_data(param1), "save_id")));
-			AS3_STORE_WB(const char *, self->_dataURL, pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx54, &SaveFile_class, APIEvent_get_data(param1), "file_url"))));
+			AS3_STORE_FIELD(const char *, self, self->_dataURL, pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx54, &SaveFile_class, APIEvent_get_data(param1), "file_url"))));
 		}
 		V_EventDispatcher_dispatchEvent(self, (Event *)APIEvent_new(APIEvent_FILE_SAVED, any_obj(self), NULL));
 	} else {
@@ -767,7 +767,7 @@ SaveFile *SaveFile_clone(SaveFile *self)
 	_loc2_ = NULL;
 	_loc1_ = SaveFile_new(self->_group);
 	AS3_STORE_WB_ANY(AS3_NN(SaveFile *, _loc1_)->_data, self->_data);
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc1_)->_description, self->_description);
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc1_), AS3_NN(SaveFile *, _loc1_)->_description, self->_description);
 	AS3_NN(SaveFile *, _loc1_)->_draft = self->_draft;
 	AS3_NN(SaveFile *, _loc1_)->_fileSize = self->_fileSize;
 	BitmapLoader_set_bitmapData(AS3_NN(SaveFile *, _loc1_)->_iconLoader, BitmapLoader_get_bitmapData(self->_iconLoader));
@@ -783,7 +783,7 @@ SaveFile *SaveFile_clone(SaveFile *self)
 		_loc2_ = any_coerce_str(List_get(_l3, _i3));
 		dyn_index_set_in(&SaveFile_class, AS3_NN(SaveFile *, _loc1_)->_numVotes, any_str(_loc2_), dyn_index_in(&SaveFile_class, self->_numVotes, any_str(_loc2_)));
 	}
-	AS3_STORE_WB(const char *, AS3_NN(SaveFile *, _loc1_)->_name, self->_name);
+	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc1_), AS3_NN(SaveFile *, _loc1_)->_name, self->_name);
 	return _loc1_;
 	return NULL;
 }
@@ -798,7 +798,7 @@ void SaveFile_load(SaveFile *self)
 		V_EventDispatcher_addEventListener(self->_iconLoader, APIEvent_ICON_LOADED, any_fn(self, (void *)SaveFile_onIconLoaded), false, 0, false);
 		BitmapLoader_load((BitmapLoader *)self->_iconLoader);
 	}
-	AS3_STORE_WB(URLLoader *, self->_dataLoader, URLLoader_new(NULL));
+	AS3_STORE_FIELD(URLLoader *, self, self->_dataLoader, URLLoader_new(NULL));
 	AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->_dataLoader)->dataFormat, URLLoaderDataFormat_BINARY);
 	V_EventDispatcher_addEventListener(self->_dataLoader, Event_COMPLETE, any_fn(self, (void *)SaveFile_as3DataLoaded), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_dataLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)SaveFile_as3DataError), false, 0, false);

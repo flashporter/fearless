@@ -29,10 +29,10 @@ EndArrayPlugin *EndArrayPlugin_new(void)
 
 void EndArrayPlugin_ctor(EndArrayPlugin *self)
 {
-	AS3_STORE_WB(As3List *, self->_info, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_info, List_new());
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "endArray");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("endArray")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "endArray");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("endArray")));
 }
 
 bool EndArrayPlugin_onInitTween(EndArrayPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -53,7 +53,7 @@ void EndArrayPlugin_init(EndArrayPlugin *self, As3List *param1, As3List *param2)
 	uint32_t _t2;
 	ArrayTweenInfo *_t3;
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_a, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_a, param1);
 	_loc3_ = (int32_t)(AS3_NN(As3List *, param2)->length);
 	while (as3_truthy(_loc3_--)) {
 		if (!any_eq(List_get(param1, AS3_INT(_loc3_)), List_get(param2, AS3_INT(_loc3_))) && !any_is_null(List_get(param1, AS3_INT(_loc3_)))) {

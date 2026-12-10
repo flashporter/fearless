@@ -30,9 +30,9 @@ Bridge *Bridge_new(const char *param1)
 void Bridge_ctor(Bridge *self, const char *param1)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(const char *, self->_widgetId, param1);
-	AS3_STORE_WB(LocalConnection *, self->_inConnection, LocalConnection_new());
-	AS3_STORE_WB(LocalConnection *, self->_outConnection, LocalConnection_new());
+	AS3_STORE_FIELD(const char *, self, self->_widgetId, param1);
+	AS3_STORE_FIELD(LocalConnection *, self, self->_inConnection, LocalConnection_new());
+	AS3_STORE_FIELD(LocalConnection *, self, self->_outConnection, LocalConnection_new());
 	AS3_STORE_WB_ANY(AS3_NN(LocalConnection *, self->_inConnection)->client, any_obj(self));
 	LocalConnection_allowDomain((LocalConnection *)self->_inConnection, LIST(any_str("www.newgrounds.com")));
 	LocalConnection_allowInsecureDomain((LocalConnection *)self->_inConnection, LIST(any_str("www.newgrounds.com")));

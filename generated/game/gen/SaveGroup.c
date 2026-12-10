@@ -33,12 +33,12 @@ void SaveGroup_ctor(SaveGroup *self, APIConnection *param1, const char *param2, 
 	_loc8_ = NULL;
 	_loc9_ = NULL;
 	/* super() */ (void)0;
-	AS3_STORE_WB(APIConnection *, self->_connection, param1);
+	AS3_STORE_FIELD(APIConnection *, self, self->_connection, param1);
 	self->_id = param3;
-	AS3_STORE_WB(const char *, self->_name, param2);
+	AS3_STORE_FIELD(const char *, self, self->_name, param2);
 	self->_type = param4;
-	AS3_STORE_WB(As3List *, self->_keysArray, param5);
-	AS3_STORE_WB(As3List *, self->_ratingsArray, param6);
+	AS3_STORE_FIELD(As3List *, self, self->_keysArray, param5);
+	AS3_STORE_FIELD(As3List *, self, self->_ratingsArray, param6);
 	AS3_STORE_WB_ANY(self->_keys, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->_ratings, any_obj(Dict_new()));
 	for (_l1 = param5, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {

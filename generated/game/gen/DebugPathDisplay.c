@@ -26,7 +26,7 @@ DebugPathDisplay *DebugPathDisplay_new(void)
 void DebugPathDisplay_ctor(DebugPathDisplay *self)
 {
 	SUPER(FlxBasic_ctor((FlxBasic *)self));
-	AS3_STORE_WB(As3List *, self->_paths, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_paths, List_new());
 	self->active = false;
 }
 
@@ -35,7 +35,7 @@ void DebugPathDisplay_destroy(DebugPathDisplay *self)
 	AS3_SELF(self);
 	SUPER(FlxBasic_destroy((FlxBasic *)self));
 	DebugPathDisplay_clear((DebugPathDisplay *)self);
-	AS3_STORE_WB(As3List *, self->_paths, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_paths, NULL);
 }
 
 void DebugPathDisplay_draw(DebugPathDisplay *self)
@@ -49,7 +49,7 @@ void DebugPathDisplay_draw(DebugPathDisplay *self)
 		return;
 	}
 	if (self->cameras == NULL) {
-		AS3_STORE_WB(As3List *, self->cameras, FlxG_cameras);
+		AS3_STORE_FIELD(As3List *, self, self->cameras, FlxG_cameras);
 	}
 	_loc1_ = 0;
 	_loc2_ = AS3_NN(As3List *, self->cameras)->length;

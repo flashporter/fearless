@@ -68,7 +68,7 @@ void FlxObject_ctor(FlxObject *self, Number param1, Number param2, Number param3
 	SUPER(FlxBasic_ctor((FlxBasic *)self));
 	self->x = param1;
 	self->y = param2;
-	AS3_STORE_WB(FlxPoint *, self->last, FlxPoint_new(self->x, self->y));
+	AS3_STORE_FIELD(FlxPoint *, self, self->last, FlxPoint_new(self->x, self->y));
 	self->width = param3;
 	self->height = param4;
 	self->mass = 1;
@@ -78,21 +78,21 @@ void FlxObject_ctor(FlxObject *self, Number param1, Number param2, Number param3
 	self->touching = FlxObject_NONE;
 	self->wasTouching = FlxObject_NONE;
 	self->allowCollisions = FlxObject_ANY;
-	AS3_STORE_WB(FlxPoint *, self->velocity, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->acceleration, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->drag, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxPoint *, self->maxVelocity, FlxPoint_new(10000, 10000));
+	AS3_STORE_FIELD(FlxPoint *, self, self->velocity, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->acceleration, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->drag, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxVelocity, FlxPoint_new(10000, 10000));
 	self->angle = 0;
 	self->angularVelocity = 0;
 	self->angularAcceleration = 0;
 	self->angularDrag = 0;
 	self->maxAngular = 10000;
-	AS3_STORE_WB(FlxPoint *, self->scrollFactor, FlxPoint_new(1, 1));
+	AS3_STORE_FIELD(FlxPoint *, self, self->scrollFactor, FlxPoint_new(1, 1));
 	self->_flicker = false;
 	self->_flickerTimer = 0;
-	AS3_STORE_WB(FlxPoint *, self->_point, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxRect *, self->_rect, FlxRect_new(0, 0, 0, 0));
-	AS3_STORE_WB(FlxPath *, self->path, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxRect *, self, self->_rect, FlxRect_new(0, 0, 0, 0));
+	AS3_STORE_FIELD(FlxPath *, self, self->path, NULL);
 	self->pathSpeed = 0;
 	self->pathAngle = 0;
 }
@@ -313,19 +313,19 @@ bool FlxObject_separateY(FlxObject *param1, FlxObject *param2)
 void FlxObject_destroy(FlxObject *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxPoint *, self->velocity, NULL);
-	AS3_STORE_WB(FlxPoint *, self->acceleration, NULL);
-	AS3_STORE_WB(FlxPoint *, self->drag, NULL);
-	AS3_STORE_WB(FlxPoint *, self->maxVelocity, NULL);
-	AS3_STORE_WB(FlxPoint *, self->scrollFactor, NULL);
-	AS3_STORE_WB(FlxPoint *, self->_point, NULL);
-	AS3_STORE_WB(FlxRect *, self->_rect, NULL);
-	AS3_STORE_WB(FlxPoint *, self->last, NULL);
-	AS3_STORE_WB(As3List *, self->cameras, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->velocity, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->acceleration, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->drag, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxVelocity, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->scrollFactor, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->_point, NULL);
+	AS3_STORE_FIELD(FlxRect *, self, self->_rect, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->last, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->cameras, NULL);
 	if (self->path != NULL) {
 		FlxPath_destroy((FlxPath *)self->path);
 	}
-	AS3_STORE_WB(FlxPath *, self->path, NULL);
+	AS3_STORE_FIELD(FlxPath *, self, self->path, NULL);
 }
 
 void FlxObject_preUpdate(FlxObject *self)
@@ -391,7 +391,7 @@ void FlxObject_draw(FlxObject *self)
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	if (self->cameras == NULL) {
-		AS3_STORE_WB(As3List *, self->cameras, FlxG_cameras);
+		AS3_STORE_FIELD(As3List *, self, self->cameras, FlxG_cameras);
 	}
 	_loc2_ = 0;
 	_loc3_ = AS3_NN(As3List *, self->cameras)->length;
@@ -461,7 +461,7 @@ void FlxObject_followPath(FlxObject *self, FlxPath *param1, Number param2, uint3
 		FlxG_log(any_str("WARNING: Paths need at least one node in them to be followed."));
 		return;
 	}
-	AS3_STORE_WB(FlxPath *, self->path, param1);
+	AS3_STORE_FIELD(FlxPath *, self, self->path, param1);
 	self->pathSpeed = FlxU_abs(param2);
 	self->_pathMode = param3;
 	self->_pathRotate = param4;
@@ -480,7 +480,7 @@ void FlxObject_stopFollowingPath(FlxObject *self, bool param1)
 	self->pathSpeed = 0;
 	if (param1 && (self->path != NULL)) {
 		FlxPath_destroy((FlxPath *)self->path);
-		AS3_STORE_WB(FlxPath *, self->path, NULL);
+		AS3_STORE_FIELD(FlxPath *, self, self->path, NULL);
 	}
 }
 

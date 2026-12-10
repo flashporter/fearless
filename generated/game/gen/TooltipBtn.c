@@ -67,7 +67,7 @@ void TooltipBtn_ctor(TooltipBtn *self, uint32_t param1, uint32_t param2, FlxSpri
 	_loc5_ = 0;
 	_loc6_ = 0;
 	self->t = param1;
-	AS3_STORE_WB(FlxSprite *, self->s, param3);
+	AS3_STORE_FIELD(FlxSprite *, self, self->s, param3);
 	AS3_STORE_WB_ANY(self->Clickback, param4);
 	if ((int64_t)self->t == (int64_t)0) {
 		self->gx = AS3_UINT(as3_mod(param2, 5));

@@ -30,8 +30,8 @@ FramePlugin *FramePlugin_new(void)
 void FramePlugin_ctor(FramePlugin *self)
 {
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "frame");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("frame"), any_str("frameLabel")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "frame");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("frame"), any_str("frameLabel")));
 	self->round_ = true;
 }
 
@@ -41,7 +41,7 @@ bool FramePlugin_onInitTween(FramePlugin *self, Any param1, Any param2, TweenLit
 	if (!(as3_is(any_to_inst(param1), &MovieClip_class)) || isnan(any_to_num(param2))) {
 		return false;
 	}
-	AS3_STORE_WB(MovieClip *, self->_target, AS3_AS(any_to_inst(param1), MovieClip));
+	AS3_STORE_FIELD(MovieClip *, self, self->_target, AS3_AS(any_to_inst(param1), MovieClip));
 	self->frame = MovieClip_get_currentFrame(self->_target);
 	TweenPlugin_addTween((TweenPlugin *)self, any_obj(self), "frame", self->frame, param2, "frame");
 	return true;

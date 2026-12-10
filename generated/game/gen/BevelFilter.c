@@ -33,7 +33,7 @@ void BevelFilter_ctor(BevelFilter *self, Number distance, Number angle, uint32_t
 	self->blurY = blurY;
 	self->strength = strength;
 	self->quality = quality;
-	AS3_STORE_WB(const char *, self->type, type);
+	AS3_STORE_FIELD(const char *, self, self->type, type);
 	self->knockout = knockout;
 }
 

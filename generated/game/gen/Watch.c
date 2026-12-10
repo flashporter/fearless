@@ -76,15 +76,15 @@ Watch *Watch_new(const char *param1, Number param2, Number param3, bool param4, 
 void Watch_ctor(Watch *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
 	SUPER(FlxWindow_ctor((FlxWindow *)self, param1, param2, param3, param4, param5, param6, param7));
-	AS3_STORE_WB(Sprite *, self->_names, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_names, Sprite_new());
 	AS3_NN(Sprite *, self->_names)->x = 2;
 	AS3_NN(Sprite *, self->_names)->y = 15;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_names);
-	AS3_STORE_WB(Sprite *, self->_values, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_values, Sprite_new());
 	AS3_NN(Sprite *, self->_values)->x = 2;
 	AS3_NN(Sprite *, self->_values)->y = 15;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_values);
-	AS3_STORE_WB(As3List *, self->_watching, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_watching, List_new());
 	self->editing = false;
 	Watch_removeAll((Watch *)self);
 }
@@ -97,15 +97,15 @@ void Watch_destroy(Watch *self)
 	Number _t2;
 	AS3_SELF(self);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_names);
-	AS3_STORE_WB(Sprite *, self->_names, NULL);
+	AS3_STORE_FIELD(Sprite *, self, self->_names, NULL);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_values);
-	AS3_STORE_WB(Sprite *, self->_values, NULL);
+	AS3_STORE_FIELD(Sprite *, self, self->_values, NULL);
 	_loc1_ = 0;
 	_loc2_ = AS3_NN(As3List *, self->_watching)->length;
 	while (_loc1_ < _loc2_) {
 		WatchEntry_destroy((WatchEntry *)(AS3_AS(any_to_inst((_t1 = self->_watching, _t2 = _loc1_++, List_get(_t1, AS3_INT(_t2)))), WatchEntry)));
 	}
-	AS3_STORE_WB(As3List *, self->_watching, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->_watching, NULL);
 	SUPER(FlxWindow_destroy((FlxWindow *)self));
 }
 

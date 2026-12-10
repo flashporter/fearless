@@ -28,9 +28,9 @@ ToolTip *ToolTip_new(void)
 void ToolTip_ctor(ToolTip *self)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 2));
-	AS3_STORE_WB(FlxPoint *, self->mpos, FlxPoint_new(0, 0));
-	AS3_STORE_WB(FlxText *, self->tip, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
-	AS3_STORE_WB(FlxText *, self->tip2, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
+	AS3_STORE_FIELD(FlxPoint *, self, self->mpos, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxText *, self, self->tip, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
+	AS3_STORE_FIELD(FlxText *, self, self->tip2, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
 	ToolTip_Reset((ToolTip *)self);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->tip);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->tip2);

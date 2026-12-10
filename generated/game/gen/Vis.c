@@ -71,10 +71,10 @@ Vis *Vis_new(void)
 void Vis_ctor(Vis *self)
 {
 	uint32_t _loc1_ = 0;
-	AS3_STORE_WB(const void *, self->ImgBounds, &Vis_ImgBounds_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBounds, &Vis_ImgBounds_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	_loc1_ = 7;
-	AS3_STORE_WB(Bitmap *, self->_bounds, ((Bitmap *)any_to_obj(as3_newv(self->ImgBounds, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_bounds, ((Bitmap *)any_to_obj(as3_newv(self->ImgBounds, 0, NULL))));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_bounds);
 	Vis_unpress((Vis *)self);
 	Vis_checkOver((Vis *)self);
@@ -86,7 +86,7 @@ void Vis_destroy(Vis *self)
 {
 	AS3_SELF(self);
 	DisplayObjectContainer_removeChild((DisplayObjectContainer *)self, (DisplayObject *)self->_bounds);
-	AS3_STORE_WB(Bitmap *, self->_bounds, NULL);
+	AS3_STORE_FIELD(Bitmap *, self, self->_bounds, NULL);
 	V_EventDispatcher_removeEventListener(DisplayObject_get_parent((DisplayObject *)self), MouseEvent_MOUSE_MOVE, any_fn(self, (void *)Vis_onMouseMove), false);
 	V_EventDispatcher_removeEventListener(DisplayObject_get_parent((DisplayObject *)self), MouseEvent_MOUSE_DOWN, any_fn(self, (void *)Vis_onMouseDown), false);
 	V_EventDispatcher_removeEventListener(DisplayObject_get_parent((DisplayObject *)self), MouseEvent_MOUSE_UP, any_fn(self, (void *)Vis_onMouseUp), false);

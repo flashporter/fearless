@@ -59,7 +59,7 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	if (param4 == NULL) {
 		param4 = "";
 	}
-	AS3_STORE_WB(TextField *, self->_textField, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_textField, TextField_new());
 	V_DisplayObject_set_width(self->_textField, (Number)((self->_tboxwidth = param3)));
 	AS3_NN(TextField *, self->_textField)->embedFonts = param5;
 	AS3_NN(TextField *, self->_textField)->selectable = false;
@@ -84,7 +84,7 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 void FlxText_destroy(FlxText *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(TextField *, self->_textField, NULL);
+	AS3_STORE_FIELD(TextField *, self, self->_textField, NULL);
 	SUPER(FlxSprite_destroy((FlxSprite *)self));
 }
 
@@ -99,10 +99,10 @@ FlxText *FlxText_setFormat(FlxText *self, const char *param1, Number param2, uin
 		V_DisplayObject_set_width(self->_textField, (Number)(self->_tboxwidth));
 	}
 	_loc8_ = FlxText_dtfCopy((FlxText *)self);
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc8_)->font, param1);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc8_), AS3_NN(TextFormat *, _loc8_)->font, param1);
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc8_)->size, any_num(param2));
 	AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc8_)->color, any_num(param3));
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc8_)->align, param4);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc8_), AS3_NN(TextFormat *, _loc8_)->align, param4);
 	if (AS3_NN(TextField *, self->_textField)->background = ((int64_t)param6 != (int64_t)0)) {
 		AS3_NN(TextField *, self->_textField)->backgroundColor = param6;
 	}
@@ -194,7 +194,7 @@ void FlxText_set_font(FlxText *self, const char *param1)
 	TextFormat *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = FlxText_dtfCopy((FlxText *)self);
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc2_)->font, param1);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc2_), AS3_NN(TextFormat *, _loc2_)->font, param1);
 	TextField_set_defaultTextFormat(self->_textField, _loc2_);
 	TextField_setTextFormat((TextField *)self->_textField, _loc2_, (-1), (-1));
 	self->_regen = true;
@@ -213,7 +213,7 @@ void FlxText_set_alignment(FlxText *self, const char *param1)
 	TextFormat *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc2_ = FlxText_dtfCopy((FlxText *)self);
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc2_)->align, param1);
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc2_), AS3_NN(TextFormat *, _loc2_)->align, param1);
 	TextField_set_defaultTextFormat(self->_textField, _loc2_);
 	TextField_setTextFormat((TextField *)self->_textField, _loc2_, (-1), (-1));
 	V_FlxSprite_calcFrame(self);
@@ -254,7 +254,7 @@ void FlxText_calcFrame(FlxText *self)
 			self->height += AS3_NN(TextLineMetrics *, TextField_getLineMetrics((TextField *)self->_textField, (int32_t)(_loc1_++)))->height;
 		}
 		self->height += 4;
-		AS3_STORE_WB(BitmapData *, self->_pixels, BitmapData_new(AS3_INT(self->width), AS3_INT(self->height), true, 0));
+		AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new(AS3_INT(self->width), AS3_INT(self->height), true, 0));
 		self->frameHeight = AS3_UINT(self->height);
 		V_DisplayObject_set_height(self->_textField, (self->height * 1.2));
 		self->_flashRect->x = 0;
@@ -285,7 +285,7 @@ void FlxText_calcFrame(FlxText *self)
 		TextField_setTextFormat((TextField *)self->_textField, TextFormat_new(AS3_NN(TextFormat *, _loc3_)->font, AS3_NN(TextFormat *, _loc3_)->size, AS3_NN(TextFormat *, _loc3_)->color, any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, AS3_NN(TextFormat *, _loc3_)->align, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)), (-1), (-1));
 	}
 	if (((self->framePixels == NULL) || (self->framePixels->width != self->_pixels->width)) || (self->framePixels->height != self->_pixels->height)) {
-		AS3_STORE_WB(BitmapData *, self->framePixels, BitmapData_new(self->_pixels->width, self->_pixels->height, true, 0));
+		AS3_STORE_FIELD(BitmapData *, self, self->framePixels, BitmapData_new(self->_pixels->width, self->_pixels->height, true, 0));
 	}
 	BitmapData_copyPixels((BitmapData *)self->framePixels, (const BitmapData *)self->_pixels, (*self->_flashRect), (*self->_flashPointZero), false);
 }

@@ -47,7 +47,7 @@ Enemy *Enemy_new(void)
 	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
-	AS3_STORE_WB(const char *, self->curanim, NULL);
+	AS3_STORE_FIELD(const char *, self, self->curanim, NULL);
 	Enemy_ctor(self);
 	return self;
 }
@@ -55,7 +55,7 @@ Enemy *Enemy_new(void)
 void Enemy_ctor(Enemy *self)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(As3List *, self->anim, LIST(any_str("fox"), any_str("foxatk"), any_str("foxdead"), any_str("wolf"), any_str("wolfatk"), any_str("wolfdead"), any_str("bear"), any_str("bearatk"), any_str("beardead")));
+	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("fox"), any_str("foxatk"), any_str("foxdead"), any_str("wolf"), any_str("wolfatk"), any_str("wolfdead"), any_str("bear"), any_str("bearatk"), any_str("beardead")));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gEnemies_)), true, false, 40, 65, false);
 	FlxSprite_setOriginToCorner((FlxSprite *)self);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, true);
@@ -68,14 +68,14 @@ void Enemy_ctor(Enemy *self)
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 7)), LIST(any_num(63), any_num(64), any_num(65), any_num(66), any_num(67), any_num(68), any_num(69)), 15, false);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 8)), LIST(any_num(70), any_num(71), any_num(72), any_num(73), any_num(74), any_num(75), any_num(76), any_num(77), any_num(78), any_num(79), any_num(80), any_num(81), any_num(82), any_num(83)), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Enemy_AnimFix));
-	AS3_STORE_WB(FlxRect *, self->rect, FlxRect_new(1, 12, 31, 52));
+	AS3_STORE_FIELD(FlxRect *, self, self->rect, FlxRect_new(1, 12, 31, 52));
 	self->exists = (self->alive = false);
 }
 
 void Enemy_AnimFix(Enemy *self, const char *param1, uint32_t param2, uint32_t param3)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->curanim, param1);
+	AS3_STORE_FIELD(const char *, self, self->curanim, param1);
 }
 
 Enemy *Enemy_Create(Enemy *self, Number param1, uint32_t param2)

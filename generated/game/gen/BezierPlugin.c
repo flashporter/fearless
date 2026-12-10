@@ -57,8 +57,8 @@ void BezierPlugin_ctor(BezierPlugin *self)
 {
 	AS3_STORE_WB_ANY(self->_future, any_obj(Dict_new()));
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "bezier");
-	AS3_STORE_WB(As3List *, self->overwriteProps, List_new());
+	AS3_STORE_FIELD(const char *, self, self->propName, "bezier");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, List_new());
 }
 
 Any BezierPlugin_parseBeziers(Any param1, bool param2)
@@ -152,10 +152,10 @@ void BezierPlugin_init(BezierPlugin *self, TweenLite *param1, As3List *param2, b
 	AS3_STORE_WB_ANY(self->_target, AS3_NN(TweenLite *, param1)->target);
 	_loc4_ = (any_eq(dyn_get_site(&_dx11, NULL, AS3_NN(TweenLite *, param1)->vars, "isTV"), any_bool(true)) ? dyn_get_site(&_dx10, NULL, AS3_NN(TweenLite *, param1)->vars, "exposedVars") : AS3_NN(TweenLite *, param1)->vars);
 	if (any_eq(dyn_get_site(&_dx12, NULL, _loc4_, "orientToBezier"), any_bool(true))) {
-		AS3_STORE_WB(As3List *, self->_orientData, LIST(any_obj(LIST(any_str("x"), any_str("y"), any_str("rotation"), any_num(0), any_num(0.01)))));
+		AS3_STORE_FIELD(As3List *, self, self->_orientData, LIST(any_obj(LIST(any_str("x"), any_str("y"), any_str("rotation"), any_num(0), any_num(0.01)))));
 		self->_orient = true;
 	} else if (as3_is(any_to_inst(dyn_get_site(&_dx13, NULL, _loc4_, "orientToBezier")), &As3List_class)) {
-		AS3_STORE_WB(As3List *, self->_orientData, ((As3List *)any_to_obj(dyn_get_site(&_dx14, NULL, _loc4_, "orientToBezier"))));
+		AS3_STORE_FIELD(As3List *, self, self->_orientData, ((As3List *)any_to_obj(dyn_get_site(&_dx14, NULL, _loc4_, "orientToBezier"))));
 		self->_orient = true;
 	}
 	_loc5_ = any_obj(Dict_new());

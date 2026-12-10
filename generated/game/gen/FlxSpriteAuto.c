@@ -58,7 +58,7 @@ void FlxSpriteAuto_ctor(FlxSpriteAuto *self, Number param1, Number param2, FlxSp
 {
 	Number _t1;
 	_t1 = (self->ox = param1), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, (self->oy = param2), NULL));
-	AS3_STORE_WB(FlxSprite *, self->bkg, param3);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bkg, param3);
 }
 
 FlxSpriteAuto *FlxSpriteAuto_hasState(FlxSpriteAuto *self, uint32_t param1)

@@ -20,14 +20,14 @@ void PropTween_ctor(PropTween *self, Any param1, const char *param2, Number para
 {
 	/* super() */ (void)0;
 	AS3_STORE_WB_ANY(self->target, param1);
-	AS3_STORE_WB(const char *, self->property, param2);
+	AS3_STORE_FIELD(const char *, self, self->property, param2);
 	self->start = param3;
 	self->change = param4;
-	AS3_STORE_WB(const char *, self->name, param5);
+	AS3_STORE_FIELD(const char *, self, self->name, param5);
 	self->isPlugin = param6;
 	if (param7 != NULL) {
-		AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, param7)->prevNode, self);
-		AS3_STORE_WB(PropTween *, self->nextNode, param7);
+		AS3_STORE_FIELD(PropTween *, AS3_NN(PropTween *, param7), AS3_NN(PropTween *, param7)->prevNode, self);
+		AS3_STORE_FIELD(PropTween *, self, self->nextNode, param7);
 	}
 	self->priority = param8;
 }

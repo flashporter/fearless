@@ -43,7 +43,7 @@ void LoaderEvent_ctor(LoaderEvent *self, const char *param1, Any param2, const c
 {
 	SUPER(Event_ctor((Event *)self, param1, false, false));
 	AS3_STORE_WB_ANY(self->_target, param2);
-	AS3_STORE_WB(const char *, self->text, param3);
+	AS3_STORE_FIELD(const char *, self, self->text, param3);
 	AS3_STORE_WB_ANY(self->data, param4);
 }
 

@@ -47,7 +47,7 @@ Coin *Coin_new(void)
 	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
 	self->_alpha = NAN;
 	self->_bakedRotation = NAN;
-	AS3_STORE_WB(const char *, self->curanim, NULL);
+	AS3_STORE_FIELD(const char *, self, self->curanim, NULL);
 	self->sx = NAN;
 	self->sy = NAN;
 	self->wx = NAN;
@@ -59,22 +59,22 @@ Coin *Coin_new(void)
 
 void Coin_ctor(Coin *self)
 {
-	AS3_STORE_WB(As3List *, self->val, LIST(any_num(1), any_num(5), any_num(10)));
+	AS3_STORE_FIELD(As3List *, self, self->val, LIST(any_num(1), any_num(5), any_num(10)));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
-	AS3_STORE_WB(As3List *, self->anim, LIST(any_str("spin1"), any_str("spin5")));
+	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("spin1"), any_str("spin5")));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), true, false, 23, 21, false);
 	FlxSprite_setOriginToCorner((FlxSprite *)self);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(4)), 15, false);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 1)), LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(8)), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Coin_AnimFix));
-	AS3_STORE_WB(FlxRect *, self->rect, FlxRect_new(0, 0, 0, 0));
+	AS3_STORE_FIELD(FlxRect *, self, self->rect, FlxRect_new(0, 0, 0, 0));
 	self->exists = (self->alive = false);
 }
 
 void Coin_AnimFix(Coin *self, const char *param1, uint32_t param2, uint32_t param3)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->curanim, param1);
+	AS3_STORE_FIELD(const char *, self, self->curanim, param1);
 }
 
 Coin *Coin_Create(Coin *self, Number param1, Number param2, uint32_t param3)

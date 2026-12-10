@@ -36,8 +36,8 @@ BitmapLoader *BitmapLoader_new(BitmapData *param1, const char *param2)
 void BitmapLoader_ctor(BitmapLoader *self, BitmapData *param1, const char *param2)
 {
 	SUPER(APIEventDispatcher_ctor((APIEventDispatcher *)self));
-	AS3_STORE_WB(BitmapData *, self->_bitmapData, param1);
-	AS3_STORE_WB(const char *, self->_url, param2);
+	AS3_STORE_FIELD(BitmapData *, self, self->_bitmapData, param1);
+	AS3_STORE_FIELD(const char *, self, self->_url, param2);
 }
 
 const char *BitmapLoader_get_url(BitmapLoader *self)
@@ -51,7 +51,7 @@ void BitmapLoader_set_url(BitmapLoader *self, const char *param1)
 {
 	AS3_SELF(self);
 	self->_loaded = false;
-	AS3_STORE_WB(const char *, self->_url, param1);
+	AS3_STORE_FIELD(const char *, self, self->_url, param1);
 }
 
 BitmapData *BitmapLoader_get_bitmapData(BitmapLoader *self)
@@ -64,7 +64,7 @@ BitmapData *BitmapLoader_get_bitmapData(BitmapLoader *self)
 void BitmapLoader_set_bitmapData(BitmapLoader *self, BitmapData *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(BitmapData *, self->_bitmapData, param1);
+	AS3_STORE_FIELD(BitmapData *, self, self->_bitmapData, param1);
 	self->_loaded = true;
 }
 
@@ -82,7 +82,7 @@ Loader *BitmapLoader_createLoader(BitmapLoader *self)
 	AS3_SELF(self);
 	_loc1_ = Loader_new();
 	_loc2_ = URLRequest_new(self->_url);
-	AS3_STORE_WB(const char *, AS3_NN(URLRequest *, _loc2_)->method, URLRequestMethod_GET);
+	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, _loc2_), AS3_NN(URLRequest *, _loc2_)->method, URLRequestMethod_GET);
 	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _loc2_)->data, any_str(as3_num_toString(BitmapLoader__cacheSeed, 10)));
 	Loader_load((Loader *)_loc1_, _loc2_, any_obj(BitmapLoader_LOADER_CONTEXT));
 	return _loc1_;
@@ -112,7 +112,7 @@ void BitmapLoader_disposeLoader(BitmapLoader *self)
 			if (_try1_pass)
 				as3_throw(_try1.error);
 		}
-		AS3_STORE_WB(Loader *, self->_loader, NULL);
+		AS3_STORE_FIELD(Loader *, self, self->_loader, NULL);
 	}
 }
 
@@ -124,7 +124,7 @@ void BitmapLoader_load(BitmapLoader *self)
 		return;
 	}
 	BitmapLoader_disposeLoader((BitmapLoader *)self);
-	AS3_STORE_WB(Loader *, self->_loader, BitmapLoader_createLoader((BitmapLoader *)self));
+	AS3_STORE_FIELD(Loader *, self, self->_loader, BitmapLoader_createLoader((BitmapLoader *)self));
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), Event_COMPLETE, any_fn(self, (void *)BitmapLoader_onLoadComplete), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), IOErrorEvent_IO_ERROR, any_fn(self, (void *)BitmapLoader_onLoadComplete), false, 0, false);
 }
@@ -163,7 +163,7 @@ void BitmapLoader_onLoadComplete(BitmapLoader *self, Event *volatile param1)
 		if (setjmp(_try1.jb) == 0) {
 			if ((((event != NULL) && as3_streq(AS3_NN(Event *, event)->type, Event_COMPLETE)) && (self->_loader != NULL)) && as3_is((void *)Loader_get_content(self->_loader), &Bitmap_class)) {
 				bitmapData = AS3_NN(Bitmap *, ((Bitmap *)as3_cast((void *)(Loader_get_content(self->_loader)), &Bitmap_class)))->bitmapData;
-				AS3_STORE_WB(BitmapData *, self->_bitmapData, bitmapData);
+				AS3_STORE_FIELD(BitmapData *, self, self->_bitmapData, bitmapData);
 				self->_loaded = true;
 			}
 			as3_try_leave();

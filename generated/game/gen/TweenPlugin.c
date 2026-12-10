@@ -33,7 +33,7 @@ TweenPlugin *TweenPlugin_new(void)
 
 void TweenPlugin_ctor(TweenPlugin *self)
 {
-	AS3_STORE_WB(As3List *, self->_tweens, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_tweens, List_new());
 	/* super() */ (void)0;
 }
 
@@ -63,7 +63,7 @@ bool TweenPlugin_onTweenEvent(const char *param1, TweenLite *param2)
 			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->nextNode, ((PropTween *)List_getObj(_loc5_, AS3_INT((_loc6_ + 1)))));
 			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->prevNode, ((PropTween *)List_getObj(_loc5_, AS3_INT((_loc6_ - 1)))));
 		}
-		_loc3_ = (AS3_STORE_WB(PropTween *, AS3_NN(TweenLite *, param2)->cachedPT1, ((PropTween *)List_getObj(_loc5_, 0))));
+		_loc3_ = (AS3_STORE_FIELD(PropTween *, AS3_NN(TweenLite *, param2), AS3_NN(TweenLite *, param2)->cachedPT1, ((PropTween *)List_getObj(_loc5_, 0))));
 	}
 	while (_loc3_ != NULL) {
 		if (AS3_NN(PropTween *, _loc3_)->isPlugin && any_to_bool(dyn_index_in(&TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, any_str(param1)))) {

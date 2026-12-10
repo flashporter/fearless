@@ -35,8 +35,8 @@ AutoAlphaPlugin *AutoAlphaPlugin_new(void)
 void AutoAlphaPlugin_ctor(AutoAlphaPlugin *self)
 {
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "autoAlpha");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("alpha"), any_str("visible")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "autoAlpha");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("alpha"), any_str("visible")));
 }
 
 bool AutoAlphaPlugin_onInitTween(AutoAlphaPlugin *self, Any param1, Any param2, TweenLite *param3)

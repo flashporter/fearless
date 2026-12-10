@@ -32,8 +32,8 @@ ShortRotationPlugin *ShortRotationPlugin_new(void)
 void ShortRotationPlugin_ctor(ShortRotationPlugin *self)
 {
 	SUPER(TweenPlugin_ctor((TweenPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "shortRotation");
-	AS3_STORE_WB(As3List *, self->overwriteProps, List_new());
+	AS3_STORE_FIELD(const char *, self, self->propName, "shortRotation");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, List_new());
 }
 
 bool ShortRotationPlugin_onInitTween(ShortRotationPlugin *self, Any param1, Any param2, TweenLite *param3)

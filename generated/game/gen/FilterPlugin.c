@@ -80,7 +80,7 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 		List_set(_loc4_, self->_index, any_obj(param2));
 		dyn_set_site(&_dx7, NULL, self->_target, "filters", any_obj(_loc4_));
 	}
-	AS3_STORE_WB(BitmapFilter *, self->_filter, ((BitmapFilter *)List_getObj(_loc4_, self->_index)));
+	AS3_STORE_FIELD(BitmapFilter *, self, self->_filter, ((BitmapFilter *)List_getObj(_loc4_, self->_index)));
 	if (any_eq(dyn_get_site(&_dx8, NULL, _loc8_, "remove"), any_bool(true))) {
 		self->_remove = true;
 		AS3_STORE_WB_ANY(self->onComplete, any_fn(self, (void *)FilterPlugin_onCompleteTween));

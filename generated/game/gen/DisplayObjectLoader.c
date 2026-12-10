@@ -65,12 +65,12 @@ void DisplayObjectLoader_ctor(DisplayObjectLoader *self, Any param1, Any param2)
 	SUPER(LoaderItem_ctor((LoaderItem *)self, param1, param2));
 	DisplayObjectLoader__refreshLoader((DisplayObjectLoader *)self, false);
 	if ((any_classref(LoaderMax_contentDisplayClass)).tag == ANY_T_CLASS) {
-		AS3_STORE_WB(Sprite *, self->_sprite, ((Sprite *)any_to_obj(as3_newv(LoaderMax_contentDisplayClass, 1, (Any[]){any_obj(self)}))));
+		AS3_STORE_FIELD(Sprite *, self, self->_sprite, ((Sprite *)any_to_obj(as3_newv(LoaderMax_contentDisplayClass, 1, (Any[]){any_obj(self)}))));
 		if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->_sprite), any_str("rawContent")))) {
 			as3_throw(any_obj(Error_new("LoaderMax.contentDisplayClass must be set to a class with a 'rawContent' property, like com.greensock.loading.display.ContentDisplay", 0)));
 		}
 	} else {
-		AS3_STORE_WB(Sprite *, self->_sprite, (Sprite *)ContentDisplay_new((LoaderItem *)self));
+		AS3_STORE_FIELD(Sprite *, self, self->_sprite, (Sprite *)ContentDisplay_new((LoaderItem *)self));
 	}
 }
 
@@ -114,7 +114,7 @@ void DisplayObjectLoader__forceGCHandler(Event *volatile param1)
 void DisplayObjectLoader_setContentDisplay(DisplayObjectLoader *self, Sprite *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Sprite *, self->_sprite, param1);
+	AS3_STORE_FIELD(Sprite *, self, self->_sprite, param1);
 }
 
 void DisplayObjectLoader__load(DisplayObjectLoader *self)
@@ -123,15 +123,15 @@ void DisplayObjectLoader__load(DisplayObjectLoader *self)
 	AS3_SELF(self);
 	LoaderItem__prepRequest((LoaderItem *)self);
 	if (as3_is(any_to_inst(dyn_get_site(&_dx1, NULL, self->vars, "context")), &LoaderContext_class)) {
-		AS3_STORE_WB(LoaderContext *, self->_context, ((LoaderContext *)any_to_obj(dyn_get_site(&_dx2, NULL, self->vars, "context"))));
+		AS3_STORE_FIELD(LoaderContext *, self, self->_context, ((LoaderContext *)any_to_obj(dyn_get_site(&_dx2, NULL, self->vars, "context"))));
 	} else if (self->_context == NULL) {
 		if (LoaderMax_defaultContext != NULL) {
-			AS3_STORE_WB(LoaderContext *, self->_context, LoaderMax_defaultContext);
+			AS3_STORE_FIELD(LoaderContext *, self, self->_context, LoaderMax_defaultContext);
 			if (LoaderCore__isLocal) {
 				AS3_STORE_WB_ANY(AS3_NN(LoaderContext *, self->_context)->securityDomain, any_obj(NULL));
 			}
 		} else if (!LoaderCore__isLocal) {
-			AS3_STORE_WB(LoaderContext *, self->_context, (_t1 = ApplicationDomain_new(ApplicationDomain_get_currentDomain()), LoaderContext_new(true, _t1, any_obj(SecurityDomain_get_currentDomain()))));
+			AS3_STORE_FIELD(LoaderContext *, self, self->_context, (_t1 = ApplicationDomain_new(ApplicationDomain_get_currentDomain()), LoaderContext_new(true, _t1, any_obj(SecurityDomain_get_currentDomain()))));
 		}
 	}
 	if (!as3_streq(Capabilities_playerType, "Desktop")) {
@@ -181,7 +181,7 @@ void DisplayObjectLoader__closeFallbackAudit(DisplayObjectLoader *self)
 			if (_try1_pass)
 				as3_throw(_try1.error);
 		}
-		AS3_STORE_WB(Loader *, self->_fallbackAudit, NULL);
+		AS3_STORE_FIELD(Loader *, self, self->_fallbackAudit, NULL);
 	}
 }
 
@@ -196,18 +196,18 @@ void DisplayObjectLoader__auditStreamHandler(DisplayObjectLoader *self, Event *p
 	_loc2_ = NULL;
 	if (as3_streq(AS3_NN(Event *, param1)->type, "securityError")) {
 		if (self->_fallbackAudit == NULL) {
-			AS3_STORE_WB(LoaderContext *, self->_context, LoaderContext_new(false, NULL, any_obj(NULL)));
+			AS3_STORE_FIELD(LoaderContext *, self, self->_context, LoaderContext_new(false, NULL, any_obj(NULL)));
 			self->_scriptAccessDenied = true;
 			V_EventDispatcher_dispatchEvent(self, (Event *)(_t1 = LoaderEvent_SCRIPT_ACCESS_DENIED, _t2 = any_obj(self), LoaderEvent_new(_t1, _t2, AS3_NN(ErrorEvent *, ((ErrorEvent *)as3_cast((void *)param1, &ErrorEvent_class)))->text, any_obj(NULL))));
 			LoaderCore__errorHandler((LoaderCore *)self, param1);
-			AS3_STORE_WB(Loader *, self->_fallbackAudit, Loader_new());
+			AS3_STORE_FIELD(Loader *, self, self->_fallbackAudit, Loader_new());
 			V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_fallbackAudit), ProgressEvent_PROGRESS, any_fn(self, (void *)VF_LoaderItem__auditStreamHandler(self)), false, 0, true);
 			V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_fallbackAudit), Event_COMPLETE, any_fn(self, (void *)VF_LoaderItem__auditStreamHandler(self)), false, 0, true);
 			V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_fallbackAudit), "ioError", any_fn(self, (void *)VF_LoaderItem__auditStreamHandler(self)), false, 0, true);
 			V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_fallbackAudit), "securityError", any_fn(self, (void *)VF_LoaderItem__auditStreamHandler(self)), false, 0, true);
 			_loc2_ = URLRequest_new(NULL);
 			AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _loc2_)->data, AS3_NN(URLRequest *, self->_request)->data);
-			AS3_STORE_WB(const char *, AS3_NN(URLRequest *, _loc2_)->method, AS3_NN(URLRequest *, self->_request)->method);
+			AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, _loc2_), AS3_NN(URLRequest *, _loc2_)->method, AS3_NN(URLRequest *, self->_request)->method);
 			_t3 = _loc2_, _t4 = self->_url, LoaderItem__setRequestURL((LoaderItem *)self, _t3, _t4, ((!LoaderCore__isLocal || as3_streq(as3_str_substr(AS3_NN(const char *, self->_url), 0, 4), "http")) ? AS3_CAT("gsCacheBusterID=", as3_num_str((*((LoaderItem_inited ? (void)0 : LoaderItem_static_init()), &LoaderItem__cacheID))++), "&purpose=audit") : ""));
 			if (!as3_streq(Capabilities_playerType, "Desktop")) {
 				Security_allowDomain(LIST(any_str(self->_url)));
@@ -286,7 +286,7 @@ void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile
 		}
 	}
 	self->_initted = false;
-	AS3_STORE_WB(Loader *, self->_loader, Loader_new());
+	AS3_STORE_FIELD(Loader *, self, self->_loader, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), ProgressEvent_PROGRESS, any_fn(self, (void *)VF_LoaderCore__progressHandler(self)), false, 0, true);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), Event_COMPLETE, any_fn(self, (void *)LoaderCore__completeHandler), false, 0, true);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), "ioError", any_fn(self, (void *)VF_LoaderCore__failHandler(self)), false, 0, true);
@@ -329,7 +329,7 @@ void DisplayObjectLoader__securityErrorHandler(DisplayObjectLoader *self, ErrorE
 {
 	AS3_SELF(self);
 	if (((self->_context != NULL) && AS3_NN(LoaderContext *, self->_context)->checkPolicyFile) && !(as3_is(any_to_inst(dyn_get_site(&_dx12, NULL, self->vars, "context")), &LoaderContext_class))) {
-		AS3_STORE_WB(LoaderContext *, self->_context, LoaderContext_new(false, NULL, any_obj(NULL)));
+		AS3_STORE_FIELD(LoaderContext *, self, self->_context, LoaderContext_new(false, NULL, any_obj(NULL)));
 		self->_scriptAccessDenied = true;
 		V_EventDispatcher_dispatchEvent(self, (Event *)LoaderEvent_new(LoaderEvent_SCRIPT_ACCESS_DENIED, any_obj(self), AS3_NN(ErrorEvent *, param1)->text, any_obj(NULL)));
 		LoaderCore__errorHandler((LoaderCore *)self, (Event *)param1);

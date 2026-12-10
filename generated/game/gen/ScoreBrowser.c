@@ -107,9 +107,9 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 {
 	AS3_SELF(self);
 	self->i = 0;
-	AS3_STORE_WB(MovieClip *, self->scoreClip, ((MovieClip *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->scoreContainer), "score0"))));
+	AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, ((MovieClip *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->scoreContainer), "score0"))));
 	while (self->scoreClip != NULL) {
-		AS3_STORE_WB(Score *, self->score, AS3_AS(any_to_inst(List_get(ScoreBoard_get_scores(self->_scoreBoard), (int32_t)(self->i))), Score));
+		AS3_STORE_FIELD(Score *, self, self->score, AS3_AS(any_to_inst(List_get(ScoreBoard_get_scores(self->_scoreBoard), (int32_t)(self->i))), Score));
 		if (self->score != NULL) {
 			if (dyn_bool_site(&_dx2, NULL, any_obj(self->scoreClip), "rankText")) {
 				dyn_set_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(self->scoreClip), "rankText"), "text", any_str(as3_num_toString(Score_get_rank(self->score), 10)));
@@ -134,7 +134,7 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 			AS3_NN(MovieClip *, self->scoreClip)->mouseEnabled = false;
 		}
 		++self->i;
-		AS3_STORE_WB(MovieClip *, self->scoreClip, ((MovieClip *)any_to_obj(dyn_index_in(NULL, any_obj(self->scoreContainer), any_str(AS3_CAT("score", as3_num_str(self->i)))))));
+		AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, ((MovieClip *)any_to_obj(dyn_index_in(NULL, any_obj(self->scoreContainer), any_str(AS3_CAT("score", as3_num_str(self->i)))))));
 	}
 	return ANY_UNDEF;
 }
@@ -198,15 +198,15 @@ void ScoreBrowser_loadScores(ScoreBrowser *self)
 	if (self->_scoreBoard != NULL) {
 		V_EventDispatcher_removeEventListener(self->_scoreBoard, APIEvent_SCORES_LOADED, any_fn(self, (void *)ScoreBrowser__onScoresLoaded), false);
 	}
-	AS3_STORE_WB(ScoreBoard *, self->_scoreBoard, ((API_inited ? (void)0 : API_static_init()), API_getScoreBoard(self->scoreBoardName)));
+	AS3_STORE_FIELD(ScoreBoard *, self, self->_scoreBoard, ((API_inited ? (void)0 : API_static_init()), API_getScoreBoard(self->scoreBoardName)));
 	if (!(self->_scoreBoard != NULL)) {
 		if (!(any_to_bool(List_get(((API_inited ? (void)0 : API_static_init()), API_get_scoreBoards()), 0)))) {
 			(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str("No scoreboards created for this movie. You can create scoreboards on your API Settings page at http://www.newgrounds.com/account/flashapi")));
 			MovieClip_gotoAndPlay((MovieClip *)self, any_str("error"), NULL);
 			return;
 		}
-		AS3_STORE_WB(ScoreBoard *, self->_scoreBoard, ((ScoreBoard *)List_getObj(((API_inited ? (void)0 : API_static_init()), API_get_scoreBoards()), 0)));
-		AS3_STORE_WB(const char *, self->scoreBoardName, ScoreBoard_get_name(self->_scoreBoard));
+		AS3_STORE_FIELD(ScoreBoard *, self, self->_scoreBoard, ((ScoreBoard *)List_getObj(((API_inited ? (void)0 : API_static_init()), API_get_scoreBoards()), 0)));
+		AS3_STORE_FIELD(const char *, self, self->scoreBoardName, ScoreBoard_get_name(self->_scoreBoard));
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logWarning(LIST(any_str(AS3_CAT("No scoreboard name set in the Score Browser component. Defaulting to scoreboard \"", ScoreBoard_get_name(self->_scoreBoard), "\"."))));
 	}
 	V_EventDispatcher_addEventListener(self->_scoreBoard, APIEvent_SCORES_LOADED, any_fn(self, (void *)ScoreBrowser__onScoresLoaded), false, 0, false);
@@ -237,7 +237,7 @@ Any ScoreBrowser_frame2(ScoreBrowser *self)
 void ScoreBrowser__onListChange(ScoreBrowser *self, Any param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->period, any_coerce_str(dyn_get_site(&_dx26, NULL, param1, "data")));
+	AS3_STORE_FIELD(const char *, self, self->period, any_coerce_str(dyn_get_site(&_dx26, NULL, param1, "data")));
 	ScoreBrowser_loadScores((ScoreBrowser *)self);
 }
 
@@ -254,13 +254,13 @@ Any ScoreBrowser_frame1(ScoreBrowser *self)
 {
 	AS3_SELF(self);
 	if (!(as3_str_truthy(self->title))) {
-		AS3_STORE_WB(const char *, self->title, "High Scores");
+		AS3_STORE_FIELD(const char *, self, self->title, "High Scores");
 	}
 	if (!(as3_str_truthy(self->period))) {
-		AS3_STORE_WB(const char *, self->period, ScoreBoard_ALL_TIME);
+		AS3_STORE_FIELD(const char *, self, self->period, ScoreBoard_ALL_TIME);
 	}
 	self->_numScores = 10;
-	AS3_STORE_WB(As3List *, self->_listItems, LIST(any_str(ScoreBoard_TODAY), any_str(ScoreBoard_THIS_WEEK), any_str(ScoreBoard_THIS_MONTH), any_str(ScoreBoard_THIS_YEAR), any_str(ScoreBoard_ALL_TIME)));
+	AS3_STORE_FIELD(As3List *, self, self->_listItems, LIST(any_str(ScoreBoard_TODAY), any_str(ScoreBoard_THIS_WEEK), any_str(ScoreBoard_THIS_MONTH), any_str(ScoreBoard_THIS_YEAR), any_str(ScoreBoard_ALL_TIME)));
 	self->x = AS3_INT(self->x);
 	self->y = AS3_INT(self->y);
 	if (self->titleText != NULL) {

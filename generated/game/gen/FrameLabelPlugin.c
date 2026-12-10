@@ -34,7 +34,7 @@ FrameLabelPlugin *FrameLabelPlugin_new(void)
 void FrameLabelPlugin_ctor(FrameLabelPlugin *self)
 {
 	SUPER(FramePlugin_ctor((FramePlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "frameLabel");
+	AS3_STORE_FIELD(const char *, self, self->propName, "frameLabel");
 }
 
 bool FrameLabelPlugin_onInitTween(FrameLabelPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -47,7 +47,7 @@ bool FrameLabelPlugin_onInitTween(FrameLabelPlugin *self, Any param1, Any param2
 	if (as3_is((void *)(intptr_t)(!(any_to_bool(AS3_NN(TweenLite *, param3)->target))), &MovieClip_class)) {
 		return false;
 	}
-	AS3_STORE_WB(MovieClip *, self->_target, AS3_AS(any_to_inst(param1), MovieClip));
+	AS3_STORE_FIELD(MovieClip *, self, self->_target, AS3_AS(any_to_inst(param1), MovieClip));
 	self->frame = MovieClip_get_currentFrame(self->_target);
 	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->_target), "currentLabels")));
 	_loc5_ = any_coerce_str(param2);

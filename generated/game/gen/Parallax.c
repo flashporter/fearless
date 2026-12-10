@@ -32,7 +32,7 @@ Parallax *Parallax_new(const void *param1, Number param2)
 void Parallax_ctor(Parallax *self, const void *param1, Number param2)
 {
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 1));
-	AS3_STORE_WB(FlxSprite *, self->forest, FlxSprite_new(0, 0, param1));
+	AS3_STORE_FIELD(FlxSprite *, self, self->forest, FlxSprite_new(0, 0, param1));
 	self->sx = param2;
 	Parallax_Reset((Parallax *)self);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->forest);

@@ -237,7 +237,7 @@ Core *Core_new(void)
 	InteractiveObject_fields((InteractiveObject *)self);
 	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
 	Sprite_fields((Sprite *)self);
-	AS3_STORE_WB(const char *, self->junk, "FlxGame_junk");
+	AS3_STORE_FIELD(const char *, self, self->junk, "FlxGame_junk");
 	self->_soundTrayTimer = NAN;
 	AS3_STORE_WB_ANY(self->_replayCallback, ANY_NULL);
 	Core_ctor(self);
@@ -514,7 +514,7 @@ void Core_closeScores(void)
 void Core_ScoreShowDist(void)
 {
 	Core_closeScores();
-	AS3_STORE_WB(const char *, AS3_NN(ScoreBrowser *, Core_MCscore)->scoreBoardName, "Distance");
+	AS3_STORE_FIELD(const char *, AS3_NN(ScoreBrowser *, Core_MCscore), AS3_NN(ScoreBrowser *, Core_MCscore)->scoreBoardName, "Distance");
 	ScoreBrowser_loadScores((ScoreBrowser *)Core_MCscore);
 	AS3_NN(ScoreBrowser *, Core_MCscore)->visible = true;
 }
@@ -522,7 +522,7 @@ void Core_ScoreShowDist(void)
 void Core_ScoreShowTime(void)
 {
 	Core_closeScores();
-	AS3_STORE_WB(const char *, AS3_NN(ScoreBrowser *, Core_MCscore)->scoreBoardName, "Flawless");
+	AS3_STORE_FIELD(const char *, AS3_NN(ScoreBrowser *, Core_MCscore), AS3_NN(ScoreBrowser *, Core_MCscore)->scoreBoardName, "Flawless");
 	ScoreBrowser_loadScores((ScoreBrowser *)Core_MCscore);
 	AS3_NN(ScoreBrowser *, Core_MCscore)->visible = true;
 }
@@ -539,7 +539,7 @@ void Core_create(Core *self, Event *param1)
 	SUPER(FlxGame_create((FlxGame *)self, param1));
 	Core_NGAPIInit();
 	Core_MCscore = ScoreBrowser_new();
-	AS3_STORE_WB(const char *, AS3_NN(ScoreBrowser *, Core_MCscore)->period, ScoreBoard_ALL_TIME);
+	AS3_STORE_FIELD(const char *, AS3_NN(ScoreBrowser *, Core_MCscore), AS3_NN(ScoreBrowser *, Core_MCscore)->period, ScoreBoard_ALL_TIME);
 	AS3_NN(ScoreBrowser *, Core_MCscore)->x = 51;
 	AS3_NN(ScoreBrowser *, Core_MCscore)->y = 6;
 	AS3_NN(ScoreBrowser *, Core_MCscore)->visible = false;

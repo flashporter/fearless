@@ -36,8 +36,8 @@ BevelFilterPlugin *BevelFilterPlugin_new(void)
 void BevelFilterPlugin_ctor(BevelFilterPlugin *self)
 {
 	SUPER(FilterPlugin_ctor((FilterPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "bevelFilter");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("bevelFilter")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "bevelFilter");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("bevelFilter")));
 }
 
 bool BevelFilterPlugin_onInitTween(BevelFilterPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -47,7 +47,7 @@ bool BevelFilterPlugin_onInitTween(BevelFilterPlugin *self, Any param1, Any para
 	BitmapFilter *_t3;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_WB(const void *, self->_type, &BevelFilter_class);
+	AS3_STORE_FIELD(const void *, self, self->_type, &BevelFilter_class);
 	_t1 = param2, _t3 = (BitmapFilter *)BevelFilter_new(0, 0, 16777215, 0.5, 0, 0.5, 2, 2, 0, ((_t2 = AS3_INT(any_to_num(dyn_get_site(&_dx1, &BevelFilterPlugin_class, param2, "quality")))), (_t2 != 0) ? _t2 : 2), "inner", false), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t3, BevelFilterPlugin__propNames);
 	return true;
 	return false;

@@ -70,10 +70,10 @@ SimpleButton *SimpleButton_new(DisplayObject *upState, DisplayObject *overState,
 void SimpleButton_ctor(SimpleButton *self, DisplayObject *upState, DisplayObject *overState, DisplayObject *downState, DisplayObject *hitTestState)
 {
 	SUPER(InteractiveObject_ctor((InteractiveObject *)self));
-	AS3_STORE_WB(DisplayObject *, self->upState, upState);
-	AS3_STORE_WB(DisplayObject *, self->overState, overState);
-	AS3_STORE_WB(DisplayObject *, self->downState, downState);
-	AS3_STORE_WB(DisplayObject *, self->hitTestState, hitTestState);
+	AS3_STORE_FIELD(DisplayObject *, self, self->upState, upState);
+	AS3_STORE_FIELD(DisplayObject *, self, self->overState, overState);
+	AS3_STORE_FIELD(DisplayObject *, self, self->downState, downState);
+	AS3_STORE_FIELD(DisplayObject *, self, self->hitTestState, hitTestState);
 }
 
 bool SimpleButton_get_enabled(SimpleButton *self)

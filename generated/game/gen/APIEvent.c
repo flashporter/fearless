@@ -56,10 +56,10 @@ void APIEvent_ctor(APIEvent *self, const char *param1, Any param2, const char *p
 {
 	SUPER(Event_ctor((Event *)self, param1, false, false));
 	if ((!(as3_str_truthy(param3)) || as3_streq(param3, "")) || as3_streq(param3, APIEvent_ERROR_NONE)) {
-		AS3_STORE_WB(const char *, self->_error, APIEvent_ERROR_NONE);
+		AS3_STORE_FIELD(const char *, self, self->_error, APIEvent_ERROR_NONE);
 		self->_success = true;
 	} else {
-		AS3_STORE_WB(const char *, self->_error, param3);
+		AS3_STORE_FIELD(const char *, self, self->_error, param3);
 		self->_success = false;
 	}
 	if (any_to_bool(param2)) {

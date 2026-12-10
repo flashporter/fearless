@@ -71,9 +71,9 @@ void LoaderMax_ctor(LoaderMax *self, Any param1)
 	int32_t _loc2_ = 0;
 	_loc2_ = 0;
 	SUPER(LoaderCore_ctor((LoaderCore *)self, param1));
-	AS3_STORE_WB(const char *, self->_type, "LoaderMax");
-	AS3_STORE_WB(As3List *, self->_loaders, List_new());
-	AS3_STORE_WB(As3Dict *, self->_activeLoaders, Dict_new());
+	AS3_STORE_FIELD(const char *, self, self->_type, "LoaderMax");
+	AS3_STORE_FIELD(As3List *, self, self->_loaders, List_new());
+	AS3_STORE_FIELD(As3Dict *, self, self->_activeLoaders, Dict_new());
 	self->skipFailed = !any_eq(dyn_get_site(&_dx1, NULL, self->vars, "skipFailed"), any_bool(false));
 	self->skipPaused = !any_eq(dyn_get_site(&_dx2, NULL, self->vars, "skipPaused"), any_bool(false));
 	self->autoLoad = any_eq(dyn_get_site(&_dx3, NULL, self->vars, "autoLoad"), any_bool(true));
@@ -266,7 +266,7 @@ void LoaderMax__dump(LoaderMax *self, int32_t param1, int32_t param2, bool param
 		if (as3_is(any_to_inst(dyn_get_site(&_dx10, NULL, self->vars, "requireWithRoot")), &DisplayObject_class)) {
 			dyn_delete(any_obj((*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__rootLookup))), dyn_get_site(&_dx11, NULL, self->vars, "requireWithRoot"));
 		}
-		AS3_STORE_WB(As3Dict *, self->_activeLoaders, NULL);
+		AS3_STORE_FIELD(As3Dict *, self, self->_activeLoaders, NULL);
 	}
 	if (param1 <= 1) {
 		LoaderMax__cancelActiveLoaders((LoaderMax *)self);

@@ -59,7 +59,7 @@ void FlxTextAuto_ctor(FlxTextAuto *self, Number param1, Number param2, uint32_t 
 	Number _t1;
 	Number _t2;
 	_t1 = (self->ox = param1), _t2 = (self->oy = param2), SUPER(FlxText_ctor((FlxText *)self, _t1, _t2, param3, param4, true));
-	AS3_STORE_WB(FlxSprite *, self->bkg, param5);
+	AS3_STORE_FIELD(FlxSprite *, self, self->bkg, param5);
 }
 
 FlxTextAuto *FlxTextAuto_hasState(FlxTextAuto *self, uint32_t param1)

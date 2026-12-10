@@ -39,8 +39,8 @@ DropShadowFilterPlugin *DropShadowFilterPlugin_new(void)
 void DropShadowFilterPlugin_ctor(DropShadowFilterPlugin *self)
 {
 	SUPER(FilterPlugin_ctor((FilterPlugin *)self));
-	AS3_STORE_WB(const char *, self->propName, "dropShadowFilter");
-	AS3_STORE_WB(As3List *, self->overwriteProps, LIST(any_str("dropShadowFilter")));
+	AS3_STORE_FIELD(const char *, self, self->propName, "dropShadowFilter");
+	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, LIST(any_str("dropShadowFilter")));
 }
 
 bool DropShadowFilterPlugin_onInitTween(DropShadowFilterPlugin *self, Any param1, Any param2, TweenLite *param3)
@@ -51,7 +51,7 @@ bool DropShadowFilterPlugin_onInitTween(DropShadowFilterPlugin *self, Any param1
 	BitmapFilter *_t4;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_WB(const void *, self->_type, &DropShadowFilter_class);
+	AS3_STORE_FIELD(const void *, self, self->_type, &DropShadowFilter_class);
 	_t1 = param2, _t4 = (BitmapFilter *)(_t3 = ((_t2 = AS3_INT(any_to_num(dyn_get_site(&_dx1, &DropShadowFilterPlugin_class, param2, "quality")))), (_t2 != 0) ? _t2 : 2), DropShadowFilter_new(0, 45, 0, 0, 0, 0, 1, _t3, dyn_bool_site(&_dx2, &DropShadowFilterPlugin_class, param2, "inner"), dyn_bool_site(&_dx3, &DropShadowFilterPlugin_class, param2, "knockout"), dyn_bool_site(&_dx4, &DropShadowFilterPlugin_class, param2, "hideObject"))), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t4, DropShadowFilterPlugin__propNames);
 	return true;
 	return false;

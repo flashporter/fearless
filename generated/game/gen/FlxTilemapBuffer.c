@@ -31,17 +31,17 @@ void FlxTilemapBuffer_ctor(FlxTilemapBuffer *self, Number param1, Number param2,
 	if (self->rows > param4) {
 		self->rows = param4;
 	}
-	AS3_STORE_WB(BitmapData *, self->_pixels, BitmapData_new(AS3_INT((self->columns * param1)), AS3_INT((self->rows * param2)), true, 0));
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new(AS3_INT((self->columns * param1)), AS3_INT((self->rows * param2)), true, 0));
 	self->width = self->_pixels->width;
 	self->height = self->_pixels->height;
-	AS3_STORE_WB(Rectangle *, self->_flashRect, Rectangle_alloc(0, 0, self->width, self->height));
+	AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, Rectangle_alloc(0, 0, self->width, self->height));
 	self->dirty = true;
 }
 
 void FlxTilemapBuffer_destroy(FlxTilemapBuffer *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(BitmapData *, self->_pixels, NULL);
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, NULL);
 }
 
 void FlxTilemapBuffer_fill(FlxTilemapBuffer *self, uint32_t param1)

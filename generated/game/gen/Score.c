@@ -18,10 +18,10 @@ void Score_ctor(Score *self, uint32_t param1, const char *param2, const char *pa
 {
 	/* super() */ (void)0;
 	self->_rank = param1;
-	AS3_STORE_WB(const char *, self->_username, param2);
-	AS3_STORE_WB(const char *, self->_score, param3);
+	AS3_STORE_FIELD(const char *, self, self->_username, param2);
+	AS3_STORE_FIELD(const char *, self, self->_score, param3);
 	self->_numericValue = param4;
-	AS3_STORE_WB(const char *, self->_tag, param5);
+	AS3_STORE_FIELD(const char *, self, self->_tag, param5);
 }
 
 Number Score_get_numericValue(Score *self)

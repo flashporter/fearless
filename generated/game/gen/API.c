@@ -297,10 +297,10 @@ void API_connect(DisplayObject *param1, const char *param2, const char *param3, 
 		return;
 	}
 	(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str(AS3_CAT("====== Newgrounds API v", API_VERSION, " ======"))));
-	AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->connectionState, APIConnection_CONNECTING);
+	AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->connectionState, APIConnection_CONNECTING);
 	API__root = param1;
 	API__movieVersion = param4;
-	AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->apiId, param2);
+	AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->apiId, param2);
 	_loc5_ = AS3_UINT(as3_str_indexOf(AS3_NN(const char *, param2), ":", 0));
 	if ((int64_t)_loc5_ != (int64_t)(-1)) {
 		AS3_NN(APIConnection *, API__connection)->trackerId = AS3_UINT(as3_str_num(as3_str_substring(AS3_NN(const char *, param2), 0, (Number)(_loc5_))));
@@ -312,7 +312,7 @@ void API_connect(DisplayObject *param1, const char *param2, const char *param3, 
 		API_dispatchEvent(APIEvent_API_CONNECTED, any_bool(false), APIEvent_ERROR_INVALID_ARGUMENT);
 		return;
 	}
-	AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->encryptionKey, param3);
+	AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->encryptionKey, param3);
 	AS3_NN(APIConnection *, API__connection)->initialized = true;
 	if (!(DisplayObject_get_loaderInfo(API__root) != NULL)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logWarning(LIST(any_str("The root DisplayObject is currently not on the stage. Connection will be completed once it is added to stage.")));
@@ -337,7 +337,7 @@ void API_doConnect(Any param1)
 	if (as3_streq(API__debugMode, API_RELEASE_MODE)) {
 		if (any_to_bool(param1)) {
 			if (dyn_bool_site(&_dx3, &API_class, param1, "NewgroundsAPI_UserName")) {
-				AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->username, any_coerce_str(dyn_get_site(&_dx4, &API_class, param1, "NewgroundsAPI_UserName")));
+				AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->username, any_coerce_str(dyn_get_site(&_dx4, &API_class, param1, "NewgroundsAPI_UserName")));
 			}
 			if (dyn_bool_site(&_dx5, &API_class, param1, "NewgroundsAPI_UserID")) {
 				AS3_NN(APIConnection *, API__connection)->userId = AS3_UINT(any_to_num(dyn_get_site(&_dx6, &API_class, param1, "NewgroundsAPI_UserID")));
@@ -349,7 +349,7 @@ void API_doConnect(Any param1)
 				AS3_NN(APIConnection *, API__connection)->userpageFormat = AS3_UINT(any_to_num(dyn_get_site(&_dx10, &API_class, param1, "NewgroundsAPI_UserpageFormat")));
 			}
 			if (dyn_bool_site(&_dx11, &API_class, param1, "NewgroundsAPI_SessionID")) {
-				AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->sessionId, any_coerce_str(dyn_get_site(&_dx12, &API_class, param1, "NewgroundsAPI_SessionID")));
+				AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->sessionId, any_coerce_str(dyn_get_site(&_dx12, &API_class, param1, "NewgroundsAPI_SessionID")));
 			}
 			if (dyn_bool_site(&_dx13, &API_class, param1, "NewgroundsAPI_SaveGroupID")) {
 				API__requestedSaveGroupId = AS3_UINT(any_to_num(dyn_get_site(&_dx14, &API_class, param1, "NewgroundsAPI_SaveGroupID")));
@@ -364,9 +364,9 @@ void API_doConnect(Any param1)
 			AS3_NN(APIConnection *, API__connection)->publisherId = 1;
 		}
 		if (as3_streq(API__debugMode, API_DEBUG_MODE_LOGGED_IN)) {
-			AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->sessionId, "D3bu64p1U53R");
+			AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->sessionId, "D3bu64p1U53R");
 			AS3_NN(APIConnection *, API__connection)->userId = 10;
-			AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->username, "API-Debugger");
+			AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->username, "API-Debugger");
 		}
 	}
 	APIConnection_sendSimpleCommand((APIConnection *)API__connection, "connectMovie", any_fn(NULL, (void *)API_onConnect), any_obj(Dict_of(3, "host", any_str(AS3_NN(APIConnection *, API__connection)->hostDomain), "movie_version", any_str(API__movieVersion), "publisher_id", any_num(AS3_NN(APIConnection *, API__connection)->publisherId))), any_obj(NULL));
@@ -565,7 +565,7 @@ void API_onMetadataLoaded(APIEvent *param1)
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logInternal(LIST(any_str(AS3_CAT("Image file path: ", API__imageFilePath))));
 	}
 	(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str("Connection complete!")));
-	AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->connectionState, APIConnection_CONNECTED);
+	AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->connectionState, APIConnection_CONNECTED);
 	API_dispatchEvent(APIEvent_API_CONNECTED, any_obj(Dict_of(2, "movieName", any_str(API__movieName), "newVersion", any_bool(API__newVersion))), NULL);
 	if ((API__requestedSaveFileId != 0) && (API__requestedSaveGroupId != 0)) {
 		API_addEventListener(APIEvent_FILE_LOADED, any_fn(NULL, (void *)API_onRequestedFileLoaded), 0, true);
@@ -637,7 +637,7 @@ void API_onUserSignedIn(APIEvent *volatile param1)
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
 				if (dyn_bool_site(&_dx77, &API_class, _loc2_, "NewgroundsAPI_UserName")) {
-					AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->username, any_coerce_str(dyn_get_site(&_dx78, &API_class, _loc2_, "NewgroundsAPI_UserName")));
+					AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->username, any_coerce_str(dyn_get_site(&_dx78, &API_class, _loc2_, "NewgroundsAPI_UserName")));
 				}
 				if (dyn_bool_site(&_dx79, &API_class, _loc2_, "NewgroundsAPI_UserID")) {
 					AS3_NN(APIConnection *, API__connection)->userId = AS3_UINT(any_to_num(dyn_get_site(&_dx80, &API_class, _loc2_, "NewgroundsAPI_UserID")));
@@ -646,7 +646,7 @@ void API_onUserSignedIn(APIEvent *volatile param1)
 					AS3_NN(APIConnection *, API__connection)->publisherId = AS3_UINT(any_to_num(dyn_get_site(&_dx82, &API_class, _loc2_, "NewgroundsAPI_PublisherID")));
 				}
 				if (dyn_bool_site(&_dx83, &API_class, _loc2_, "NewgroundsAPI_SessionID")) {
-					AS3_STORE_WB(const char *, AS3_NN(APIConnection *, API__connection)->sessionId, any_coerce_str(dyn_get_site(&_dx84, &API_class, _loc2_, "NewgroundsAPI_SessionID")));
+					AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->sessionId, any_coerce_str(dyn_get_site(&_dx84, &API_class, _loc2_, "NewgroundsAPI_SessionID")));
 				}
 				APIConnection_sendSimpleCommand((APIConnection *)API__connection, "preloadSettings", any_fn(NULL, (void *)API_onMetadataLoaded), any_obj(Dict_of(2, "publisher_id", any_num(AS3_NN(APIConnection *, API__connection)->publisherId), "user_id", any_num(AS3_NN(APIConnection *, API__connection)->userId))), any_obj(NULL));
 				as3_try_leave();
