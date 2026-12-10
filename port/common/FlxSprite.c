@@ -111,7 +111,7 @@ static bool Fear_tip(const FlxSprite *self)
 	return Core_Tooltip != NULL && ((const void *)self == (const void *)Core_Tooltip->tip || (const void *)self == (const void *)Core_Tooltip->tip2);
 }
 
-/* as2c-base: fda33a9b47fc */
+/* as2c-base: 9a34f82b7da7 */
 void FlxSprite_draw(FlxSprite *self)
 {
 	if (Fear_tip(self)) {
