@@ -1,0 +1,26 @@
+{
+ "why": [
+  "the console's wording of the game's own texts (tools/as2c/lang.py; was port/texts.json): the game's texts name the mouse and keyboard keys; on the console they name its buttons and the touch screen (port.json keys: A is Z, B is X, a touch is the mouse). ADAPTATION: the console has no keyboard and no mouse.",
+  "EscapeState.CreateMenu#27: the upgrades are bought by touching them",
+  "EscapeState.ChangeControl#1, EscapeState.ChangeControl#6: made at run time as ' Jump: Z': the whole text",
+  "EscapeState.ChangeControl#3, EscapeState.ChangeControl#8: made at run time as 'Sword: X': the whole text",
+  "EscapeState.ChangeControl#10, #11: a button, not a key"
+ ],
+ "code": {
+  "EscapeState.ChangeControl#1": {
+   "whole": " Jump: A"
+  },
+  "EscapeState.ChangeControl#10": "Press Any Button",
+  "EscapeState.ChangeControl#11": "Press Any Button",
+  "EscapeState.ChangeControl#3": {
+   "whole": "Sword: B"
+  },
+  "EscapeState.ChangeControl#6": {
+   "whole": " Jump: A"
+  },
+  "EscapeState.ChangeControl#8": {
+   "whole": "Sword: B"
+  },
+  "EscapeState.CreateMenu#27": "Tap to Spend"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "why": "the code's text of each id the tables name, written by port.py lang-scan: do not edit",
+ "code": {
+  "EscapeState.ChangeControl#1": " Jump: ",
+  "EscapeState.ChangeControl#10": "Press Any Key",
+  "EscapeState.ChangeControl#11": "Press Any Key",
+  "EscapeState.ChangeControl#3": "Sword: ",
+  "EscapeState.ChangeControl#6": " Jump: ",
+  "EscapeState.ChangeControl#8": "Sword: ",
+  "EscapeState.CreateMenu#27": "Click to Spend"
+ }
+}
