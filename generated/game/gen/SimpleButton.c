@@ -15,6 +15,7 @@ static const GameVT SimpleButton_gvt = {
 	.DisplayObject_contentRect = (void *)DisplayObject_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
 	.DisplayObject_renderContent = (void *)SimpleButton_renderContent,
+	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
