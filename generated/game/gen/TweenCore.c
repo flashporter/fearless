@@ -79,7 +79,7 @@ void TweenCore_ctor(TweenCore *self, Number param1, Any param2)
 		(TweenLite_inited ? (void)0 : TweenLite_static_init()), TweenLite_initClass();
 		TweenCore__classInitted = true;
 	}
-	_loc3_ = ((SimpleTimeline *)any_to_obj((as3_is(any_to_inst(dyn_get_site(&_dx11, NULL, self->vars, "timeline")), &SimpleTimeline_class) ? dyn_get_site(&_dx9, NULL, self->vars, "timeline") : any_obj(((dyn_bool_site(&_dx10, NULL, self->vars, "useFrames") ? TweenLite_rootFramesTimeline : TweenLite_rootTimeline))))));
+	_loc3_ = AS3_ANY_TO(SimpleTimeline *, (as3_is(any_to_inst(dyn_get_site(&_dx11, NULL, self->vars, "timeline")), &SimpleTimeline_class) ? dyn_get_site(&_dx9, NULL, self->vars, "timeline") : any_obj(((dyn_bool_site(&_dx10, NULL, self->vars, "useFrames") ? TweenLite_rootFramesTimeline : TweenLite_rootTimeline)))), &SimpleTimeline_class);
 	SimpleTimeline_insert((SimpleTimeline *)_loc3_, self, any_num(AS3_NN(SimpleTimeline *, _loc3_)->cachedTotalTime));
 	if (dyn_bool_site(&_dx12, NULL, self->vars, "reversed")) {
 		self->cachedReversed = true;

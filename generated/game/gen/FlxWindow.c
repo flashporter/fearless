@@ -101,7 +101,7 @@ void FlxWindow_ctor(FlxWindow *self, const char *param1, Number param2, Number p
 	TextField_set_text(self->_title, param1);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_title);
 	if (self->_resizable) {
-		AS3_STORE_FIELD(Bitmap *, self, self->_handle, ((Bitmap *)any_to_obj(as3_newv(self->ImgHandle, 0, NULL))));
+		AS3_STORE_FIELD(Bitmap *, self, self->_handle, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgHandle, 0, NULL), &Bitmap_class));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_handle);
 	}
 	if (((int64_t)self->_width != (int64_t)0) || ((int64_t)self->_height != (int64_t)0)) {

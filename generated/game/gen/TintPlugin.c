@@ -94,7 +94,7 @@ void TintPlugin_set_changeFactor(TintPlugin *self, Number param1)
 		_loc2_ = Transform_get_colorTransform(self->_transform);
 		_loc4_ = (int32_t)(AS3_NN(As3List *, self->_tweens)->length);
 		while (--_loc4_ > (-1)) {
-			_loc3_ = ((PropTween *)List_getObj(self->_tweens, _loc4_));
+			_loc3_ = AS3_ITEM_TO(PropTween *, List_get(self->_tweens, _loc4_), List_getObj(self->_tweens, _loc4_), &PropTween_class);
 			dyn_index_set_in(NULL, any_raw(_loc2_), any_str(AS3_NN(PropTween *, _loc3_)->property), any_num((AS3_NN(PropTween *, _loc3_)->start + (AS3_NN(PropTween *, _loc3_)->change * param1))));
 		}
 		Transform_set_colorTransform(self->_transform, _loc2_);

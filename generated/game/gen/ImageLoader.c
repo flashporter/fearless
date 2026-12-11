@@ -71,7 +71,7 @@ void ImageLoader__load(ImageLoader *self)
 		_loc1_ = LoaderMax_getChildren((LoaderMax *)LoaderCore__globalRootLoader, true, true);
 		_loc3_ = (int32_t)(AS3_NN(As3List *, _loc1_)->length);
 		while (--_loc3_ > (-1)) {
-			_loc2_ = ((LoaderItem *)List_getObj(_loc1_, _loc3_));
+			_loc2_ = AS3_ITEM_TO(LoaderItem *, List_get(_loc1_, _loc3_), List_getObj(_loc1_, _loc3_), &LoaderItem_class);
 			if ((((as3_streq(LoaderItem_get_url(_loc2_), self->_url) && ((void *)_loc2_ != (void *)self)) && (V_LoaderCore_get_status(_loc2_) == LoaderStatus_COMPLETED)) && as3_is((void *)_loc2_, &ImageLoader_class)) && as3_is(any_to_inst(DisplayObjectLoader_get_rawContent((DisplayObjectLoader *)((ImageLoader *)as3_cast((void *)_loc2_, &ImageLoader_class)))), &Bitmap_class)) {
 				V_LoaderItem__closeStream(self);
 				AS3_STORE_WB_ANY(self->_content, any_obj((_t1 = ((BitmapData *)any_to_obj(dyn_get_site(&_dx2, &ImageLoader_class, DisplayObjectLoader_get_rawContent((DisplayObjectLoader *)((ImageLoader *)as3_cast((void *)_loc2_, &ImageLoader_class))), "bitmapData"))), Bitmap_new(_t1, "auto", !any_eq(dyn_get_site(&_dx3, &ImageLoader_class, self->vars, "smoothing"), any_bool(false))))));

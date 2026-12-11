@@ -187,7 +187,7 @@ FlxBasic *FlxGroup_recycle(FlxGroup *self, const void *param1)
 			}
 			return FlxGroup_add((FlxGroup *)self, AS3_AS(any_to_inst(as3_newv(param1, 0, NULL)), FlxBasic));
 		}
-		_loc2_ = ((FlxBasic *)(_t1 = self->members, _t2 = self->_marker++, List_getObj(_t1, (int32_t)(_t2))));
+		_loc2_ = AS3_ITEM_TO(FlxBasic *, (_t1 = self->members, _t2 = self->_marker++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->members, _t2 = self->_marker++, List_getObj(_t1, (int32_t)(_t2))), &FlxBasic_class);
 		if (self->_marker >= self->_maxSize) {
 			self->_marker = 0;
 		}

@@ -80,7 +80,7 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 		List_set(_loc4_, self->_index, any_obj(param2));
 		dyn_set_site(&_dx7, NULL, self->_target, "filters", any_obj(_loc4_));
 	}
-	AS3_STORE_FIELD(BitmapFilter *, self, self->_filter, ((BitmapFilter *)List_getObj(_loc4_, self->_index)));
+	AS3_STORE_FIELD(BitmapFilter *, self, self->_filter, AS3_ITEM_TO(BitmapFilter *, List_get(_loc4_, self->_index), List_getObj(_loc4_, self->_index), &BitmapFilter_class));
 	if (any_eq(dyn_get_site(&_dx8, NULL, _loc8_, "remove"), any_bool(true))) {
 		self->_remove = true;
 		AS3_STORE_WB_ANY(self->onComplete, any_fn(self, (void *)FilterPlugin_onCompleteTween));
@@ -137,7 +137,7 @@ void FilterPlugin_set_changeFactor(FilterPlugin *self, Number param1)
 	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_tweens)->length);
 	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_dx11, NULL, self->_target, "filters")));
 	while (as3_truthy(_loc2_--)) {
-		_loc3_ = ((PropTween *)List_getObj(self->_tweens, AS3_INT(_loc2_)));
+		_loc3_ = AS3_ITEM_TO(PropTween *, List_get(self->_tweens, AS3_INT(_loc2_)), List_getObj(self->_tweens, AS3_INT(_loc2_)), &PropTween_class);
 		dyn_index_set_in(NULL, AS3_NN(PropTween *, _loc3_)->target, any_str(AS3_NN(PropTween *, _loc3_)->property), any_num((AS3_NN(PropTween *, _loc3_)->start + (AS3_NN(PropTween *, _loc3_)->change * param1))));
 	}
 	if (!(as3_is_value(List_get(_loc4_, self->_index), any_classref(self->_type)))) {

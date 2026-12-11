@@ -587,7 +587,7 @@ void API_disconnect(void)
 	for (_l1 = any_values(API__medals), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((Medal *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(Medal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Medal_class);
 		V_EventDispatcher_removeEventListener(_loc1_, APIEvent_MEDAL_UNLOCKED, any_fn(NULL, (void *)API_onMedalUnlocked), false);
 		V_EventDispatcher_removeEventListener(_loc1_, APIEvent_MEDAL_UNLOCK_CONFIRMED, any_fn(NULL, (void *)API_onMedalUnlockConfirmed), false);
 	}
@@ -681,7 +681,7 @@ void API_loadCustomLink(const char *param1)
 
 Medal *API_getMedal(const char *param1)
 {
-	return ((Medal *)any_to_obj(dyn_index_in(&API_class, API__medals, any_str(param1))));
+	return AS3_ANY_TO(Medal *, dyn_index_in(&API_class, API__medals, any_str(param1)), &Medal_class);
 	return NULL;
 }
 
@@ -691,7 +691,7 @@ void API_unlockMedal(const char *param1)
 	if (!(API_assertConnected(NULL))) {
 		return;
 	}
-	_loc2_ = ((Medal *)any_to_obj(dyn_index_in(&API_class, API__medals, any_str(param1))));
+	_loc2_ = AS3_ANY_TO(Medal *, dyn_index_in(&API_class, API__medals, any_str(param1)), &Medal_class);
 	if (!(_loc2_ != NULL)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("No medal named \"", param1, "\" was found."))));
 		return;
@@ -754,7 +754,7 @@ void API_clearLocalMedals(void)
 	for (_l1 = any_values(API__medals), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((Medal *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(Medal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Medal_class);
 		Medal_setUnlocked((Medal *)_loc1_, false);
 	}
 	if (!(API_get_hasUserSession())) {
@@ -767,7 +767,7 @@ ScoreBoard *API_getScoreBoard(const char *param1)
 	if (!(API_assertConnected(NULL))) {
 		return NULL;
 	}
-	return ((ScoreBoard *)any_to_obj(dyn_index_in(&API_class, API__scoreBoards, any_str(param1))));
+	return AS3_ANY_TO(ScoreBoard *, dyn_index_in(&API_class, API__scoreBoards, any_str(param1)), &ScoreBoard_class);
 	return NULL;
 }
 
@@ -777,7 +777,7 @@ ScoreBoard *API_loadScores(const char *param1, const char *param2, uint32_t para
 	if (!(API_assertConnected(NULL))) {
 		return NULL;
 	}
-	_loc6_ = ((ScoreBoard *)any_to_obj(dyn_index_in(&API_class, API__scoreBoards, any_str(param1))));
+	_loc6_ = AS3_ANY_TO(ScoreBoard *, dyn_index_in(&API_class, API__scoreBoards, any_str(param1)), &ScoreBoard_class);
 	if (!(_loc6_ != NULL)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("No scoreboard named \"", param1, "\" was found."))));
 		API_dispatchEvent(APIEvent_SCORES_LOADED, any_obj(NULL), APIEvent_ERROR_INVALID_ARGUMENT);
@@ -803,7 +803,7 @@ void API_postScore(const char *param1, Number param2, const char *param3)
 		API_dispatchEvent(APIEvent_SCORE_POSTED, any_obj(NULL), APIEvent_ERROR_NOT_LOGGED_IN);
 		return;
 	}
-	_loc4_ = ((ScoreBoard *)any_to_obj(dyn_index_in(&API_class, API__scoreBoards, any_str(param1))));
+	_loc4_ = AS3_ANY_TO(ScoreBoard *, dyn_index_in(&API_class, API__scoreBoards, any_str(param1)), &ScoreBoard_class);
 	if (!(_loc4_ != NULL)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("No scoreboard named \"", param1, "\" was found."))));
 		API_dispatchEvent(APIEvent_SCORE_POSTED, any_obj(NULL), APIEvent_ERROR_INVALID_ARGUMENT);
@@ -817,7 +817,7 @@ SaveGroup *API_getSaveGroup(const char *param1)
 	if (!(API_assertConnected(NULL))) {
 		return NULL;
 	}
-	return ((SaveGroup *)any_to_obj(dyn_index_in(&API_class, API__saveGroups, any_str(param1))));
+	return AS3_ANY_TO(SaveGroup *, dyn_index_in(&API_class, API__saveGroups, any_str(param1)), &SaveGroup_class);
 	return NULL;
 }
 
@@ -830,7 +830,7 @@ SaveGroup *API_getSaveGroupById(uint32_t param1)
 	for (_l1 = any_values(API__saveGroups), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((SaveGroup *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(SaveGroup *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SaveGroup_class);
 		if (SaveGroup_get_id(_loc2_) == param1) {
 			return _loc2_;
 		}
@@ -972,12 +972,12 @@ bool API_saveLocal(const char *volatile param1, Any volatile param2)
 			if (!(any_to_bool(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId))))) {
 				_t2 = API__sharedObjects, _t3 = saveId, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(sharedObjectName, NULL, false)), dyn_index_set_in(&API_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObject = ((SharedObject *)any_to_obj(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId))));
+			sharedObject = AS3_ANY_TO(SharedObject *, dyn_index_in(&API_class, API__sharedObjects, any_str(saveId)), &SharedObject_class);
 			dyn_set_site(&_dx88, &API_class, AS3_NN(SharedObject *, sharedObject)->data, "data", any_str(API_encodeData(saveData)));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str("Unable to save local data."), any_obj(error)));
 			return false;
@@ -1011,7 +1011,7 @@ Any API_loadLocal(const char *volatile param1)
 			if (!(any_to_bool(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId))))) {
 				_t2 = API__sharedObjects, _t3 = saveId, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(sharedObjectName, NULL, false)), dyn_index_set_in(&API_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObject = ((SharedObject *)any_to_obj(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId))));
+			sharedObject = AS3_ANY_TO(SharedObject *, dyn_index_in(&API_class, API__sharedObjects, any_str(saveId)), &SharedObject_class);
 			if (((sharedObject != NULL) && any_to_bool(AS3_NN(SharedObject *, sharedObject)->data)) && dyn_bool_site(&_dx89, &API_class, AS3_NN(SharedObject *, sharedObject)->data, "data")) {
 				{ Any _ret = API_decodeData(any_coerce_str(dyn_get_site(&_dx90, &API_class, AS3_NN(SharedObject *, sharedObject)->data, "data")));
 				as3_try_leave();
@@ -1023,7 +1023,7 @@ Any API_loadLocal(const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str("Unable to load local data."), any_obj(error)));
 		}
@@ -1070,7 +1070,7 @@ Any API_decodeData(const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -1120,12 +1120,12 @@ void API_checkRootLoaderInfo(Event *volatile param1)
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
 				while (any_to_bool(AS3_NN(LoaderInfo *, loaderInfo)->loader)) {
-					loaderInfo = ((LoaderInfo *)any_to_obj(dyn_get_site(&_dx91, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo")));
+					loaderInfo = AS3_ANY_TO(LoaderInfo *, dyn_get_site(&_dx91, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo"), &LoaderInfo_class);
 				}
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try1.error));
+				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)error;
 				return;
 			}

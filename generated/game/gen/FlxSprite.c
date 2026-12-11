@@ -102,7 +102,7 @@ void FlxSprite_destroy(FlxSprite *self)
 		_loc2_ = 0;
 		_loc3_ = AS3_NN(As3List *, self->_animations)->length;
 		while (_loc2_ < _loc3_) {
-			_loc1_ = ((FlxAnim *)(_t1 = self->_animations, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))));
+			_loc1_ = AS3_ITEM_TO(FlxAnim *, (_t1 = self->_animations, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->_animations, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))), &FlxAnim_class);
 			if (_loc1_ != NULL) {
 				FlxAnim_destroy((FlxAnim *)_loc1_);
 			}
@@ -358,7 +358,7 @@ void FlxSprite_draw(FlxSprite *self)
 	_loc2_ = 0;
 	_loc3_ = AS3_NN(As3List *, self->cameras)->length;
 	while (_loc2_ < _loc3_) {
-		_loc1_ = ((FlxCamera *)(_t1 = self->cameras, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))));
+		_loc1_ = AS3_ITEM_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->cameras, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))), &FlxCamera_class);
 		if (V_FlxObject_onScreen(self, _loc1_)) {
 			AS3_NN(FlxPoint *, self->_point)->x = ((_t3 = self->x, (_t3 - AS3_INT((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, _loc1_)->scroll)->x * AS3_NN(FlxPoint *, self->scrollFactor)->x)))) - AS3_NN(FlxPoint *, self->offset)->x);
 			AS3_NN(FlxPoint *, self->_point)->y = ((_t4 = self->y, (_t4 - AS3_INT((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, _loc1_)->scroll)->y * AS3_NN(FlxPoint *, self->scrollFactor)->y)))) - AS3_NN(FlxPoint *, self->offset)->y);
@@ -516,7 +516,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2, Number par
 	_loc5_ = AS3_NN(As3List *, self->_animations)->length;
 	while (_loc4_ < _loc5_) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_get(self->_animations, (int32_t)(_loc4_)), "name")), param1)) {
-			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, ((FlxAnim *)List_getObj(self->_animations, (int32_t)(_loc4_))));
+			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, AS3_ITEM_TO(FlxAnim *, List_get(self->_animations, (int32_t)(_loc4_)), List_getObj(self->_animations, (int32_t)(_loc4_)), &FlxAnim_class));
 			if (param3 > 0) {
 				AS3_NN(FlxAnim *, self->_curAnim)->delay = param3;
 			}

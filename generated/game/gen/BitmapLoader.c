@@ -169,7 +169,7 @@ void BitmapLoader_onLoadComplete(BitmapLoader *self, Event *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &SecurityError_class)) {
-			SecurityError *error = ((SecurityError *)any_to_obj(_try1.error));
+			SecurityError *error = AS3_ANY_TO(SecurityError *, _try1.error, &SecurityError_class);
 			(void)error;
 			if (bitmapData != NULL) {
 				BitmapData_dispose((BitmapData *)bitmapData);

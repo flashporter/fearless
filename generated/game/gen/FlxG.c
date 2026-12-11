@@ -238,7 +238,7 @@ const char *FlxG_stopRecording(void)
 
 void FlxG_resetState(void)
 {
-	AS3_STORE_FIELD(FlxState *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_requestedState, ((FlxState *)any_to_obj(as3_newv((FlxU_getClass(FlxU_getClassName(any_obj(AS3_NN(FlxGame *, FlxG__game)->_state), false))), 0, NULL))));
+	AS3_STORE_FIELD(FlxState *, AS3_NN(FlxGame *, FlxG__game), AS3_NN(FlxGame *, FlxG__game)->_requestedState, AS3_ANY_TO(FlxState *, as3_newv((FlxU_getClass(FlxU_getClassName(any_obj(AS3_NN(FlxGame *, FlxG__game)->_state), false))), 0, NULL), &FlxState_class));
 }
 
 void FlxG_resetGame(void)
@@ -542,7 +542,7 @@ void FlxG_removeCamera(FlxCamera *volatile param1, bool volatile param2)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *E = ((Error *)any_to_obj(_try1.error));
+			Error *E = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)E;
 			FlxG_log(any_str("Error removing camera, not part of game."));
 		}
@@ -707,7 +707,7 @@ FlxBasic *FlxG_getPlugin(const void *param1)
 	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
 	while (_loc3_ < _loc4_) {
 		if (as3_is_value(List_get(_loc2_, (int32_t)(_loc3_)), any_classref(param1))) {
-			return ((FlxBasic *)List_getObj(FlxG_plugins, (int32_t)(_loc3_)));
+			return AS3_ITEM_TO(FlxBasic *, List_get(FlxG_plugins, (int32_t)(_loc3_)), List_getObj(FlxG_plugins, (int32_t)(_loc3_)), &FlxBasic_class);
 		}
 		_loc3_++;
 	}

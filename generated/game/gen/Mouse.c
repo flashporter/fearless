@@ -72,7 +72,7 @@ void Mouse_load(Mouse *self, const void *param1, Number param2, int32_t param3, 
 	if (param1 == NULL) {
 		param1 = self->ImgDefaultCursor;
 	}
-	AS3_STORE_FIELD(Bitmap *, self, self->_cursor, ((Bitmap *)any_to_obj(as3_newv(param1, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_cursor, AS3_ANY_TO(Bitmap *, as3_newv(param1, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_cursor)->x = param3;
 	AS3_NN(Bitmap *, self->_cursor)->y = param4;
 	AS3_NN(Bitmap *, self->_cursor)->scaleX = param2;

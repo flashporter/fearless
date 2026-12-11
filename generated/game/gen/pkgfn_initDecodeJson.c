@@ -391,7 +391,7 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &TypeError_class)) {
-			TypeError *e = ((TypeError *)any_to_obj(_try1.error));
+			TypeError *e = AS3_ANY_TO(TypeError *, _try1.error, &TypeError_class);
 			(void)e;
 			as3_throw(any_obj(Error_new("Unexpected type encountered", 0)));
 		}

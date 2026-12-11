@@ -60,10 +60,10 @@ bool TweenPlugin_onTweenEvent(const char *param1, TweenLite *param2)
 		}
 		List_sortOn(AS3_NN(As3List *, _loc5_), 2, any_str("priority"), any_num(((int32_t)(Array_NUMERIC) | (int32_t)(Array_DESCENDING))));
 		while (--_loc6_ > (-1)) {
-			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->nextNode, ((PropTween *)List_getObj(_loc5_, AS3_INT((_loc6_ + 1)))));
-			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->prevNode, ((PropTween *)List_getObj(_loc5_, AS3_INT((_loc6_ - 1)))));
+			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->nextNode, AS3_ITEM_TO(PropTween *, List_get(_loc5_, AS3_INT((_loc6_ + 1))), List_getObj(_loc5_, AS3_INT((_loc6_ + 1))), &PropTween_class));
+			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->prevNode, AS3_ITEM_TO(PropTween *, List_get(_loc5_, AS3_INT((_loc6_ - 1))), List_getObj(_loc5_, AS3_INT((_loc6_ - 1))), &PropTween_class));
 		}
-		_loc3_ = (AS3_STORE_FIELD(PropTween *, AS3_NN(TweenLite *, param2), AS3_NN(TweenLite *, param2)->cachedPT1, ((PropTween *)List_getObj(_loc5_, 0))));
+		_loc3_ = (AS3_STORE_FIELD(PropTween *, AS3_NN(TweenLite *, param2), AS3_NN(TweenLite *, param2)->cachedPT1, AS3_ITEM_TO(PropTween *, List_get(_loc5_, 0), List_getObj(_loc5_, 0), &PropTween_class)));
 	}
 	while (_loc3_ != NULL) {
 		if (AS3_NN(PropTween *, _loc3_)->isPlugin && any_to_bool(dyn_index_in(&TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, any_str(param1)))) {
@@ -131,7 +131,7 @@ void TweenPlugin_updateTweens(TweenPlugin *self, Number param1)
 	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_tweens)->length);
 	if (self->round_) {
 		while (--_loc2_ > (-1)) {
-			_loc3_ = ((PropTween *)List_getObj(self->_tweens, _loc2_));
+			_loc3_ = AS3_ITEM_TO(PropTween *, List_get(self->_tweens, _loc2_), List_getObj(self->_tweens, _loc2_), &PropTween_class);
 			_loc4_ = (AS3_NN(PropTween *, _loc3_)->start + (AS3_NN(PropTween *, _loc3_)->change * param1));
 			if (_loc4_ > 0) {
 				dyn_index_set_in(&TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, any_str(AS3_NN(PropTween *, _loc3_)->property), any_num(AS3_SAR(AS3_INT((_loc4_ + 0.5)), 0)));
@@ -141,7 +141,7 @@ void TweenPlugin_updateTweens(TweenPlugin *self, Number param1)
 		}
 	} else {
 		while (--_loc2_ > (-1)) {
-			_loc3_ = ((PropTween *)List_getObj(self->_tweens, _loc2_));
+			_loc3_ = AS3_ITEM_TO(PropTween *, List_get(self->_tweens, _loc2_), List_getObj(self->_tweens, _loc2_), &PropTween_class);
 			dyn_index_set_in(&TweenPlugin_class, AS3_NN(PropTween *, _loc3_)->target, any_str(AS3_NN(PropTween *, _loc3_)->property), any_num((AS3_NN(PropTween *, _loc3_)->start + (AS3_NN(PropTween *, _loc3_)->change * param1))));
 		}
 	}

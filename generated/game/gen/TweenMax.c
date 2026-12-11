@@ -347,7 +347,7 @@ bool TweenMax_isTweening(Any param1)
 	_loc2_ = TweenMax_getTweensOf(param1);
 	_loc3_ = (int32_t)(AS3_NN(As3List *, _loc2_)->length);
 	while (--_loc3_ > (-1)) {
-		_loc4_ = ((TweenLite *)List_getObj(_loc2_, _loc3_));
+		_loc4_ = AS3_ITEM_TO(TweenLite *, List_get(_loc2_, _loc3_), List_getObj(_loc2_, _loc3_), &TweenLite_class);
 		if (AS3_NN(TweenLite *, _loc4_)->active || ((AS3_NN(TweenLite *, _loc4_)->cachedStartTime == AS3_NN(SimpleTimeline *, AS3_NN(TweenLite *, _loc4_)->timeline)->cachedTime) && AS3_NN(SimpleTimeline *, AS3_NN(TweenLite *, _loc4_)->timeline)->active)) {
 			return true;
 		}
@@ -422,7 +422,7 @@ void TweenMax_killChildTweensOf(DisplayObjectContainer *param1, bool param2)
 	while (--_loc6_ > (-1)) {
 		_loc4_ = dyn_get_site(&_dx49, &TweenMax_class, List_get(_loc3_, _loc6_), "target");
 		if (as3_is(any_to_inst(_loc4_), &DisplayObject_class)) {
-			_loc5_ = ((DisplayObjectContainer *)any_to_obj(dyn_get_site(&_dx50, &TweenMax_class, _loc4_, "parent")));
+			_loc5_ = AS3_ANY_TO(DisplayObjectContainer *, dyn_get_site(&_dx50, &TweenMax_class, _loc4_, "parent"), &DisplayObjectContainer_class);
 			while (_loc5_ != NULL) {
 				if (_loc5_ == param1) {
 					if (param2) {

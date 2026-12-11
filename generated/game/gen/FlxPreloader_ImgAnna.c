@@ -225,7 +225,7 @@ static void FlxPreloader_ImgAnna__IFlexDisplayObject_set_scale9Grid(void *self, 
 }
 static AccessibilityProperties *FlxPreloader_ImgAnna__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void FlxPreloader_ImgAnna__IFlexDisplayObject_set_accessibilityProperties(void *self, AccessibilityProperties *v)
 {

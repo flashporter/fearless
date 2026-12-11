@@ -45,7 +45,7 @@ bool VolumePlugin_onInitTween(VolumePlugin *self, Any param1, Any param2, TweenL
 		return false;
 	}
 	AS3_STORE_WB_ANY(self->_target, param1);
-	AS3_STORE_FIELD(SoundTransform *, self, self->_st, ((SoundTransform *)any_to_obj(dyn_get_site(&_dx1, NULL, self->_target, "soundTransform"))));
+	AS3_STORE_FIELD(SoundTransform *, self, self->_st, AS3_ANY_TO(SoundTransform *, dyn_get_site(&_dx1, NULL, self->_target, "soundTransform"), &SoundTransform_class));
 	TweenPlugin_addTween((TweenPlugin *)self, any_obj(self->_st), "volume", AS3_NN(SoundTransform *, self->_st)->volume, param2, "volume");
 	return true;
 	return false;

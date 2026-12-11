@@ -44,13 +44,13 @@ void SaveGroup_ctor(SaveGroup *self, APIConnection *param1, const char *param2, 
 	for (_l1 = param5, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc8_ = ((SaveKey *)List_getObj(_l1, _i1));
+		_loc8_ = AS3_ITEM_TO(SaveKey *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SaveKey_class);
 		dyn_index_set_in(&SaveGroup_class, self->_keys, any_str(SaveKey_get_name(_loc8_)), any_obj(_loc8_));
 	}
 	for (_l2 = param6, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc9_ = ((SaveRating *)List_getObj(_l2, _i2));
+		_loc9_ = AS3_ITEM_TO(SaveRating *, List_get(_l2, _i2), List_getObj(_l2, _i2), &SaveRating_class);
 		dyn_index_set_in(&SaveGroup_class, self->_ratings, any_str(SaveRating_get_name(_loc9_)), any_obj(_loc9_));
 	}
 }
@@ -100,14 +100,14 @@ As3List *SaveGroup_get_ratings(SaveGroup *self)
 SaveKey *SaveGroup_getKey(SaveGroup *self, const char *param1)
 {
 	AS3_SELF(self);
-	return ((SaveKey *)any_to_obj(dyn_index_in(&SaveGroup_class, self->_keys, any_str(param1))));
+	return AS3_ANY_TO(SaveKey *, dyn_index_in(&SaveGroup_class, self->_keys, any_str(param1)), &SaveKey_class);
 	return NULL;
 }
 
 SaveRating *SaveGroup_getRating(SaveGroup *self, const char *param1)
 {
 	AS3_SELF(self);
-	return ((SaveRating *)any_to_obj(dyn_index_in(&SaveGroup_class, self->_ratings, any_str(param1))));
+	return AS3_ANY_TO(SaveRating *, dyn_index_in(&SaveGroup_class, self->_ratings, any_str(param1)), &SaveRating_class);
 	return NULL;
 }
 
@@ -121,7 +121,7 @@ SaveKey *SaveGroup_getKeyById(SaveGroup *self, uint32_t param1)
 	for (_l1 = any_values(self->_keys), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((SaveKey *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(SaveKey *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SaveKey_class);
 		if (SaveKey_get_id(_loc2_) == param1) {
 			return _loc2_;
 		}
@@ -140,7 +140,7 @@ SaveRating *SaveGroup_getRatingById(SaveGroup *self, uint32_t param1)
 	for (_l1 = any_values(self->_ratings), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((SaveRating *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(SaveRating *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SaveRating_class);
 		if (SaveRating_get_id(_loc2_) == param1) {
 			return _loc2_;
 		}

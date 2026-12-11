@@ -141,7 +141,7 @@ void Watch_remove(Watch *self, Any param1, const char *param2)
 	_loc3_ = NULL;
 	_loc4_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_watching)->length) - 1));
 	while (_loc4_ >= 0) {
-		_loc3_ = ((WatchEntry *)List_getObj(self->_watching, AS3_INT(_loc4_)));
+		_loc3_ = AS3_ITEM_TO(WatchEntry *, List_get(self->_watching, AS3_INT(_loc4_)), List_getObj(self->_watching, AS3_INT(_loc4_)), &WatchEntry_class);
 		if (any_eq(AS3_NN(WatchEntry *, _loc3_)->object, param1) && (((param2 == NULL) || as3_streq(AS3_NN(WatchEntry *, _loc3_)->field, param2)))) {
 			List_spliceDrop(AS3_NN(As3List *, self->_watching), AS3_INT(_loc4_), 1, NULL);
 			DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_names, (DisplayObject *)AS3_NN(WatchEntry *, _loc3_)->nameDisplay);
@@ -169,7 +169,7 @@ void Watch_removeAll(Watch *self)
 	_loc2_ = 0;
 	_loc3_ = AS3_NN(As3List *, self->_watching)->length;
 	while ((int64_t)_loc2_ < (int64_t)_loc3_) {
-		_loc1_ = ((WatchEntry *)any_to_obj(List_pop(AS3_NN(As3List *, self->_watching))));
+		_loc1_ = AS3_ANY_TO(WatchEntry *, List_pop(AS3_NN(As3List *, self->_watching)), &WatchEntry_class);
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_names, (DisplayObject *)AS3_NN(WatchEntry *, _loc1_)->nameDisplay);
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_values, (DisplayObject *)AS3_NN(WatchEntry *, _loc1_)->valueDisplay);
 		WatchEntry_destroy((WatchEntry *)_loc1_);

@@ -178,7 +178,7 @@ void Gen_Handle(Gen *self)
 	if (self->coinspin <= 0) {
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->cset)->length) {
-			AS3_STORE_FIELD(Coin *, self, self->c, ((Coin *)List_getObj(AS3_NN(FlxGroup *, self->cset)->members, _loc1_)));
+			AS3_STORE_FIELD(Coin *, self, self->c, AS3_ITEM_TO(Coin *, List_get(AS3_NN(FlxGroup *, self->cset)->members, _loc1_), List_getObj(AS3_NN(FlxGroup *, self->cset)->members, _loc1_), &Coin_class));
 			if (AS3_NN(Coin *, self->c)->alive) {
 				FlxSprite_play((FlxSprite *)self->c, any_coerce_str(List_get(AS3_NN(Coin *, self->c)->anim, (int32_t)(uint32_t)(((int64_t)(AS3_NN(Coin *, self->c)->type) - 1)))), false, 0);
 			}
@@ -231,14 +231,14 @@ Enemy *Gen_CurrentEnemy(Gen *self)
 	_loc3_ = (-1);
 	_loc1_ = 0;
 	while (_loc1_ < AS3_NN(FlxGroup *, self->eset)->length) {
-		AS3_STORE_FIELD(Enemy *, self, self->e, ((Enemy *)List_getObj(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_))));
+		AS3_STORE_FIELD(Enemy *, self, self->e, AS3_ITEM_TO(Enemy *, List_get(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_)), List_getObj(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_)), &Enemy_class));
 		if ((AS3_NN(Enemy *, self->e)->alive && (AS3_NN(Enemy *, self->e)->x < _loc2_)) && ((AS3_NN(Enemy *, self->e)->x + 35) > AS3_NN(FlxSprite *, AS3_NN(Girl *, Core_girl)->girl)->x)) {
 			_loc2_ = AS3_NN(Enemy *, self->e)->x;
 			_loc3_ = (int32_t)(_loc1_);
 		}
 		_loc1_++;
 	}
-	return ((Enemy *)any_to_obj(((_loc3_ >= 0) ? List_get(AS3_NN(FlxGroup *, self->eset)->members, _loc3_) : any_obj(NULL))));
+	return AS3_ANY_TO(Enemy *, ((_loc3_ >= 0) ? List_get(AS3_NN(FlxGroup *, self->eset)->members, _loc3_) : any_obj(NULL)), &Enemy_class);
 	return NULL;
 }
 

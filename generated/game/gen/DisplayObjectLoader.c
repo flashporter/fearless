@@ -65,7 +65,7 @@ void DisplayObjectLoader_ctor(DisplayObjectLoader *self, Any param1, Any param2)
 	SUPER(LoaderItem_ctor((LoaderItem *)self, param1, param2));
 	DisplayObjectLoader__refreshLoader((DisplayObjectLoader *)self, false);
 	if ((any_classref(LoaderMax_contentDisplayClass)).tag == ANY_T_CLASS) {
-		AS3_STORE_FIELD(Sprite *, self, self->_sprite, ((Sprite *)any_to_obj(as3_newv(LoaderMax_contentDisplayClass, 1, (Any[]){any_obj(self)}))));
+		AS3_STORE_FIELD(Sprite *, self, self->_sprite, AS3_ANY_TO(Sprite *, as3_newv(LoaderMax_contentDisplayClass, 1, (Any[]){any_obj(self)}), &Sprite_class));
 		if (!(dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(self->_sprite), any_str("rawContent")))) {
 			as3_throw(any_obj(Error_new("LoaderMax.contentDisplayClass must be set to a class with a 'rawContent' property, like com.greensock.loading.display.ContentDisplay", 0)));
 		}
@@ -101,7 +101,7 @@ void DisplayObjectLoader__forceGCHandler(Event *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -123,7 +123,7 @@ void DisplayObjectLoader__load(DisplayObjectLoader *self)
 	AS3_SELF(self);
 	LoaderItem__prepRequest((LoaderItem *)self);
 	if (as3_is(any_to_inst(dyn_get_site(&_dx1, NULL, self->vars, "context")), &LoaderContext_class)) {
-		AS3_STORE_FIELD(LoaderContext *, self, self->_context, ((LoaderContext *)any_to_obj(dyn_get_site(&_dx2, NULL, self->vars, "context"))));
+		AS3_STORE_FIELD(LoaderContext *, self, self->_context, AS3_ANY_TO(LoaderContext *, dyn_get_site(&_dx2, NULL, self->vars, "context"), &LoaderContext_class));
 	} else if (self->_context == NULL) {
 		if (LoaderMax_defaultContext != NULL) {
 			AS3_STORE_FIELD(LoaderContext *, self, self->_context, LoaderMax_defaultContext);
@@ -173,7 +173,7 @@ void DisplayObjectLoader__closeFallbackAudit(DisplayObjectLoader *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try1.error));
+				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)error;
 			}
 			else
@@ -234,7 +234,7 @@ void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-					Error *error = ((Error *)any_to_obj(_try1.error));
+					Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 					(void)error;
 				}
 				else
@@ -269,7 +269,7 @@ void DisplayObjectLoader__refreshLoader(DisplayObjectLoader *self, bool volatile
 					as3_try_leave();
 				}
 				else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-					Error *error = ((Error *)any_to_obj(_try2.error));
+					Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 					(void)error;
 				}
 				else

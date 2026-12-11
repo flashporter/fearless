@@ -191,13 +191,13 @@ void SaveQuery_includeAllFields(SaveQuery *self)
 	for (_l1 = SaveGroup_get_keys(self->_group), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((SaveKey *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(SaveKey *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SaveKey_class);
 		List_push(AS3_NN(As3List *, self->_lookupKeys), any_num(SaveKey_get_id(_loc1_)));
 	}
 	for (_l2 = SaveGroup_get_ratings(self->_group), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc2_ = ((SaveRating *)List_getObj(_l2, _i2));
+		_loc2_ = AS3_ITEM_TO(SaveRating *, List_get(_l2, _i2), List_getObj(_l2, _i2), &SaveRating_class);
 		List_push(AS3_NN(As3List *, self->_lookupRatings), any_num(SaveRating_get_id(_loc2_)));
 	}
 }

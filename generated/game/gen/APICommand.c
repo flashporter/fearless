@@ -97,7 +97,7 @@ void APICommand_stopPendingCommands(void)
 	for (_l1 = APICommand__pendingCommands, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc1_ = ((APICommand *)List_getObj(_l1, _i1));
+		_loc1_ = AS3_ITEM_TO(APICommand *, List_get(_l1, _i1), List_getObj(_l1, _i1), &APICommand_class);
 		APICommand_close((APICommand *)_loc1_);
 	}
 	APICommand__pendingCommands = List_new();
@@ -280,7 +280,7 @@ void APICommand_close(APICommand *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *error = ((Error *)any_to_obj(_try1.error));
+				Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)error;
 			}
 			else
@@ -635,7 +635,7 @@ void APICommand_static_init(void)
 	APICommand__commandQueue = List_new();
 	APICommand__encryptor = BaseN_new(APICommand_ENCRYPTOR_RADIX);
 	APICommand__pendingCommands = List_new();
-	APICommand__throttleTimer = ((Timer *)any_to_obj(any_callv((any_fn4(NULL, (void *)APICommand_fn1, APICommand_fn1_thunk, 0)), 0, NULL)));
+	APICommand__throttleTimer = AS3_ANY_TO(Timer *, any_callv((any_fn4(NULL, (void *)APICommand_fn1, APICommand_fn1_thunk, 0)), 0, NULL), &Timer_class);
 }
 
 static Timer *APICommand_fn1(void *_penv)
@@ -645,7 +645,7 @@ static Timer *APICommand_fn1(void *_penv)
 	_loc1_ = any_obj(Timer_new((Number)(APICommand_THROTTLE_TICK_INTERVAL), 0));
 	dyn_callv_site(&_dx1, &APICommand_class, _loc1_, "addEventListener", 2, (Any[]){any_str(TimerEvent_TIMER), any_fn(NULL, (void *)APICommand_onThrottleTimer)});
 	dyn_callv_site(&_dx2, &APICommand_class, _loc1_, "start", 0, NULL);
-	return ((Timer *)any_to_obj(_loc1_));
+	return AS3_ANY_TO(Timer *, _loc1_, &Timer_class);
 	return NULL;
 	return NULL;
 }

@@ -665,7 +665,7 @@ void SaveFile_onDataLoaded(SaveFile *self, Any volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 			(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str("Error while loading data:"), any_obj(error)));
 			V_EventDispatcher_dispatchEvent(self, (Event *)APIEvent_new(APIEvent_FILE_LOADED, any_obj(self), APIEvent_ERROR_BAD_FILE));

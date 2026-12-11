@@ -102,7 +102,7 @@ void LoaderCore_ctor(LoaderCore *self, Any param1)
 		LoaderCore__globalRootLoader = LoaderMax_new(any_obj(Dict_of(2, "name", any_str("root"), "__isRoot", any_bool(true))));
 		LoaderCore__isLocal = (as3_streq(Capabilities_playerType, "Desktop") || as3_streq(LocalConnection_get_domain(LocalConnection_new()), "localhost"));
 	}
-	AS3_STORE_FIELD(LoaderMax *, self, self->_rootLoader, ((LoaderMax *)any_to_obj((as3_is(any_to_inst(dyn_get_site(&_dx14, NULL, self->vars, "requireWithRoot")), &DisplayObject_class) ? Dict_get(LoaderCore__rootLookup, dyn_get_site(&_dx13, NULL, self->vars, "requireWithRoot")) : any_obj(LoaderCore__globalRootLoader)))));
+	AS3_STORE_FIELD(LoaderMax *, self, self->_rootLoader, AS3_ANY_TO(LoaderMax *, (as3_is(any_to_inst(dyn_get_site(&_dx14, NULL, self->vars, "requireWithRoot")), &DisplayObject_class) ? Dict_get(LoaderCore__rootLookup, dyn_get_site(&_dx13, NULL, self->vars, "requireWithRoot")) : any_obj(LoaderCore__globalRootLoader)), &LoaderMax_class));
 	if (self->_rootLoader == NULL) {
 		_t1 = LoaderCore__rootLookup, _t2 = dyn_get_site(&_dx15, NULL, self->vars, "requireWithRoot"), _t3 = AS3_STORE_FIELD(LoaderMax *, self, self->_rootLoader, LoaderMax_new(any_obj(NULL))), Dict_set(_t1, _t2, any_obj(_t3));
 		AS3_STORE_WB(const char *, AS3_NN(LoaderMax *, self->_rootLoader)->name, AS3_CAT("subloaded_swf_", any_to_str(((!any_is_null(dyn_get_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, self->vars, "requireWithRoot"), "loaderInfo")) ? dyn_get_site(&_dx18, NULL, dyn_get_site(&_dx17, NULL, dyn_get_site(&_dx16, NULL, self->vars, "requireWithRoot"), "loaderInfo"), "url") : any_str(as3_num_str(LoaderCore__loaderCount)))))));

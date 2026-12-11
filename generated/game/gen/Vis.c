@@ -74,7 +74,7 @@ void Vis_ctor(Vis *self)
 	AS3_STORE_FIELD(const void *, self, self->ImgBounds, &Vis_ImgBounds_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	_loc1_ = 7;
-	AS3_STORE_FIELD(Bitmap *, self, self->_bounds, ((Bitmap *)any_to_obj(as3_newv(self->ImgBounds, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_bounds, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgBounds, 0, NULL), &Bitmap_class));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_bounds);
 	Vis_unpress((Vis *)self);
 	Vis_checkOver((Vis *)self);

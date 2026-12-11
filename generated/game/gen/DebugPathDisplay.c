@@ -54,7 +54,7 @@ void DebugPathDisplay_draw(DebugPathDisplay *self)
 	_loc1_ = 0;
 	_loc2_ = AS3_NN(As3List *, self->cameras)->length;
 	while (_loc1_ < _loc2_) {
-		V_FlxBasic_drawDebug(self, ((FlxCamera *)(_t1 = self->cameras, _t2 = _loc1_++, List_getObj(_t1, (int32_t)(_t2)))));
+		V_FlxBasic_drawDebug(self, AS3_ITEM_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->cameras, _t2 = _loc1_++, List_getObj(_t1, (int32_t)(_t2))), &FlxCamera_class));
 	}
 }
 

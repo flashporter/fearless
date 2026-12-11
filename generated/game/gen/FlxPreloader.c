@@ -108,7 +108,7 @@ void FlxPreloader_ctor(FlxPreloader *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *E = ((Error *)any_to_obj(_try1.error));
+			Error *E = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)E;
 			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
 			FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)E));
@@ -158,7 +158,7 @@ void FlxPreloader_loadExternals(FlxPreloader *self, Any param1, As3List *param2,
 	_loc4_ = 0;
 	while (_loc4_ < AS3_NN(As3List *, self->extvars)->length) {
 		List_push(AS3_NN(As3List *, self->extload), any_obj(ImageLoader_new(List_get(param3, (int32_t)(_loc4_)), any_obj(NULL))));
-		LoaderMax_append((LoaderMax *)self->extqueue, ((LoaderCore *)List_getObj(self->extload, (int32_t)(_loc4_))));
+		LoaderMax_append((LoaderMax *)self->extqueue, AS3_ITEM_TO(LoaderCore *, List_get(self->extload, (int32_t)(_loc4_)), List_getObj(self->extload, (int32_t)(_loc4_)), &LoaderCore_class));
 		_loc4_++;
 	}
 	LoaderCore_load((LoaderCore *)self->extqueue, false);
@@ -246,7 +246,7 @@ void FlxPreloader_create(FlxPreloader *self)
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_buffer);
 	self->_width = AS3_UINT(((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth) / (AS3_NN(Sprite *, self->_buffer)->scaleX)));
 	self->_height = AS3_UINT(((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight) / (AS3_NN(Sprite *, self->_buffer)->scaleY)));
-	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->ImgPBKG, 0, NULL)));
+	_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->ImgPBKG, 0, NULL), &Bitmap_class);
 	_loc2_ = ((Number)self->_width / 350);
 	AS3_NN(Bitmap *, _loc1_)->scaleX = _loc2_;
 	AS3_NN(Bitmap *, _loc1_)->scaleY = _loc2_;
@@ -265,7 +265,7 @@ void FlxPreloader_create(FlxPreloader *self)
 	AS3_NN(TextField *, self->_text)->y = (AS3_NN(Bitmap *, self->_bmpBar)->y - (13 * _loc2_));
 	V_DisplayObject_set_width(self->_text, 160);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_text);
-	AS3_STORE_FIELD(Bitmap *, self, self->_tinno, ((Bitmap *)any_to_obj(as3_newv(self->ImgAnna, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_tinno, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgAnna, 0, NULL), &Bitmap_class));
 	AS3_STORE_FIELD(BitmapData *, self, self->_inno, BitmapData_new(60, 60, true, 4294967295));
 	AS3_STORE_FIELD(Rectangle *, self, self->rinno, Rectangle_alloc(0, 0, 60, 60));
 	AS3_STORE_FIELD(Point *, self, self->pzero, Point_alloc(0, 0));
@@ -274,7 +274,7 @@ void FlxPreloader_create(FlxPreloader *self)
 	AS3_NN(Bitmap *, _loc3_)->x = (((Number)((self->_width - V_DisplayObject_get_width(_loc3_))) / 4) - 32);
 	AS3_NN(Bitmap *, _loc3_)->y = (((Number)((self->_height - V_DisplayObject_get_height(_loc3_))) / 2) - 20);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc3_);
-	AS3_STORE_FIELD(Bitmap *, self, self->_tanna, ((Bitmap *)any_to_obj(as3_newv(self->ImgInnomin, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_tanna, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgInnomin, 0, NULL), &Bitmap_class));
 	AS3_STORE_FIELD(BitmapData *, self, self->_anna, BitmapData_new(32, 64, true, 4294967295));
 	self->rinno->x = 320;
 	BitmapData_copyPixels((BitmapData *)self->_anna, (const BitmapData *)AS3_NN(Bitmap *, self->_tanna)->bitmapData, (*self->rinno), (*self->pzero), false);

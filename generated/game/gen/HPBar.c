@@ -64,7 +64,7 @@ void HPBar_Reset(HPBar *self, Number param1)
 	self->recoverstart = true;
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)4) {
-		_loc3_ = ((FlxSprite *)List_getObj(self->members, (int32_t)(_loc2_)));
+		_loc3_ = AS3_ITEM_TO(FlxSprite *, List_get(self->members, (int32_t)(_loc2_)), List_getObj(self->members, (int32_t)(_loc2_)), &FlxSprite_class);
 		FlxSprite_set_alpha(_loc3_, 1);
 		if (AS3_NN(FlxSprite *, _loc3_)->visible = (_loc2_ < param1)) {
 			FlxSprite_set_frame(_loc3_, AS3_UINT((((_loc2_ + 0.5) >= param1) ? 17 : 11)));

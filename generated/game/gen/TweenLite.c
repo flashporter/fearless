@@ -131,7 +131,7 @@ void TweenLite_ctor(TweenLite *self, Any param1, Number param2, Any param3)
 		for (_l1 = _loc4_, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			if (!list_has_item(_l1, _i1))
 				continue;
-			_loc5_ = ((TweenLite *)List_getObj(_l1, _i1));
+			_loc5_ = AS3_ITEM_TO(TweenLite *, List_get(_l1, _i1), List_getObj(_l1, _i1), &TweenLite_class);
 			if (!(AS3_NN(TweenLite *, _loc5_)->gc)) {
 				V_TweenCore_setEnabled(_loc5_, false, false);
 			}
@@ -231,7 +231,7 @@ void TweenLite_killTweensOf(Any param1, bool param2, Any param3)
 		_loc4_ = ((As3List *)any_to_obj(Dict_get(TweenLite_masterList, param1)));
 		_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
 		while (--_loc5_ > (-1)) {
-			_loc6_ = ((TweenLite *)List_getObj(_loc4_, _loc5_));
+			_loc6_ = AS3_ITEM_TO(TweenLite *, List_get(_loc4_, _loc5_), List_getObj(_loc4_, _loc5_), &TweenLite_class);
 			if (!(AS3_NN(TweenLite *, _loc6_)->gc)) {
 				if (param2) {
 					V_TweenCore_complete(_loc6_, false, false);
@@ -427,7 +427,7 @@ bool TweenLite_killVars(TweenLite *self, Any param1, bool param2)
 	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, self->propTweenLookup, any_str(_loc3_))) {
-			_loc4_ = ((PropTween *)any_to_obj(dyn_index_in(&TweenLite_class, self->propTweenLookup, any_str(_loc3_))));
+			_loc4_ = AS3_ANY_TO(PropTween *, dyn_index_in(&TweenLite_class, self->propTweenLookup, any_str(_loc3_)), &PropTween_class);
 			if (AS3_NN(PropTween *, _loc4_)->isPlugin && as3_streq(AS3_NN(PropTween *, _loc4_)->name, "_MULTIPLE_")) {
 				dyn_callv_site(&_dx41, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "killProps", 1, (Any[]){param1});
 				if (any_eq(dyn_get_site(&_dx43, &TweenLite_class, dyn_get_site(&_dx42, &TweenLite_class, AS3_NN(PropTween *, _loc4_)->target, "overwriteProps"), "length"), any_num(0))) {

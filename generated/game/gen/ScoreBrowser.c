@@ -107,7 +107,7 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 {
 	AS3_SELF(self);
 	self->i = 0;
-	AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, ((MovieClip *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->scoreContainer), "score0"))));
+	AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, AS3_ANY_TO(MovieClip *, dyn_get_site(&_dx1, NULL, any_obj(self->scoreContainer), "score0"), &MovieClip_class));
 	while (self->scoreClip != NULL) {
 		AS3_STORE_FIELD(Score *, self, self->score, AS3_AS(any_to_inst(List_get(ScoreBoard_get_scores(self->_scoreBoard), (int32_t)(self->i))), Score));
 		if (self->score != NULL) {
@@ -134,7 +134,7 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 			AS3_NN(MovieClip *, self->scoreClip)->mouseEnabled = false;
 		}
 		++self->i;
-		AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, ((MovieClip *)any_to_obj(dyn_index_in(NULL, any_obj(self->scoreContainer), any_str(AS3_CAT("score", as3_num_str(self->i)))))));
+		AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, AS3_ANY_TO(MovieClip *, dyn_index_in(NULL, any_obj(self->scoreContainer), any_str(AS3_CAT("score", as3_num_str(self->i)))), &MovieClip_class));
 	}
 	return ANY_UNDEF;
 }
@@ -205,7 +205,7 @@ void ScoreBrowser_loadScores(ScoreBrowser *self)
 			MovieClip_gotoAndPlay((MovieClip *)self, any_str("error"), NULL);
 			return;
 		}
-		AS3_STORE_FIELD(ScoreBoard *, self, self->_scoreBoard, ((ScoreBoard *)List_getObj(((API_inited ? (void)0 : API_static_init()), API_get_scoreBoards()), 0)));
+		AS3_STORE_FIELD(ScoreBoard *, self, self->_scoreBoard, AS3_ITEM_TO(ScoreBoard *, List_get(((API_inited ? (void)0 : API_static_init()), API_get_scoreBoards()), 0), List_getObj(((API_inited ? (void)0 : API_static_init()), API_get_scoreBoards()), 0), &ScoreBoard_class));
 		AS3_STORE_FIELD(const char *, self, self->scoreBoardName, ScoreBoard_get_name(self->_scoreBoard));
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logWarning(LIST(any_str(AS3_CAT("No scoreboard name set in the Score Browser component. Defaulting to scoreboard \"", ScoreBoard_get_name(self->_scoreBoard), "\"."))));
 	}

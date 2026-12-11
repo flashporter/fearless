@@ -79,7 +79,7 @@ bool OverwriteManager_manageOverwrites(TweenLite *param1, Any param2, As3List *p
 		_loc13_ = (int32_t)(AS3_NN(As3List *, param3)->length);
 		_loc5_ = 0;
 		while (_loc5_ < _loc13_) {
-			_loc7_ = ((TweenLite *)List_getObj(param3, _loc5_));
+			_loc7_ = AS3_ITEM_TO(TweenLite *, List_get(param3, _loc5_), List_getObj(param3, _loc5_), &TweenLite_class);
 			if (_loc7_ != param1) {
 				if (V_TweenCore_setEnabled(_loc7_, false, false)) {
 					_loc6_ = true;
@@ -98,7 +98,7 @@ bool OverwriteManager_manageOverwrites(TweenLite *param1, Any param2, As3List *p
 	_loc12_ = 0;
 	_loc5_ = (int32_t)(AS3_NN(As3List *, param3)->length);
 	while (--_loc5_ > (-1)) {
-		_loc7_ = ((TweenLite *)List_getObj(param3, _loc5_));
+		_loc7_ = AS3_ITEM_TO(TweenLite *, List_get(param3, _loc5_), List_getObj(param3, _loc5_), &TweenLite_class);
 		if (!((((_loc7_ == param1) || AS3_NN(TweenLite *, _loc7_)->gc) || (!(AS3_NN(TweenLite *, _loc7_)->initted) && ((_loc8_ - AS3_NN(TweenLite *, _loc7_)->cachedStartTime) <= 2e-10))))) {
 			if (AS3_NN(TweenLite *, _loc7_)->timeline != AS3_NN(TweenLite *, param1)->timeline) {
 				if (!(OverwriteManager_getGlobalPaused((TweenCore *)_loc7_))) {
@@ -121,7 +121,7 @@ bool OverwriteManager_manageOverwrites(TweenLite *param1, Any param2, As3List *p
 		_loc8_ = (_loc14_ * _loc15_);
 		_loc5_ = AS3_INT(_loc11_);
 		while (--_loc5_ > (-1)) {
-			_loc16_ = ((TweenCore *)List_getObj(_loc10_, _loc5_));
+			_loc16_ = AS3_ITEM_TO(TweenCore *, List_get(_loc10_, _loc5_), List_getObj(_loc10_, _loc5_), &TweenCore_class);
 			_loc14_ = AS3_NN(TweenCore *, _loc16_)->cachedTimeScale;
 			_loc15_ = AS3_NN(TweenCore *, _loc16_)->cachedStartTime;
 			_loc18_ = AS3_NN(TweenCore *, _loc16_)->timeline;
@@ -142,7 +142,7 @@ bool OverwriteManager_manageOverwrites(TweenLite *param1, Any param2, As3List *p
 	_loc5_ = AS3_INT(_loc12_);
 	if (param4 == 2) {
 		while (--_loc5_ > (-1)) {
-			_loc7_ = ((TweenLite *)List_getObj(_loc9_, _loc5_));
+			_loc7_ = AS3_ITEM_TO(TweenLite *, List_get(_loc9_, _loc5_), List_getObj(_loc9_, _loc5_), &TweenLite_class);
 			if (TweenLite_killVars((TweenLite *)_loc7_, param2, true)) {
 				_loc6_ = true;
 			}

@@ -394,7 +394,7 @@ void FlxGame_step(FlxGame *self)
 	AS3_SELF(self);
 	if (self->_requestedReset) {
 		self->_requestedReset = false;
-		AS3_STORE_FIELD(FlxState *, self, self->_requestedState, ((FlxState *)any_to_obj(as3_newv(self->_iState, 0, NULL))));
+		AS3_STORE_FIELD(FlxState *, self, self->_requestedState, AS3_ANY_TO(FlxState *, as3_newv(self->_iState, 0, NULL), &FlxState_class));
 		self->_replayTimer = 0;
 		AS3_STORE_FIELD(As3List *, self, self->_replayCancelKeys, NULL);
 		FlxG_reset();
@@ -618,7 +618,7 @@ void FlxGame_createFocusScreen(FlxGame *self)
 	Graphics_lineTo((Graphics *)_loc1_, 0, (Number)(_loc3_));
 	Graphics_lineTo((Graphics *)_loc1_, 0, 0);
 	Graphics_endFill((Graphics *)_loc1_);
-	_loc4_ = ((Bitmap *)any_to_obj(as3_newv(self->PauseTxt, 0, NULL)));
+	_loc4_ = AS3_ANY_TO(Bitmap *, as3_newv(self->PauseTxt, 0, NULL), &Bitmap_class);
 	AS3_NN(Bitmap *, _loc4_)->scaleX = (AS3_NN(Bitmap *, _loc4_)->scaleY = 2);
 	AS3_NN(Bitmap *, _loc4_)->x = (AS3_NN(Bitmap *, _loc4_)->y = 0);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_focus, (DisplayObject *)_loc4_);
