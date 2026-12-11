@@ -165,13 +165,19 @@ void SimpleButton_addBounds(SimpleButton *self, Number a, Number b, Number c, Nu
 void SimpleButton_renderContent(SimpleButton *self, BitmapData *target, As3List *m, As3List *ct)
 {
 	DisplayObject *s = NULL;
+	const char *above = NULL;
 	BitmapData *_t1;
 	As3List *_t2;
 	AS3_SELF(self);
 	s = SimpleButton_currentState((SimpleButton *)self);
+	above = DisplayObject_blendFromAbove;
+	if (!as3_streq(self->blendMode, "normal") && !as3_streq(self->blendMode, "layer")) {
+		DisplayObject_blendFromAbove = self->blendMode;
+	}
 	if (((s != NULL) && AS3_NN(DisplayObject *, s)->visible) && (AS3_NN(DisplayObject *, s)->alpha > 0)) {
 		_t1 = target, _t2 = DisplayObject_matrixIn((DisplayObject *)s, m), V_DisplayObject_renderTree(s, _t1, _t2, DisplayObject_childCT((DisplayObject *)s, ct));
 	}
+	DisplayObject_blendFromAbove = above;
 }
 
 /* The platform sends the pointer events at the object mouseTargetAt found (this */

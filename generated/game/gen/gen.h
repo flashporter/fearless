@@ -1297,7 +1297,8 @@ typedef struct GameVT {
 	INTERACTIVEOBJECT_FIELDS \
 	bool mouseChildren; \
 	bool tabChildren; \
-	As3List *_children;
+	As3List *_children; \
+	bool passedUp;
 #define GRAPHICS_FIELDS \
 	AS3_OBJECT_FIELDS \
 	As3List *_paths; \
@@ -1395,8 +1396,10 @@ typedef struct GameVT {
 	int32_t _frame; \
 	int32_t _frames; \
 	bool _listed; \
-	const char *currentLabel; \
-	const char *currentFrameLabel; \
+	Any _swfShow; \
+	As3List *_labelNames; \
+	As3List *_labelFrames; \
+	Any _scripts; \
 	Any currentScene; \
 	As3List *scenes; \
 	bool trackAsMenu;
@@ -1542,9 +1545,7 @@ typedef struct GameVT {
 	As3List *responseHeaders; \
 	bool redirected;
 #define IOERROREVENT_FIELDS \
-	EVENT_FIELDS \
-	const char *text; \
-	int32_t errorID;
+	ERROREVENT_FIELDS
 #define KEYBOARDEVENT_FIELDS \
 	EVENT_FIELDS \
 	uint32_t charCode; \
@@ -4412,6 +4413,7 @@ extern Any DisplayObject__broadcast;
 extern Any DisplayObject__broadcastWeak;
 extern Number DisplayObject_pointerX;
 extern Number DisplayObject_pointerY;
+extern const char *DisplayObject_blendFromAbove;
 extern Number DisplayObject_cA;
 extern Number DisplayObject_cB;
 extern Number DisplayObject_cC;
@@ -4453,6 +4455,7 @@ void DisplayObject_removeEventListener(DisplayObject *self, const char *type, An
 void DisplayObject_broadcast(const char *type);
 Number DisplayObject_get_mouseX(DisplayObject *self);
 Number DisplayObject_get_mouseY(DisplayObject *self);
+const char *DisplayObject_drawBlend(DisplayObject *self);
 void DisplayObject_set_blendShader(DisplayObject *self, Shader *value);
 DisplayObjectContainer *DisplayObject_get_parent(DisplayObject *self);
 EventDispatcher *DisplayObject_eventParent(DisplayObject *self);
@@ -4519,6 +4522,7 @@ extern const As3Class DisplayObjectContainer_class;
 DisplayObjectContainer *DisplayObjectContainer_new(void);
 void DisplayObjectContainer_ctor(DisplayObjectContainer *self);
 int32_t DisplayObjectContainer_get_numChildren(DisplayObjectContainer *self);
+bool DisplayObjectContainer_hitTestPoint(DisplayObjectContainer *self, Number x, Number y, bool shapeFlag);
 InteractiveObject *DisplayObjectContainer_mouseTargetAt(DisplayObjectContainer *self, Number x, Number y);
 As3List *DisplayObjectContainer_getObjectsUnderPoint(DisplayObjectContainer *self, Point *point);
 void DisplayObjectContainer_adoptDocument(DisplayObjectContainer *self, DisplayObject *child);
@@ -4546,6 +4550,7 @@ struct Graphics {
 	GRAPHICS_FIELDS
 };
 extern const As3Class Graphics_class;
+extern int32_t Graphics_STROKE_RUNS;
 Graphics *Graphics_new(void);
 void Graphics_ctor(Graphics *self);
 int32_t Graphics_contentKey(Graphics *self);
@@ -4578,6 +4583,7 @@ void Graphics_render(Graphics *self, BitmapData *target, As3List *m, As3List *ct
 uint32_t Graphics_argb(uint32_t rgb, Number alpha, As3List *ct);
 void Graphics_plot(BitmapData *target, int32_t x, int32_t y, uint32_t c);
 void Graphics_fillPolygon(BitmapData *target, As3List *pts, As3List *fill, As3List *m, As3List *ct);
+void Graphics_strokeRuns(BitmapData *target, int32_t x0, int32_t y0_, int32_t x1, int32_t y1_, int32_t w, uint32_t c);
 void Graphics_strokePolygon(BitmapData *target, As3List *pts, As3List *line, Number scale, As3List *ct);
 void Graphics_static_init(void);
 void Graphics_fields(Graphics *self);
@@ -4741,6 +4747,7 @@ struct MovieClip {
 };
 extern const As3Class MovieClip_class;
 extern As3List *MovieClip__moving;
+extern As3List *MovieClip__due;
 MovieClip *MovieClip_new(void);
 void MovieClip_ctor(MovieClip *self);
 int32_t MovieClip_get_currentFrame(MovieClip *self);
@@ -4748,6 +4755,9 @@ int32_t MovieClip_get_totalFrames(MovieClip *self);
 int32_t MovieClip_get_framesLoaded(MovieClip *self);
 bool MovieClip_get_isPlaying(MovieClip *self);
 void MovieClip_setTimeline(MovieClip *self, int32_t frames);
+void MovieClip_setSwfTimeline(MovieClip *self, int32_t frames, As3List *labelNames, As3List *labelFrames, Any show);
+void MovieClip_entered(MovieClip *self, int32_t from);
+void MovieClip_runFrameScripts(void);
 void MovieClip_moving(MovieClip *self);
 int32_t MovieClip_frameOf(MovieClip *self, Any frame);
 void MovieClip_play(MovieClip *self);
@@ -4758,6 +4768,8 @@ void MovieClip_gotoAndStop(MovieClip *self, Any frame, const char *scene);
 void MovieClip_gotoAndPlay(MovieClip *self, Any frame, const char *scene);
 void MovieClip_advanceAll(void);
 void MovieClip_addFrameScript(MovieClip *self, As3List *args);
+const char *MovieClip_get_currentLabel(MovieClip *self);
+const char *MovieClip_get_currentFrameLabel(MovieClip *self);
 void MovieClip_static_init(void);
 void MovieClip_fields(MovieClip *self);
 extern bool MovieClip_inited;
@@ -4826,6 +4838,7 @@ struct Sprite {
 	SPRITE_FIELDS
 };
 extern const As3Class Sprite_class;
+extern Any Sprite_swfAttach;
 Sprite *Sprite_new(void);
 Graphics *Sprite_get_graphics(Sprite *self);
 As3List *Sprite_contentRect(Sprite *self);
@@ -5190,6 +5203,7 @@ extern const char *KeyboardEvent_KEY_DOWN;
 extern const char *KeyboardEvent_KEY_UP;
 KeyboardEvent *KeyboardEvent_new(const char *type, bool bubbles, bool cancelable, uint32_t charCodeValue, uint32_t keyCodeValue, uint32_t keyLocationValue, bool ctrlKeyValue, bool altKeyValue, bool shiftKeyValue);
 void KeyboardEvent_ctor(KeyboardEvent *self, const char *type, bool bubbles, bool cancelable, uint32_t charCodeValue, uint32_t keyCodeValue, uint32_t keyLocationValue, bool ctrlKeyValue, bool altKeyValue, bool shiftKeyValue);
+void KeyboardEvent_updateAfterEvent(KeyboardEvent *self);
 Event *KeyboardEvent_clone(KeyboardEvent *self);
 void KeyboardEvent_static_init(void);
 void KeyboardEvent_fields(KeyboardEvent *self);
@@ -5223,6 +5237,7 @@ extern const char *MouseEvent_ROLL_OUT;
 extern const char *MouseEvent_ROLL_OVER;
 MouseEvent *MouseEvent_new(const char *type, bool bubbles, bool cancelable, Number localX, Number localY, Any relatedObject, bool ctrlKey, bool altKey, bool shiftKey, bool buttonDown, int32_t delta);
 void MouseEvent_ctor(MouseEvent *self, const char *type, bool bubbles, bool cancelable, Number localX, Number localY, Any relatedObject, bool ctrlKey, bool altKey, bool shiftKey, bool buttonDown, int32_t delta);
+void MouseEvent_updateAfterEvent(MouseEvent *self);
 Event *MouseEvent_clone(MouseEvent *self);
 void MouseEvent_static_init(void);
 void MouseEvent_fields(MouseEvent *self);
@@ -5313,6 +5328,7 @@ extern const char *TimerEvent_TIMER;
 extern const char *TimerEvent_TIMER_COMPLETE;
 TimerEvent *TimerEvent_new(const char *type, bool bubbles, bool cancelable);
 void TimerEvent_ctor(TimerEvent *self, const char *type, bool bubbles, bool cancelable);
+void TimerEvent_updateAfterEvent(TimerEvent *self);
 Event *TimerEvent_clone(TimerEvent *self);
 void TimerEvent_static_init(void);
 void TimerEvent_fields(TimerEvent *self);

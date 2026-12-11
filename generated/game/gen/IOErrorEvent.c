@@ -13,7 +13,7 @@ static const GameVT IOErrorEvent_gvt = {
 	.Event_get_target = (void *)IOErrorEvent__Event_get_target,
 };
 const As3Class IOErrorEvent_class = {
-	"IOErrorEvent", &Event_class, NULL,
+	"IOErrorEvent", &ErrorEvent_class, NULL,
 	.gvt = &IOErrorEvent_gvt,
 };
 
@@ -22,6 +22,8 @@ IOErrorEvent *IOErrorEvent_new(const char *type, bool bubbles, bool cancelable, 
 	IOErrorEvent *self = as3_alloc_obj(sizeof *self);
 	self->klass = &IOErrorEvent_class;
 	Event_fields((Event *)self);
+	TextEvent_fields((TextEvent *)self);
+	ErrorEvent_fields((ErrorEvent *)self);
 	IOErrorEvent_fields((IOErrorEvent *)self);
 	IOErrorEvent_ctor(self, type, bubbles, cancelable, text, id);
 	return self;
@@ -29,15 +31,13 @@ IOErrorEvent *IOErrorEvent_new(const char *type, bool bubbles, bool cancelable, 
 
 void IOErrorEvent_ctor(IOErrorEvent *self, const char *type, bool bubbles, bool cancelable, const char *text, int32_t id)
 {
-	SUPER(Event_ctor((Event *)self, type, bubbles, cancelable));
-	AS3_STORE_FIELD(const char *, self, self->text, text);
-	self->errorID = id;
+	SUPER(ErrorEvent_ctor((ErrorEvent *)self, type, bubbles, cancelable, text, id));
 }
 
 Event *IOErrorEvent_clone(IOErrorEvent *self)
 {
 	AS3_SELF(self);
-	return (Event *)IOErrorEvent_new(self->type, self->bubbles, self->cancelable, self->text, self->errorID);
+	return (Event *)IOErrorEvent_new(self->type, self->bubbles, self->cancelable, self->text, ErrorEvent_get_errorID((ErrorEvent *)self));
 	return NULL;
 }
 

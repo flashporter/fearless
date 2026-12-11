@@ -19,6 +19,7 @@ Any DisplayObject__broadcast = {.tag = ANY_T_NULL};
 Any DisplayObject__broadcastWeak = {.tag = ANY_T_NULL};
 Number DisplayObject_pointerX = (-10000);
 Number DisplayObject_pointerY = (-10000);
+const char *DisplayObject_blendFromAbove;
 Number DisplayObject_cA = NAN;
 Number DisplayObject_cB = NAN;
 Number DisplayObject_cC = NAN;
@@ -253,6 +254,13 @@ Number DisplayObject_get_mouseY(DisplayObject *self)
 	AS3_SELF(self);
 	return (DisplayObject_globalToLocal((DisplayObject *)self, Point_alloc(DisplayObject_pointerX, DisplayObject_pointerY)))->y;
 	return NAN;
+}
+
+const char *DisplayObject_drawBlend(DisplayObject *self)
+{
+	AS3_SELF(self);
+	return ((!as3_streq(self->blendMode, "normal") || (DisplayObject_blendFromAbove == NULL)) ? self->blendMode : DisplayObject_blendFromAbove);
+	return NULL;
 }
 
 /* ADAPTATION: a Shader as the blend mode (Pixel Bender) is not run on the console and there is */
