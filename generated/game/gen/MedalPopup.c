@@ -44,6 +44,7 @@ static const GameVT MedalPopup_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -77,7 +78,6 @@ static const As3GcRef MedalPopup_gcRefs[] = {
 	{(uint16_t)offsetof(MedalPopup, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MedalPopup, scale9Grid), 0},
 	{(uint16_t)offsetof(MedalPopup, _cacheBd), 0},
-	{(uint16_t)offsetof(MedalPopup, _cacheM), 0},
 	{(uint16_t)offsetof(MedalPopup, _ct), 0},
 	{(uint16_t)offsetof(MedalPopup, focusRect), 1},
 	{(uint16_t)offsetof(MedalPopup, contextMenu), 1},
@@ -104,7 +104,7 @@ const As3Class MedalPopup_class = {
 	"MedalPopup", &MovieClip_class, (void *(*)(void))MedalPopup_new,
 	.gvt = &MedalPopup_gvt,
 	.gcRefs = MedalPopup_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 36,
 };
 
 MedalPopup *MedalPopup_new(void)

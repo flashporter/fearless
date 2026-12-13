@@ -45,6 +45,7 @@ static const GameVT Core_mStripe_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_mStripe_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mStripe, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_mStripe, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_mStripe, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_mStripe, _cacheM), 0},
 	{(uint16_t)offsetof(Core_mStripe, _ct), 0},
 	{(uint16_t)offsetof(Core_mStripe, bitmapData), 0},
 	{(uint16_t)offsetof(Core_mStripe, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_mStripe_class = {
 	"Core_mStripe", &BitmapAsset_class, (void *(*)(void))Core_mStripe_new,
 	.gvt = &Core_mStripe_gvt,
 	.gcRefs = Core_mStripe_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_mStripe *Core_mStripe_new(void)

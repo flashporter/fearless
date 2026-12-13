@@ -113,5 +113,6 @@ void APIEventDispatcher_static_init(void)
 	if (APIEventDispatcher_inited)
 		return;
 	APIEventDispatcher_inited = true;
+	EventDispatcher_static_init();
 	APIEventDispatcher__eventQueue = APIEventDispatcher_initEventQueue();
 }

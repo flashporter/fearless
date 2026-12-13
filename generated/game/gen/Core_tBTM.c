@@ -45,6 +45,7 @@ static const GameVT Core_tBTM_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tBTM_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tBTM, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tBTM, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tBTM, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tBTM, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tBTM, _ct), 0},
 	{(uint16_t)offsetof(Core_tBTM, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tBTM, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tBTM_class = {
 	"Core_tBTM", &BitmapAsset_class, (void *(*)(void))Core_tBTM_new,
 	.gvt = &Core_tBTM_gvt,
 	.gcRefs = Core_tBTM_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tBTM *Core_tBTM_new(void)

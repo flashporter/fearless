@@ -45,6 +45,7 @@ static const GameVT Core_gMedals_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gMedals_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gMedals, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gMedals, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gMedals, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gMedals, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gMedals, _ct), 0},
 	{(uint16_t)offsetof(Core_gMedals, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gMedals, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gMedals_class = {
 	"Core_gMedals", &BitmapAsset_class, (void *(*)(void))Core_gMedals_new,
 	.gvt = &Core_gMedals_gvt,
 	.gcRefs = Core_gMedals_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gMedals *Core_gMedals_new(void)

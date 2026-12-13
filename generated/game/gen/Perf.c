@@ -36,6 +36,7 @@ static const GameVT Perf_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -68,7 +69,6 @@ static const As3GcRef Perf_gcRefs[] = {
 	{(uint16_t)offsetof(Perf, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Perf, scale9Grid), 0},
 	{(uint16_t)offsetof(Perf, _cacheBd), 0},
-	{(uint16_t)offsetof(Perf, _cacheM), 0},
 	{(uint16_t)offsetof(Perf, _ct), 0},
 	{(uint16_t)offsetof(Perf, focusRect), 1},
 	{(uint16_t)offsetof(Perf, contextMenu), 1},
@@ -97,7 +97,7 @@ const As3Class Perf_class = {
 	"Perf", &FlxWindow_class, NULL,
 	.gvt = &Perf_gvt,
 	.gcRefs = Perf_gcRefs,
-	.gcRefCount = 38,
+	.gcRefCount = 37,
 };
 
 Perf *Perf_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)

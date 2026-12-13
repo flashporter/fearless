@@ -34,6 +34,7 @@ static const GameVT Vis_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -66,7 +67,6 @@ static const As3GcRef Vis_gcRefs[] = {
 	{(uint16_t)offsetof(Vis, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Vis, scale9Grid), 0},
 	{(uint16_t)offsetof(Vis, _cacheBd), 0},
-	{(uint16_t)offsetof(Vis, _cacheM), 0},
 	{(uint16_t)offsetof(Vis, _ct), 0},
 	{(uint16_t)offsetof(Vis, focusRect), 1},
 	{(uint16_t)offsetof(Vis, contextMenu), 1},
@@ -81,7 +81,7 @@ const As3Class Vis_class = {
 	"Vis", &Sprite_class, (void *(*)(void))Vis_new,
 	.gvt = &Vis_gvt,
 	.gcRefs = Vis_gcRefs,
-	.gcRefCount = 24,
+	.gcRefCount = 23,
 };
 
 Vis *Vis_new(void)

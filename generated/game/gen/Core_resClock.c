@@ -45,6 +45,7 @@ static const GameVT Core_resClock_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_resClock_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resClock, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_resClock, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_resClock, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_resClock, _cacheM), 0},
 	{(uint16_t)offsetof(Core_resClock, _ct), 0},
 	{(uint16_t)offsetof(Core_resClock, bitmapData), 0},
 	{(uint16_t)offsetof(Core_resClock, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_resClock_class = {
 	"Core_resClock", &BitmapAsset_class, (void *(*)(void))Core_resClock_new,
 	.gvt = &Core_resClock_gvt,
 	.gcRefs = Core_resClock_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_resClock *Core_resClock_new(void)

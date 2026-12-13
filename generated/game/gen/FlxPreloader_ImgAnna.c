@@ -45,6 +45,7 @@ static const GameVT FlxPreloader_ImgAnna_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef FlxPreloader_ImgAnna_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _cacheM), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _ct), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, bitmapData), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class FlxPreloader_ImgAnna_class = {
 	"FlxPreloader_ImgAnna", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgAnna_new,
 	.gvt = &FlxPreloader_ImgAnna_gvt,
 	.gcRefs = FlxPreloader_ImgAnna_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 FlxPreloader_ImgAnna *FlxPreloader_ImgAnna_new(void)

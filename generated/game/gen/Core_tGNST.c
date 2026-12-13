@@ -45,6 +45,7 @@ static const GameVT Core_tGNST_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tGNST_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tGNST, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tGNST, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tGNST, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tGNST, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tGNST, _ct), 0},
 	{(uint16_t)offsetof(Core_tGNST, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tGNST, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tGNST_class = {
 	"Core_tGNST", &BitmapAsset_class, (void *(*)(void))Core_tGNST_new,
 	.gvt = &Core_tGNST_gvt,
 	.gcRefs = Core_tGNST_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tGNST *Core_tGNST_new(void)

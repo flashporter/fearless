@@ -61,6 +61,7 @@ static const GameVT ScoreBrowser_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -94,7 +95,6 @@ static const As3GcRef ScoreBrowser_gcRefs[] = {
 	{(uint16_t)offsetof(ScoreBrowser, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ScoreBrowser, scale9Grid), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _cacheBd), 0},
-	{(uint16_t)offsetof(ScoreBrowser, _cacheM), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _ct), 0},
 	{(uint16_t)offsetof(ScoreBrowser, focusRect), 1},
 	{(uint16_t)offsetof(ScoreBrowser, contextMenu), 1},
@@ -128,7 +128,7 @@ const As3Class ScoreBrowser_class = {
 	"ScoreBrowser", &MovieClip_class, (void *(*)(void))ScoreBrowser_new,
 	.gvt = &ScoreBrowser_gvt,
 	.gcRefs = ScoreBrowser_gcRefs,
-	.gcRefCount = 44,
+	.gcRefCount = 43,
 };
 
 ScoreBrowser *ScoreBrowser_new(void)

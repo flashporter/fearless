@@ -45,6 +45,7 @@ static const GameVT Core_gEnemies_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gEnemies_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gEnemies, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gEnemies, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gEnemies, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gEnemies, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gEnemies, _ct), 0},
 	{(uint16_t)offsetof(Core_gEnemies, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gEnemies, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gEnemies_class = {
 	"Core_gEnemies", &BitmapAsset_class, (void *(*)(void))Core_gEnemies_new,
 	.gvt = &Core_gEnemies_gvt,
 	.gcRefs = Core_gEnemies_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gEnemies *Core_gEnemies_new(void)

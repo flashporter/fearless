@@ -34,6 +34,7 @@ static const GameVT SimpleButton_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)SimpleButton_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -66,7 +67,6 @@ static const As3GcRef SimpleButton_gcRefs[] = {
 	{(uint16_t)offsetof(SimpleButton, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SimpleButton, scale9Grid), 0},
 	{(uint16_t)offsetof(SimpleButton, _cacheBd), 0},
-	{(uint16_t)offsetof(SimpleButton, _cacheM), 0},
 	{(uint16_t)offsetof(SimpleButton, _ct), 0},
 	{(uint16_t)offsetof(SimpleButton, focusRect), 1},
 	{(uint16_t)offsetof(SimpleButton, contextMenu), 1},
@@ -80,7 +80,7 @@ const As3Class SimpleButton_class = {
 	"SimpleButton", &InteractiveObject_class, NULL,
 	.gvt = &SimpleButton_gvt,
 	.gcRefs = SimpleButton_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 22,
 };
 
 SimpleButton *SimpleButton_new(DisplayObject *upState, DisplayObject *overState, DisplayObject *downState, DisplayObject *hitTestState)
@@ -208,12 +208,15 @@ void SimpleButton_addBounds(SimpleButton *self, Number a, Number b, Number c, Nu
 	}
 }
 
-void SimpleButton_renderContent(SimpleButton *self, BitmapData *target, As3List *m, As3List *ct)
+void SimpleButton_renderContent(SimpleButton *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
 	DisplayObject *s = NULL;
 	const char *above = NULL;
+	int32_t depth = 0;
+	Matrix *cm = NULL;
+	ColorTransform *cct = NULL;
 	BitmapData *_t1;
-	As3List *_t2;
+	Matrix *_t2;
 	AS3_SELF(self);
 	s = SimpleButton_currentState((SimpleButton *)self);
 	above = DisplayObject_blendFromAbove;
@@ -221,7 +224,12 @@ void SimpleButton_renderContent(SimpleButton *self, BitmapData *target, As3List 
 		DisplayObject_blendFromAbove = self->blendMode;
 	}
 	if (((s != NULL) && AS3_NN(DisplayObject *, s)->visible) && (AS3_NN(DisplayObject *, s)->alpha > 0)) {
-		_t1 = target, _t2 = DisplayObject_matrixIn((DisplayObject *)s, m), V_DisplayObject_renderTree(s, _t1, _t2, DisplayObject_childCT((DisplayObject *)s, ct));
+		depth = DisplayObject__rDepth;
+		cm = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_renderScratchM(depth));
+		cct = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_renderScratchCT(depth));
+		DisplayObject__rDepth = (int32_t)(uint32_t)(((int64_t)depth + 1));
+		_t1 = target, _t2 = DisplayObject_matrixInTo((DisplayObject *)s, m, cm), V_DisplayObject_renderTree(s, _t1, _t2, DisplayObject_childCTTo((DisplayObject *)s, ct, cct));
+		DisplayObject__rDepth = depth;
 	}
 	DisplayObject_blendFromAbove = above;
 }

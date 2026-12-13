@@ -45,6 +45,7 @@ static const GameVT Core_tUpgrades_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tUpgrades_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tUpgrades, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tUpgrades, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tUpgrades, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, _ct), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tUpgrades_class = {
 	"Core_tUpgrades", &BitmapAsset_class, (void *(*)(void))Core_tUpgrades_new,
 	.gvt = &Core_tUpgrades_gvt,
 	.gcRefs = Core_tUpgrades_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tUpgrades *Core_tUpgrades_new(void)

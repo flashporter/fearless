@@ -34,6 +34,7 @@ static const GameVT InteractiveObject_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -66,7 +67,6 @@ static const As3GcRef InteractiveObject_gcRefs[] = {
 	{(uint16_t)offsetof(InteractiveObject, accessibilityProperties), 1},
 	{(uint16_t)offsetof(InteractiveObject, scale9Grid), 0},
 	{(uint16_t)offsetof(InteractiveObject, _cacheBd), 0},
-	{(uint16_t)offsetof(InteractiveObject, _cacheM), 0},
 	{(uint16_t)offsetof(InteractiveObject, _ct), 0},
 	{(uint16_t)offsetof(InteractiveObject, focusRect), 1},
 	{(uint16_t)offsetof(InteractiveObject, contextMenu), 1},
@@ -75,7 +75,7 @@ const As3Class InteractiveObject_class = {
 	"InteractiveObject", &DisplayObject_class, (void *(*)(void))InteractiveObject_new,
 	.gvt = &InteractiveObject_gvt,
 	.gcRefs = InteractiveObject_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 InteractiveObject *InteractiveObject_new(void)

@@ -45,6 +45,7 @@ static const GameVT Core_bMed2_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_bMed2_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bMed2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bMed2, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_bMed2, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_bMed2, _cacheM), 0},
 	{(uint16_t)offsetof(Core_bMed2, _ct), 0},
 	{(uint16_t)offsetof(Core_bMed2, bitmapData), 0},
 	{(uint16_t)offsetof(Core_bMed2, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_bMed2_class = {
 	"Core_bMed2", &BitmapAsset_class, (void *(*)(void))Core_bMed2_new,
 	.gvt = &Core_bMed2_gvt,
 	.gcRefs = Core_bMed2_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_bMed2 *Core_bMed2_new(void)

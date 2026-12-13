@@ -45,6 +45,7 @@ static const GameVT Core_gCoins_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gCoins_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gCoins, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gCoins, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gCoins, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gCoins, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gCoins, _ct), 0},
 	{(uint16_t)offsetof(Core_gCoins, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gCoins, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gCoins_class = {
 	"Core_gCoins", &BitmapAsset_class, (void *(*)(void))Core_gCoins_new,
 	.gvt = &Core_gCoins_gvt,
 	.gcRefs = Core_gCoins_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gCoins *Core_gCoins_new(void)

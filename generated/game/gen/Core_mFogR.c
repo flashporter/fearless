@@ -45,6 +45,7 @@ static const GameVT Core_mFogR_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_mFogR_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mFogR, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_mFogR, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_mFogR, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_mFogR, _cacheM), 0},
 	{(uint16_t)offsetof(Core_mFogR, _ct), 0},
 	{(uint16_t)offsetof(Core_mFogR, bitmapData), 0},
 	{(uint16_t)offsetof(Core_mFogR, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_mFogR_class = {
 	"Core_mFogR", &BitmapAsset_class, (void *(*)(void))Core_mFogR_new,
 	.gvt = &Core_mFogR_gvt,
 	.gcRefs = Core_mFogR_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_mFogR *Core_mFogR_new(void)

@@ -45,6 +45,7 @@ static const GameVT Core_gDot_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gDot_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gDot, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gDot, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gDot, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gDot, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gDot, _ct), 0},
 	{(uint16_t)offsetof(Core_gDot, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gDot, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gDot_class = {
 	"Core_gDot", &BitmapAsset_class, (void *(*)(void))Core_gDot_new,
 	.gvt = &Core_gDot_gvt,
 	.gcRefs = Core_gDot_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gDot *Core_gDot_new(void)

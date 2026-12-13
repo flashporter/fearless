@@ -45,6 +45,7 @@ static const GameVT Core_tCredits_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tCredits_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tCredits, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tCredits, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tCredits, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tCredits, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tCredits, _ct), 0},
 	{(uint16_t)offsetof(Core_tCredits, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tCredits, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tCredits_class = {
 	"Core_tCredits", &BitmapAsset_class, (void *(*)(void))Core_tCredits_new,
 	.gvt = &Core_tCredits_gvt,
 	.gcRefs = Core_tCredits_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tCredits *Core_tCredits_new(void)

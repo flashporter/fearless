@@ -45,6 +45,7 @@ static const GameVT FlxPreloader_ImgInnomin_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef FlxPreloader_ImgInnomin_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _cacheM), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _ct), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, bitmapData), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class FlxPreloader_ImgInnomin_class = {
 	"FlxPreloader_ImgInnomin", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgInnomin_new,
 	.gvt = &FlxPreloader_ImgInnomin_gvt,
 	.gcRefs = FlxPreloader_ImgInnomin_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 FlxPreloader_ImgInnomin *FlxPreloader_ImgInnomin_new(void)

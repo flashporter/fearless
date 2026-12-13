@@ -37,6 +37,7 @@ static const GameVT VCR_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -69,7 +70,6 @@ static const As3GcRef VCR_gcRefs[] = {
 	{(uint16_t)offsetof(VCR, accessibilityProperties), 1},
 	{(uint16_t)offsetof(VCR, scale9Grid), 0},
 	{(uint16_t)offsetof(VCR, _cacheBd), 0},
-	{(uint16_t)offsetof(VCR, _cacheM), 0},
 	{(uint16_t)offsetof(VCR, _ct), 0},
 	{(uint16_t)offsetof(VCR, focusRect), 1},
 	{(uint16_t)offsetof(VCR, contextMenu), 1},
@@ -102,7 +102,7 @@ const As3Class VCR_class = {
 	"VCR", &Sprite_class, (void *(*)(void))VCR_new,
 	.gvt = &VCR_gvt,
 	.gcRefs = VCR_gcRefs,
-	.gcRefCount = 42,
+	.gcRefCount = 41,
 };
 
 VCR *VCR_new(void)

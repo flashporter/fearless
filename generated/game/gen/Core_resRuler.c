@@ -45,6 +45,7 @@ static const GameVT Core_resRuler_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_resRuler_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resRuler, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_resRuler, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_resRuler, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_resRuler, _cacheM), 0},
 	{(uint16_t)offsetof(Core_resRuler, _ct), 0},
 	{(uint16_t)offsetof(Core_resRuler, bitmapData), 0},
 	{(uint16_t)offsetof(Core_resRuler, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_resRuler_class = {
 	"Core_resRuler", &BitmapAsset_class, (void *(*)(void))Core_resRuler_new,
 	.gvt = &Core_resRuler_gvt,
 	.gcRefs = Core_resRuler_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_resRuler *Core_resRuler_new(void)

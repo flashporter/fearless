@@ -45,6 +45,7 @@ static const GameVT VCR_ImgFlixel_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef VCR_ImgFlixel_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgFlixel, accessibilityProperties), 1},
 	{(uint16_t)offsetof(VCR_ImgFlixel, scale9Grid), 0},
 	{(uint16_t)offsetof(VCR_ImgFlixel, _cacheBd), 0},
-	{(uint16_t)offsetof(VCR_ImgFlixel, _cacheM), 0},
 	{(uint16_t)offsetof(VCR_ImgFlixel, _ct), 0},
 	{(uint16_t)offsetof(VCR_ImgFlixel, bitmapData), 0},
 	{(uint16_t)offsetof(VCR_ImgFlixel, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class VCR_ImgFlixel_class = {
 	"VCR_ImgFlixel", &BitmapAsset_class, (void *(*)(void))VCR_ImgFlixel_new,
 	.gvt = &VCR_ImgFlixel_gvt,
 	.gcRefs = VCR_ImgFlixel_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 VCR_ImgFlixel *VCR_ImgFlixel_new(void)

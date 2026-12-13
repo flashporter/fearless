@@ -45,6 +45,7 @@ static const GameVT Core_gGirl_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gGirl_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gGirl, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gGirl, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gGirl, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gGirl, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gGirl, _ct), 0},
 	{(uint16_t)offsetof(Core_gGirl, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gGirl, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gGirl_class = {
 	"Core_gGirl", &BitmapAsset_class, (void *(*)(void))Core_gGirl_new,
 	.gvt = &Core_gGirl_gvt,
 	.gcRefs = Core_gGirl_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gGirl *Core_gGirl_new(void)

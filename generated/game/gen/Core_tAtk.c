@@ -45,6 +45,7 @@ static const GameVT Core_tAtk_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tAtk_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tAtk, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tAtk, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tAtk, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tAtk, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tAtk, _ct), 0},
 	{(uint16_t)offsetof(Core_tAtk, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tAtk, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tAtk_class = {
 	"Core_tAtk", &BitmapAsset_class, (void *(*)(void))Core_tAtk_new,
 	.gvt = &Core_tAtk_gvt,
 	.gcRefs = Core_tAtk_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tAtk *Core_tAtk_new(void)

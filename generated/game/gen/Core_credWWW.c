@@ -45,6 +45,7 @@ static const GameVT Core_credWWW_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_credWWW_gcRefs[] = {
 	{(uint16_t)offsetof(Core_credWWW, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_credWWW, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_credWWW, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_credWWW, _cacheM), 0},
 	{(uint16_t)offsetof(Core_credWWW, _ct), 0},
 	{(uint16_t)offsetof(Core_credWWW, bitmapData), 0},
 	{(uint16_t)offsetof(Core_credWWW, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_credWWW_class = {
 	"Core_credWWW", &BitmapAsset_class, (void *(*)(void))Core_credWWW_new,
 	.gvt = &Core_credWWW_gvt,
 	.gcRefs = Core_credWWW_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_credWWW *Core_credWWW_new(void)

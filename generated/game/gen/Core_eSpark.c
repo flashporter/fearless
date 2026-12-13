@@ -45,6 +45,7 @@ static const GameVT Core_eSpark_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_eSpark_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eSpark, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_eSpark, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_eSpark, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_eSpark, _cacheM), 0},
 	{(uint16_t)offsetof(Core_eSpark, _ct), 0},
 	{(uint16_t)offsetof(Core_eSpark, bitmapData), 0},
 	{(uint16_t)offsetof(Core_eSpark, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_eSpark_class = {
 	"Core_eSpark", &BitmapAsset_class, (void *(*)(void))Core_eSpark_new,
 	.gvt = &Core_eSpark_gvt,
 	.gcRefs = Core_eSpark_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_eSpark *Core_eSpark_new(void)

@@ -29,6 +29,8 @@ const As3Class Bridge_class = {
 
 Bridge *Bridge_new(const char *param1)
 {
+	if (!Bridge_inited)
+		Bridge_static_init();
 	Bridge *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bridge_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -135,6 +137,11 @@ void Bridge_onStatus(Bridge *self, Event *param1)
 	AS3_SELF(self);
 }
 
+bool Bridge_inited;
 void Bridge_static_init(void)
 {
+	if (Bridge_inited)
+		return;
+	Bridge_inited = true;
+	EventDispatcher_static_init();
 }

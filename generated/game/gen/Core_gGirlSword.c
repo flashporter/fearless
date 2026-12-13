@@ -45,6 +45,7 @@ static const GameVT Core_gGirlSword_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gGirlSword_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gGirlSword, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gGirlSword, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gGirlSword, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, _ct), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gGirlSword_class = {
 	"Core_gGirlSword", &BitmapAsset_class, (void *(*)(void))Core_gGirlSword_new,
 	.gvt = &Core_gGirlSword_gvt,
 	.gcRefs = Core_gGirlSword_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gGirlSword *Core_gGirlSword_new(void)

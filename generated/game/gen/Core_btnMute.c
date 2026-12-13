@@ -45,6 +45,7 @@ static const GameVT Core_btnMute_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_btnMute_gcRefs[] = {
 	{(uint16_t)offsetof(Core_btnMute, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_btnMute, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_btnMute, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_btnMute, _cacheM), 0},
 	{(uint16_t)offsetof(Core_btnMute, _ct), 0},
 	{(uint16_t)offsetof(Core_btnMute, bitmapData), 0},
 	{(uint16_t)offsetof(Core_btnMute, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_btnMute_class = {
 	"Core_btnMute", &BitmapAsset_class, (void *(*)(void))Core_btnMute_new,
 	.gvt = &Core_btnMute_gvt,
 	.gcRefs = Core_btnMute_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_btnMute *Core_btnMute_new(void)

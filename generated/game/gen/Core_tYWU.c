@@ -45,6 +45,7 @@ static const GameVT Core_tYWU_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tYWU_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tYWU, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tYWU, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tYWU, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tYWU, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tYWU, _ct), 0},
 	{(uint16_t)offsetof(Core_tYWU, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tYWU, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tYWU_class = {
 	"Core_tYWU", &BitmapAsset_class, (void *(*)(void))Core_tYWU_new,
 	.gvt = &Core_tYWU_gvt,
 	.gcRefs = Core_tYWU_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tYWU *Core_tYWU_new(void)

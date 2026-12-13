@@ -45,6 +45,7 @@ static const GameVT Vis_ImgBounds_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Vis_ImgBounds_gcRefs[] = {
 	{(uint16_t)offsetof(Vis_ImgBounds, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Vis_ImgBounds, scale9Grid), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _cacheBd), 0},
-	{(uint16_t)offsetof(Vis_ImgBounds, _cacheM), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _ct), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, bitmapData), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Vis_ImgBounds_class = {
 	"Vis_ImgBounds", &BitmapAsset_class, (void *(*)(void))Vis_ImgBounds_new,
 	.gvt = &Vis_ImgBounds_gvt,
 	.gcRefs = Vis_ImgBounds_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Vis_ImgBounds *Vis_ImgBounds_new(void)

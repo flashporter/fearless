@@ -45,6 +45,7 @@ static const GameVT Core_gBubble_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gBubble_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBubble, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gBubble, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gBubble, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gBubble, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gBubble, _ct), 0},
 	{(uint16_t)offsetof(Core_gBubble, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gBubble, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gBubble_class = {
 	"Core_gBubble", &BitmapAsset_class, (void *(*)(void))Core_gBubble_new,
 	.gvt = &Core_gBubble_gvt,
 	.gcRefs = Core_gBubble_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gBubble *Core_gBubble_new(void)

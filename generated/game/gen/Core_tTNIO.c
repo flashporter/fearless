@@ -45,6 +45,7 @@ static const GameVT Core_tTNIO_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tTNIO_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tTNIO, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tTNIO, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tTNIO, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tTNIO, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tTNIO, _ct), 0},
 	{(uint16_t)offsetof(Core_tTNIO, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tTNIO, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tTNIO_class = {
 	"Core_tTNIO", &BitmapAsset_class, (void *(*)(void))Core_tTNIO_new,
 	.gvt = &Core_tTNIO_gvt,
 	.gcRefs = Core_tTNIO_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tTNIO *Core_tTNIO_new(void)

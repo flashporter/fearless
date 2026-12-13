@@ -45,6 +45,7 @@ static const GameVT Core_bResults_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_bResults_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bResults, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bResults, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_bResults, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_bResults, _cacheM), 0},
 	{(uint16_t)offsetof(Core_bResults, _ct), 0},
 	{(uint16_t)offsetof(Core_bResults, bitmapData), 0},
 	{(uint16_t)offsetof(Core_bResults, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_bResults_class = {
 	"Core_bResults", &BitmapAsset_class, (void *(*)(void))Core_bResults_new,
 	.gvt = &Core_bResults_gvt,
 	.gcRefs = Core_bResults_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_bResults *Core_bResults_new(void)

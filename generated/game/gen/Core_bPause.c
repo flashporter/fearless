@@ -45,6 +45,7 @@ static const GameVT Core_bPause_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_bPause_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bPause, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bPause, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_bPause, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_bPause, _cacheM), 0},
 	{(uint16_t)offsetof(Core_bPause, _ct), 0},
 	{(uint16_t)offsetof(Core_bPause, bitmapData), 0},
 	{(uint16_t)offsetof(Core_bPause, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_bPause_class = {
 	"Core_bPause", &BitmapAsset_class, (void *(*)(void))Core_bPause_new,
 	.gvt = &Core_bPause_gvt,
 	.gcRefs = Core_bPause_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_bPause *Core_bPause_new(void)

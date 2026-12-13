@@ -39,6 +39,7 @@ static const GameVT Watch_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -71,7 +72,6 @@ static const As3GcRef Watch_gcRefs[] = {
 	{(uint16_t)offsetof(Watch, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Watch, scale9Grid), 0},
 	{(uint16_t)offsetof(Watch, _cacheBd), 0},
-	{(uint16_t)offsetof(Watch, _cacheM), 0},
 	{(uint16_t)offsetof(Watch, _ct), 0},
 	{(uint16_t)offsetof(Watch, focusRect), 1},
 	{(uint16_t)offsetof(Watch, contextMenu), 1},
@@ -97,7 +97,7 @@ const As3Class Watch_class = {
 	"Watch", &FlxWindow_class, NULL,
 	.gvt = &Watch_gvt,
 	.gcRefs = Watch_gcRefs,
-	.gcRefCount = 35,
+	.gcRefCount = 34,
 };
 
 Watch *Watch_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)

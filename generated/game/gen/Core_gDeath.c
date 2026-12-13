@@ -45,6 +45,7 @@ static const GameVT Core_gDeath_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gDeath_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gDeath, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gDeath, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gDeath, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gDeath, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gDeath, _ct), 0},
 	{(uint16_t)offsetof(Core_gDeath, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gDeath, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gDeath_class = {
 	"Core_gDeath", &BitmapAsset_class, (void *(*)(void))Core_gDeath_new,
 	.gvt = &Core_gDeath_gvt,
 	.gcRefs = Core_gDeath_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gDeath *Core_gDeath_new(void)

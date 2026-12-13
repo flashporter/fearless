@@ -45,6 +45,7 @@ static const GameVT Core_gBigCursor_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gBigCursor_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBigCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gBigCursor, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gBigCursor, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, _ct), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gBigCursor_class = {
 	"Core_gBigCursor", &BitmapAsset_class, (void *(*)(void))Core_gBigCursor_new,
 	.gvt = &Core_gBigCursor_gvt,
 	.gcRefs = Core_gBigCursor_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gBigCursor *Core_gBigCursor_new(void)

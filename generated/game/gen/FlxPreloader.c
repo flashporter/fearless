@@ -36,6 +36,7 @@ static const GameVT FlxPreloader_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -69,7 +70,6 @@ static const As3GcRef FlxPreloader_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPreloader, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPreloader, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxPreloader, _cacheM), 0},
 	{(uint16_t)offsetof(FlxPreloader, _ct), 0},
 	{(uint16_t)offsetof(FlxPreloader, focusRect), 1},
 	{(uint16_t)offsetof(FlxPreloader, contextMenu), 1},
@@ -110,7 +110,7 @@ const As3Class FlxPreloader_class = {
 	"FlxPreloader", &MovieClip_class, (void *(*)(void))FlxPreloader_new,
 	.gvt = &FlxPreloader_gvt,
 	.gcRefs = FlxPreloader_gcRefs,
-	.gcRefCount = 51,
+	.gcRefCount = 50,
 };
 
 FlxPreloader *FlxPreloader_new(void)

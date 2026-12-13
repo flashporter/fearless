@@ -45,6 +45,7 @@ static const GameVT FlxTilemap_ImgAutoAlt_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef FlxTilemap_ImgAutoAlt_gcRefs[] = {
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _cacheM), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _ct), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, bitmapData), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class FlxTilemap_ImgAutoAlt_class = {
 	"FlxTilemap_ImgAutoAlt", &BitmapAsset_class, (void *(*)(void))FlxTilemap_ImgAutoAlt_new,
 	.gvt = &FlxTilemap_ImgAutoAlt_gvt,
 	.gcRefs = FlxTilemap_ImgAutoAlt_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 FlxTilemap_ImgAutoAlt *FlxTilemap_ImgAutoAlt_new(void)

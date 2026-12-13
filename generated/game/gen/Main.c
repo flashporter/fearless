@@ -34,6 +34,7 @@ static const GameVT Main_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -66,7 +67,6 @@ static const As3GcRef Main_gcRefs[] = {
 	{(uint16_t)offsetof(Main, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Main, scale9Grid), 0},
 	{(uint16_t)offsetof(Main, _cacheBd), 0},
-	{(uint16_t)offsetof(Main, _cacheM), 0},
 	{(uint16_t)offsetof(Main, _ct), 0},
 	{(uint16_t)offsetof(Main, focusRect), 1},
 	{(uint16_t)offsetof(Main, contextMenu), 1},
@@ -79,7 +79,7 @@ const As3Class Main_class = {
 	"Main", &Sprite_class, (void *(*)(void))Main_new,
 	.gvt = &Main_gvt,
 	.gcRefs = Main_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 21,
 };
 
 Main *Main_new(void)

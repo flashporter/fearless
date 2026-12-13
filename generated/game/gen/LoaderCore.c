@@ -500,6 +500,7 @@ void LoaderCore_static_init(void)
 	if (LoaderCore_inited)
 		return;
 	LoaderCore_inited = true;
+	EventDispatcher_static_init();
 	LoaderCore__rootLookup = Dict_newWeak(false);
 	LoaderCore__listenerTypes = any_obj(Dict_of(18, "onOpen", any_str("open"), "onInit", any_str("init"), "onComplete", any_str("complete"), "onProgress", any_str("progress"), "onCancel", any_str("cancel"), "onFail", any_str("fail"), "onError", any_str("error"), "onSecurityError", any_str("securityError"), "onHTTPStatus", any_str("httpStatus"), "onIOError", any_str("ioError"), "onScriptAccessDenied", any_str("scriptAccessDenied"), "onChildOpen", any_str("childOpen"), "onChildCancel", any_str("childCancel"), "onChildComplete", any_str("childComplete"), "onChildProgress", any_str("childProgress"), "onChildFail", any_str("childFail"), "onRawLoad", any_str("rawLoad"), "onUncaughtError", any_str("uncaughtError")));
 	LoaderCore__types = any_obj(Dict_new());

@@ -45,6 +45,7 @@ static const GameVT VCR_ImgStop_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef VCR_ImgStop_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgStop, accessibilityProperties), 1},
 	{(uint16_t)offsetof(VCR_ImgStop, scale9Grid), 0},
 	{(uint16_t)offsetof(VCR_ImgStop, _cacheBd), 0},
-	{(uint16_t)offsetof(VCR_ImgStop, _cacheM), 0},
 	{(uint16_t)offsetof(VCR_ImgStop, _ct), 0},
 	{(uint16_t)offsetof(VCR_ImgStop, bitmapData), 0},
 	{(uint16_t)offsetof(VCR_ImgStop, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class VCR_ImgStop_class = {
 	"VCR_ImgStop", &BitmapAsset_class, (void *(*)(void))VCR_ImgStop_new,
 	.gvt = &VCR_ImgStop_gvt,
 	.gcRefs = VCR_ImgStop_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 VCR_ImgStop *VCR_ImgStop_new(void)

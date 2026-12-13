@@ -39,6 +39,8 @@ const As3Class URLStream_class = {
 
 URLStream *URLStream_new(void)
 {
+	if (!URLStream_inited)
+		URLStream_static_init();
 	URLStream *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &URLStream_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -62,7 +64,7 @@ void URLStream_load(URLStream *self, URLRequest *request)
 	_env->data = NULL;
 	_env->self_ = NULL;
 	/* the file whole and binary: a text read stops at a NUL byte and changes what is not UTF-8 */
-	AS3_STORE_WB(As3Bytes *, _env->data, (URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url) ? NativeFile_readBytes(AS3_NN(URLRequest *, _env->request)->url) : NULL));
+	AS3_STORE_WB(As3Bytes *, _env->data, (((URLLoader_inited ? (void)0 : URLLoader_static_init()), URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url)) ? NativeFile_readBytes(AS3_NN(URLRequest *, _env->request)->url) : NULL));
 	AS3_STORE_WB(URLStream *, _env->self_, self);
 	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLStream_fn1, URLStream_fn1_thunk, 0), 0, List_new(), false);
 }
@@ -116,8 +118,13 @@ void URLStream_fields(URLStream *self)
 	self->objectEncoding = 3;
 }
 
+bool URLStream_inited;
 void URLStream_static_init(void)
 {
+	if (URLStream_inited)
+		return;
+	URLStream_inited = true;
+	EventDispatcher_static_init();
 }
 
 static void URLStream_fn1(URLStream_load_env *_penv)

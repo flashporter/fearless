@@ -45,6 +45,7 @@ static const GameVT Core_eAnim_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_eAnim_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eAnim, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_eAnim, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_eAnim, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_eAnim, _cacheM), 0},
 	{(uint16_t)offsetof(Core_eAnim, _ct), 0},
 	{(uint16_t)offsetof(Core_eAnim, bitmapData), 0},
 	{(uint16_t)offsetof(Core_eAnim, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_eAnim_class = {
 	"Core_eAnim", &BitmapAsset_class, (void *(*)(void))Core_eAnim_new,
 	.gvt = &Core_eAnim_gvt,
 	.gcRefs = Core_eAnim_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_eAnim *Core_eAnim_new(void)

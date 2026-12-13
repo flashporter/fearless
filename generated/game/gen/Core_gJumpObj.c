@@ -45,6 +45,7 @@ static const GameVT Core_gJumpObj_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gJumpObj_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gJumpObj, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gJumpObj, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gJumpObj, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _ct), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gJumpObj_class = {
 	"Core_gJumpObj", &BitmapAsset_class, (void *(*)(void))Core_gJumpObj_new,
 	.gvt = &Core_gJumpObj_gvt,
 	.gcRefs = Core_gJumpObj_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gJumpObj *Core_gJumpObj_new(void)

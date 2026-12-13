@@ -45,6 +45,7 @@ static const GameVT Core_tUpBig_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tUpBig_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tUpBig, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tUpBig, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tUpBig, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tUpBig, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tUpBig, _ct), 0},
 	{(uint16_t)offsetof(Core_tUpBig, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tUpBig, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tUpBig_class = {
 	"Core_tUpBig", &BitmapAsset_class, (void *(*)(void))Core_tUpBig_new,
 	.gvt = &Core_tUpBig_gvt,
 	.gcRefs = Core_tUpBig_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tUpBig *Core_tUpBig_new(void)

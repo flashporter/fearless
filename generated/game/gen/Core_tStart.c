@@ -45,6 +45,7 @@ static const GameVT Core_tStart_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_tStart_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tStart, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tStart, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tStart, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_tStart, _cacheM), 0},
 	{(uint16_t)offsetof(Core_tStart, _ct), 0},
 	{(uint16_t)offsetof(Core_tStart, bitmapData), 0},
 	{(uint16_t)offsetof(Core_tStart, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_tStart_class = {
 	"Core_tStart", &BitmapAsset_class, (void *(*)(void))Core_tStart_new,
 	.gvt = &Core_tStart_gvt,
 	.gcRefs = Core_tStart_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_tStart *Core_tStart_new(void)

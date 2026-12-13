@@ -45,6 +45,7 @@ static const GameVT Core_bf2_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_bf2_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bf2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bf2, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_bf2, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_bf2, _cacheM), 0},
 	{(uint16_t)offsetof(Core_bf2, _ct), 0},
 	{(uint16_t)offsetof(Core_bf2, bitmapData), 0},
 	{(uint16_t)offsetof(Core_bf2, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_bf2_class = {
 	"Core_bf2", &BitmapAsset_class, (void *(*)(void))Core_bf2_new,
 	.gvt = &Core_bf2_gvt,
 	.gcRefs = Core_bf2_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_bf2 *Core_bf2_new(void)

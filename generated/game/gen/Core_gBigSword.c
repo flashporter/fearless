@@ -45,6 +45,7 @@ static const GameVT Core_gBigSword_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -134,7 +135,6 @@ static const As3GcRef Core_gBigSword_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBigSword, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gBigSword, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gBigSword, _cacheBd), 0},
-	{(uint16_t)offsetof(Core_gBigSword, _cacheM), 0},
 	{(uint16_t)offsetof(Core_gBigSword, _ct), 0},
 	{(uint16_t)offsetof(Core_gBigSword, bitmapData), 0},
 	{(uint16_t)offsetof(Core_gBigSword, pixelSnapping), 0},
@@ -146,7 +146,7 @@ const As3Class Core_gBigSword_class = {
 	"Core_gBigSword", &BitmapAsset_class, (void *(*)(void))Core_gBigSword_new,
 	.gvt = &Core_gBigSword_gvt,
 	.gcRefs = Core_gBigSword_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 20,
 };
 
 Core_gBigSword *Core_gBigSword_new(void)
