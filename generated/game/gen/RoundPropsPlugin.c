@@ -18,14 +18,26 @@ static const GameVT RoundPropsPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)TweenPlugin_set_changeFactor,
 };
+static const As3GcRef RoundPropsPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(RoundPropsPlugin, propName), 0},
+	{(uint16_t)offsetof(RoundPropsPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(RoundPropsPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(RoundPropsPlugin, onComplete), 1},
+	{(uint16_t)offsetof(RoundPropsPlugin, onEnable), 1},
+	{(uint16_t)offsetof(RoundPropsPlugin, onDisable), 1},
+	{(uint16_t)offsetof(RoundPropsPlugin, _tweens), 0},
+	{(uint16_t)offsetof(RoundPropsPlugin, _tween), 0},
+};
 const As3Class RoundPropsPlugin_class = {
 	"RoundPropsPlugin", &TweenPlugin_class, (void *(*)(void))RoundPropsPlugin_new,
 	.gvt = &RoundPropsPlugin_gvt,
+	.gcRefs = RoundPropsPlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 RoundPropsPlugin *RoundPropsPlugin_new(void)
 {
-	RoundPropsPlugin *self = as3_alloc_obj(sizeof *self);
+	RoundPropsPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &RoundPropsPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

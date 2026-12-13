@@ -37,6 +37,8 @@ static const GameVT VCR_ImgFlixel_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT VCR_ImgFlixel_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef VCR_ImgFlixel_gcRefs[] = {
+	{(uint16_t)offsetof(VCR_ImgFlixel, _listeners), 1},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _dispatchTarget), 1},
+	{(uint16_t)offsetof(VCR_ImgFlixel, name), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _mask), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _maskOwner), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _parent), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, loadedBy), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, blendMode), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, filters), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, scrollRect), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, opaqueBackground), 1},
+	{(uint16_t)offsetof(VCR_ImgFlixel, accessibilityProperties), 1},
+	{(uint16_t)offsetof(VCR_ImgFlixel, scale9Grid), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _cacheBd), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _cacheM), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _ct), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, bitmapData), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, pixelSnapping), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, layoutFeatures), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _layoutDirection), 0},
+};
 const As3Class VCR_ImgFlixel_class = {
 	"VCR_ImgFlixel", &BitmapAsset_class, (void *(*)(void))VCR_ImgFlixel_new,
 	.gvt = &VCR_ImgFlixel_gvt,
+	.gcRefs = VCR_ImgFlixel_gcRefs,
+	.gcRefCount = 21,
 };
 
 VCR_ImgFlixel *VCR_ImgFlixel_new(void)
 {
 	if (!VCR_ImgFlixel_inited)
 		VCR_ImgFlixel_static_init();
-	VCR_ImgFlixel *self = as3_alloc_obj(sizeof *self);
+	VCR_ImgFlixel *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &VCR_ImgFlixel_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

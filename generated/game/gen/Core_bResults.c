@@ -37,6 +37,8 @@ static const GameVT Core_bResults_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_bResults_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_bResults_gcRefs[] = {
+	{(uint16_t)offsetof(Core_bResults, _listeners), 1},
+	{(uint16_t)offsetof(Core_bResults, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_bResults, name), 0},
+	{(uint16_t)offsetof(Core_bResults, _mask), 0},
+	{(uint16_t)offsetof(Core_bResults, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_bResults, _parent), 0},
+	{(uint16_t)offsetof(Core_bResults, loadedBy), 0},
+	{(uint16_t)offsetof(Core_bResults, blendMode), 0},
+	{(uint16_t)offsetof(Core_bResults, filters), 0},
+	{(uint16_t)offsetof(Core_bResults, scrollRect), 0},
+	{(uint16_t)offsetof(Core_bResults, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_bResults, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_bResults, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_bResults, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_bResults, _cacheM), 0},
+	{(uint16_t)offsetof(Core_bResults, _ct), 0},
+	{(uint16_t)offsetof(Core_bResults, bitmapData), 0},
+	{(uint16_t)offsetof(Core_bResults, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_bResults, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_bResults, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_bResults, _layoutDirection), 0},
+};
 const As3Class Core_bResults_class = {
 	"Core_bResults", &BitmapAsset_class, (void *(*)(void))Core_bResults_new,
 	.gvt = &Core_bResults_gvt,
+	.gcRefs = Core_bResults_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_bResults *Core_bResults_new(void)
 {
 	if (!Core_bResults_inited)
 		Core_bResults_static_init();
-	Core_bResults *self = as3_alloc_obj(sizeof *self);
+	Core_bResults *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_bResults_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

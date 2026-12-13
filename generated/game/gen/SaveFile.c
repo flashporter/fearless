@@ -88,16 +88,39 @@ static const GameVT SaveFile_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef SaveFile_gcRefs[] = {
+	{(uint16_t)offsetof(SaveFile, _listeners), 1},
+	{(uint16_t)offsetof(SaveFile, _dispatchTarget), 1},
+	{(uint16_t)offsetof(SaveFile, _group), 0},
+	{(uint16_t)offsetof(SaveFile, _name), 0},
+	{(uint16_t)offsetof(SaveFile, _description), 0},
+	{(uint16_t)offsetof(SaveFile, _authorName), 0},
+	{(uint16_t)offsetof(SaveFile, _createdDate), 0},
+	{(uint16_t)offsetof(SaveFile, _modifiedDate), 0},
+	{(uint16_t)offsetof(SaveFile, _iconLoader), 0},
+	{(uint16_t)offsetof(SaveFile, _keys), 1},
+	{(uint16_t)offsetof(SaveFile, _ratings), 1},
+	{(uint16_t)offsetof(SaveFile, _numVotes), 1},
+	{(uint16_t)offsetof(SaveFile, _dataURL), 0},
+	{(uint16_t)offsetof(SaveFile, _data), 1},
+	{(uint16_t)offsetof(SaveFile, _encodedData), 1},
+	{(uint16_t)offsetof(SaveFile, _encoderQueue), 0},
+	{(uint16_t)offsetof(SaveFile, _encodingParent), 1},
+	{(uint16_t)offsetof(SaveFile, _encodingProperty), 0},
+	{(uint16_t)offsetof(SaveFile, _dataLoader), 0},
+};
 const As3Class SaveFile_class = {
 	"SaveFile", &APIEventDispatcher_class, NULL,
 	.gvt = &SaveFile_gvt,
+	.gcRefs = SaveFile_gcRefs,
+	.gcRefCount = 19,
 };
 
 SaveFile *SaveFile_new(SaveGroup *param1)
 {
 	if (!SaveFile_inited)
 		SaveFile_static_init();
-	SaveFile *self = as3_alloc_obj(sizeof *self);
+	SaveFile *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveFile_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->_keys, ANY_NULL);

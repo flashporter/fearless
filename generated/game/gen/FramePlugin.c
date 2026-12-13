@@ -8,14 +8,26 @@ static const GameVT FramePlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)FramePlugin_set_changeFactor,
 };
+static const As3GcRef FramePlugin_gcRefs[] = {
+	{(uint16_t)offsetof(FramePlugin, propName), 0},
+	{(uint16_t)offsetof(FramePlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(FramePlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(FramePlugin, onComplete), 1},
+	{(uint16_t)offsetof(FramePlugin, onEnable), 1},
+	{(uint16_t)offsetof(FramePlugin, onDisable), 1},
+	{(uint16_t)offsetof(FramePlugin, _tweens), 0},
+	{(uint16_t)offsetof(FramePlugin, _target), 0},
+};
 const As3Class FramePlugin_class = {
 	"FramePlugin", &TweenPlugin_class, (void *(*)(void))FramePlugin_new,
 	.gvt = &FramePlugin_gvt,
+	.gcRefs = FramePlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 FramePlugin *FramePlugin_new(void)
 {
-	FramePlugin *self = as3_alloc_obj(sizeof *self);
+	FramePlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FramePlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

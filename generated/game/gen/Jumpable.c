@@ -17,16 +17,49 @@ static const GameVT Jumpable_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef Jumpable_gcRefs[] = {
+	{(uint16_t)offsetof(Jumpable, cameras), 0},
+	{(uint16_t)offsetof(Jumpable, velocity), 0},
+	{(uint16_t)offsetof(Jumpable, acceleration), 0},
+	{(uint16_t)offsetof(Jumpable, drag), 0},
+	{(uint16_t)offsetof(Jumpable, maxVelocity), 0},
+	{(uint16_t)offsetof(Jumpable, scrollFactor), 0},
+	{(uint16_t)offsetof(Jumpable, _point), 0},
+	{(uint16_t)offsetof(Jumpable, _rect), 0},
+	{(uint16_t)offsetof(Jumpable, last), 0},
+	{(uint16_t)offsetof(Jumpable, path), 0},
+	{(uint16_t)offsetof(Jumpable, ImgDefault), 0},
+	{(uint16_t)offsetof(Jumpable, origin), 0},
+	{(uint16_t)offsetof(Jumpable, offset), 0},
+	{(uint16_t)offsetof(Jumpable, scale), 0},
+	{(uint16_t)offsetof(Jumpable, blend), 0},
+	{(uint16_t)offsetof(Jumpable, framePixels), 0},
+	{(uint16_t)offsetof(Jumpable, _animations), 0},
+	{(uint16_t)offsetof(Jumpable, _curAnim), 0},
+	{(uint16_t)offsetof(Jumpable, _callback), 1},
+	{(uint16_t)offsetof(Jumpable, _pixels), 0},
+	{(uint16_t)offsetof(Jumpable, _flashPoint), 0},
+	{(uint16_t)offsetof(Jumpable, _flashRect), 0},
+	{(uint16_t)offsetof(Jumpable, _flashRect2), 0},
+	{(uint16_t)offsetof(Jumpable, _flashPointZero), 0},
+	{(uint16_t)offsetof(Jumpable, _colorTransform), 0},
+	{(uint16_t)offsetof(Jumpable, _matrix), 0},
+	{(uint16_t)offsetof(Jumpable, rect), 0},
+	{(uint16_t)offsetof(Jumpable, anim), 0},
+	{(uint16_t)offsetof(Jumpable, curanim), 0},
+};
 const As3Class Jumpable_class = {
 	"Jumpable", &FlxSprite_class, (void *(*)(void))Jumpable_new,
 	.gvt = &Jumpable_gvt,
+	.gcRefs = Jumpable_gcRefs,
+	.gcRefCount = 29,
 };
 
 Jumpable *Jumpable_new(void)
 {
 	if (!Jumpable_inited)
 		Jumpable_static_init();
-	Jumpable *self = as3_alloc_obj(sizeof *self);
+	Jumpable *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Jumpable_class;
 	self->x = NAN;
 	self->y = NAN;

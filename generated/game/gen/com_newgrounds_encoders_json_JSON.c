@@ -3,11 +3,13 @@
 
 const As3Class com_newgrounds_encoders_json_JSON_class = {
 	"JSON", NULL, (void *(*)(void))com_newgrounds_encoders_json_JSON_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 com_newgrounds_encoders_json_JSON *com_newgrounds_encoders_json_JSON_new(void)
 {
-	com_newgrounds_encoders_json_JSON *self = as3_alloc_obj(sizeof *self);
+	com_newgrounds_encoders_json_JSON *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &com_newgrounds_encoders_json_JSON_class;
 	com_newgrounds_encoders_json_JSON_ctor(self);
 	return self;

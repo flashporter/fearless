@@ -13,14 +13,23 @@ static const GameVT Bridge_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Bridge_gcRefs[] = {
+	{(uint16_t)offsetof(Bridge, _listeners), 1},
+	{(uint16_t)offsetof(Bridge, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Bridge, _inConnection), 0},
+	{(uint16_t)offsetof(Bridge, _outConnection), 0},
+	{(uint16_t)offsetof(Bridge, _widgetId), 0},
+};
 const As3Class Bridge_class = {
 	"Bridge", &EventDispatcher_class, NULL,
 	.gvt = &Bridge_gvt,
+	.gcRefs = Bridge_gcRefs,
+	.gcRefCount = 5,
 };
 
 Bridge *Bridge_new(const char *param1)
 {
-	Bridge *self = as3_alloc_obj(sizeof *self);
+	Bridge *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bridge_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Bridge_ctor(self, param1);

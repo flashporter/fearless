@@ -5,11 +5,13 @@ uint32_t Quad_power = 1;
 
 const As3Class Quad_class = {
 	"Quad", NULL, (void *(*)(void))Quad_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Quad *Quad_new(void)
 {
-	Quad *self = as3_alloc_obj(sizeof *self);
+	Quad *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Quad_class;
 	Quad_ctor(self);
 	return self;

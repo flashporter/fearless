@@ -34,16 +34,34 @@ static const GameVT ImageLoader_gvt = {
 	.LoaderCore_get_status = (void *)LoaderCore_get_status,
 	.LoaderCore_get_auditedSize = (void *)LoaderCore_get_auditedSize,
 };
+static const As3GcRef ImageLoader_gcRefs[] = {
+	{(uint16_t)offsetof(ImageLoader, _listeners), 1},
+	{(uint16_t)offsetof(ImageLoader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ImageLoader, _rootLoader), 0},
+	{(uint16_t)offsetof(ImageLoader, _type), 0},
+	{(uint16_t)offsetof(ImageLoader, _content), 1},
+	{(uint16_t)offsetof(ImageLoader, vars), 1},
+	{(uint16_t)offsetof(ImageLoader, name), 0},
+	{(uint16_t)offsetof(ImageLoader, _url), 0},
+	{(uint16_t)offsetof(ImageLoader, _request), 0},
+	{(uint16_t)offsetof(ImageLoader, _auditStream), 0},
+	{(uint16_t)offsetof(ImageLoader, _loader), 0},
+	{(uint16_t)offsetof(ImageLoader, _sprite), 0},
+	{(uint16_t)offsetof(ImageLoader, _context), 0},
+	{(uint16_t)offsetof(ImageLoader, _fallbackAudit), 0},
+};
 const As3Class ImageLoader_class = {
 	"ImageLoader", &DisplayObjectLoader_class, NULL,
 	.gvt = &ImageLoader_gvt,
+	.gcRefs = ImageLoader_gcRefs,
+	.gcRefCount = 14,
 };
 
 ImageLoader *ImageLoader_new(Any param1, Any param2)
 {
 	if (!ImageLoader_inited)
 		ImageLoader_static_init();
-	ImageLoader *self = as3_alloc_obj(sizeof *self);
+	ImageLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ImageLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->vars, ANY_NULL);

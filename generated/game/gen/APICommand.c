@@ -58,16 +58,28 @@ static const GameVT APICommand_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef APICommand_gcRefs[] = {
+	{(uint16_t)offsetof(APICommand, _listeners), 1},
+	{(uint16_t)offsetof(APICommand, _dispatchTarget), 1},
+	{(uint16_t)offsetof(APICommand, _command), 0},
+	{(uint16_t)offsetof(APICommand, _parameters), 1},
+	{(uint16_t)offsetof(APICommand, _secureParameters), 1},
+	{(uint16_t)offsetof(APICommand, _files), 1},
+	{(uint16_t)offsetof(APICommand, _timeoutTimer), 0},
+	{(uint16_t)offsetof(APICommand, _loader), 0},
+};
 const As3Class APICommand_class = {
 	"APICommand", &APIEventDispatcher_class, NULL,
 	.gvt = &APICommand_gvt,
+	.gcRefs = APICommand_gcRefs,
+	.gcRefCount = 8,
 };
 
 APICommand *APICommand_new(const char *param1)
 {
 	if (!APICommand_inited)
 		APICommand_static_init();
-	APICommand *self = as3_alloc_obj(sizeof *self);
+	APICommand *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &APICommand_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->_parameters, ANY_NULL);

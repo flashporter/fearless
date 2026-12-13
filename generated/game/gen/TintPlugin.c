@@ -11,16 +11,28 @@ static const GameVT TintPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)TintPlugin_set_changeFactor,
 };
+static const As3GcRef TintPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(TintPlugin, propName), 0},
+	{(uint16_t)offsetof(TintPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(TintPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(TintPlugin, onComplete), 1},
+	{(uint16_t)offsetof(TintPlugin, onEnable), 1},
+	{(uint16_t)offsetof(TintPlugin, onDisable), 1},
+	{(uint16_t)offsetof(TintPlugin, _tweens), 0},
+	{(uint16_t)offsetof(TintPlugin, _transform), 0},
+};
 const As3Class TintPlugin_class = {
 	"TintPlugin", &TweenPlugin_class, (void *(*)(void))TintPlugin_new,
 	.gvt = &TintPlugin_gvt,
+	.gcRefs = TintPlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 TintPlugin *TintPlugin_new(void)
 {
 	if (!TintPlugin_inited)
 		TintPlugin_static_init();
-	TintPlugin *self = as3_alloc_obj(sizeof *self);
+	TintPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TintPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

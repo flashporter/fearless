@@ -53,6 +53,8 @@ static const GameVT ScoreBrowser_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
@@ -76,16 +78,64 @@ static const GameVT ScoreBrowser_gvt = {
 	.DisplayObject_get_scaleY = (void *)ScoreBrowser__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)ScoreBrowser__DisplayObject_get_scaleZ,
 };
+static const As3GcRef ScoreBrowser_gcRefs[] = {
+	{(uint16_t)offsetof(ScoreBrowser, _dyn), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _listeners), 1},
+	{(uint16_t)offsetof(ScoreBrowser, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ScoreBrowser, name), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _mask), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _maskOwner), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _parent), 0},
+	{(uint16_t)offsetof(ScoreBrowser, loadedBy), 0},
+	{(uint16_t)offsetof(ScoreBrowser, blendMode), 0},
+	{(uint16_t)offsetof(ScoreBrowser, filters), 0},
+	{(uint16_t)offsetof(ScoreBrowser, scrollRect), 0},
+	{(uint16_t)offsetof(ScoreBrowser, opaqueBackground), 1},
+	{(uint16_t)offsetof(ScoreBrowser, accessibilityProperties), 1},
+	{(uint16_t)offsetof(ScoreBrowser, scale9Grid), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _cacheBd), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _cacheM), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _ct), 0},
+	{(uint16_t)offsetof(ScoreBrowser, focusRect), 1},
+	{(uint16_t)offsetof(ScoreBrowser, contextMenu), 1},
+	{(uint16_t)offsetof(ScoreBrowser, _children), 0},
+	{(uint16_t)offsetof(ScoreBrowser, hitArea), 0},
+	{(uint16_t)offsetof(ScoreBrowser, soundTransform), 1},
+	{(uint16_t)offsetof(ScoreBrowser, _graphics), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _swfShow), 1},
+	{(uint16_t)offsetof(ScoreBrowser, _swfDraw), 1},
+	{(uint16_t)offsetof(ScoreBrowser, _labelNames), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _labelFrames), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _scripts), 1},
+	{(uint16_t)offsetof(ScoreBrowser, currentScene), 1},
+	{(uint16_t)offsetof(ScoreBrowser, scenes), 0},
+	{(uint16_t)offsetof(ScoreBrowser, period), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _listItems), 0},
+	{(uint16_t)offsetof(ScoreBrowser, nextButton), 0},
+	{(uint16_t)offsetof(ScoreBrowser, scoreClip), 0},
+	{(uint16_t)offsetof(ScoreBrowser, prevButton), 0},
+	{(uint16_t)offsetof(ScoreBrowser, listBox), 0},
+	{(uint16_t)offsetof(ScoreBrowser, scoreContainer), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _scoreBoard), 0},
+	{(uint16_t)offsetof(ScoreBrowser, title), 0},
+	{(uint16_t)offsetof(ScoreBrowser, pageText), 0},
+	{(uint16_t)offsetof(ScoreBrowser, scoreBoardName), 0},
+	{(uint16_t)offsetof(ScoreBrowser, score), 0},
+	{(uint16_t)offsetof(ScoreBrowser, titleText), 0},
+	{(uint16_t)offsetof(ScoreBrowser, reloadButton), 0},
+};
 const As3Class ScoreBrowser_class = {
 	"ScoreBrowser", &MovieClip_class, (void *(*)(void))ScoreBrowser_new,
 	.gvt = &ScoreBrowser_gvt,
+	.gcRefs = ScoreBrowser_gcRefs,
+	.gcRefCount = 44,
 };
 
 ScoreBrowser *ScoreBrowser_new(void)
 {
 	if (!ScoreBrowser_inited)
 		ScoreBrowser_static_init();
-	ScoreBrowser *self = as3_alloc_obj(sizeof *self);
+	ScoreBrowser *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ScoreBrowser_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -37,6 +37,8 @@ static const GameVT Core_eSpark_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_eSpark_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_eSpark_gcRefs[] = {
+	{(uint16_t)offsetof(Core_eSpark, _listeners), 1},
+	{(uint16_t)offsetof(Core_eSpark, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_eSpark, name), 0},
+	{(uint16_t)offsetof(Core_eSpark, _mask), 0},
+	{(uint16_t)offsetof(Core_eSpark, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_eSpark, _parent), 0},
+	{(uint16_t)offsetof(Core_eSpark, loadedBy), 0},
+	{(uint16_t)offsetof(Core_eSpark, blendMode), 0},
+	{(uint16_t)offsetof(Core_eSpark, filters), 0},
+	{(uint16_t)offsetof(Core_eSpark, scrollRect), 0},
+	{(uint16_t)offsetof(Core_eSpark, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_eSpark, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_eSpark, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_eSpark, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_eSpark, _cacheM), 0},
+	{(uint16_t)offsetof(Core_eSpark, _ct), 0},
+	{(uint16_t)offsetof(Core_eSpark, bitmapData), 0},
+	{(uint16_t)offsetof(Core_eSpark, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_eSpark, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_eSpark, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_eSpark, _layoutDirection), 0},
+};
 const As3Class Core_eSpark_class = {
 	"Core_eSpark", &BitmapAsset_class, (void *(*)(void))Core_eSpark_new,
 	.gvt = &Core_eSpark_gvt,
+	.gcRefs = Core_eSpark_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_eSpark *Core_eSpark_new(void)
 {
 	if (!Core_eSpark_inited)
 		Core_eSpark_static_init();
-	Core_eSpark *self = as3_alloc_obj(sizeof *self);
+	Core_eSpark *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_eSpark_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

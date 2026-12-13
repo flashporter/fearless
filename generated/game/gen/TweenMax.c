@@ -123,16 +123,31 @@ static const GameVT TweenMax_gvt = {
 	.TweenCore_set_currentTime = (void *)TweenMax_set_currentTime,
 	.TweenLite_init = (void *)TweenMax_init,
 };
+static const As3GcRef TweenMax_gcRefs[] = {
+	{(uint16_t)offsetof(TweenMax, vars), 1},
+	{(uint16_t)offsetof(TweenMax, timeline), 0},
+	{(uint16_t)offsetof(TweenMax, nextNode), 0},
+	{(uint16_t)offsetof(TweenMax, prevNode), 0},
+	{(uint16_t)offsetof(TweenMax, data), 1},
+	{(uint16_t)offsetof(TweenMax, target), 1},
+	{(uint16_t)offsetof(TweenMax, propTweenLookup), 1},
+	{(uint16_t)offsetof(TweenMax, cachedPT1), 0},
+	{(uint16_t)offsetof(TweenMax, _ease), 1},
+	{(uint16_t)offsetof(TweenMax, _overwrittenProps), 1},
+	{(uint16_t)offsetof(TweenMax, _dispatcher), 0},
+};
 const As3Class TweenMax_class = {
 	"TweenMax", &TweenLite_class, NULL,
 	.gvt = &TweenMax_gvt,
+	.gcRefs = TweenMax_gcRefs,
+	.gcRefCount = 11,
 };
 
 TweenMax *TweenMax_new(Any param1, Number param2, Any param3)
 {
 	if (!TweenMax_inited)
 		TweenMax_static_init();
-	TweenMax *self = as3_alloc_obj(sizeof *self);
+	TweenMax *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenMax_class;
 	self->_delay = NAN;
 	self->_rawPrevTime = (-1);

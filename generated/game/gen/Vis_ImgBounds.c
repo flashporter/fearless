@@ -37,6 +37,8 @@ static const GameVT Vis_ImgBounds_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Vis_ImgBounds_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Vis_ImgBounds_gcRefs[] = {
+	{(uint16_t)offsetof(Vis_ImgBounds, _listeners), 1},
+	{(uint16_t)offsetof(Vis_ImgBounds, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Vis_ImgBounds, name), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _mask), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _maskOwner), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _parent), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, loadedBy), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, blendMode), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, filters), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, scrollRect), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, opaqueBackground), 1},
+	{(uint16_t)offsetof(Vis_ImgBounds, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Vis_ImgBounds, scale9Grid), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _cacheBd), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _cacheM), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _ct), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, bitmapData), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, pixelSnapping), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, layoutFeatures), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _layoutDirection), 0},
+};
 const As3Class Vis_ImgBounds_class = {
 	"Vis_ImgBounds", &BitmapAsset_class, (void *(*)(void))Vis_ImgBounds_new,
 	.gvt = &Vis_ImgBounds_gvt,
+	.gcRefs = Vis_ImgBounds_gcRefs,
+	.gcRefCount = 21,
 };
 
 Vis_ImgBounds *Vis_ImgBounds_new(void)
 {
 	if (!Vis_ImgBounds_inited)
 		Vis_ImgBounds_static_init();
-	Vis_ImgBounds *self = as3_alloc_obj(sizeof *self);
+	Vis_ImgBounds *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Vis_ImgBounds_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

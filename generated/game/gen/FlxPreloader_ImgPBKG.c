@@ -37,6 +37,8 @@ static const GameVT FlxPreloader_ImgPBKG_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT FlxPreloader_ImgPBKG_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef FlxPreloader_ImgPBKG_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _listeners), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, name), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _mask), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _parent), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, blendMode), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, filters), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _ct), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgPBKG, _layoutDirection), 0},
+};
 const As3Class FlxPreloader_ImgPBKG_class = {
 	"FlxPreloader_ImgPBKG", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgPBKG_new,
 	.gvt = &FlxPreloader_ImgPBKG_gvt,
+	.gcRefs = FlxPreloader_ImgPBKG_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxPreloader_ImgPBKG *FlxPreloader_ImgPBKG_new(void)
 {
 	if (!FlxPreloader_ImgPBKG_inited)
 		FlxPreloader_ImgPBKG_static_init();
-	FlxPreloader_ImgPBKG *self = as3_alloc_obj(sizeof *self);
+	FlxPreloader_ImgPBKG *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPreloader_ImgPBKG_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -8,14 +8,26 @@ static const GameVT HexColorsPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)HexColorsPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)HexColorsPlugin_set_changeFactor,
 };
+static const As3GcRef HexColorsPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(HexColorsPlugin, propName), 0},
+	{(uint16_t)offsetof(HexColorsPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(HexColorsPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(HexColorsPlugin, onComplete), 1},
+	{(uint16_t)offsetof(HexColorsPlugin, onEnable), 1},
+	{(uint16_t)offsetof(HexColorsPlugin, onDisable), 1},
+	{(uint16_t)offsetof(HexColorsPlugin, _tweens), 0},
+	{(uint16_t)offsetof(HexColorsPlugin, _colors), 0},
+};
 const As3Class HexColorsPlugin_class = {
 	"HexColorsPlugin", &TweenPlugin_class, (void *(*)(void))HexColorsPlugin_new,
 	.gvt = &HexColorsPlugin_gvt,
+	.gcRefs = HexColorsPlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 HexColorsPlugin *HexColorsPlugin_new(void)
 {
-	HexColorsPlugin *self = as3_alloc_obj(sizeof *self);
+	HexColorsPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HexColorsPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

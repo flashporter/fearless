@@ -22,14 +22,28 @@ static const GameVT FilterPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)FilterPlugin_set_changeFactor,
 };
+static const As3GcRef FilterPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(FilterPlugin, propName), 0},
+	{(uint16_t)offsetof(FilterPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(FilterPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(FilterPlugin, onComplete), 1},
+	{(uint16_t)offsetof(FilterPlugin, onEnable), 1},
+	{(uint16_t)offsetof(FilterPlugin, onDisable), 1},
+	{(uint16_t)offsetof(FilterPlugin, _tweens), 0},
+	{(uint16_t)offsetof(FilterPlugin, _target), 1},
+	{(uint16_t)offsetof(FilterPlugin, _type), 0},
+	{(uint16_t)offsetof(FilterPlugin, _filter), 0},
+};
 const As3Class FilterPlugin_class = {
 	"FilterPlugin", &TweenPlugin_class, (void *(*)(void))FilterPlugin_new,
 	.gvt = &FilterPlugin_gvt,
+	.gcRefs = FilterPlugin_gcRefs,
+	.gcRefCount = 10,
 };
 
 FilterPlugin *FilterPlugin_new(void)
 {
-	FilterPlugin *self = as3_alloc_obj(sizeof *self);
+	FilterPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FilterPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

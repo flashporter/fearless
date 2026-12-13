@@ -17,16 +17,50 @@ static const GameVT MenuBtn_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef MenuBtn_gcRefs[] = {
+	{(uint16_t)offsetof(MenuBtn, cameras), 0},
+	{(uint16_t)offsetof(MenuBtn, velocity), 0},
+	{(uint16_t)offsetof(MenuBtn, acceleration), 0},
+	{(uint16_t)offsetof(MenuBtn, drag), 0},
+	{(uint16_t)offsetof(MenuBtn, maxVelocity), 0},
+	{(uint16_t)offsetof(MenuBtn, scrollFactor), 0},
+	{(uint16_t)offsetof(MenuBtn, _point), 0},
+	{(uint16_t)offsetof(MenuBtn, _rect), 0},
+	{(uint16_t)offsetof(MenuBtn, last), 0},
+	{(uint16_t)offsetof(MenuBtn, path), 0},
+	{(uint16_t)offsetof(MenuBtn, ImgDefault), 0},
+	{(uint16_t)offsetof(MenuBtn, origin), 0},
+	{(uint16_t)offsetof(MenuBtn, offset), 0},
+	{(uint16_t)offsetof(MenuBtn, scale), 0},
+	{(uint16_t)offsetof(MenuBtn, blend), 0},
+	{(uint16_t)offsetof(MenuBtn, framePixels), 0},
+	{(uint16_t)offsetof(MenuBtn, _animations), 0},
+	{(uint16_t)offsetof(MenuBtn, _curAnim), 0},
+	{(uint16_t)offsetof(MenuBtn, _callback), 1},
+	{(uint16_t)offsetof(MenuBtn, _pixels), 0},
+	{(uint16_t)offsetof(MenuBtn, _flashPoint), 0},
+	{(uint16_t)offsetof(MenuBtn, _flashRect), 0},
+	{(uint16_t)offsetof(MenuBtn, _flashRect2), 0},
+	{(uint16_t)offsetof(MenuBtn, _flashPointZero), 0},
+	{(uint16_t)offsetof(MenuBtn, _colorTransform), 0},
+	{(uint16_t)offsetof(MenuBtn, _matrix), 0},
+	{(uint16_t)offsetof(MenuBtn, Clickback), 1},
+	{(uint16_t)offsetof(MenuBtn, url), 0},
+	{(uint16_t)offsetof(MenuBtn, bkg), 0},
+	{(uint16_t)offsetof(MenuBtn, txt), 0},
+};
 const As3Class MenuBtn_class = {
 	"MenuBtn", &FlxSprite_class, NULL,
 	.gvt = &MenuBtn_gvt,
+	.gcRefs = MenuBtn_gcRefs,
+	.gcRefCount = 30,
 };
 
 MenuBtn *MenuBtn_new(Number param1, Number param2, const void *param3, uint32_t param4, uint32_t param5, Any param6)
 {
 	if (!MenuBtn_inited)
 		MenuBtn_static_init();
-	MenuBtn *self = as3_alloc_obj(sizeof *self);
+	MenuBtn *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuBtn_class;
 	self->x = NAN;
 	self->y = NAN;

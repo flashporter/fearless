@@ -11,16 +11,30 @@ static const GameVT BevelFilterPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)FilterPlugin_set_changeFactor,
 };
+static const As3GcRef BevelFilterPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(BevelFilterPlugin, propName), 0},
+	{(uint16_t)offsetof(BevelFilterPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(BevelFilterPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(BevelFilterPlugin, onComplete), 1},
+	{(uint16_t)offsetof(BevelFilterPlugin, onEnable), 1},
+	{(uint16_t)offsetof(BevelFilterPlugin, onDisable), 1},
+	{(uint16_t)offsetof(BevelFilterPlugin, _tweens), 0},
+	{(uint16_t)offsetof(BevelFilterPlugin, _target), 1},
+	{(uint16_t)offsetof(BevelFilterPlugin, _type), 0},
+	{(uint16_t)offsetof(BevelFilterPlugin, _filter), 0},
+};
 const As3Class BevelFilterPlugin_class = {
 	"BevelFilterPlugin", &FilterPlugin_class, (void *(*)(void))BevelFilterPlugin_new,
 	.gvt = &BevelFilterPlugin_gvt,
+	.gcRefs = BevelFilterPlugin_gcRefs,
+	.gcRefCount = 10,
 };
 
 BevelFilterPlugin *BevelFilterPlugin_new(void)
 {
 	if (!BevelFilterPlugin_inited)
 		BevelFilterPlugin_static_init();
-	BevelFilterPlugin *self = as3_alloc_obj(sizeof *self);
+	BevelFilterPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BevelFilterPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

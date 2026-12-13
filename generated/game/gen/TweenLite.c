@@ -76,16 +76,30 @@ static const GameVT TweenLite_gvt = {
 	.TweenCore_set_currentTime = (void *)TweenCore_set_currentTime,
 	.TweenLite_init = (void *)TweenLite_init,
 };
+static const As3GcRef TweenLite_gcRefs[] = {
+	{(uint16_t)offsetof(TweenLite, vars), 1},
+	{(uint16_t)offsetof(TweenLite, timeline), 0},
+	{(uint16_t)offsetof(TweenLite, nextNode), 0},
+	{(uint16_t)offsetof(TweenLite, prevNode), 0},
+	{(uint16_t)offsetof(TweenLite, data), 1},
+	{(uint16_t)offsetof(TweenLite, target), 1},
+	{(uint16_t)offsetof(TweenLite, propTweenLookup), 1},
+	{(uint16_t)offsetof(TweenLite, cachedPT1), 0},
+	{(uint16_t)offsetof(TweenLite, _ease), 1},
+	{(uint16_t)offsetof(TweenLite, _overwrittenProps), 1},
+};
 const As3Class TweenLite_class = {
 	"TweenLite", &TweenCore_class, NULL,
 	.gvt = &TweenLite_gvt,
+	.gcRefs = TweenLite_gcRefs,
+	.gcRefCount = 10,
 };
 
 TweenLite *TweenLite_new(Any param1, Number param2, Any param3)
 {
 	if (!TweenLite_inited)
 		TweenLite_static_init();
-	TweenLite *self = as3_alloc_obj(sizeof *self);
+	TweenLite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenLite_class;
 	self->_delay = NAN;
 	self->_rawPrevTime = (-1);

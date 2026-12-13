@@ -13,16 +13,25 @@ static const GameVT Core_sfxEndPop_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Core_sfxEndPop_gcRefs[] = {
+	{(uint16_t)offsetof(Core_sfxEndPop, _listeners), 1},
+	{(uint16_t)offsetof(Core_sfxEndPop, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_sfxEndPop, _pcm), 0},
+	{(uint16_t)offsetof(Core_sfxEndPop, url), 0},
+	{(uint16_t)offsetof(Core_sfxEndPop, id3), 1},
+};
 const As3Class Core_sfxEndPop_class = {
 	"Core_sfxEndPop", &SoundAsset_class, (void *(*)(void))Core_sfxEndPop_new,
 	.gvt = &Core_sfxEndPop_gvt,
+	.gcRefs = Core_sfxEndPop_gcRefs,
+	.gcRefCount = 5,
 };
 
 Core_sfxEndPop *Core_sfxEndPop_new(void)
 {
 	if (!Core_sfxEndPop_inited)
 		Core_sfxEndPop_static_init();
-	Core_sfxEndPop *self = as3_alloc_obj(sizeof *self);
+	Core_sfxEndPop *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_sfxEndPop_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

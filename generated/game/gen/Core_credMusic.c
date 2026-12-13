@@ -37,6 +37,8 @@ static const GameVT Core_credMusic_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_credMusic_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_credMusic_gcRefs[] = {
+	{(uint16_t)offsetof(Core_credMusic, _listeners), 1},
+	{(uint16_t)offsetof(Core_credMusic, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_credMusic, name), 0},
+	{(uint16_t)offsetof(Core_credMusic, _mask), 0},
+	{(uint16_t)offsetof(Core_credMusic, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_credMusic, _parent), 0},
+	{(uint16_t)offsetof(Core_credMusic, loadedBy), 0},
+	{(uint16_t)offsetof(Core_credMusic, blendMode), 0},
+	{(uint16_t)offsetof(Core_credMusic, filters), 0},
+	{(uint16_t)offsetof(Core_credMusic, scrollRect), 0},
+	{(uint16_t)offsetof(Core_credMusic, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_credMusic, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_credMusic, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_credMusic, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_credMusic, _cacheM), 0},
+	{(uint16_t)offsetof(Core_credMusic, _ct), 0},
+	{(uint16_t)offsetof(Core_credMusic, bitmapData), 0},
+	{(uint16_t)offsetof(Core_credMusic, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_credMusic, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_credMusic, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_credMusic, _layoutDirection), 0},
+};
 const As3Class Core_credMusic_class = {
 	"Core_credMusic", &BitmapAsset_class, (void *(*)(void))Core_credMusic_new,
 	.gvt = &Core_credMusic_gvt,
+	.gcRefs = Core_credMusic_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_credMusic *Core_credMusic_new(void)
 {
 	if (!Core_credMusic_inited)
 		Core_credMusic_static_init();
-	Core_credMusic *self = as3_alloc_obj(sizeof *self);
+	Core_credMusic *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_credMusic_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

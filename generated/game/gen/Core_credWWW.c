@@ -37,6 +37,8 @@ static const GameVT Core_credWWW_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_credWWW_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_credWWW_gcRefs[] = {
+	{(uint16_t)offsetof(Core_credWWW, _listeners), 1},
+	{(uint16_t)offsetof(Core_credWWW, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_credWWW, name), 0},
+	{(uint16_t)offsetof(Core_credWWW, _mask), 0},
+	{(uint16_t)offsetof(Core_credWWW, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_credWWW, _parent), 0},
+	{(uint16_t)offsetof(Core_credWWW, loadedBy), 0},
+	{(uint16_t)offsetof(Core_credWWW, blendMode), 0},
+	{(uint16_t)offsetof(Core_credWWW, filters), 0},
+	{(uint16_t)offsetof(Core_credWWW, scrollRect), 0},
+	{(uint16_t)offsetof(Core_credWWW, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_credWWW, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_credWWW, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_credWWW, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_credWWW, _cacheM), 0},
+	{(uint16_t)offsetof(Core_credWWW, _ct), 0},
+	{(uint16_t)offsetof(Core_credWWW, bitmapData), 0},
+	{(uint16_t)offsetof(Core_credWWW, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_credWWW, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_credWWW, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_credWWW, _layoutDirection), 0},
+};
 const As3Class Core_credWWW_class = {
 	"Core_credWWW", &BitmapAsset_class, (void *(*)(void))Core_credWWW_new,
 	.gvt = &Core_credWWW_gvt,
+	.gcRefs = Core_credWWW_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_credWWW *Core_credWWW_new(void)
 {
 	if (!Core_credWWW_inited)
 		Core_credWWW_static_init();
-	Core_credWWW *self = as3_alloc_obj(sizeof *self);
+	Core_credWWW *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_credWWW_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

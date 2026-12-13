@@ -42,14 +42,21 @@ static const GameVT Event_gvt = {
 	.Event_clone = (void *)Event_clone,
 	.Event_get_target = (void *)Event__Event_get_target,
 };
+static const As3GcRef Event_gcRefs[] = {
+	{(uint16_t)offsetof(Event, type), 0},
+	{(uint16_t)offsetof(Event, target), 1},
+	{(uint16_t)offsetof(Event, currentTarget), 1},
+};
 const As3Class Event_class = {
 	"Event", NULL, NULL,
 	.gvt = &Event_gvt,
+	.gcRefs = Event_gcRefs,
+	.gcRefCount = 3,
 };
 
 Event *Event_new(const char *type, bool bubbles, bool cancelable)
 {
-	Event *self = as3_alloc_obj(sizeof *self);
+	Event *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Event_class;
 	Event_fields((Event *)self);
 	Event_ctor(self, type, bubbles, cancelable);

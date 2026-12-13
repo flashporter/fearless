@@ -37,6 +37,8 @@ static const GameVT Core_gHP_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gHP_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gHP_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gHP, _listeners), 1},
+	{(uint16_t)offsetof(Core_gHP, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gHP, name), 0},
+	{(uint16_t)offsetof(Core_gHP, _mask), 0},
+	{(uint16_t)offsetof(Core_gHP, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gHP, _parent), 0},
+	{(uint16_t)offsetof(Core_gHP, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gHP, blendMode), 0},
+	{(uint16_t)offsetof(Core_gHP, filters), 0},
+	{(uint16_t)offsetof(Core_gHP, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gHP, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gHP, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gHP, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gHP, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gHP, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gHP, _ct), 0},
+	{(uint16_t)offsetof(Core_gHP, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gHP, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gHP, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gHP, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gHP, _layoutDirection), 0},
+};
 const As3Class Core_gHP_class = {
 	"Core_gHP", &BitmapAsset_class, (void *(*)(void))Core_gHP_new,
 	.gvt = &Core_gHP_gvt,
+	.gcRefs = Core_gHP_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gHP *Core_gHP_new(void)
 {
 	if (!Core_gHP_inited)
 		Core_gHP_static_init();
-	Core_gHP *self = as3_alloc_obj(sizeof *self);
+	Core_gHP *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gHP_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

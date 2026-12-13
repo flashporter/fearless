@@ -5,11 +5,13 @@ uint32_t Linear_power = 0;
 
 const As3Class Linear_class = {
 	"Linear", NULL, (void *(*)(void))Linear_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Linear *Linear_new(void)
 {
-	Linear *self = as3_alloc_obj(sizeof *self);
+	Linear *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Linear_class;
 	Linear_ctor(self);
 	return self;

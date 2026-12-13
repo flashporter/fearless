@@ -37,6 +37,8 @@ static const GameVT Core_gDeath_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gDeath_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gDeath_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gDeath, _listeners), 1},
+	{(uint16_t)offsetof(Core_gDeath, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gDeath, name), 0},
+	{(uint16_t)offsetof(Core_gDeath, _mask), 0},
+	{(uint16_t)offsetof(Core_gDeath, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gDeath, _parent), 0},
+	{(uint16_t)offsetof(Core_gDeath, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gDeath, blendMode), 0},
+	{(uint16_t)offsetof(Core_gDeath, filters), 0},
+	{(uint16_t)offsetof(Core_gDeath, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gDeath, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gDeath, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gDeath, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gDeath, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gDeath, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gDeath, _ct), 0},
+	{(uint16_t)offsetof(Core_gDeath, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gDeath, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gDeath, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gDeath, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gDeath, _layoutDirection), 0},
+};
 const As3Class Core_gDeath_class = {
 	"Core_gDeath", &BitmapAsset_class, (void *(*)(void))Core_gDeath_new,
 	.gvt = &Core_gDeath_gvt,
+	.gcRefs = Core_gDeath_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gDeath *Core_gDeath_new(void)
 {
 	if (!Core_gDeath_inited)
 		Core_gDeath_static_init();
-	Core_gDeath *self = as3_alloc_obj(sizeof *self);
+	Core_gDeath *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gDeath_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

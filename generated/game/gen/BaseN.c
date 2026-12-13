@@ -3,13 +3,19 @@
 
 const char *BaseN_DEFAULT_HASH = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`~@#$%^&*()+|;/";
 
+static const As3GcRef BaseN_gcRefs[] = {
+	{(uint16_t)offsetof(BaseN, _hash), 0},
+	{(uint16_t)offsetof(BaseN, _reverseHash), 0},
+};
 const As3Class BaseN_class = {
 	"BaseN", NULL, NULL,
+	.gcRefs = BaseN_gcRefs,
+	.gcRefCount = 2,
 };
 
 BaseN *BaseN_new(const char *param1)
 {
-	BaseN *self = as3_alloc_obj(sizeof *self);
+	BaseN *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BaseN_class;
 	BaseN_ctor(self, param1);
 	return self;

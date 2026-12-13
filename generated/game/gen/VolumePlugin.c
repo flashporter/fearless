@@ -11,14 +11,27 @@ static const GameVT VolumePlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)VolumePlugin_set_changeFactor,
 };
+static const As3GcRef VolumePlugin_gcRefs[] = {
+	{(uint16_t)offsetof(VolumePlugin, propName), 0},
+	{(uint16_t)offsetof(VolumePlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(VolumePlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(VolumePlugin, onComplete), 1},
+	{(uint16_t)offsetof(VolumePlugin, onEnable), 1},
+	{(uint16_t)offsetof(VolumePlugin, onDisable), 1},
+	{(uint16_t)offsetof(VolumePlugin, _tweens), 0},
+	{(uint16_t)offsetof(VolumePlugin, _target), 1},
+	{(uint16_t)offsetof(VolumePlugin, _st), 0},
+};
 const As3Class VolumePlugin_class = {
 	"VolumePlugin", &TweenPlugin_class, (void *(*)(void))VolumePlugin_new,
 	.gvt = &VolumePlugin_gvt,
+	.gcRefs = VolumePlugin_gcRefs,
+	.gcRefCount = 9,
 };
 
 VolumePlugin *VolumePlugin_new(void)
 {
-	VolumePlugin *self = as3_alloc_obj(sizeof *self);
+	VolumePlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &VolumePlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

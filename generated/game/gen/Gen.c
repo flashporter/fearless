@@ -45,14 +45,31 @@ static const GameVT Gen_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef Gen_gcRefs[] = {
+	{(uint16_t)offsetof(Gen, cameras), 0},
+	{(uint16_t)offsetof(Gen, members), 0},
+	{(uint16_t)offsetof(Gen, _sortIndex), 0},
+	{(uint16_t)offsetof(Gen, jset), 0},
+	{(uint16_t)offsetof(Gen, eset), 0},
+	{(uint16_t)offsetof(Gen, cset), 0},
+	{(uint16_t)offsetof(Gen, j), 0},
+	{(uint16_t)offsetof(Gen, e), 0},
+	{(uint16_t)offsetof(Gen, c), 0},
+	{(uint16_t)offsetof(Gen, go), 0},
+	{(uint16_t)offsetof(Gen, po), 1},
+	{(uint16_t)offsetof(Gen, ge), 0},
+	{(uint16_t)offsetof(Gen, pe), 1},
+};
 const As3Class Gen_class = {
 	"Gen", &FlxGroup_class, (void *(*)(void))Gen_new,
 	.gvt = &Gen_gvt,
+	.gcRefs = Gen_gcRefs,
+	.gcRefCount = 13,
 };
 
 Gen *Gen_new(void)
 {
-	Gen *self = as3_alloc_obj(sizeof *self);
+	Gen *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Gen_class;
 	self->length = NAN;
 	self->pxdelay = NAN;

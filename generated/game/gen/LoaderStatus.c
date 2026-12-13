@@ -10,11 +10,13 @@ int32_t LoaderStatus_DISPOSED = 5;
 
 const As3Class LoaderStatus_class = {
 	"LoaderStatus", NULL, (void *(*)(void))LoaderStatus_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 LoaderStatus *LoaderStatus_new(void)
 {
-	LoaderStatus *self = as3_alloc_obj(sizeof *self);
+	LoaderStatus *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LoaderStatus_class;
 	LoaderStatus_ctor(self);
 	return self;

@@ -37,6 +37,8 @@ static const GameVT VCR_ImgPlay_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT VCR_ImgPlay_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef VCR_ImgPlay_gcRefs[] = {
+	{(uint16_t)offsetof(VCR_ImgPlay, _listeners), 1},
+	{(uint16_t)offsetof(VCR_ImgPlay, _dispatchTarget), 1},
+	{(uint16_t)offsetof(VCR_ImgPlay, name), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, _mask), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, _maskOwner), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, _parent), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, loadedBy), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, blendMode), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, filters), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, scrollRect), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, opaqueBackground), 1},
+	{(uint16_t)offsetof(VCR_ImgPlay, accessibilityProperties), 1},
+	{(uint16_t)offsetof(VCR_ImgPlay, scale9Grid), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, _cacheBd), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, _cacheM), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, _ct), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, bitmapData), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, pixelSnapping), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, layoutFeatures), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, _layoutDirection), 0},
+};
 const As3Class VCR_ImgPlay_class = {
 	"VCR_ImgPlay", &BitmapAsset_class, (void *(*)(void))VCR_ImgPlay_new,
 	.gvt = &VCR_ImgPlay_gvt,
+	.gcRefs = VCR_ImgPlay_gcRefs,
+	.gcRefCount = 21,
 };
 
 VCR_ImgPlay *VCR_ImgPlay_new(void)
 {
 	if (!VCR_ImgPlay_inited)
 		VCR_ImgPlay_static_init();
-	VCR_ImgPlay *self = as3_alloc_obj(sizeof *self);
+	VCR_ImgPlay *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &VCR_ImgPlay_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -37,6 +37,8 @@ static const GameVT Core_tMark_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_tMark_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_tMark_gcRefs[] = {
+	{(uint16_t)offsetof(Core_tMark, _listeners), 1},
+	{(uint16_t)offsetof(Core_tMark, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_tMark, name), 0},
+	{(uint16_t)offsetof(Core_tMark, _mask), 0},
+	{(uint16_t)offsetof(Core_tMark, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_tMark, _parent), 0},
+	{(uint16_t)offsetof(Core_tMark, loadedBy), 0},
+	{(uint16_t)offsetof(Core_tMark, blendMode), 0},
+	{(uint16_t)offsetof(Core_tMark, filters), 0},
+	{(uint16_t)offsetof(Core_tMark, scrollRect), 0},
+	{(uint16_t)offsetof(Core_tMark, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_tMark, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_tMark, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tMark, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_tMark, _cacheM), 0},
+	{(uint16_t)offsetof(Core_tMark, _ct), 0},
+	{(uint16_t)offsetof(Core_tMark, bitmapData), 0},
+	{(uint16_t)offsetof(Core_tMark, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_tMark, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_tMark, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_tMark, _layoutDirection), 0},
+};
 const As3Class Core_tMark_class = {
 	"Core_tMark", &BitmapAsset_class, (void *(*)(void))Core_tMark_new,
 	.gvt = &Core_tMark_gvt,
+	.gcRefs = Core_tMark_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_tMark *Core_tMark_new(void)
 {
 	if (!Core_tMark_inited)
 		Core_tMark_static_init();
-	Core_tMark *self = as3_alloc_obj(sizeof *self);
+	Core_tMark *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_tMark_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

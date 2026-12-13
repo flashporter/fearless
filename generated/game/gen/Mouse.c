@@ -1,13 +1,22 @@
 /* org/flixel/system/input/Mouse.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef Mouse_gcRefs[] = {
+	{(uint16_t)offsetof(Mouse, ImgDefaultCursor), 0},
+	{(uint16_t)offsetof(Mouse, _cursorContainer), 0},
+	{(uint16_t)offsetof(Mouse, _cursor), 0},
+	{(uint16_t)offsetof(Mouse, _point), 0},
+	{(uint16_t)offsetof(Mouse, _globalScreenPosition), 0},
+};
 const As3Class Mouse_class = {
 	"Mouse", &FlxPoint_class, NULL,
+	.gcRefs = Mouse_gcRefs,
+	.gcRefCount = 5,
 };
 
 Mouse *Mouse_new(Sprite *param1)
 {
-	Mouse *self = as3_alloc_obj(sizeof *self);
+	Mouse *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Mouse_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -37,6 +37,8 @@ static const GameVT VCR_ImgRecordOff_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT VCR_ImgRecordOff_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef VCR_ImgRecordOff_gcRefs[] = {
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _listeners), 1},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _dispatchTarget), 1},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, name), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _mask), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _maskOwner), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _parent), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, loadedBy), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, blendMode), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, filters), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, scrollRect), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, opaqueBackground), 1},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, accessibilityProperties), 1},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, scale9Grid), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _cacheBd), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _cacheM), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _ct), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, bitmapData), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, pixelSnapping), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, layoutFeatures), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOff, _layoutDirection), 0},
+};
 const As3Class VCR_ImgRecordOff_class = {
 	"VCR_ImgRecordOff", &BitmapAsset_class, (void *(*)(void))VCR_ImgRecordOff_new,
 	.gvt = &VCR_ImgRecordOff_gvt,
+	.gcRefs = VCR_ImgRecordOff_gcRefs,
+	.gcRefCount = 21,
 };
 
 VCR_ImgRecordOff *VCR_ImgRecordOff_new(void)
 {
 	if (!VCR_ImgRecordOff_inited)
 		VCR_ImgRecordOff_static_init();
-	VCR_ImgRecordOff *self = as3_alloc_obj(sizeof *self);
+	VCR_ImgRecordOff *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &VCR_ImgRecordOff_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

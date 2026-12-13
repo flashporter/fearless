@@ -26,6 +26,8 @@ static const GameVT Main_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
@@ -49,16 +51,42 @@ static const GameVT Main_gvt = {
 	.DisplayObject_get_scaleY = (void *)Main__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)Main__DisplayObject_get_scaleZ,
 };
+static const As3GcRef Main_gcRefs[] = {
+	{(uint16_t)offsetof(Main, _listeners), 1},
+	{(uint16_t)offsetof(Main, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Main, name), 0},
+	{(uint16_t)offsetof(Main, _mask), 0},
+	{(uint16_t)offsetof(Main, _maskOwner), 0},
+	{(uint16_t)offsetof(Main, _parent), 0},
+	{(uint16_t)offsetof(Main, loadedBy), 0},
+	{(uint16_t)offsetof(Main, blendMode), 0},
+	{(uint16_t)offsetof(Main, filters), 0},
+	{(uint16_t)offsetof(Main, scrollRect), 0},
+	{(uint16_t)offsetof(Main, opaqueBackground), 1},
+	{(uint16_t)offsetof(Main, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Main, scale9Grid), 0},
+	{(uint16_t)offsetof(Main, _cacheBd), 0},
+	{(uint16_t)offsetof(Main, _cacheM), 0},
+	{(uint16_t)offsetof(Main, _ct), 0},
+	{(uint16_t)offsetof(Main, focusRect), 1},
+	{(uint16_t)offsetof(Main, contextMenu), 1},
+	{(uint16_t)offsetof(Main, _children), 0},
+	{(uint16_t)offsetof(Main, hitArea), 0},
+	{(uint16_t)offsetof(Main, soundTransform), 1},
+	{(uint16_t)offsetof(Main, _graphics), 0},
+};
 const As3Class Main_class = {
 	"Main", &Sprite_class, (void *(*)(void))Main_new,
 	.gvt = &Main_gvt,
+	.gcRefs = Main_gcRefs,
+	.gcRefCount = 22,
 };
 
 Main *Main_new(void)
 {
 	if (!Main_inited)
 		Main_static_init();
-	Main *self = as3_alloc_obj(sizeof *self);
+	Main *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Main_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

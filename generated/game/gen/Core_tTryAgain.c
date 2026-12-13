@@ -37,6 +37,8 @@ static const GameVT Core_tTryAgain_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_tTryAgain_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_tTryAgain_gcRefs[] = {
+	{(uint16_t)offsetof(Core_tTryAgain, _listeners), 1},
+	{(uint16_t)offsetof(Core_tTryAgain, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_tTryAgain, name), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, _mask), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, _parent), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, loadedBy), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, blendMode), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, filters), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, scrollRect), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_tTryAgain, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_tTryAgain, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, _cacheM), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, _ct), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, bitmapData), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, _layoutDirection), 0},
+};
 const As3Class Core_tTryAgain_class = {
 	"Core_tTryAgain", &BitmapAsset_class, (void *(*)(void))Core_tTryAgain_new,
 	.gvt = &Core_tTryAgain_gvt,
+	.gcRefs = Core_tTryAgain_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_tTryAgain *Core_tTryAgain_new(void)
 {
 	if (!Core_tTryAgain_inited)
 		Core_tTryAgain_static_init();
-	Core_tTryAgain *self = as3_alloc_obj(sizeof *self);
+	Core_tTryAgain *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_tTryAgain_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

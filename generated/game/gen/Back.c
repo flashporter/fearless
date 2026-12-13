@@ -3,11 +3,13 @@
 
 const As3Class Back_class = {
 	"Back", NULL, (void *(*)(void))Back_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Back *Back_new(void)
 {
-	Back *self = as3_alloc_obj(sizeof *self);
+	Back *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Back_class;
 	Back_ctor(self);
 	return self;

@@ -45,6 +45,8 @@ static const GameVT ContentDisplay_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
@@ -68,16 +70,51 @@ static const GameVT ContentDisplay_gvt = {
 	.DisplayObject_get_scaleY = (void *)ContentDisplay__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)ContentDisplay__DisplayObject_get_scaleZ,
 };
+static const As3GcRef ContentDisplay_gcRefs[] = {
+	{(uint16_t)offsetof(ContentDisplay, _listeners), 1},
+	{(uint16_t)offsetof(ContentDisplay, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ContentDisplay, name), 0},
+	{(uint16_t)offsetof(ContentDisplay, _mask), 0},
+	{(uint16_t)offsetof(ContentDisplay, _maskOwner), 0},
+	{(uint16_t)offsetof(ContentDisplay, _parent), 0},
+	{(uint16_t)offsetof(ContentDisplay, loadedBy), 0},
+	{(uint16_t)offsetof(ContentDisplay, blendMode), 0},
+	{(uint16_t)offsetof(ContentDisplay, filters), 0},
+	{(uint16_t)offsetof(ContentDisplay, scrollRect), 0},
+	{(uint16_t)offsetof(ContentDisplay, opaqueBackground), 1},
+	{(uint16_t)offsetof(ContentDisplay, accessibilityProperties), 1},
+	{(uint16_t)offsetof(ContentDisplay, scale9Grid), 0},
+	{(uint16_t)offsetof(ContentDisplay, _cacheBd), 0},
+	{(uint16_t)offsetof(ContentDisplay, _cacheM), 0},
+	{(uint16_t)offsetof(ContentDisplay, _ct), 0},
+	{(uint16_t)offsetof(ContentDisplay, focusRect), 1},
+	{(uint16_t)offsetof(ContentDisplay, contextMenu), 1},
+	{(uint16_t)offsetof(ContentDisplay, _children), 0},
+	{(uint16_t)offsetof(ContentDisplay, hitArea), 0},
+	{(uint16_t)offsetof(ContentDisplay, soundTransform), 1},
+	{(uint16_t)offsetof(ContentDisplay, _graphics), 0},
+	{(uint16_t)offsetof(ContentDisplay, _loader), 0},
+	{(uint16_t)offsetof(ContentDisplay, _rawContent), 0},
+	{(uint16_t)offsetof(ContentDisplay, _scaleMode), 0},
+	{(uint16_t)offsetof(ContentDisplay, _hAlign), 0},
+	{(uint16_t)offsetof(ContentDisplay, _vAlign), 0},
+	{(uint16_t)offsetof(ContentDisplay, _cropContainer), 0},
+	{(uint16_t)offsetof(ContentDisplay, _nativeRect), 0},
+	{(uint16_t)offsetof(ContentDisplay, gcProtect), 1},
+	{(uint16_t)offsetof(ContentDisplay, data), 1},
+};
 const As3Class ContentDisplay_class = {
 	"ContentDisplay", &Sprite_class, NULL,
 	.gvt = &ContentDisplay_gvt,
+	.gcRefs = ContentDisplay_gcRefs,
+	.gcRefCount = 31,
 };
 
 ContentDisplay *ContentDisplay_new(LoaderItem *param1)
 {
 	if (!ContentDisplay_inited)
 		ContentDisplay_static_init();
-	ContentDisplay *self = as3_alloc_obj(sizeof *self);
+	ContentDisplay *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ContentDisplay_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

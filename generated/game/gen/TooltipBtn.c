@@ -19,16 +19,48 @@ static const GameVT TooltipBtn_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef TooltipBtn_gcRefs[] = {
+	{(uint16_t)offsetof(TooltipBtn, cameras), 0},
+	{(uint16_t)offsetof(TooltipBtn, velocity), 0},
+	{(uint16_t)offsetof(TooltipBtn, acceleration), 0},
+	{(uint16_t)offsetof(TooltipBtn, drag), 0},
+	{(uint16_t)offsetof(TooltipBtn, maxVelocity), 0},
+	{(uint16_t)offsetof(TooltipBtn, scrollFactor), 0},
+	{(uint16_t)offsetof(TooltipBtn, _point), 0},
+	{(uint16_t)offsetof(TooltipBtn, _rect), 0},
+	{(uint16_t)offsetof(TooltipBtn, last), 0},
+	{(uint16_t)offsetof(TooltipBtn, path), 0},
+	{(uint16_t)offsetof(TooltipBtn, ImgDefault), 0},
+	{(uint16_t)offsetof(TooltipBtn, origin), 0},
+	{(uint16_t)offsetof(TooltipBtn, offset), 0},
+	{(uint16_t)offsetof(TooltipBtn, scale), 0},
+	{(uint16_t)offsetof(TooltipBtn, blend), 0},
+	{(uint16_t)offsetof(TooltipBtn, framePixels), 0},
+	{(uint16_t)offsetof(TooltipBtn, _animations), 0},
+	{(uint16_t)offsetof(TooltipBtn, _curAnim), 0},
+	{(uint16_t)offsetof(TooltipBtn, _callback), 1},
+	{(uint16_t)offsetof(TooltipBtn, _pixels), 0},
+	{(uint16_t)offsetof(TooltipBtn, _flashPoint), 0},
+	{(uint16_t)offsetof(TooltipBtn, _flashRect), 0},
+	{(uint16_t)offsetof(TooltipBtn, _flashRect2), 0},
+	{(uint16_t)offsetof(TooltipBtn, _flashPointZero), 0},
+	{(uint16_t)offsetof(TooltipBtn, _colorTransform), 0},
+	{(uint16_t)offsetof(TooltipBtn, _matrix), 0},
+	{(uint16_t)offsetof(TooltipBtn, s), 0},
+	{(uint16_t)offsetof(TooltipBtn, Clickback), 1},
+};
 const As3Class TooltipBtn_class = {
 	"TooltipBtn", &FlxSprite_class, NULL,
 	.gvt = &TooltipBtn_gvt,
+	.gcRefs = TooltipBtn_gcRefs,
+	.gcRefCount = 28,
 };
 
 TooltipBtn *TooltipBtn_new(uint32_t param1, uint32_t param2, FlxSprite *param3, Any param4)
 {
 	if (!TooltipBtn_inited)
 		TooltipBtn_static_init();
-	TooltipBtn *self = as3_alloc_obj(sizeof *self);
+	TooltipBtn *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TooltipBtn_class;
 	self->x = NAN;
 	self->y = NAN;

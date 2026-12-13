@@ -12,14 +12,22 @@ static const GameVT Parallax_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef Parallax_gcRefs[] = {
+	{(uint16_t)offsetof(Parallax, cameras), 0},
+	{(uint16_t)offsetof(Parallax, members), 0},
+	{(uint16_t)offsetof(Parallax, _sortIndex), 0},
+	{(uint16_t)offsetof(Parallax, forest), 0},
+};
 const As3Class Parallax_class = {
 	"Parallax", &FlxGroup_class, NULL,
 	.gvt = &Parallax_gvt,
+	.gcRefs = Parallax_gcRefs,
+	.gcRefCount = 4,
 };
 
 Parallax *Parallax_new(const void *param1, Number param2)
 {
-	Parallax *self = as3_alloc_obj(sizeof *self);
+	Parallax *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Parallax_class;
 	self->length = NAN;
 	self->ox = NAN;

@@ -13,11 +13,13 @@ int32_t OverwriteManager_PREEXISTING = 5;
 
 const As3Class OverwriteManager_class = {
 	"OverwriteManager", NULL, (void *(*)(void))OverwriteManager_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 OverwriteManager *OverwriteManager_new(void)
 {
-	OverwriteManager *self = as3_alloc_obj(sizeof *self);
+	OverwriteManager *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &OverwriteManager_class;
 	OverwriteManager_ctor(self);
 	return self;

@@ -17,16 +17,28 @@ static const GameVT ColorTransformPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)TintPlugin_set_changeFactor,
 };
+static const As3GcRef ColorTransformPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(ColorTransformPlugin, propName), 0},
+	{(uint16_t)offsetof(ColorTransformPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(ColorTransformPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(ColorTransformPlugin, onComplete), 1},
+	{(uint16_t)offsetof(ColorTransformPlugin, onEnable), 1},
+	{(uint16_t)offsetof(ColorTransformPlugin, onDisable), 1},
+	{(uint16_t)offsetof(ColorTransformPlugin, _tweens), 0},
+	{(uint16_t)offsetof(ColorTransformPlugin, _transform), 0},
+};
 const As3Class ColorTransformPlugin_class = {
 	"ColorTransformPlugin", &TintPlugin_class, (void *(*)(void))ColorTransformPlugin_new,
 	.gvt = &ColorTransformPlugin_gvt,
+	.gcRefs = ColorTransformPlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 ColorTransformPlugin *ColorTransformPlugin_new(void)
 {
 	if (!ColorTransformPlugin_inited)
 		ColorTransformPlugin_static_init();
-	ColorTransformPlugin *self = as3_alloc_obj(sizeof *self);
+	ColorTransformPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ColorTransformPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

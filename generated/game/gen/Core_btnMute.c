@@ -37,6 +37,8 @@ static const GameVT Core_btnMute_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_btnMute_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_btnMute_gcRefs[] = {
+	{(uint16_t)offsetof(Core_btnMute, _listeners), 1},
+	{(uint16_t)offsetof(Core_btnMute, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_btnMute, name), 0},
+	{(uint16_t)offsetof(Core_btnMute, _mask), 0},
+	{(uint16_t)offsetof(Core_btnMute, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_btnMute, _parent), 0},
+	{(uint16_t)offsetof(Core_btnMute, loadedBy), 0},
+	{(uint16_t)offsetof(Core_btnMute, blendMode), 0},
+	{(uint16_t)offsetof(Core_btnMute, filters), 0},
+	{(uint16_t)offsetof(Core_btnMute, scrollRect), 0},
+	{(uint16_t)offsetof(Core_btnMute, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_btnMute, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_btnMute, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_btnMute, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_btnMute, _cacheM), 0},
+	{(uint16_t)offsetof(Core_btnMute, _ct), 0},
+	{(uint16_t)offsetof(Core_btnMute, bitmapData), 0},
+	{(uint16_t)offsetof(Core_btnMute, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_btnMute, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_btnMute, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_btnMute, _layoutDirection), 0},
+};
 const As3Class Core_btnMute_class = {
 	"Core_btnMute", &BitmapAsset_class, (void *(*)(void))Core_btnMute_new,
 	.gvt = &Core_btnMute_gvt,
+	.gcRefs = Core_btnMute_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_btnMute *Core_btnMute_new(void)
 {
 	if (!Core_btnMute_inited)
 		Core_btnMute_static_init();
-	Core_btnMute *self = as3_alloc_obj(sizeof *self);
+	Core_btnMute *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_btnMute_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

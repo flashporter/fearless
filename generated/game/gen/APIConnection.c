@@ -5,13 +5,26 @@ const char *APIConnection_NOT_CONNECTED = "notConnected";
 const char *APIConnection_CONNECTING = "connecting";
 const char *APIConnection_CONNECTED = "connected";
 
+static const As3GcRef APIConnection_gcRefs[] = {
+	{(uint16_t)offsetof(APIConnection, connectionState), 0},
+	{(uint16_t)offsetof(APIConnection, apiURL), 0},
+	{(uint16_t)offsetof(APIConnection, apiId), 0},
+	{(uint16_t)offsetof(APIConnection, encryptionKey), 0},
+	{(uint16_t)offsetof(APIConnection, sessionId), 0},
+	{(uint16_t)offsetof(APIConnection, userEmail), 0},
+	{(uint16_t)offsetof(APIConnection, username), 0},
+	{(uint16_t)offsetof(APIConnection, _hostURL), 0},
+	{(uint16_t)offsetof(APIConnection, hostDomain), 0},
+};
 const As3Class APIConnection_class = {
 	"APIConnection", NULL, (void *(*)(void))APIConnection_new,
+	.gcRefs = APIConnection_gcRefs,
+	.gcRefCount = 9,
 };
 
 APIConnection *APIConnection_new(void)
 {
-	APIConnection *self = as3_alloc_obj(sizeof *self);
+	APIConnection *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &APIConnection_class;
 	AS3_STORE_FIELD(const char *, self, self->connectionState, "notConnected");
 	AS3_STORE_FIELD(const char *, self, self->apiURL, "http://www.ngads.com/gateway_v2.php");

@@ -37,6 +37,8 @@ static const GameVT FlxPreloader_ImgAnna_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT FlxPreloader_ImgAnna_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef FlxPreloader_ImgAnna_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _listeners), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, name), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _mask), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _parent), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, blendMode), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, filters), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _ct), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _layoutDirection), 0},
+};
 const As3Class FlxPreloader_ImgAnna_class = {
 	"FlxPreloader_ImgAnna", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgAnna_new,
 	.gvt = &FlxPreloader_ImgAnna_gvt,
+	.gcRefs = FlxPreloader_ImgAnna_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxPreloader_ImgAnna *FlxPreloader_ImgAnna_new(void)
 {
 	if (!FlxPreloader_ImgAnna_inited)
 		FlxPreloader_ImgAnna_static_init();
-	FlxPreloader_ImgAnna *self = as3_alloc_obj(sizeof *self);
+	FlxPreloader_ImgAnna *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPreloader_ImgAnna_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

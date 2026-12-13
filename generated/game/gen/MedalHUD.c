@@ -10,14 +10,27 @@ static const GameVT MedalHUD_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef MedalHUD_gcRefs[] = {
+	{(uint16_t)offsetof(MedalHUD, cameras), 0},
+	{(uint16_t)offsetof(MedalHUD, members), 0},
+	{(uint16_t)offsetof(MedalHUD, _sortIndex), 0},
+	{(uint16_t)offsetof(MedalHUD, bkgm), 0},
+	{(uint16_t)offsetof(MedalHUD, bkgt), 0},
+	{(uint16_t)offsetof(MedalHUD, bkgpre), 0},
+	{(uint16_t)offsetof(MedalHUD, medal), 0},
+	{(uint16_t)offsetof(MedalHUD, text), 0},
+	{(uint16_t)offsetof(MedalHUD, queue), 0},
+};
 const As3Class MedalHUD_class = {
 	"MedalHUD", &FlxGroup_class, (void *(*)(void))MedalHUD_new,
 	.gvt = &MedalHUD_gvt,
+	.gcRefs = MedalHUD_gcRefs,
+	.gcRefCount = 9,
 };
 
 MedalHUD *MedalHUD_new(void)
 {
-	MedalHUD *self = as3_alloc_obj(sizeof *self);
+	MedalHUD *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MedalHUD_class;
 	self->length = NAN;
 	self->preon = false;

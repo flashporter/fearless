@@ -13,13 +13,15 @@ uint32_t Logger__throwLevel;
 
 const As3Class Logger_class = {
 	"Logger", NULL, (void *(*)(void))Logger_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Logger *Logger_new(void)
 {
 	if (!Logger_inited)
 		Logger_static_init();
-	Logger *self = as3_alloc_obj(sizeof *self);
+	Logger *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Logger_class;
 	Logger_ctor(self);
 	return self;

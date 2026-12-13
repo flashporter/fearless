@@ -3,11 +3,13 @@
 
 const As3Class MouseRecord_class = {
 	"MouseRecord", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 MouseRecord *MouseRecord_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4)
 {
-	MouseRecord *self = as3_alloc_obj(sizeof *self);
+	MouseRecord *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MouseRecord_class;
 	MouseRecord_ctor(self, param1, param2, param3, param4);
 	return self;

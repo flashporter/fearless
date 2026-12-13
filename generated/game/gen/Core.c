@@ -199,6 +199,8 @@ static const GameVT Core_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
@@ -222,16 +224,57 @@ static const GameVT Core_gvt = {
 	.DisplayObject_get_scaleY = (void *)Core__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)Core__DisplayObject_get_scaleZ,
 };
+static const As3GcRef Core_gcRefs[] = {
+	{(uint16_t)offsetof(Core, _listeners), 1},
+	{(uint16_t)offsetof(Core, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core, name), 0},
+	{(uint16_t)offsetof(Core, _mask), 0},
+	{(uint16_t)offsetof(Core, _maskOwner), 0},
+	{(uint16_t)offsetof(Core, _parent), 0},
+	{(uint16_t)offsetof(Core, loadedBy), 0},
+	{(uint16_t)offsetof(Core, blendMode), 0},
+	{(uint16_t)offsetof(Core, filters), 0},
+	{(uint16_t)offsetof(Core, scrollRect), 0},
+	{(uint16_t)offsetof(Core, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core, scale9Grid), 0},
+	{(uint16_t)offsetof(Core, _cacheBd), 0},
+	{(uint16_t)offsetof(Core, _cacheM), 0},
+	{(uint16_t)offsetof(Core, _ct), 0},
+	{(uint16_t)offsetof(Core, focusRect), 1},
+	{(uint16_t)offsetof(Core, contextMenu), 1},
+	{(uint16_t)offsetof(Core, _children), 0},
+	{(uint16_t)offsetof(Core, hitArea), 0},
+	{(uint16_t)offsetof(Core, soundTransform), 1},
+	{(uint16_t)offsetof(Core, _graphics), 0},
+	{(uint16_t)offsetof(Core, junk), 0},
+	{(uint16_t)offsetof(Core, SndBeep), 0},
+	{(uint16_t)offsetof(Core, ImgLogo), 0},
+	{(uint16_t)offsetof(Core, PauseTxt), 0},
+	{(uint16_t)offsetof(Core, _state), 0},
+	{(uint16_t)offsetof(Core, _mouse), 0},
+	{(uint16_t)offsetof(Core, _iState), 0},
+	{(uint16_t)offsetof(Core, _requestedState), 0},
+	{(uint16_t)offsetof(Core, _focus), 0},
+	{(uint16_t)offsetof(Core, _soundTray), 0},
+	{(uint16_t)offsetof(Core, _soundTrayBars), 0},
+	{(uint16_t)offsetof(Core, _debugger), 0},
+	{(uint16_t)offsetof(Core, _replay), 0},
+	{(uint16_t)offsetof(Core, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(Core, _replayCallback), 1},
+};
 const As3Class Core_class = {
 	"Core", &FlxGame_class, (void *(*)(void))Core_new,
 	.gvt = &Core_gvt,
+	.gcRefs = Core_gcRefs,
+	.gcRefCount = 37,
 };
 
 Core *Core_new(void)
 {
 	if (!Core_inited)
 		Core_static_init();
-	Core *self = as3_alloc_obj(sizeof *self);
+	Core *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

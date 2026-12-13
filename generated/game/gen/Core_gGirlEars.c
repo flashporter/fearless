@@ -37,6 +37,8 @@ static const GameVT Core_gGirlEars_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gGirlEars_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gGirlEars_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gGirlEars, _listeners), 1},
+	{(uint16_t)offsetof(Core_gGirlEars, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gGirlEars, name), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _mask), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _parent), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, blendMode), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, filters), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gGirlEars, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gGirlEars, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _ct), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _layoutDirection), 0},
+};
 const As3Class Core_gGirlEars_class = {
 	"Core_gGirlEars", &BitmapAsset_class, (void *(*)(void))Core_gGirlEars_new,
 	.gvt = &Core_gGirlEars_gvt,
+	.gcRefs = Core_gGirlEars_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gGirlEars *Core_gGirlEars_new(void)
 {
 	if (!Core_gGirlEars_inited)
 		Core_gGirlEars_static_init();
-	Core_gGirlEars *self = as3_alloc_obj(sizeof *self);
+	Core_gGirlEars *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gGirlEars_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

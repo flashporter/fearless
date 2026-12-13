@@ -37,6 +37,8 @@ static const GameVT Core_resWolf_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_resWolf_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_resWolf_gcRefs[] = {
+	{(uint16_t)offsetof(Core_resWolf, _listeners), 1},
+	{(uint16_t)offsetof(Core_resWolf, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_resWolf, name), 0},
+	{(uint16_t)offsetof(Core_resWolf, _mask), 0},
+	{(uint16_t)offsetof(Core_resWolf, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_resWolf, _parent), 0},
+	{(uint16_t)offsetof(Core_resWolf, loadedBy), 0},
+	{(uint16_t)offsetof(Core_resWolf, blendMode), 0},
+	{(uint16_t)offsetof(Core_resWolf, filters), 0},
+	{(uint16_t)offsetof(Core_resWolf, scrollRect), 0},
+	{(uint16_t)offsetof(Core_resWolf, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_resWolf, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_resWolf, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_resWolf, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_resWolf, _cacheM), 0},
+	{(uint16_t)offsetof(Core_resWolf, _ct), 0},
+	{(uint16_t)offsetof(Core_resWolf, bitmapData), 0},
+	{(uint16_t)offsetof(Core_resWolf, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_resWolf, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_resWolf, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_resWolf, _layoutDirection), 0},
+};
 const As3Class Core_resWolf_class = {
 	"Core_resWolf", &BitmapAsset_class, (void *(*)(void))Core_resWolf_new,
 	.gvt = &Core_resWolf_gvt,
+	.gcRefs = Core_resWolf_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_resWolf *Core_resWolf_new(void)
 {
 	if (!Core_resWolf_inited)
 		Core_resWolf_static_init();
-	Core_resWolf *self = as3_alloc_obj(sizeof *self);
+	Core_resWolf *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_resWolf_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

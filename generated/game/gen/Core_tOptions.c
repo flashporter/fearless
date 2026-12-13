@@ -37,6 +37,8 @@ static const GameVT Core_tOptions_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_tOptions_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_tOptions_gcRefs[] = {
+	{(uint16_t)offsetof(Core_tOptions, _listeners), 1},
+	{(uint16_t)offsetof(Core_tOptions, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_tOptions, name), 0},
+	{(uint16_t)offsetof(Core_tOptions, _mask), 0},
+	{(uint16_t)offsetof(Core_tOptions, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_tOptions, _parent), 0},
+	{(uint16_t)offsetof(Core_tOptions, loadedBy), 0},
+	{(uint16_t)offsetof(Core_tOptions, blendMode), 0},
+	{(uint16_t)offsetof(Core_tOptions, filters), 0},
+	{(uint16_t)offsetof(Core_tOptions, scrollRect), 0},
+	{(uint16_t)offsetof(Core_tOptions, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_tOptions, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_tOptions, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tOptions, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_tOptions, _cacheM), 0},
+	{(uint16_t)offsetof(Core_tOptions, _ct), 0},
+	{(uint16_t)offsetof(Core_tOptions, bitmapData), 0},
+	{(uint16_t)offsetof(Core_tOptions, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_tOptions, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_tOptions, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_tOptions, _layoutDirection), 0},
+};
 const As3Class Core_tOptions_class = {
 	"Core_tOptions", &BitmapAsset_class, (void *(*)(void))Core_tOptions_new,
 	.gvt = &Core_tOptions_gvt,
+	.gcRefs = Core_tOptions_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_tOptions *Core_tOptions_new(void)
 {
 	if (!Core_tOptions_inited)
 		Core_tOptions_static_init();
-	Core_tOptions *self = as3_alloc_obj(sizeof *self);
+	Core_tOptions *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_tOptions_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

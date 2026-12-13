@@ -24,14 +24,24 @@ static const GameVT LoaderEvent_gvt = {
 	.Event_clone = (void *)LoaderEvent_clone,
 	.Event_get_target = (void *)LoaderEvent_get_target,
 };
+static const As3GcRef LoaderEvent_gcRefs[] = {
+	{(uint16_t)offsetof(LoaderEvent, type), 0},
+	{(uint16_t)offsetof(LoaderEvent, target), 1},
+	{(uint16_t)offsetof(LoaderEvent, currentTarget), 1},
+	{(uint16_t)offsetof(LoaderEvent, _target), 1},
+	{(uint16_t)offsetof(LoaderEvent, text), 0},
+	{(uint16_t)offsetof(LoaderEvent, data), 1},
+};
 const As3Class LoaderEvent_class = {
 	"LoaderEvent", &Event_class, NULL,
 	.gvt = &LoaderEvent_gvt,
+	.gcRefs = LoaderEvent_gcRefs,
+	.gcRefCount = 6,
 };
 
 LoaderEvent *LoaderEvent_new(const char *param1, Any param2, const char *param3, Any param4)
 {
-	LoaderEvent *self = as3_alloc_obj(sizeof *self);
+	LoaderEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LoaderEvent_class;
 	Event_fields((Event *)self);
 	AS3_STORE_WB_ANY(self->_target, ANY_NULL);

@@ -14,15 +14,21 @@ static As3DynSite _dx9; /* a dynamic access's site */
 As3List *Keyboard___asc0;
 As3List *Keyboard___asc1;
 
+static const As3GcRef Keyboard_gcRefs[] = {
+	{(uint16_t)offsetof(Keyboard, _lookup), 1},
+	{(uint16_t)offsetof(Keyboard, _map), 0},
+};
 const As3Class Keyboard_class = {
 	"Keyboard", &Input_class, (void *(*)(void))Keyboard_new,
+	.gcRefs = Keyboard_gcRefs,
+	.gcRefCount = 2,
 };
 
 Keyboard *Keyboard_new(void)
 {
 	if (!Keyboard_inited)
 		Keyboard_static_init();
-	Keyboard *self = as3_alloc_obj(sizeof *self);
+	Keyboard *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Keyboard_class;
 	AS3_STORE_WB_ANY(self->_lookup, ANY_NULL);
 	self->_total = 256;

@@ -49,16 +49,29 @@ static const GameVT LoaderMax_gvt = {
 	.LoaderCore_get_status = (void *)LoaderMax_get_status,
 	.LoaderCore_get_auditedSize = (void *)LoaderMax_get_auditedSize,
 };
+static const As3GcRef LoaderMax_gcRefs[] = {
+	{(uint16_t)offsetof(LoaderMax, _listeners), 1},
+	{(uint16_t)offsetof(LoaderMax, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LoaderMax, _rootLoader), 0},
+	{(uint16_t)offsetof(LoaderMax, _type), 0},
+	{(uint16_t)offsetof(LoaderMax, _content), 1},
+	{(uint16_t)offsetof(LoaderMax, vars), 1},
+	{(uint16_t)offsetof(LoaderMax, name), 0},
+	{(uint16_t)offsetof(LoaderMax, _loaders), 0},
+	{(uint16_t)offsetof(LoaderMax, _activeLoaders), 0},
+};
 const As3Class LoaderMax_class = {
 	"LoaderMax", &LoaderCore_class, NULL,
 	.gvt = &LoaderMax_gvt,
+	.gcRefs = LoaderMax_gcRefs,
+	.gcRefCount = 9,
 };
 
 LoaderMax *LoaderMax_new(Any param1)
 {
 	if (!LoaderMax_inited)
 		LoaderMax_static_init();
-	LoaderMax *self = as3_alloc_obj(sizeof *self);
+	LoaderMax *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LoaderMax_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->vars, ANY_NULL);

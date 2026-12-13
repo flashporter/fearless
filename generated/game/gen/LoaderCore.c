@@ -58,16 +58,27 @@ static const GameVT LoaderCore_gvt = {
 	.LoaderCore_get_status = (void *)LoaderCore_get_status,
 	.LoaderCore_get_auditedSize = (void *)LoaderCore_get_auditedSize,
 };
+static const As3GcRef LoaderCore_gcRefs[] = {
+	{(uint16_t)offsetof(LoaderCore, _listeners), 1},
+	{(uint16_t)offsetof(LoaderCore, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LoaderCore, _rootLoader), 0},
+	{(uint16_t)offsetof(LoaderCore, _type), 0},
+	{(uint16_t)offsetof(LoaderCore, _content), 1},
+	{(uint16_t)offsetof(LoaderCore, vars), 1},
+	{(uint16_t)offsetof(LoaderCore, name), 0},
+};
 const As3Class LoaderCore_class = {
 	"LoaderCore", &EventDispatcher_class, NULL,
 	.gvt = &LoaderCore_gvt,
+	.gcRefs = LoaderCore_gcRefs,
+	.gcRefCount = 7,
 };
 
 LoaderCore *LoaderCore_new(Any param1)
 {
 	if (!LoaderCore_inited)
 		LoaderCore_static_init();
-	LoaderCore *self = as3_alloc_obj(sizeof *self);
+	LoaderCore *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LoaderCore_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->vars, ANY_NULL);

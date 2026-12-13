@@ -12,14 +12,26 @@ static const GameVT AutoAlphaPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)AutoAlphaPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)AutoAlphaPlugin_set_changeFactor,
 };
+static const As3GcRef AutoAlphaPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(AutoAlphaPlugin, propName), 0},
+	{(uint16_t)offsetof(AutoAlphaPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(AutoAlphaPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(AutoAlphaPlugin, onComplete), 1},
+	{(uint16_t)offsetof(AutoAlphaPlugin, onEnable), 1},
+	{(uint16_t)offsetof(AutoAlphaPlugin, onDisable), 1},
+	{(uint16_t)offsetof(AutoAlphaPlugin, _tweens), 0},
+	{(uint16_t)offsetof(AutoAlphaPlugin, _target), 1},
+};
 const As3Class AutoAlphaPlugin_class = {
 	"AutoAlphaPlugin", &TweenPlugin_class, (void *(*)(void))AutoAlphaPlugin_new,
 	.gvt = &AutoAlphaPlugin_gvt,
+	.gcRefs = AutoAlphaPlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 AutoAlphaPlugin *AutoAlphaPlugin_new(void)
 {
-	AutoAlphaPlugin *self = as3_alloc_obj(sizeof *self);
+	AutoAlphaPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AutoAlphaPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

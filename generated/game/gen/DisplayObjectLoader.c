@@ -43,16 +43,34 @@ static const GameVT DisplayObjectLoader_gvt = {
 	.LoaderCore_get_status = (void *)LoaderCore_get_status,
 	.LoaderCore_get_auditedSize = (void *)LoaderCore_get_auditedSize,
 };
+static const As3GcRef DisplayObjectLoader_gcRefs[] = {
+	{(uint16_t)offsetof(DisplayObjectLoader, _listeners), 1},
+	{(uint16_t)offsetof(DisplayObjectLoader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(DisplayObjectLoader, _rootLoader), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _type), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _content), 1},
+	{(uint16_t)offsetof(DisplayObjectLoader, vars), 1},
+	{(uint16_t)offsetof(DisplayObjectLoader, name), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _url), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _request), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _auditStream), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _loader), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _sprite), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _context), 0},
+	{(uint16_t)offsetof(DisplayObjectLoader, _fallbackAudit), 0},
+};
 const As3Class DisplayObjectLoader_class = {
 	"DisplayObjectLoader", &LoaderItem_class, NULL,
 	.gvt = &DisplayObjectLoader_gvt,
+	.gcRefs = DisplayObjectLoader_gcRefs,
+	.gcRefCount = 14,
 };
 
 DisplayObjectLoader *DisplayObjectLoader_new(Any param1, Any param2)
 {
 	if (!DisplayObjectLoader_inited)
 		DisplayObjectLoader_static_init();
-	DisplayObjectLoader *self = as3_alloc_obj(sizeof *self);
+	DisplayObjectLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DisplayObjectLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->vars, ANY_NULL);

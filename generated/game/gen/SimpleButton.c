@@ -26,6 +26,8 @@ static const GameVT SimpleButton_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)SimpleButton_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)SimpleButton_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)SimpleButton_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -49,16 +51,43 @@ static const GameVT SimpleButton_gvt = {
 	.DisplayObject_get_scaleY = (void *)SimpleButton__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)SimpleButton__DisplayObject_get_scaleZ,
 };
+static const As3GcRef SimpleButton_gcRefs[] = {
+	{(uint16_t)offsetof(SimpleButton, _listeners), 1},
+	{(uint16_t)offsetof(SimpleButton, _dispatchTarget), 1},
+	{(uint16_t)offsetof(SimpleButton, name), 0},
+	{(uint16_t)offsetof(SimpleButton, _mask), 0},
+	{(uint16_t)offsetof(SimpleButton, _maskOwner), 0},
+	{(uint16_t)offsetof(SimpleButton, _parent), 0},
+	{(uint16_t)offsetof(SimpleButton, loadedBy), 0},
+	{(uint16_t)offsetof(SimpleButton, blendMode), 0},
+	{(uint16_t)offsetof(SimpleButton, filters), 0},
+	{(uint16_t)offsetof(SimpleButton, scrollRect), 0},
+	{(uint16_t)offsetof(SimpleButton, opaqueBackground), 1},
+	{(uint16_t)offsetof(SimpleButton, accessibilityProperties), 1},
+	{(uint16_t)offsetof(SimpleButton, scale9Grid), 0},
+	{(uint16_t)offsetof(SimpleButton, _cacheBd), 0},
+	{(uint16_t)offsetof(SimpleButton, _cacheM), 0},
+	{(uint16_t)offsetof(SimpleButton, _ct), 0},
+	{(uint16_t)offsetof(SimpleButton, focusRect), 1},
+	{(uint16_t)offsetof(SimpleButton, contextMenu), 1},
+	{(uint16_t)offsetof(SimpleButton, upState), 0},
+	{(uint16_t)offsetof(SimpleButton, overState), 0},
+	{(uint16_t)offsetof(SimpleButton, downState), 0},
+	{(uint16_t)offsetof(SimpleButton, hitTestState), 0},
+	{(uint16_t)offsetof(SimpleButton, soundTransform), 1},
+};
 const As3Class SimpleButton_class = {
 	"SimpleButton", &InteractiveObject_class, NULL,
 	.gvt = &SimpleButton_gvt,
+	.gcRefs = SimpleButton_gcRefs,
+	.gcRefCount = 23,
 };
 
 SimpleButton *SimpleButton_new(DisplayObject *upState, DisplayObject *overState, DisplayObject *downState, DisplayObject *hitTestState)
 {
 	if (!SimpleButton_inited)
 		SimpleButton_static_init();
-	SimpleButton *self = as3_alloc_obj(sizeof *self);
+	SimpleButton *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SimpleButton_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
@@ -121,12 +150,28 @@ As3List *SimpleButton_stateThrough(SimpleButton *self, DisplayObject *s, As3List
 	return NULL;
 }
 
-/* hitTestPoint is the geometric test of what is drawn now (DisplayObject.hitTestPoint) */
+/* hitTestPoint is the geometric test of what is drawn now (DisplayObject.hitTestPoint); */
+/* test the current state's bounds so invisible (alpha=0) button shapes hit without allocating. */
+bool SimpleButton_hitTestLocal(SimpleButton *self, Number lx, Number ly)
+{
+	DisplayObject *s = NULL;
+	AS3_SELF(self);
+	s = SimpleButton_currentState((SimpleButton *)self);
+	return ((s != NULL) && DisplayObject_hitTestBoundsFromParent((DisplayObject *)s, lx, ly));
+	return false;
+}
+
 bool SimpleButton_hitTestPoint(SimpleButton *self, Number x, Number y, bool shapeFlag)
 {
 	As3List *b = NULL;
 	DisplayObject *_t1;
 	AS3_SELF(self);
+	if (shapeFlag) {
+		if (!(DisplayObject_stageToLocalXY((DisplayObject *)self, x, y))) {
+			return false;
+		}
+		return V_DisplayObject_hitTestLocal(self, DisplayObject_hitLocalX, DisplayObject_hitLocalY);
+	}
 	b = (_t1 = SimpleButton_currentState((SimpleButton *)self), SimpleButton_stateThrough((SimpleButton *)self, _t1, DisplayObject_concatenatedMatrix((DisplayObject *)self)));
 	return (((((b != NULL) && (x >= any_to_num(List_get(b, 0)))) && (x < any_to_num(List_get(b, 2)))) && (y >= any_to_num(List_get(b, 1)))) && (y < any_to_num(List_get(b, 3))));
 	return false;

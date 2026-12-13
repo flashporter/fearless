@@ -37,6 +37,8 @@ static const GameVT FlxGame_ImgLogo_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT FlxGame_ImgLogo_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef FlxGame_ImgLogo_gcRefs[] = {
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _listeners), 1},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, name), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _mask), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _parent), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, loadedBy), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, blendMode), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, filters), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, scrollRect), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _cacheM), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, bitmapData), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _layoutDirection), 0},
+};
 const As3Class FlxGame_ImgLogo_class = {
 	"FlxGame_ImgLogo", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgLogo_new,
 	.gvt = &FlxGame_ImgLogo_gvt,
+	.gcRefs = FlxGame_ImgLogo_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxGame_ImgLogo *FlxGame_ImgLogo_new(void)
 {
 	if (!FlxGame_ImgLogo_inited)
 		FlxGame_ImgLogo_static_init();
-	FlxGame_ImgLogo *self = as3_alloc_obj(sizeof *self);
+	FlxGame_ImgLogo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxGame_ImgLogo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -37,6 +37,8 @@ static const GameVT Core_gGirl_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gGirl_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gGirl_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gGirl, _listeners), 1},
+	{(uint16_t)offsetof(Core_gGirl, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gGirl, name), 0},
+	{(uint16_t)offsetof(Core_gGirl, _mask), 0},
+	{(uint16_t)offsetof(Core_gGirl, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gGirl, _parent), 0},
+	{(uint16_t)offsetof(Core_gGirl, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gGirl, blendMode), 0},
+	{(uint16_t)offsetof(Core_gGirl, filters), 0},
+	{(uint16_t)offsetof(Core_gGirl, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gGirl, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gGirl, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gGirl, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gGirl, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gGirl, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gGirl, _ct), 0},
+	{(uint16_t)offsetof(Core_gGirl, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gGirl, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gGirl, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gGirl, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gGirl, _layoutDirection), 0},
+};
 const As3Class Core_gGirl_class = {
 	"Core_gGirl", &BitmapAsset_class, (void *(*)(void))Core_gGirl_new,
 	.gvt = &Core_gGirl_gvt,
+	.gcRefs = Core_gGirl_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gGirl *Core_gGirl_new(void)
 {
 	if (!Core_gGirl_inited)
 		Core_gGirl_static_init();
-	Core_gGirl *self = as3_alloc_obj(sizeof *self);
+	Core_gGirl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gGirl_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

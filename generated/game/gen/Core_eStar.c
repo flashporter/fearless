@@ -37,6 +37,8 @@ static const GameVT Core_eStar_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_eStar_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_eStar_gcRefs[] = {
+	{(uint16_t)offsetof(Core_eStar, _listeners), 1},
+	{(uint16_t)offsetof(Core_eStar, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_eStar, name), 0},
+	{(uint16_t)offsetof(Core_eStar, _mask), 0},
+	{(uint16_t)offsetof(Core_eStar, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_eStar, _parent), 0},
+	{(uint16_t)offsetof(Core_eStar, loadedBy), 0},
+	{(uint16_t)offsetof(Core_eStar, blendMode), 0},
+	{(uint16_t)offsetof(Core_eStar, filters), 0},
+	{(uint16_t)offsetof(Core_eStar, scrollRect), 0},
+	{(uint16_t)offsetof(Core_eStar, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_eStar, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_eStar, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_eStar, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_eStar, _cacheM), 0},
+	{(uint16_t)offsetof(Core_eStar, _ct), 0},
+	{(uint16_t)offsetof(Core_eStar, bitmapData), 0},
+	{(uint16_t)offsetof(Core_eStar, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_eStar, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_eStar, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_eStar, _layoutDirection), 0},
+};
 const As3Class Core_eStar_class = {
 	"Core_eStar", &BitmapAsset_class, (void *(*)(void))Core_eStar_new,
 	.gvt = &Core_eStar_gvt,
+	.gcRefs = Core_eStar_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_eStar *Core_eStar_new(void)
 {
 	if (!Core_eStar_inited)
 		Core_eStar_static_init();
-	Core_eStar *self = as3_alloc_obj(sizeof *self);
+	Core_eStar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_eStar_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

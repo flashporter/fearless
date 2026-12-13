@@ -37,6 +37,8 @@ static const GameVT Core_gBigSword_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gBigSword_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gBigSword_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gBigSword, _listeners), 1},
+	{(uint16_t)offsetof(Core_gBigSword, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gBigSword, name), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _mask), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _parent), 0},
+	{(uint16_t)offsetof(Core_gBigSword, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gBigSword, blendMode), 0},
+	{(uint16_t)offsetof(Core_gBigSword, filters), 0},
+	{(uint16_t)offsetof(Core_gBigSword, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gBigSword, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gBigSword, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gBigSword, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _ct), 0},
+	{(uint16_t)offsetof(Core_gBigSword, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gBigSword, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gBigSword, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gBigSword, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _layoutDirection), 0},
+};
 const As3Class Core_gBigSword_class = {
 	"Core_gBigSword", &BitmapAsset_class, (void *(*)(void))Core_gBigSword_new,
 	.gvt = &Core_gBigSword_gvt,
+	.gcRefs = Core_gBigSword_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gBigSword *Core_gBigSword_new(void)
 {
 	if (!Core_gBigSword_inited)
 		Core_gBigSword_static_init();
-	Core_gBigSword *self = as3_alloc_obj(sizeof *self);
+	Core_gBigSword *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gBigSword_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

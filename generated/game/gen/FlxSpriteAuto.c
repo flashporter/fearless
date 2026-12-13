@@ -17,16 +17,47 @@ static const GameVT FlxSpriteAuto_gvt = {
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 };
+static const As3GcRef FlxSpriteAuto_gcRefs[] = {
+	{(uint16_t)offsetof(FlxSpriteAuto, cameras), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, velocity), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, acceleration), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, drag), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _point), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _rect), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, last), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, path), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, ImgDefault), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, origin), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, offset), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, scale), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, blend), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, framePixels), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _animations), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _curAnim), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _callback), 1},
+	{(uint16_t)offsetof(FlxSpriteAuto, _pixels), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _flashRect), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _flashRect2), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _flashPointZero), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _colorTransform), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, _matrix), 0},
+	{(uint16_t)offsetof(FlxSpriteAuto, bkg), 0},
+};
 const As3Class FlxSpriteAuto_class = {
 	"FlxSpriteAuto", &FlxSprite_class, NULL,
 	.gvt = &FlxSpriteAuto_gvt,
+	.gcRefs = FlxSpriteAuto_gcRefs,
+	.gcRefCount = 27,
 };
 
 FlxSpriteAuto *FlxSpriteAuto_new(Number param1, Number param2, FlxSprite *param3)
 {
 	if (!FlxSpriteAuto_inited)
 		FlxSpriteAuto_static_init();
-	FlxSpriteAuto *self = as3_alloc_obj(sizeof *self);
+	FlxSpriteAuto *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxSpriteAuto_class;
 	self->x = NAN;
 	self->y = NAN;

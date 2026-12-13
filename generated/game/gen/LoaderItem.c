@@ -44,16 +44,30 @@ static const GameVT LoaderItem_gvt = {
 	.LoaderCore_get_status = (void *)LoaderCore_get_status,
 	.LoaderCore_get_auditedSize = (void *)LoaderCore_get_auditedSize,
 };
+static const As3GcRef LoaderItem_gcRefs[] = {
+	{(uint16_t)offsetof(LoaderItem, _listeners), 1},
+	{(uint16_t)offsetof(LoaderItem, _dispatchTarget), 1},
+	{(uint16_t)offsetof(LoaderItem, _rootLoader), 0},
+	{(uint16_t)offsetof(LoaderItem, _type), 0},
+	{(uint16_t)offsetof(LoaderItem, _content), 1},
+	{(uint16_t)offsetof(LoaderItem, vars), 1},
+	{(uint16_t)offsetof(LoaderItem, name), 0},
+	{(uint16_t)offsetof(LoaderItem, _url), 0},
+	{(uint16_t)offsetof(LoaderItem, _request), 0},
+	{(uint16_t)offsetof(LoaderItem, _auditStream), 0},
+};
 const As3Class LoaderItem_class = {
 	"LoaderItem", &LoaderCore_class, NULL,
 	.gvt = &LoaderItem_gvt,
+	.gcRefs = LoaderItem_gcRefs,
+	.gcRefCount = 10,
 };
 
 LoaderItem *LoaderItem_new(Any param1, Any param2)
 {
 	if (!LoaderItem_inited)
 		LoaderItem_static_init();
-	LoaderItem *self = as3_alloc_obj(sizeof *self);
+	LoaderItem *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LoaderItem_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_WB_ANY(self->vars, ANY_NULL);

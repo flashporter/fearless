@@ -13,16 +13,25 @@ static const GameVT Core_sfxCoin_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Core_sfxCoin_gcRefs[] = {
+	{(uint16_t)offsetof(Core_sfxCoin, _listeners), 1},
+	{(uint16_t)offsetof(Core_sfxCoin, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_sfxCoin, _pcm), 0},
+	{(uint16_t)offsetof(Core_sfxCoin, url), 0},
+	{(uint16_t)offsetof(Core_sfxCoin, id3), 1},
+};
 const As3Class Core_sfxCoin_class = {
 	"Core_sfxCoin", &SoundAsset_class, (void *(*)(void))Core_sfxCoin_new,
 	.gvt = &Core_sfxCoin_gvt,
+	.gcRefs = Core_sfxCoin_gcRefs,
+	.gcRefCount = 5,
 };
 
 Core_sfxCoin *Core_sfxCoin_new(void)
 {
 	if (!Core_sfxCoin_inited)
 		Core_sfxCoin_static_init();
-	Core_sfxCoin *self = as3_alloc_obj(sizeof *self);
+	Core_sfxCoin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_sfxCoin_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

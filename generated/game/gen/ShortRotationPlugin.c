@@ -10,14 +10,25 @@ static const GameVT ShortRotationPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)TweenPlugin_set_changeFactor,
 };
+static const As3GcRef ShortRotationPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(ShortRotationPlugin, propName), 0},
+	{(uint16_t)offsetof(ShortRotationPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(ShortRotationPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(ShortRotationPlugin, onComplete), 1},
+	{(uint16_t)offsetof(ShortRotationPlugin, onEnable), 1},
+	{(uint16_t)offsetof(ShortRotationPlugin, onDisable), 1},
+	{(uint16_t)offsetof(ShortRotationPlugin, _tweens), 0},
+};
 const As3Class ShortRotationPlugin_class = {
 	"ShortRotationPlugin", &TweenPlugin_class, (void *(*)(void))ShortRotationPlugin_new,
 	.gvt = &ShortRotationPlugin_gvt,
+	.gcRefs = ShortRotationPlugin_gcRefs,
+	.gcRefCount = 7,
 };
 
 ShortRotationPlugin *ShortRotationPlugin_new(void)
 {
-	ShortRotationPlugin *self = as3_alloc_obj(sizeof *self);
+	ShortRotationPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ShortRotationPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

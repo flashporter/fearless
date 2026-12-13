@@ -23,16 +23,27 @@ static const GameVT Medal_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Medal_gcRefs[] = {
+	{(uint16_t)offsetof(Medal, _listeners), 1},
+	{(uint16_t)offsetof(Medal, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Medal, _connection), 0},
+	{(uint16_t)offsetof(Medal, _name), 0},
+	{(uint16_t)offsetof(Medal, _description), 0},
+	{(uint16_t)offsetof(Medal, _difficulty), 0},
+	{(uint16_t)offsetof(Medal, _iconLoader), 0},
+};
 const As3Class Medal_class = {
 	"Medal", &APIEventDispatcher_class, NULL,
 	.gvt = &Medal_gvt,
+	.gcRefs = Medal_gcRefs,
+	.gcRefCount = 7,
 };
 
 Medal *Medal_new(APIConnection *param1, uint32_t param2, const char *param3, const char *param4, bool param5, bool param6, uint32_t param7, uint32_t param8, const char *param9)
 {
 	if (!Medal_inited)
 		Medal_static_init();
-	Medal *self = as3_alloc_obj(sizeof *self);
+	Medal *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Medal_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Medal_ctor(self, param1, param2, param3, param4, param5, param6, param7, param8, param9);

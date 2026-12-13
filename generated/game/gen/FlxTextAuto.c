@@ -17,16 +17,48 @@ static const GameVT FlxTextAuto_gvt = {
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 };
+static const As3GcRef FlxTextAuto_gcRefs[] = {
+	{(uint16_t)offsetof(FlxTextAuto, cameras), 0},
+	{(uint16_t)offsetof(FlxTextAuto, velocity), 0},
+	{(uint16_t)offsetof(FlxTextAuto, acceleration), 0},
+	{(uint16_t)offsetof(FlxTextAuto, drag), 0},
+	{(uint16_t)offsetof(FlxTextAuto, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxTextAuto, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _point), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _rect), 0},
+	{(uint16_t)offsetof(FlxTextAuto, last), 0},
+	{(uint16_t)offsetof(FlxTextAuto, path), 0},
+	{(uint16_t)offsetof(FlxTextAuto, ImgDefault), 0},
+	{(uint16_t)offsetof(FlxTextAuto, origin), 0},
+	{(uint16_t)offsetof(FlxTextAuto, offset), 0},
+	{(uint16_t)offsetof(FlxTextAuto, scale), 0},
+	{(uint16_t)offsetof(FlxTextAuto, blend), 0},
+	{(uint16_t)offsetof(FlxTextAuto, framePixels), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _animations), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _curAnim), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _callback), 1},
+	{(uint16_t)offsetof(FlxTextAuto, _pixels), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _flashRect), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _flashRect2), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _flashPointZero), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _colorTransform), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _matrix), 0},
+	{(uint16_t)offsetof(FlxTextAuto, _textField), 0},
+	{(uint16_t)offsetof(FlxTextAuto, bkg), 0},
+};
 const As3Class FlxTextAuto_class = {
 	"FlxTextAuto", &FlxText_class, NULL,
 	.gvt = &FlxTextAuto_gvt,
+	.gcRefs = FlxTextAuto_gcRefs,
+	.gcRefCount = 28,
 };
 
 FlxTextAuto *FlxTextAuto_new(Number param1, Number param2, uint32_t param3, const char *param4, FlxSprite *param5)
 {
 	if (!FlxTextAuto_inited)
 		FlxTextAuto_static_init();
-	FlxTextAuto *self = as3_alloc_obj(sizeof *self);
+	FlxTextAuto *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxTextAuto_class;
 	self->x = NAN;
 	self->y = NAN;

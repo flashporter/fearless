@@ -5,13 +5,15 @@ Number Sine__HALF_PI = NAN;
 
 const As3Class Sine_class = {
 	"Sine", NULL, (void *(*)(void))Sine_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Sine *Sine_new(void)
 {
 	if (!Sine_inited)
 		Sine_static_init();
-	Sine *self = as3_alloc_obj(sizeof *self);
+	Sine *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sine_class;
 	Sine_ctor(self);
 	return self;

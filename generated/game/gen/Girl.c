@@ -26,14 +26,31 @@ static const GameVT Girl_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef Girl_gcRefs[] = {
+	{(uint16_t)offsetof(Girl, cameras), 0},
+	{(uint16_t)offsetof(Girl, members), 0},
+	{(uint16_t)offsetof(Girl, _sortIndex), 0},
+	{(uint16_t)offsetof(Girl, girl), 0},
+	{(uint16_t)offsetof(Girl, ears), 0},
+	{(uint16_t)offsetof(Girl, sword), 0},
+	{(uint16_t)offsetof(Girl, death), 0},
+	{(uint16_t)offsetof(Girl, fight), 0},
+	{(uint16_t)offsetof(Girl, rect), 0},
+	{(uint16_t)offsetof(Girl, hpbar), 0},
+	{(uint16_t)offsetof(Girl, atkhud), 0},
+	{(uint16_t)offsetof(Girl, curanim), 0},
+	{(uint16_t)offsetof(Girl, hurtspd), 0},
+};
 const As3Class Girl_class = {
 	"Girl", &FlxGroup_class, (void *(*)(void))Girl_new,
 	.gvt = &Girl_gvt,
+	.gcRefs = Girl_gcRefs,
+	.gcRefCount = 13,
 };
 
 Girl *Girl_new(void)
 {
-	Girl *self = as3_alloc_obj(sizeof *self);
+	Girl *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Girl_class;
 	self->length = NAN;
 	self->sx = 156;

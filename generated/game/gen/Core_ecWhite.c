@@ -37,6 +37,8 @@ static const GameVT Core_ecWhite_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_ecWhite_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_ecWhite_gcRefs[] = {
+	{(uint16_t)offsetof(Core_ecWhite, _listeners), 1},
+	{(uint16_t)offsetof(Core_ecWhite, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_ecWhite, name), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _mask), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _parent), 0},
+	{(uint16_t)offsetof(Core_ecWhite, loadedBy), 0},
+	{(uint16_t)offsetof(Core_ecWhite, blendMode), 0},
+	{(uint16_t)offsetof(Core_ecWhite, filters), 0},
+	{(uint16_t)offsetof(Core_ecWhite, scrollRect), 0},
+	{(uint16_t)offsetof(Core_ecWhite, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_ecWhite, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_ecWhite, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _cacheM), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _ct), 0},
+	{(uint16_t)offsetof(Core_ecWhite, bitmapData), 0},
+	{(uint16_t)offsetof(Core_ecWhite, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_ecWhite, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_ecWhite, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _layoutDirection), 0},
+};
 const As3Class Core_ecWhite_class = {
 	"Core_ecWhite", &BitmapAsset_class, (void *(*)(void))Core_ecWhite_new,
 	.gvt = &Core_ecWhite_gvt,
+	.gcRefs = Core_ecWhite_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_ecWhite *Core_ecWhite_new(void)
 {
 	if (!Core_ecWhite_inited)
 		Core_ecWhite_static_init();
-	Core_ecWhite *self = as3_alloc_obj(sizeof *self);
+	Core_ecWhite *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_ecWhite_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

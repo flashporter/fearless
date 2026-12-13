@@ -8,16 +8,28 @@ static const GameVT RemoveTintPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)TintPlugin_set_changeFactor,
 };
+static const As3GcRef RemoveTintPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(RemoveTintPlugin, propName), 0},
+	{(uint16_t)offsetof(RemoveTintPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(RemoveTintPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(RemoveTintPlugin, onComplete), 1},
+	{(uint16_t)offsetof(RemoveTintPlugin, onEnable), 1},
+	{(uint16_t)offsetof(RemoveTintPlugin, onDisable), 1},
+	{(uint16_t)offsetof(RemoveTintPlugin, _tweens), 0},
+	{(uint16_t)offsetof(RemoveTintPlugin, _transform), 0},
+};
 const As3Class RemoveTintPlugin_class = {
 	"RemoveTintPlugin", &TintPlugin_class, (void *(*)(void))RemoveTintPlugin_new,
 	.gvt = &RemoveTintPlugin_gvt,
+	.gcRefs = RemoveTintPlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 RemoveTintPlugin *RemoveTintPlugin_new(void)
 {
 	if (!RemoveTintPlugin_inited)
 		RemoveTintPlugin_static_init();
-	RemoveTintPlugin *self = as3_alloc_obj(sizeof *self);
+	RemoveTintPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &RemoveTintPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

@@ -5,14 +5,19 @@ static const GameVT BevelFilter_gvt = {
 	.BitmapFilter_clone = (void *)BevelFilter_clone,
 	.BitmapFilter_applyTo = (void *)BevelFilter_applyTo,
 };
+static const As3GcRef BevelFilter_gcRefs[] = {
+	{(uint16_t)offsetof(BevelFilter, type), 0},
+};
 const As3Class BevelFilter_class = {
 	"BevelFilter", &BitmapFilter_class, NULL,
 	.gvt = &BevelFilter_gvt,
+	.gcRefs = BevelFilter_gcRefs,
+	.gcRefCount = 1,
 };
 
 BevelFilter *BevelFilter_new(Number distance, Number angle, uint32_t highlightColor, Number highlightAlpha, uint32_t shadowColor, Number shadowAlpha, Number blurX, Number blurY, Number strength, int32_t quality, const char *type, bool knockout)
 {
-	BevelFilter *self = as3_alloc_obj(sizeof *self);
+	BevelFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BevelFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	BevelFilter_fields((BevelFilter *)self);

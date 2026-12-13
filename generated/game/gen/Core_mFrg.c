@@ -37,6 +37,8 @@ static const GameVT Core_mFrg_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_mFrg_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_mFrg_gcRefs[] = {
+	{(uint16_t)offsetof(Core_mFrg, _listeners), 1},
+	{(uint16_t)offsetof(Core_mFrg, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_mFrg, name), 0},
+	{(uint16_t)offsetof(Core_mFrg, _mask), 0},
+	{(uint16_t)offsetof(Core_mFrg, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_mFrg, _parent), 0},
+	{(uint16_t)offsetof(Core_mFrg, loadedBy), 0},
+	{(uint16_t)offsetof(Core_mFrg, blendMode), 0},
+	{(uint16_t)offsetof(Core_mFrg, filters), 0},
+	{(uint16_t)offsetof(Core_mFrg, scrollRect), 0},
+	{(uint16_t)offsetof(Core_mFrg, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_mFrg, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_mFrg, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_mFrg, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_mFrg, _cacheM), 0},
+	{(uint16_t)offsetof(Core_mFrg, _ct), 0},
+	{(uint16_t)offsetof(Core_mFrg, bitmapData), 0},
+	{(uint16_t)offsetof(Core_mFrg, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_mFrg, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_mFrg, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_mFrg, _layoutDirection), 0},
+};
 const As3Class Core_mFrg_class = {
 	"Core_mFrg", &BitmapAsset_class, (void *(*)(void))Core_mFrg_new,
 	.gvt = &Core_mFrg_gvt,
+	.gcRefs = Core_mFrg_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_mFrg *Core_mFrg_new(void)
 {
 	if (!Core_mFrg_inited)
 		Core_mFrg_static_init();
-	Core_mFrg *self = as3_alloc_obj(sizeof *self);
+	Core_mFrg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_mFrg_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

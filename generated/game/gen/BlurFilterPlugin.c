@@ -11,16 +11,30 @@ static const GameVT BlurFilterPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)FilterPlugin_set_changeFactor,
 };
+static const As3GcRef BlurFilterPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(BlurFilterPlugin, propName), 0},
+	{(uint16_t)offsetof(BlurFilterPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(BlurFilterPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(BlurFilterPlugin, onComplete), 1},
+	{(uint16_t)offsetof(BlurFilterPlugin, onEnable), 1},
+	{(uint16_t)offsetof(BlurFilterPlugin, onDisable), 1},
+	{(uint16_t)offsetof(BlurFilterPlugin, _tweens), 0},
+	{(uint16_t)offsetof(BlurFilterPlugin, _target), 1},
+	{(uint16_t)offsetof(BlurFilterPlugin, _type), 0},
+	{(uint16_t)offsetof(BlurFilterPlugin, _filter), 0},
+};
 const As3Class BlurFilterPlugin_class = {
 	"BlurFilterPlugin", &FilterPlugin_class, (void *(*)(void))BlurFilterPlugin_new,
 	.gvt = &BlurFilterPlugin_gvt,
+	.gcRefs = BlurFilterPlugin_gcRefs,
+	.gcRefCount = 10,
 };
 
 BlurFilterPlugin *BlurFilterPlugin_new(void)
 {
 	if (!BlurFilterPlugin_inited)
 		BlurFilterPlugin_static_init();
-	BlurFilterPlugin *self = as3_alloc_obj(sizeof *self);
+	BlurFilterPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlurFilterPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

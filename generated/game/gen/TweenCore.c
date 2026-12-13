@@ -35,14 +35,23 @@ static const GameVT TweenCore_gvt = {
 	.TweenCore_set_totalDuration = (void *)TweenCore_set_totalDuration,
 	.TweenCore_set_currentTime = (void *)TweenCore_set_currentTime,
 };
+static const As3GcRef TweenCore_gcRefs[] = {
+	{(uint16_t)offsetof(TweenCore, vars), 1},
+	{(uint16_t)offsetof(TweenCore, timeline), 0},
+	{(uint16_t)offsetof(TweenCore, nextNode), 0},
+	{(uint16_t)offsetof(TweenCore, prevNode), 0},
+	{(uint16_t)offsetof(TweenCore, data), 1},
+};
 const As3Class TweenCore_class = {
 	"TweenCore", NULL, NULL,
 	.gvt = &TweenCore_gvt,
+	.gcRefs = TweenCore_gcRefs,
+	.gcRefCount = 5,
 };
 
 TweenCore *TweenCore_new(Number param1, Any param2)
 {
-	TweenCore *self = as3_alloc_obj(sizeof *self);
+	TweenCore *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenCore_class;
 	self->_delay = NAN;
 	self->_rawPrevTime = (-1);

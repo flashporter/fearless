@@ -12,14 +12,25 @@ static const GameVT TweenPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)TweenPlugin_set_changeFactor,
 };
+static const As3GcRef TweenPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(TweenPlugin, propName), 0},
+	{(uint16_t)offsetof(TweenPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(TweenPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(TweenPlugin, onComplete), 1},
+	{(uint16_t)offsetof(TweenPlugin, onEnable), 1},
+	{(uint16_t)offsetof(TweenPlugin, onDisable), 1},
+	{(uint16_t)offsetof(TweenPlugin, _tweens), 0},
+};
 const As3Class TweenPlugin_class = {
 	"TweenPlugin", NULL, (void *(*)(void))TweenPlugin_new,
 	.gvt = &TweenPlugin_gvt,
+	.gcRefs = TweenPlugin_gcRefs,
+	.gcRefCount = 7,
 };
 
 TweenPlugin *TweenPlugin_new(void)
 {
-	TweenPlugin *self = as3_alloc_obj(sizeof *self);
+	TweenPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TweenPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

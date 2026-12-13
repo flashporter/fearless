@@ -37,6 +37,8 @@ static const GameVT Core_eAnim_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_eAnim_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_eAnim_gcRefs[] = {
+	{(uint16_t)offsetof(Core_eAnim, _listeners), 1},
+	{(uint16_t)offsetof(Core_eAnim, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_eAnim, name), 0},
+	{(uint16_t)offsetof(Core_eAnim, _mask), 0},
+	{(uint16_t)offsetof(Core_eAnim, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_eAnim, _parent), 0},
+	{(uint16_t)offsetof(Core_eAnim, loadedBy), 0},
+	{(uint16_t)offsetof(Core_eAnim, blendMode), 0},
+	{(uint16_t)offsetof(Core_eAnim, filters), 0},
+	{(uint16_t)offsetof(Core_eAnim, scrollRect), 0},
+	{(uint16_t)offsetof(Core_eAnim, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_eAnim, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_eAnim, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_eAnim, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_eAnim, _cacheM), 0},
+	{(uint16_t)offsetof(Core_eAnim, _ct), 0},
+	{(uint16_t)offsetof(Core_eAnim, bitmapData), 0},
+	{(uint16_t)offsetof(Core_eAnim, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_eAnim, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_eAnim, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_eAnim, _layoutDirection), 0},
+};
 const As3Class Core_eAnim_class = {
 	"Core_eAnim", &BitmapAsset_class, (void *(*)(void))Core_eAnim_new,
 	.gvt = &Core_eAnim_gvt,
+	.gcRefs = Core_eAnim_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_eAnim *Core_eAnim_new(void)
 {
 	if (!Core_eAnim_inited)
 		Core_eAnim_static_init();
-	Core_eAnim *self = as3_alloc_obj(sizeof *self);
+	Core_eAnim *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_eAnim_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

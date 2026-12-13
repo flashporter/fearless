@@ -1,13 +1,22 @@
 /* com/greensock/core/PropTween.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef PropTween_gcRefs[] = {
+	{(uint16_t)offsetof(PropTween, target), 1},
+	{(uint16_t)offsetof(PropTween, property), 0},
+	{(uint16_t)offsetof(PropTween, name), 0},
+	{(uint16_t)offsetof(PropTween, nextNode), 0},
+	{(uint16_t)offsetof(PropTween, prevNode), 0},
+};
 const As3Class PropTween_class = {
 	"PropTween", NULL, NULL,
+	.gcRefs = PropTween_gcRefs,
+	.gcRefCount = 5,
 };
 
 PropTween *PropTween_new(Any param1, const char *param2, Number param3, Number param4, const char *param5, bool param6, PropTween *param7, int32_t param8)
 {
-	PropTween *self = as3_alloc_obj(sizeof *self);
+	PropTween *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PropTween_class;
 	AS3_STORE_WB_ANY(self->target, ANY_NULL);
 	self->start = NAN;

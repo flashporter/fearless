@@ -37,6 +37,8 @@ static const GameVT Core_gGirlFight_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gGirlFight_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gGirlFight_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gGirlFight, _listeners), 1},
+	{(uint16_t)offsetof(Core_gGirlFight, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gGirlFight, name), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, _mask), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, _parent), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, blendMode), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, filters), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gGirlFight, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gGirlFight, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, _ct), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gGirlFight, _layoutDirection), 0},
+};
 const As3Class Core_gGirlFight_class = {
 	"Core_gGirlFight", &BitmapAsset_class, (void *(*)(void))Core_gGirlFight_new,
 	.gvt = &Core_gGirlFight_gvt,
+	.gcRefs = Core_gGirlFight_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gGirlFight *Core_gGirlFight_new(void)
 {
 	if (!Core_gGirlFight_inited)
 		Core_gGirlFight_static_init();
-	Core_gGirlFight *self = as3_alloc_obj(sizeof *self);
+	Core_gGirlFight *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gGirlFight_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

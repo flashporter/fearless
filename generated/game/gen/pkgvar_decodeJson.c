@@ -5,13 +5,15 @@ Any pkgvar_decodeJson_value = {.tag = ANY_T_NULL};
 
 const As3Class pkgvar_decodeJson_class = {
 	"pkgvar_decodeJson", NULL, (void *(*)(void))pkgvar_decodeJson_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgvar_decodeJson *pkgvar_decodeJson_new(void)
 {
 	if (!pkgvar_decodeJson_inited)
 		pkgvar_decodeJson_static_init();
-	pkgvar_decodeJson *self = as3_alloc_obj(sizeof *self);
+	pkgvar_decodeJson *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgvar_decodeJson_class;
 	pkgvar_decodeJson_ctor(self);
 	return self;

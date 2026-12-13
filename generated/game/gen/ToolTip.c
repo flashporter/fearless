@@ -10,14 +10,25 @@ static const GameVT ToolTip_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef ToolTip_gcRefs[] = {
+	{(uint16_t)offsetof(ToolTip, cameras), 0},
+	{(uint16_t)offsetof(ToolTip, members), 0},
+	{(uint16_t)offsetof(ToolTip, _sortIndex), 0},
+	{(uint16_t)offsetof(ToolTip, curobj), 1},
+	{(uint16_t)offsetof(ToolTip, tip), 0},
+	{(uint16_t)offsetof(ToolTip, tip2), 0},
+	{(uint16_t)offsetof(ToolTip, mpos), 0},
+};
 const As3Class ToolTip_class = {
 	"ToolTip", &FlxGroup_class, (void *(*)(void))ToolTip_new,
 	.gvt = &ToolTip_gvt,
+	.gcRefs = ToolTip_gcRefs,
+	.gcRefCount = 7,
 };
 
 ToolTip *ToolTip_new(void)
 {
-	ToolTip *self = as3_alloc_obj(sizeof *self);
+	ToolTip *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ToolTip_class;
 	self->length = NAN;
 	AS3_STORE_WB_ANY(self->curobj, any_obj(NULL));

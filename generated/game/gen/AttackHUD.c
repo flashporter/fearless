@@ -10,14 +10,29 @@ static const GameVT AttackHUD_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef AttackHUD_gcRefs[] = {
+	{(uint16_t)offsetof(AttackHUD, cameras), 0},
+	{(uint16_t)offsetof(AttackHUD, members), 0},
+	{(uint16_t)offsetof(AttackHUD, _sortIndex), 0},
+	{(uint16_t)offsetof(AttackHUD, sfrm), 0},
+	{(uint16_t)offsetof(AttackHUD, upfrm), 0},
+	{(uint16_t)offsetof(AttackHUD, sword), 0},
+	{(uint16_t)offsetof(AttackHUD, range), 0},
+	{(uint16_t)offsetof(AttackHUD, cursor), 0},
+	{(uint16_t)offsetof(AttackHUD, text), 0},
+	{(uint16_t)offsetof(AttackHUD, curve), 0},
+	{(uint16_t)offsetof(AttackHUD, _fc), 0},
+};
 const As3Class AttackHUD_class = {
 	"AttackHUD", &FlxGroup_class, (void *(*)(void))AttackHUD_new,
 	.gvt = &AttackHUD_gvt,
+	.gcRefs = AttackHUD_gcRefs,
+	.gcRefCount = 11,
 };
 
 AttackHUD *AttackHUD_new(void)
 {
-	AttackHUD *self = as3_alloc_obj(sizeof *self);
+	AttackHUD *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AttackHUD_class;
 	self->length = NAN;
 	self->decaytime = NAN;

@@ -12,14 +12,26 @@ static const GameVT FrameLabelPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)FramePlugin_set_changeFactor,
 };
+static const As3GcRef FrameLabelPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(FrameLabelPlugin, propName), 0},
+	{(uint16_t)offsetof(FrameLabelPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(FrameLabelPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(FrameLabelPlugin, onComplete), 1},
+	{(uint16_t)offsetof(FrameLabelPlugin, onEnable), 1},
+	{(uint16_t)offsetof(FrameLabelPlugin, onDisable), 1},
+	{(uint16_t)offsetof(FrameLabelPlugin, _tweens), 0},
+	{(uint16_t)offsetof(FrameLabelPlugin, _target), 0},
+};
 const As3Class FrameLabelPlugin_class = {
 	"FrameLabelPlugin", &FramePlugin_class, (void *(*)(void))FrameLabelPlugin_new,
 	.gvt = &FrameLabelPlugin_gvt,
+	.gcRefs = FrameLabelPlugin_gcRefs,
+	.gcRefCount = 8,
 };
 
 FrameLabelPlugin *FrameLabelPlugin_new(void)
 {
-	FrameLabelPlugin *self = as3_alloc_obj(sizeof *self);
+	FrameLabelPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FrameLabelPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

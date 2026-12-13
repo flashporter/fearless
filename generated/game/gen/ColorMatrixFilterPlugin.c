@@ -29,16 +29,32 @@ static const GameVT ColorMatrixFilterPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)ColorMatrixFilterPlugin_set_changeFactor,
 };
+static const As3GcRef ColorMatrixFilterPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, propName), 0},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, onComplete), 1},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, onEnable), 1},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, onDisable), 1},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, _tweens), 0},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, _target), 1},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, _type), 0},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, _filter), 0},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, _matrix), 0},
+	{(uint16_t)offsetof(ColorMatrixFilterPlugin, _matrixTween), 0},
+};
 const As3Class ColorMatrixFilterPlugin_class = {
 	"ColorMatrixFilterPlugin", &FilterPlugin_class, (void *(*)(void))ColorMatrixFilterPlugin_new,
 	.gvt = &ColorMatrixFilterPlugin_gvt,
+	.gcRefs = ColorMatrixFilterPlugin_gcRefs,
+	.gcRefCount = 12,
 };
 
 ColorMatrixFilterPlugin *ColorMatrixFilterPlugin_new(void)
 {
 	if (!ColorMatrixFilterPlugin_inited)
 		ColorMatrixFilterPlugin_static_init();
-	ColorMatrixFilterPlugin *self = as3_alloc_obj(sizeof *self);
+	ColorMatrixFilterPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ColorMatrixFilterPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

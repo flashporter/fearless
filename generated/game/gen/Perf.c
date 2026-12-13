@@ -28,6 +28,8 @@ static const GameVT Perf_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
@@ -51,16 +53,58 @@ static const GameVT Perf_gvt = {
 	.DisplayObject_get_scaleY = (void *)Perf__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)Perf__DisplayObject_get_scaleZ,
 };
+static const As3GcRef Perf_gcRefs[] = {
+	{(uint16_t)offsetof(Perf, _listeners), 1},
+	{(uint16_t)offsetof(Perf, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Perf, name), 0},
+	{(uint16_t)offsetof(Perf, _mask), 0},
+	{(uint16_t)offsetof(Perf, _maskOwner), 0},
+	{(uint16_t)offsetof(Perf, _parent), 0},
+	{(uint16_t)offsetof(Perf, loadedBy), 0},
+	{(uint16_t)offsetof(Perf, blendMode), 0},
+	{(uint16_t)offsetof(Perf, filters), 0},
+	{(uint16_t)offsetof(Perf, scrollRect), 0},
+	{(uint16_t)offsetof(Perf, opaqueBackground), 1},
+	{(uint16_t)offsetof(Perf, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Perf, scale9Grid), 0},
+	{(uint16_t)offsetof(Perf, _cacheBd), 0},
+	{(uint16_t)offsetof(Perf, _cacheM), 0},
+	{(uint16_t)offsetof(Perf, _ct), 0},
+	{(uint16_t)offsetof(Perf, focusRect), 1},
+	{(uint16_t)offsetof(Perf, contextMenu), 1},
+	{(uint16_t)offsetof(Perf, _children), 0},
+	{(uint16_t)offsetof(Perf, hitArea), 0},
+	{(uint16_t)offsetof(Perf, soundTransform), 1},
+	{(uint16_t)offsetof(Perf, _graphics), 0},
+	{(uint16_t)offsetof(Perf, ImgHandle), 0},
+	{(uint16_t)offsetof(Perf, minSize), 0},
+	{(uint16_t)offsetof(Perf, maxSize), 0},
+	{(uint16_t)offsetof(Perf, _bounds), 0},
+	{(uint16_t)offsetof(Perf, _background), 0},
+	{(uint16_t)offsetof(Perf, _header), 0},
+	{(uint16_t)offsetof(Perf, _shadow), 0},
+	{(uint16_t)offsetof(Perf, _title), 0},
+	{(uint16_t)offsetof(Perf, _handle), 0},
+	{(uint16_t)offsetof(Perf, _drag), 0},
+	{(uint16_t)offsetof(Perf, _text), 0},
+	{(uint16_t)offsetof(Perf, _flixelUpdate), 0},
+	{(uint16_t)offsetof(Perf, _flixelDraw), 0},
+	{(uint16_t)offsetof(Perf, _flash), 0},
+	{(uint16_t)offsetof(Perf, _activeObject), 0},
+	{(uint16_t)offsetof(Perf, _visibleObject), 0},
+};
 const As3Class Perf_class = {
 	"Perf", &FlxWindow_class, NULL,
 	.gvt = &Perf_gvt,
+	.gcRefs = Perf_gcRefs,
+	.gcRefCount = 38,
 };
 
 Perf *Perf_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
 	if (!Perf_inited)
 		Perf_static_init();
-	Perf *self = as3_alloc_obj(sizeof *self);
+	Perf *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Perf_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

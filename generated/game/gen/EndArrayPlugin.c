@@ -8,14 +8,27 @@ static const GameVT EndArrayPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)EndArrayPlugin_set_changeFactor,
 };
+static const As3GcRef EndArrayPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(EndArrayPlugin, propName), 0},
+	{(uint16_t)offsetof(EndArrayPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(EndArrayPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(EndArrayPlugin, onComplete), 1},
+	{(uint16_t)offsetof(EndArrayPlugin, onEnable), 1},
+	{(uint16_t)offsetof(EndArrayPlugin, onDisable), 1},
+	{(uint16_t)offsetof(EndArrayPlugin, _tweens), 0},
+	{(uint16_t)offsetof(EndArrayPlugin, _a), 0},
+	{(uint16_t)offsetof(EndArrayPlugin, _info), 0},
+};
 const As3Class EndArrayPlugin_class = {
 	"EndArrayPlugin", &TweenPlugin_class, (void *(*)(void))EndArrayPlugin_new,
 	.gvt = &EndArrayPlugin_gvt,
+	.gcRefs = EndArrayPlugin_gcRefs,
+	.gcRefCount = 9,
 };
 
 EndArrayPlugin *EndArrayPlugin_new(void)
 {
-	EndArrayPlugin *self = as3_alloc_obj(sizeof *self);
+	EndArrayPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EndArrayPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

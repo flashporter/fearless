@@ -13,16 +13,25 @@ static const GameVT Core_sfxMedal_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Core_sfxMedal_gcRefs[] = {
+	{(uint16_t)offsetof(Core_sfxMedal, _listeners), 1},
+	{(uint16_t)offsetof(Core_sfxMedal, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_sfxMedal, _pcm), 0},
+	{(uint16_t)offsetof(Core_sfxMedal, url), 0},
+	{(uint16_t)offsetof(Core_sfxMedal, id3), 1},
+};
 const As3Class Core_sfxMedal_class = {
 	"Core_sfxMedal", &SoundAsset_class, (void *(*)(void))Core_sfxMedal_new,
 	.gvt = &Core_sfxMedal_gvt,
+	.gcRefs = Core_sfxMedal_gcRefs,
+	.gcRefCount = 5,
 };
 
 Core_sfxMedal *Core_sfxMedal_new(void)
 {
 	if (!Core_sfxMedal_inited)
 		Core_sfxMedal_static_init();
-	Core_sfxMedal *self = as3_alloc_obj(sizeof *self);
+	Core_sfxMedal *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_sfxMedal_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

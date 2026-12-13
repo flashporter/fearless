@@ -24,14 +24,22 @@ static const GameVT URLStream_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef URLStream_gcRefs[] = {
+	{(uint16_t)offsetof(URLStream, _listeners), 1},
+	{(uint16_t)offsetof(URLStream, _dispatchTarget), 1},
+	{(uint16_t)offsetof(URLStream, _bytes), 0},
+	{(uint16_t)offsetof(URLStream, endian), 0},
+};
 const As3Class URLStream_class = {
 	"URLStream", &EventDispatcher_class, (void *(*)(void))URLStream_new,
 	.gvt = &URLStream_gvt,
+	.gcRefs = URLStream_gcRefs,
+	.gcRefCount = 4,
 };
 
 URLStream *URLStream_new(void)
 {
-	URLStream *self = as3_alloc_obj(sizeof *self);
+	URLStream *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &URLStream_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	URLStream_fields((URLStream *)self);

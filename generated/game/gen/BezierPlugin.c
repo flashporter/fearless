@@ -30,16 +30,31 @@ static const GameVT BezierPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)BezierPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)BezierPlugin_set_changeFactor,
 };
+static const As3GcRef BezierPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(BezierPlugin, propName), 0},
+	{(uint16_t)offsetof(BezierPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(BezierPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(BezierPlugin, onComplete), 1},
+	{(uint16_t)offsetof(BezierPlugin, onEnable), 1},
+	{(uint16_t)offsetof(BezierPlugin, onDisable), 1},
+	{(uint16_t)offsetof(BezierPlugin, _tweens), 0},
+	{(uint16_t)offsetof(BezierPlugin, _target), 1},
+	{(uint16_t)offsetof(BezierPlugin, _orientData), 0},
+	{(uint16_t)offsetof(BezierPlugin, _future), 1},
+	{(uint16_t)offsetof(BezierPlugin, _beziers), 1},
+};
 const As3Class BezierPlugin_class = {
 	"BezierPlugin", &TweenPlugin_class, (void *(*)(void))BezierPlugin_new,
 	.gvt = &BezierPlugin_gvt,
+	.gcRefs = BezierPlugin_gcRefs,
+	.gcRefCount = 11,
 };
 
 BezierPlugin *BezierPlugin_new(void)
 {
 	if (!BezierPlugin_inited)
 		BezierPlugin_static_init();
-	BezierPlugin *self = as3_alloc_obj(sizeof *self);
+	BezierPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BezierPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

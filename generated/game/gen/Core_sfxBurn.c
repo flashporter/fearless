@@ -13,16 +13,25 @@ static const GameVT Core_sfxBurn_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Core_sfxBurn_gcRefs[] = {
+	{(uint16_t)offsetof(Core_sfxBurn, _listeners), 1},
+	{(uint16_t)offsetof(Core_sfxBurn, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_sfxBurn, _pcm), 0},
+	{(uint16_t)offsetof(Core_sfxBurn, url), 0},
+	{(uint16_t)offsetof(Core_sfxBurn, id3), 1},
+};
 const As3Class Core_sfxBurn_class = {
 	"Core_sfxBurn", &SoundAsset_class, (void *(*)(void))Core_sfxBurn_new,
 	.gvt = &Core_sfxBurn_gvt,
+	.gcRefs = Core_sfxBurn_gcRefs,
+	.gcRefCount = 5,
 };
 
 Core_sfxBurn *Core_sfxBurn_new(void)
 {
 	if (!Core_sfxBurn_inited)
 		Core_sfxBurn_static_init();
-	Core_sfxBurn *self = as3_alloc_obj(sizeof *self);
+	Core_sfxBurn *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_sfxBurn_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

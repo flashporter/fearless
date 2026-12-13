@@ -12,14 +12,27 @@ static const GameVT VisiblePlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)VisiblePlugin_set_changeFactor,
 };
+static const As3GcRef VisiblePlugin_gcRefs[] = {
+	{(uint16_t)offsetof(VisiblePlugin, propName), 0},
+	{(uint16_t)offsetof(VisiblePlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(VisiblePlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(VisiblePlugin, onComplete), 1},
+	{(uint16_t)offsetof(VisiblePlugin, onEnable), 1},
+	{(uint16_t)offsetof(VisiblePlugin, onDisable), 1},
+	{(uint16_t)offsetof(VisiblePlugin, _tweens), 0},
+	{(uint16_t)offsetof(VisiblePlugin, _target), 1},
+	{(uint16_t)offsetof(VisiblePlugin, _tween), 0},
+};
 const As3Class VisiblePlugin_class = {
 	"VisiblePlugin", &TweenPlugin_class, (void *(*)(void))VisiblePlugin_new,
 	.gvt = &VisiblePlugin_gvt,
+	.gcRefs = VisiblePlugin_gcRefs,
+	.gcRefCount = 9,
 };
 
 VisiblePlugin *VisiblePlugin_new(void)
 {
-	VisiblePlugin *self = as3_alloc_obj(sizeof *self);
+	VisiblePlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &VisiblePlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

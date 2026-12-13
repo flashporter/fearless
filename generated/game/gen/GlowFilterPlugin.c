@@ -14,16 +14,30 @@ static const GameVT GlowFilterPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)FilterPlugin_set_changeFactor,
 };
+static const As3GcRef GlowFilterPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(GlowFilterPlugin, propName), 0},
+	{(uint16_t)offsetof(GlowFilterPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(GlowFilterPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(GlowFilterPlugin, onComplete), 1},
+	{(uint16_t)offsetof(GlowFilterPlugin, onEnable), 1},
+	{(uint16_t)offsetof(GlowFilterPlugin, onDisable), 1},
+	{(uint16_t)offsetof(GlowFilterPlugin, _tweens), 0},
+	{(uint16_t)offsetof(GlowFilterPlugin, _target), 1},
+	{(uint16_t)offsetof(GlowFilterPlugin, _type), 0},
+	{(uint16_t)offsetof(GlowFilterPlugin, _filter), 0},
+};
 const As3Class GlowFilterPlugin_class = {
 	"GlowFilterPlugin", &FilterPlugin_class, (void *(*)(void))GlowFilterPlugin_new,
 	.gvt = &GlowFilterPlugin_gvt,
+	.gcRefs = GlowFilterPlugin_gcRefs,
+	.gcRefCount = 10,
 };
 
 GlowFilterPlugin *GlowFilterPlugin_new(void)
 {
 	if (!GlowFilterPlugin_inited)
 		GlowFilterPlugin_static_init();
-	GlowFilterPlugin *self = as3_alloc_obj(sizeof *self);
+	GlowFilterPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GlowFilterPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

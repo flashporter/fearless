@@ -17,14 +17,22 @@ static const GameVT HPBar_gvt = {
 	.FlxBasic_drawDebug = (void *)FlxBasic_drawDebug,
 	.FlxBasic_kill = (void *)FlxGroup_kill,
 };
+static const As3GcRef HPBar_gcRefs[] = {
+	{(uint16_t)offsetof(HPBar, cameras), 0},
+	{(uint16_t)offsetof(HPBar, members), 0},
+	{(uint16_t)offsetof(HPBar, _sortIndex), 0},
+	{(uint16_t)offsetof(HPBar, recoverrate), 0},
+};
 const As3Class HPBar_class = {
 	"HPBar", &FlxGroup_class, NULL,
 	.gvt = &HPBar_gvt,
+	.gcRefs = HPBar_gcRefs,
+	.gcRefCount = 4,
 };
 
 HPBar *HPBar_new(Number param1, Number param2, Number param3)
 {
-	HPBar *self = as3_alloc_obj(sizeof *self);
+	HPBar *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HPBar_class;
 	self->length = NAN;
 	self->hp = NAN;

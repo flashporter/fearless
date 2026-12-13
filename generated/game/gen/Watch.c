@@ -31,6 +31,8 @@ static const GameVT Watch_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
@@ -54,16 +56,55 @@ static const GameVT Watch_gvt = {
 	.DisplayObject_get_scaleY = (void *)Watch__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)Watch__DisplayObject_get_scaleZ,
 };
+static const As3GcRef Watch_gcRefs[] = {
+	{(uint16_t)offsetof(Watch, _listeners), 1},
+	{(uint16_t)offsetof(Watch, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Watch, name), 0},
+	{(uint16_t)offsetof(Watch, _mask), 0},
+	{(uint16_t)offsetof(Watch, _maskOwner), 0},
+	{(uint16_t)offsetof(Watch, _parent), 0},
+	{(uint16_t)offsetof(Watch, loadedBy), 0},
+	{(uint16_t)offsetof(Watch, blendMode), 0},
+	{(uint16_t)offsetof(Watch, filters), 0},
+	{(uint16_t)offsetof(Watch, scrollRect), 0},
+	{(uint16_t)offsetof(Watch, opaqueBackground), 1},
+	{(uint16_t)offsetof(Watch, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Watch, scale9Grid), 0},
+	{(uint16_t)offsetof(Watch, _cacheBd), 0},
+	{(uint16_t)offsetof(Watch, _cacheM), 0},
+	{(uint16_t)offsetof(Watch, _ct), 0},
+	{(uint16_t)offsetof(Watch, focusRect), 1},
+	{(uint16_t)offsetof(Watch, contextMenu), 1},
+	{(uint16_t)offsetof(Watch, _children), 0},
+	{(uint16_t)offsetof(Watch, hitArea), 0},
+	{(uint16_t)offsetof(Watch, soundTransform), 1},
+	{(uint16_t)offsetof(Watch, _graphics), 0},
+	{(uint16_t)offsetof(Watch, ImgHandle), 0},
+	{(uint16_t)offsetof(Watch, minSize), 0},
+	{(uint16_t)offsetof(Watch, maxSize), 0},
+	{(uint16_t)offsetof(Watch, _bounds), 0},
+	{(uint16_t)offsetof(Watch, _background), 0},
+	{(uint16_t)offsetof(Watch, _header), 0},
+	{(uint16_t)offsetof(Watch, _shadow), 0},
+	{(uint16_t)offsetof(Watch, _title), 0},
+	{(uint16_t)offsetof(Watch, _handle), 0},
+	{(uint16_t)offsetof(Watch, _drag), 0},
+	{(uint16_t)offsetof(Watch, _names), 0},
+	{(uint16_t)offsetof(Watch, _values), 0},
+	{(uint16_t)offsetof(Watch, _watching), 0},
+};
 const As3Class Watch_class = {
 	"Watch", &FlxWindow_class, NULL,
 	.gvt = &Watch_gvt,
+	.gcRefs = Watch_gcRefs,
+	.gcRefCount = 35,
 };
 
 Watch *Watch_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
 	if (!Watch_inited)
 		Watch_static_init();
-	Watch *self = as3_alloc_obj(sizeof *self);
+	Watch *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Watch_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

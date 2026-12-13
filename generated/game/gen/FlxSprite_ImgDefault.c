@@ -37,6 +37,8 @@ static const GameVT FlxSprite_ImgDefault_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT FlxSprite_ImgDefault_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef FlxSprite_ImgDefault_gcRefs[] = {
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _listeners), 1},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, name), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _mask), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _parent), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, loadedBy), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, blendMode), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, filters), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, scrollRect), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _cacheM), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _ct), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, bitmapData), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _layoutDirection), 0},
+};
 const As3Class FlxSprite_ImgDefault_class = {
 	"FlxSprite_ImgDefault", &BitmapAsset_class, (void *(*)(void))FlxSprite_ImgDefault_new,
 	.gvt = &FlxSprite_ImgDefault_gvt,
+	.gcRefs = FlxSprite_ImgDefault_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxSprite_ImgDefault *FlxSprite_ImgDefault_new(void)
 {
 	if (!FlxSprite_ImgDefault_inited)
 		FlxSprite_ImgDefault_static_init();
-	FlxSprite_ImgDefault *self = as3_alloc_obj(sizeof *self);
+	FlxSprite_ImgDefault *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxSprite_ImgDefault_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -16,16 +16,25 @@ static const GameVT BitmapLoader_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef BitmapLoader_gcRefs[] = {
+	{(uint16_t)offsetof(BitmapLoader, _listeners), 1},
+	{(uint16_t)offsetof(BitmapLoader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BitmapLoader, _url), 0},
+	{(uint16_t)offsetof(BitmapLoader, _bitmapData), 0},
+	{(uint16_t)offsetof(BitmapLoader, _loader), 0},
+};
 const As3Class BitmapLoader_class = {
 	"BitmapLoader", &APIEventDispatcher_class, NULL,
 	.gvt = &BitmapLoader_gvt,
+	.gcRefs = BitmapLoader_gcRefs,
+	.gcRefCount = 5,
 };
 
 BitmapLoader *BitmapLoader_new(BitmapData *param1, const char *param2)
 {
 	if (!BitmapLoader_inited)
 		BitmapLoader_static_init();
-	BitmapLoader *self = as3_alloc_obj(sizeof *self);
+	BitmapLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BitmapLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	self->_loaded = true;

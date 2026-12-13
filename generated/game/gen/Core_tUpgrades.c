@@ -37,6 +37,8 @@ static const GameVT Core_tUpgrades_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_tUpgrades_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_tUpgrades_gcRefs[] = {
+	{(uint16_t)offsetof(Core_tUpgrades, _listeners), 1},
+	{(uint16_t)offsetof(Core_tUpgrades, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_tUpgrades, name), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _mask), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _parent), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, loadedBy), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, blendMode), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, filters), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, scrollRect), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_tUpgrades, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_tUpgrades, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _cacheM), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _ct), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, bitmapData), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _layoutDirection), 0},
+};
 const As3Class Core_tUpgrades_class = {
 	"Core_tUpgrades", &BitmapAsset_class, (void *(*)(void))Core_tUpgrades_new,
 	.gvt = &Core_tUpgrades_gvt,
+	.gcRefs = Core_tUpgrades_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_tUpgrades *Core_tUpgrades_new(void)
 {
 	if (!Core_tUpgrades_inited)
 		Core_tUpgrades_static_init();
-	Core_tUpgrades *self = as3_alloc_obj(sizeof *self);
+	Core_tUpgrades *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_tUpgrades_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -69,11 +69,13 @@ static Any pkgfn_initDecodeJson_fn8_thunk(void *_penv, int argc, const Any *argv
 
 const As3Class pkgfn_initDecodeJson_class = {
 	"pkgfn_initDecodeJson", NULL, (void *(*)(void))pkgfn_initDecodeJson_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 pkgfn_initDecodeJson *pkgfn_initDecodeJson_new(void)
 {
-	pkgfn_initDecodeJson *self = as3_alloc_obj(sizeof *self);
+	pkgfn_initDecodeJson *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &pkgfn_initDecodeJson_class;
 	pkgfn_initDecodeJson_ctor(self);
 	return self;

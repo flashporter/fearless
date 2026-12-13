@@ -37,6 +37,8 @@ static const GameVT Core_gEnemies_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gEnemies_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gEnemies_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gEnemies, _listeners), 1},
+	{(uint16_t)offsetof(Core_gEnemies, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gEnemies, name), 0},
+	{(uint16_t)offsetof(Core_gEnemies, _mask), 0},
+	{(uint16_t)offsetof(Core_gEnemies, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gEnemies, _parent), 0},
+	{(uint16_t)offsetof(Core_gEnemies, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gEnemies, blendMode), 0},
+	{(uint16_t)offsetof(Core_gEnemies, filters), 0},
+	{(uint16_t)offsetof(Core_gEnemies, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gEnemies, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gEnemies, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gEnemies, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gEnemies, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gEnemies, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gEnemies, _ct), 0},
+	{(uint16_t)offsetof(Core_gEnemies, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gEnemies, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gEnemies, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gEnemies, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gEnemies, _layoutDirection), 0},
+};
 const As3Class Core_gEnemies_class = {
 	"Core_gEnemies", &BitmapAsset_class, (void *(*)(void))Core_gEnemies_new,
 	.gvt = &Core_gEnemies_gvt,
+	.gcRefs = Core_gEnemies_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gEnemies *Core_gEnemies_new(void)
 {
 	if (!Core_gEnemies_inited)
 		Core_gEnemies_static_init();
-	Core_gEnemies *self = as3_alloc_obj(sizeof *self);
+	Core_gEnemies *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gEnemies_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

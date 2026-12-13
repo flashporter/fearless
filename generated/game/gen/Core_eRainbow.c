@@ -37,6 +37,8 @@ static const GameVT Core_eRainbow_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_eRainbow_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_eRainbow_gcRefs[] = {
+	{(uint16_t)offsetof(Core_eRainbow, _listeners), 1},
+	{(uint16_t)offsetof(Core_eRainbow, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_eRainbow, name), 0},
+	{(uint16_t)offsetof(Core_eRainbow, _mask), 0},
+	{(uint16_t)offsetof(Core_eRainbow, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_eRainbow, _parent), 0},
+	{(uint16_t)offsetof(Core_eRainbow, loadedBy), 0},
+	{(uint16_t)offsetof(Core_eRainbow, blendMode), 0},
+	{(uint16_t)offsetof(Core_eRainbow, filters), 0},
+	{(uint16_t)offsetof(Core_eRainbow, scrollRect), 0},
+	{(uint16_t)offsetof(Core_eRainbow, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_eRainbow, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_eRainbow, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_eRainbow, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_eRainbow, _cacheM), 0},
+	{(uint16_t)offsetof(Core_eRainbow, _ct), 0},
+	{(uint16_t)offsetof(Core_eRainbow, bitmapData), 0},
+	{(uint16_t)offsetof(Core_eRainbow, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_eRainbow, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_eRainbow, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_eRainbow, _layoutDirection), 0},
+};
 const As3Class Core_eRainbow_class = {
 	"Core_eRainbow", &BitmapAsset_class, (void *(*)(void))Core_eRainbow_new,
 	.gvt = &Core_eRainbow_gvt,
+	.gcRefs = Core_eRainbow_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_eRainbow *Core_eRainbow_new(void)
 {
 	if (!Core_eRainbow_inited)
 		Core_eRainbow_static_init();
-	Core_eRainbow *self = as3_alloc_obj(sizeof *self);
+	Core_eRainbow *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_eRainbow_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

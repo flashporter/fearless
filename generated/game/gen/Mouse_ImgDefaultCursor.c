@@ -37,6 +37,8 @@ static const GameVT Mouse_ImgDefaultCursor_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Mouse_ImgDefaultCursor_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Mouse_ImgDefaultCursor_gcRefs[] = {
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _listeners), 1},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, name), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _mask), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _maskOwner), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _parent), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, loadedBy), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, blendMode), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, filters), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, scrollRect), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, opaqueBackground), 1},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, scale9Grid), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _cacheBd), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _cacheM), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _ct), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, bitmapData), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, pixelSnapping), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, layoutFeatures), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _layoutDirection), 0},
+};
 const As3Class Mouse_ImgDefaultCursor_class = {
 	"Mouse_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))Mouse_ImgDefaultCursor_new,
 	.gvt = &Mouse_ImgDefaultCursor_gvt,
+	.gcRefs = Mouse_ImgDefaultCursor_gcRefs,
+	.gcRefCount = 21,
 };
 
 Mouse_ImgDefaultCursor *Mouse_ImgDefaultCursor_new(void)
 {
 	if (!Mouse_ImgDefaultCursor_inited)
 		Mouse_ImgDefaultCursor_static_init();
-	Mouse_ImgDefaultCursor *self = as3_alloc_obj(sizeof *self);
+	Mouse_ImgDefaultCursor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Mouse_ImgDefaultCursor_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

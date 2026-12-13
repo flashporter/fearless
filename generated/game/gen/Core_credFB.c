@@ -37,6 +37,8 @@ static const GameVT Core_credFB_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_credFB_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_credFB_gcRefs[] = {
+	{(uint16_t)offsetof(Core_credFB, _listeners), 1},
+	{(uint16_t)offsetof(Core_credFB, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_credFB, name), 0},
+	{(uint16_t)offsetof(Core_credFB, _mask), 0},
+	{(uint16_t)offsetof(Core_credFB, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_credFB, _parent), 0},
+	{(uint16_t)offsetof(Core_credFB, loadedBy), 0},
+	{(uint16_t)offsetof(Core_credFB, blendMode), 0},
+	{(uint16_t)offsetof(Core_credFB, filters), 0},
+	{(uint16_t)offsetof(Core_credFB, scrollRect), 0},
+	{(uint16_t)offsetof(Core_credFB, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_credFB, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_credFB, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_credFB, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_credFB, _cacheM), 0},
+	{(uint16_t)offsetof(Core_credFB, _ct), 0},
+	{(uint16_t)offsetof(Core_credFB, bitmapData), 0},
+	{(uint16_t)offsetof(Core_credFB, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_credFB, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_credFB, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_credFB, _layoutDirection), 0},
+};
 const As3Class Core_credFB_class = {
 	"Core_credFB", &BitmapAsset_class, (void *(*)(void))Core_credFB_new,
 	.gvt = &Core_credFB_gvt,
+	.gcRefs = Core_credFB_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_credFB *Core_credFB_new(void)
 {
 	if (!Core_credFB_inited)
 		Core_credFB_static_init();
-	Core_credFB *self = as3_alloc_obj(sizeof *self);
+	Core_credFB *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_credFB_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

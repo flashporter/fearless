@@ -14,16 +14,30 @@ static const GameVT DropShadowFilterPlugin_gvt = {
 	.TweenPlugin_killProps = (void *)TweenPlugin_killProps,
 	.TweenPlugin_set_changeFactor = (void *)FilterPlugin_set_changeFactor,
 };
+static const As3GcRef DropShadowFilterPlugin_gcRefs[] = {
+	{(uint16_t)offsetof(DropShadowFilterPlugin, propName), 0},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, overwriteProps), 0},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, onInitAllProps), 1},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, onComplete), 1},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, onEnable), 1},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, onDisable), 1},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, _tweens), 0},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, _target), 1},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, _type), 0},
+	{(uint16_t)offsetof(DropShadowFilterPlugin, _filter), 0},
+};
 const As3Class DropShadowFilterPlugin_class = {
 	"DropShadowFilterPlugin", &FilterPlugin_class, (void *(*)(void))DropShadowFilterPlugin_new,
 	.gvt = &DropShadowFilterPlugin_gvt,
+	.gcRefs = DropShadowFilterPlugin_gcRefs,
+	.gcRefCount = 10,
 };
 
 DropShadowFilterPlugin *DropShadowFilterPlugin_new(void)
 {
 	if (!DropShadowFilterPlugin_inited)
 		DropShadowFilterPlugin_static_init();
-	DropShadowFilterPlugin *self = as3_alloc_obj(sizeof *self);
+	DropShadowFilterPlugin *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DropShadowFilterPlugin_class;
 	self->priority = 0;
 	AS3_STORE_WB_ANY(self->onInitAllProps, ANY_NULL);

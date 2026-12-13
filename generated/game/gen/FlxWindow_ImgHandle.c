@@ -37,6 +37,8 @@ static const GameVT FlxWindow_ImgHandle_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT FlxWindow_ImgHandle_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef FlxWindow_ImgHandle_gcRefs[] = {
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _listeners), 1},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, name), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _mask), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _parent), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, loadedBy), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, blendMode), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, filters), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, scrollRect), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _cacheM), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _ct), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, bitmapData), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, pixelSnapping), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, layoutFeatures), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _layoutDirection), 0},
+};
 const As3Class FlxWindow_ImgHandle_class = {
 	"FlxWindow_ImgHandle", &BitmapAsset_class, (void *(*)(void))FlxWindow_ImgHandle_new,
 	.gvt = &FlxWindow_ImgHandle_gvt,
+	.gcRefs = FlxWindow_ImgHandle_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxWindow_ImgHandle *FlxWindow_ImgHandle_new(void)
 {
 	if (!FlxWindow_ImgHandle_inited)
 		FlxWindow_ImgHandle_static_init();
-	FlxWindow_ImgHandle *self = as3_alloc_obj(sizeof *self);
+	FlxWindow_ImgHandle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxWindow_ImgHandle_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

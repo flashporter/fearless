@@ -37,6 +37,8 @@ static const GameVT Core_bPause_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_bPause_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_bPause_gcRefs[] = {
+	{(uint16_t)offsetof(Core_bPause, _listeners), 1},
+	{(uint16_t)offsetof(Core_bPause, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_bPause, name), 0},
+	{(uint16_t)offsetof(Core_bPause, _mask), 0},
+	{(uint16_t)offsetof(Core_bPause, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_bPause, _parent), 0},
+	{(uint16_t)offsetof(Core_bPause, loadedBy), 0},
+	{(uint16_t)offsetof(Core_bPause, blendMode), 0},
+	{(uint16_t)offsetof(Core_bPause, filters), 0},
+	{(uint16_t)offsetof(Core_bPause, scrollRect), 0},
+	{(uint16_t)offsetof(Core_bPause, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_bPause, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_bPause, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_bPause, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_bPause, _cacheM), 0},
+	{(uint16_t)offsetof(Core_bPause, _ct), 0},
+	{(uint16_t)offsetof(Core_bPause, bitmapData), 0},
+	{(uint16_t)offsetof(Core_bPause, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_bPause, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_bPause, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_bPause, _layoutDirection), 0},
+};
 const As3Class Core_bPause_class = {
 	"Core_bPause", &BitmapAsset_class, (void *(*)(void))Core_bPause_new,
 	.gvt = &Core_bPause_gvt,
+	.gcRefs = Core_bPause_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_bPause *Core_bPause_new(void)
 {
 	if (!Core_bPause_inited)
 		Core_bPause_static_init();
-	Core_bPause *self = as3_alloc_obj(sizeof *self);
+	Core_bPause *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_bPause_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

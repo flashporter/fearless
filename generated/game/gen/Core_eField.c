@@ -37,6 +37,8 @@ static const GameVT Core_eField_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_eField_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_eField_gcRefs[] = {
+	{(uint16_t)offsetof(Core_eField, _listeners), 1},
+	{(uint16_t)offsetof(Core_eField, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_eField, name), 0},
+	{(uint16_t)offsetof(Core_eField, _mask), 0},
+	{(uint16_t)offsetof(Core_eField, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_eField, _parent), 0},
+	{(uint16_t)offsetof(Core_eField, loadedBy), 0},
+	{(uint16_t)offsetof(Core_eField, blendMode), 0},
+	{(uint16_t)offsetof(Core_eField, filters), 0},
+	{(uint16_t)offsetof(Core_eField, scrollRect), 0},
+	{(uint16_t)offsetof(Core_eField, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_eField, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_eField, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_eField, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_eField, _cacheM), 0},
+	{(uint16_t)offsetof(Core_eField, _ct), 0},
+	{(uint16_t)offsetof(Core_eField, bitmapData), 0},
+	{(uint16_t)offsetof(Core_eField, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_eField, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_eField, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_eField, _layoutDirection), 0},
+};
 const As3Class Core_eField_class = {
 	"Core_eField", &BitmapAsset_class, (void *(*)(void))Core_eField_new,
 	.gvt = &Core_eField_gvt,
+	.gcRefs = Core_eField_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_eField *Core_eField_new(void)
 {
 	if (!Core_eField_inited)
 		Core_eField_static_init();
-	Core_eField *self = as3_alloc_obj(sizeof *self);
+	Core_eField *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_eField_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

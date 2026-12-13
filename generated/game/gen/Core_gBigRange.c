@@ -37,6 +37,8 @@ static const GameVT Core_gBigRange_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gBigRange_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gBigRange_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gBigRange, _listeners), 1},
+	{(uint16_t)offsetof(Core_gBigRange, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gBigRange, name), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _mask), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _parent), 0},
+	{(uint16_t)offsetof(Core_gBigRange, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gBigRange, blendMode), 0},
+	{(uint16_t)offsetof(Core_gBigRange, filters), 0},
+	{(uint16_t)offsetof(Core_gBigRange, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gBigRange, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gBigRange, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gBigRange, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _ct), 0},
+	{(uint16_t)offsetof(Core_gBigRange, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gBigRange, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gBigRange, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gBigRange, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _layoutDirection), 0},
+};
 const As3Class Core_gBigRange_class = {
 	"Core_gBigRange", &BitmapAsset_class, (void *(*)(void))Core_gBigRange_new,
 	.gvt = &Core_gBigRange_gvt,
+	.gcRefs = Core_gBigRange_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gBigRange *Core_gBigRange_new(void)
 {
 	if (!Core_gBigRange_inited)
 		Core_gBigRange_static_init();
-	Core_gBigRange *self = as3_alloc_obj(sizeof *self);
+	Core_gBigRange *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gBigRange_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

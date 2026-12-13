@@ -37,6 +37,8 @@ static const GameVT Core_tAtk_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_tAtk_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_tAtk_gcRefs[] = {
+	{(uint16_t)offsetof(Core_tAtk, _listeners), 1},
+	{(uint16_t)offsetof(Core_tAtk, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_tAtk, name), 0},
+	{(uint16_t)offsetof(Core_tAtk, _mask), 0},
+	{(uint16_t)offsetof(Core_tAtk, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_tAtk, _parent), 0},
+	{(uint16_t)offsetof(Core_tAtk, loadedBy), 0},
+	{(uint16_t)offsetof(Core_tAtk, blendMode), 0},
+	{(uint16_t)offsetof(Core_tAtk, filters), 0},
+	{(uint16_t)offsetof(Core_tAtk, scrollRect), 0},
+	{(uint16_t)offsetof(Core_tAtk, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_tAtk, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_tAtk, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tAtk, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_tAtk, _cacheM), 0},
+	{(uint16_t)offsetof(Core_tAtk, _ct), 0},
+	{(uint16_t)offsetof(Core_tAtk, bitmapData), 0},
+	{(uint16_t)offsetof(Core_tAtk, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_tAtk, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_tAtk, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_tAtk, _layoutDirection), 0},
+};
 const As3Class Core_tAtk_class = {
 	"Core_tAtk", &BitmapAsset_class, (void *(*)(void))Core_tAtk_new,
 	.gvt = &Core_tAtk_gvt,
+	.gcRefs = Core_tAtk_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_tAtk *Core_tAtk_new(void)
 {
 	if (!Core_tAtk_inited)
 		Core_tAtk_static_init();
-	Core_tAtk *self = as3_alloc_obj(sizeof *self);
+	Core_tAtk *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_tAtk_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

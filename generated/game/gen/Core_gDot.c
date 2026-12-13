@@ -37,6 +37,8 @@ static const GameVT Core_gDot_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_gDot_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_gDot_gcRefs[] = {
+	{(uint16_t)offsetof(Core_gDot, _listeners), 1},
+	{(uint16_t)offsetof(Core_gDot, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_gDot, name), 0},
+	{(uint16_t)offsetof(Core_gDot, _mask), 0},
+	{(uint16_t)offsetof(Core_gDot, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_gDot, _parent), 0},
+	{(uint16_t)offsetof(Core_gDot, loadedBy), 0},
+	{(uint16_t)offsetof(Core_gDot, blendMode), 0},
+	{(uint16_t)offsetof(Core_gDot, filters), 0},
+	{(uint16_t)offsetof(Core_gDot, scrollRect), 0},
+	{(uint16_t)offsetof(Core_gDot, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_gDot, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_gDot, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gDot, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_gDot, _cacheM), 0},
+	{(uint16_t)offsetof(Core_gDot, _ct), 0},
+	{(uint16_t)offsetof(Core_gDot, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gDot, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_gDot, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_gDot, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_gDot, _layoutDirection), 0},
+};
 const As3Class Core_gDot_class = {
 	"Core_gDot", &BitmapAsset_class, (void *(*)(void))Core_gDot_new,
 	.gvt = &Core_gDot_gvt,
+	.gcRefs = Core_gDot_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_gDot *Core_gDot_new(void)
 {
 	if (!Core_gDot_inited)
 		Core_gDot_static_init();
-	Core_gDot *self = as3_alloc_obj(sizeof *self);
+	Core_gDot *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_gDot_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

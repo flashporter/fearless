@@ -26,6 +26,8 @@ static const GameVT FlxDebugger_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
@@ -49,16 +51,48 @@ static const GameVT FlxDebugger_gvt = {
 	.DisplayObject_get_scaleY = (void *)FlxDebugger__DisplayObject_get_scaleY,
 	.DisplayObject_get_scaleZ = (void *)FlxDebugger__DisplayObject_get_scaleZ,
 };
+static const As3GcRef FlxDebugger_gcRefs[] = {
+	{(uint16_t)offsetof(FlxDebugger, _listeners), 1},
+	{(uint16_t)offsetof(FlxDebugger, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxDebugger, name), 0},
+	{(uint16_t)offsetof(FlxDebugger, _mask), 0},
+	{(uint16_t)offsetof(FlxDebugger, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxDebugger, _parent), 0},
+	{(uint16_t)offsetof(FlxDebugger, loadedBy), 0},
+	{(uint16_t)offsetof(FlxDebugger, blendMode), 0},
+	{(uint16_t)offsetof(FlxDebugger, filters), 0},
+	{(uint16_t)offsetof(FlxDebugger, scrollRect), 0},
+	{(uint16_t)offsetof(FlxDebugger, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxDebugger, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxDebugger, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxDebugger, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxDebugger, _cacheM), 0},
+	{(uint16_t)offsetof(FlxDebugger, _ct), 0},
+	{(uint16_t)offsetof(FlxDebugger, focusRect), 1},
+	{(uint16_t)offsetof(FlxDebugger, contextMenu), 1},
+	{(uint16_t)offsetof(FlxDebugger, _children), 0},
+	{(uint16_t)offsetof(FlxDebugger, hitArea), 0},
+	{(uint16_t)offsetof(FlxDebugger, soundTransform), 1},
+	{(uint16_t)offsetof(FlxDebugger, _graphics), 0},
+	{(uint16_t)offsetof(FlxDebugger, perf), 0},
+	{(uint16_t)offsetof(FlxDebugger, log_), 0},
+	{(uint16_t)offsetof(FlxDebugger, watch), 0},
+	{(uint16_t)offsetof(FlxDebugger, vcr), 0},
+	{(uint16_t)offsetof(FlxDebugger, vis), 0},
+	{(uint16_t)offsetof(FlxDebugger, _screen), 0},
+};
 const As3Class FlxDebugger_class = {
 	"FlxDebugger", &Sprite_class, NULL,
 	.gvt = &FlxDebugger_gvt,
+	.gcRefs = FlxDebugger_gcRefs,
+	.gcRefCount = 28,
 };
 
 FlxDebugger *FlxDebugger_new(Number param1, Number param2)
 {
 	if (!FlxDebugger_inited)
 		FlxDebugger_static_init();
-	FlxDebugger *self = as3_alloc_obj(sizeof *self);
+	FlxDebugger *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxDebugger_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

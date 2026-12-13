@@ -37,6 +37,8 @@ static const GameVT Core_mHouse_gvt = {
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.DisplayObject_set_height = (void *)BitmapAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
@@ -117,16 +119,41 @@ static const GameVT Core_mHouse_gvt = {
 	.ILayoutDirectionElement_set_layoutDirection = (void *)BitmapAsset_set_layoutDirection,
 	.ILayoutDirectionElement_invalidateLayoutDirection = (void *)BitmapAsset_invalidateLayoutDirection,
 };
+static const As3GcRef Core_mHouse_gcRefs[] = {
+	{(uint16_t)offsetof(Core_mHouse, _listeners), 1},
+	{(uint16_t)offsetof(Core_mHouse, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_mHouse, name), 0},
+	{(uint16_t)offsetof(Core_mHouse, _mask), 0},
+	{(uint16_t)offsetof(Core_mHouse, _maskOwner), 0},
+	{(uint16_t)offsetof(Core_mHouse, _parent), 0},
+	{(uint16_t)offsetof(Core_mHouse, loadedBy), 0},
+	{(uint16_t)offsetof(Core_mHouse, blendMode), 0},
+	{(uint16_t)offsetof(Core_mHouse, filters), 0},
+	{(uint16_t)offsetof(Core_mHouse, scrollRect), 0},
+	{(uint16_t)offsetof(Core_mHouse, opaqueBackground), 1},
+	{(uint16_t)offsetof(Core_mHouse, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Core_mHouse, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_mHouse, _cacheBd), 0},
+	{(uint16_t)offsetof(Core_mHouse, _cacheM), 0},
+	{(uint16_t)offsetof(Core_mHouse, _ct), 0},
+	{(uint16_t)offsetof(Core_mHouse, bitmapData), 0},
+	{(uint16_t)offsetof(Core_mHouse, pixelSnapping), 0},
+	{(uint16_t)offsetof(Core_mHouse, layoutFeaturesClass), 0},
+	{(uint16_t)offsetof(Core_mHouse, layoutFeatures), 0},
+	{(uint16_t)offsetof(Core_mHouse, _layoutDirection), 0},
+};
 const As3Class Core_mHouse_class = {
 	"Core_mHouse", &BitmapAsset_class, (void *(*)(void))Core_mHouse_new,
 	.gvt = &Core_mHouse_gvt,
+	.gcRefs = Core_mHouse_gcRefs,
+	.gcRefCount = 21,
 };
 
 Core_mHouse *Core_mHouse_new(void)
 {
 	if (!Core_mHouse_inited)
 		Core_mHouse_static_init();
-	Core_mHouse *self = as3_alloc_obj(sizeof *self);
+	Core_mHouse *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_mHouse_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

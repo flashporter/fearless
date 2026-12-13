@@ -6,13 +6,23 @@ uint32_t SaveGroup_TYPE_PRIVATE = 1;
 uint32_t SaveGroup_TYPE_PUBLIC = 2;
 uint32_t SaveGroup_TYPE_MODERATED = 3;
 
+static const As3GcRef SaveGroup_gcRefs[] = {
+	{(uint16_t)offsetof(SaveGroup, _connection), 0},
+	{(uint16_t)offsetof(SaveGroup, _name), 0},
+	{(uint16_t)offsetof(SaveGroup, _keysArray), 0},
+	{(uint16_t)offsetof(SaveGroup, _ratingsArray), 0},
+	{(uint16_t)offsetof(SaveGroup, _keys), 1},
+	{(uint16_t)offsetof(SaveGroup, _ratings), 1},
+};
 const As3Class SaveGroup_class = {
 	"SaveGroup", NULL, NULL,
+	.gcRefs = SaveGroup_gcRefs,
+	.gcRefCount = 6,
 };
 
 SaveGroup *SaveGroup_new(APIConnection *param1, const char *param2, uint32_t param3, uint32_t param4, As3List *param5, As3List *param6)
 {
-	SaveGroup *self = as3_alloc_obj(sizeof *self);
+	SaveGroup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveGroup_class;
 	AS3_STORE_WB_ANY(self->_keys, ANY_NULL);
 	AS3_STORE_WB_ANY(self->_ratings, ANY_NULL);

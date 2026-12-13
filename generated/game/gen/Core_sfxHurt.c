@@ -13,16 +13,25 @@ static const GameVT Core_sfxHurt_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Core_sfxHurt_gcRefs[] = {
+	{(uint16_t)offsetof(Core_sfxHurt, _listeners), 1},
+	{(uint16_t)offsetof(Core_sfxHurt, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Core_sfxHurt, _pcm), 0},
+	{(uint16_t)offsetof(Core_sfxHurt, url), 0},
+	{(uint16_t)offsetof(Core_sfxHurt, id3), 1},
+};
 const As3Class Core_sfxHurt_class = {
 	"Core_sfxHurt", &SoundAsset_class, (void *(*)(void))Core_sfxHurt_new,
 	.gvt = &Core_sfxHurt_gvt,
+	.gcRefs = Core_sfxHurt_gcRefs,
+	.gcRefCount = 5,
 };
 
 Core_sfxHurt *Core_sfxHurt_new(void)
 {
 	if (!Core_sfxHurt_inited)
 		Core_sfxHurt_static_init();
-	Core_sfxHurt *self = as3_alloc_obj(sizeof *self);
+	Core_sfxHurt *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Core_sfxHurt_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

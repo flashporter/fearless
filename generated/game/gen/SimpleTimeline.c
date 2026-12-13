@@ -10,14 +10,25 @@ static const GameVT SimpleTimeline_gvt = {
 	.TweenCore_set_totalDuration = (void *)TweenCore_set_totalDuration,
 	.TweenCore_set_currentTime = (void *)TweenCore_set_currentTime,
 };
+static const As3GcRef SimpleTimeline_gcRefs[] = {
+	{(uint16_t)offsetof(SimpleTimeline, vars), 1},
+	{(uint16_t)offsetof(SimpleTimeline, timeline), 0},
+	{(uint16_t)offsetof(SimpleTimeline, nextNode), 0},
+	{(uint16_t)offsetof(SimpleTimeline, prevNode), 0},
+	{(uint16_t)offsetof(SimpleTimeline, data), 1},
+	{(uint16_t)offsetof(SimpleTimeline, _firstChild), 0},
+	{(uint16_t)offsetof(SimpleTimeline, _lastChild), 0},
+};
 const As3Class SimpleTimeline_class = {
 	"SimpleTimeline", &TweenCore_class, NULL,
 	.gvt = &SimpleTimeline_gvt,
+	.gcRefs = SimpleTimeline_gcRefs,
+	.gcRefCount = 7,
 };
 
 SimpleTimeline *SimpleTimeline_new(Any param1)
 {
-	SimpleTimeline *self = as3_alloc_obj(sizeof *self);
+	SimpleTimeline *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SimpleTimeline_class;
 	self->_delay = NAN;
 	self->_rawPrevTime = (-1);

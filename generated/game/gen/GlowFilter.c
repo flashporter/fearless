@@ -8,11 +8,13 @@ static const GameVT GlowFilter_gvt = {
 const As3Class GlowFilter_class = {
 	"GlowFilter", &BitmapFilter_class, NULL,
 	.gvt = &GlowFilter_gvt,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 GlowFilter *GlowFilter_new(uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, bool inner, bool knockout)
 {
-	GlowFilter *self = as3_alloc_obj(sizeof *self);
+	GlowFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GlowFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	GlowFilter_fields((GlowFilter *)self);
