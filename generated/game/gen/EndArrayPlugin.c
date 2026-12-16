@@ -54,7 +54,7 @@ bool EndArrayPlugin_onInitTween(EndArrayPlugin *self, Any param1, Any param2, Tw
 	if (!(as3_is(any_to_inst(param1), &As3List_class)) || !(as3_is(any_to_inst(param2), &As3List_class))) {
 		return false;
 	}
-	EndArrayPlugin_init((EndArrayPlugin *)self, ((As3List *)any_to_obj(param1)), ((As3List *)any_to_obj(param2)));
+	EndArrayPlugin_init((EndArrayPlugin *)self, (As3List *)as3_as(any_to_inst(param1), &As3List_class), ((As3List *)any_to_obj(param2)));
 	return true;
 	return false;
 }

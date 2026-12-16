@@ -144,7 +144,7 @@ bool BezierPlugin_onInitTween(BezierPlugin *self, Any param1, Any param2, TweenL
 	if (!(as3_is(any_to_inst(param2), &As3List_class))) {
 		return false;
 	}
-	BezierPlugin_init((BezierPlugin *)self, param3, ((As3List *)any_to_obj(param2)), false);
+	BezierPlugin_init((BezierPlugin *)self, param3, (As3List *)as3_as(any_to_inst(param2), &As3List_class), false);
 	return true;
 	return false;
 }
@@ -160,12 +160,13 @@ void BezierPlugin_init(BezierPlugin *self, TweenLite *param1, As3List *param2, b
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
+	BezierPlugin *_t3;
 	AS3_SELF(self);
 	_loc6_ = 0;
 	_loc7_ = NULL;
 	_loc8_ = any_obj(NULL);
 	AS3_STORE_WB_ANY(self->_target, AS3_NN(TweenLite *, param1)->target);
-	_loc4_ = (any_eq(dyn_get_site(&_dx11, NULL, AS3_NN(TweenLite *, param1)->vars, "isTV"), any_bool(true)) ? dyn_get_site(&_dx10, NULL, AS3_NN(TweenLite *, param1)->vars, "exposedVars") : AS3_NN(TweenLite *, param1)->vars);
+	_loc4_ = (any_eq(dyn_get_site(&_dx10, NULL, AS3_NN(TweenLite *, param1)->vars, "isTV"), any_bool(true)) ? dyn_get_site(&_dx11, NULL, AS3_NN(TweenLite *, param1)->vars, "exposedVars") : AS3_NN(TweenLite *, param1)->vars);
 	if (any_eq(dyn_get_site(&_dx12, NULL, _loc4_, "orientToBezier"), any_bool(true))) {
 		AS3_STORE_FIELD(As3List *, self, self->_orientData, LIST(any_obj(LIST(any_str("x"), any_str("y"), any_str("rotation"), any_num(0), any_num(0.01)))));
 		self->_orient = true;
@@ -204,7 +205,7 @@ void BezierPlugin_init(BezierPlugin *self, TweenLite *param1, As3List *param2, b
 			dyn_delete(_loc4_, any_str(_loc7_));
 		}
 	}
-	AS3_STORE_WB_ANY(self->_beziers, BezierPlugin_parseBeziers(_loc5_, param3));
+	_t3 = self, AS3_STORE_WB_ANY(AS3_NN(BezierPlugin *, _t3)->_beziers, BezierPlugin_parseBeziers(_loc5_, param3));
 }
 
 void BezierPlugin_killProps(BezierPlugin *self, Any param1)

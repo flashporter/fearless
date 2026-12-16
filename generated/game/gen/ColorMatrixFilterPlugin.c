@@ -81,10 +81,10 @@ As3List *ColorMatrixFilterPlugin_colorize(As3List *param1, Number param2, Number
 	Number _loc6_ = NAN;
 	Number _loc7_ = NAN;
 	As3List *_loc8_ = NULL;
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		return param1;
 	}
-	if (isnan(param3)) {
+	if (isnan((Number)param3)) {
 		param3 = 1;
 	}
 	_loc4_ = ((Number)((AS3_SAR(AS3_INT(param2), 16) & 0xFF)) / 255);
@@ -99,7 +99,7 @@ As3List *ColorMatrixFilterPlugin_colorize(As3List *param1, Number param2, Number
 As3List *ColorMatrixFilterPlugin_setThreshold(As3List *param1, Number param2)
 {
 	As3List *_loc3_ = NULL;
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		return param1;
 	}
 	_loc3_ = LIST(any_num((ColorMatrixFilterPlugin__lumR * 256)), any_num((ColorMatrixFilterPlugin__lumG * 256)), any_num((ColorMatrixFilterPlugin__lumB * 256)), any_num(0), any_num(((-256) * param2)), any_num((ColorMatrixFilterPlugin__lumR * 256)), any_num((ColorMatrixFilterPlugin__lumG * 256)), any_num((ColorMatrixFilterPlugin__lumB * 256)), any_num(0), any_num(((-256) * param2)), any_num((ColorMatrixFilterPlugin__lumR * 256)), any_num((ColorMatrixFilterPlugin__lumG * 256)), any_num((ColorMatrixFilterPlugin__lumB * 256)), any_num(0), any_num(((-256) * param2)), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0));
@@ -112,7 +112,7 @@ As3List *ColorMatrixFilterPlugin_setHue(As3List *param1, Number param2)
 	Number _loc3_ = NAN;
 	Number _loc4_ = NAN;
 	As3List *_loc5_ = NULL;
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		return param1;
 	}
 	param2 *= ((Number)Math_PI / 180);
@@ -125,7 +125,7 @@ As3List *ColorMatrixFilterPlugin_setHue(As3List *param1, Number param2)
 
 As3List *ColorMatrixFilterPlugin_setBrightness(As3List *param1, Number param2)
 {
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		return param1;
 	}
 	param2 = ((param2 * 100) - 100);
@@ -140,7 +140,7 @@ As3List *ColorMatrixFilterPlugin_setSaturation(As3List *param1, Number param2)
 	Number _loc5_ = NAN;
 	Number _loc6_ = NAN;
 	As3List *_loc7_ = NULL;
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		return param1;
 	}
 	_loc3_ = (1 - param2);
@@ -155,7 +155,7 @@ As3List *ColorMatrixFilterPlugin_setSaturation(As3List *param1, Number param2)
 As3List *ColorMatrixFilterPlugin_setContrast(As3List *param1, Number param2)
 {
 	As3List *_loc3_ = NULL;
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		return param1;
 	}
 	param2 += 0.01;
@@ -204,12 +204,14 @@ bool ColorMatrixFilterPlugin_onInitTween(ColorMatrixFilterPlugin *self, Any para
 	As3List *_loc5_ = NULL;
 	Any _t1;
 	BitmapFilter *_t2;
+	ColorMatrixFilterPlugin *_t3;
+	ColorMatrixFilterPlugin *_t4;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
 	AS3_STORE_FIELD(const void *, self, self->_type, &ColorMatrixFilter_class);
 	_loc4_ = param2;
 	_t1 = any_obj(Dict_of(3, "remove", dyn_get_site(&_dx1, &ColorMatrixFilterPlugin_class, param2, "remove"), "index", dyn_get_site(&_dx2, &ColorMatrixFilterPlugin_class, param2, "index"), "addFilter", dyn_get_site(&_dx3, &ColorMatrixFilterPlugin_class, param2, "addFilter"))), _t2 = (BitmapFilter *)ColorMatrixFilter_new(List_slice(AS3_NN(As3List *, ColorMatrixFilterPlugin__idMatrix), 0, 16777215)), FilterPlugin_initFilter((FilterPlugin *)self, _t1, _t2, ColorMatrixFilterPlugin__propNames);
-	AS3_STORE_FIELD(As3List *, self, self->_matrix, ColorMatrixFilter_get_matrix(((ColorMatrixFilter *)as3_cast((void *)self->_filter, &ColorMatrixFilter_class))));
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(ColorMatrixFilterPlugin *, _t3), AS3_NN(ColorMatrixFilterPlugin *, _t3)->_matrix, ColorMatrixFilter_get_matrix(((ColorMatrixFilter *)as3_cast((void *)self->_filter, &ColorMatrixFilter_class))));
 	_loc5_ = List_new();
 	if (!any_is_null(dyn_get_site(&_dx4, &ColorMatrixFilterPlugin_class, _loc4_, "matrix")) && as3_is(any_to_inst(dyn_get_site(&_dx5, &ColorMatrixFilterPlugin_class, _loc4_, "matrix")), &As3List_class)) {
 		_loc5_ = ((As3List *)any_to_obj(dyn_get_site(&_dx6, &ColorMatrixFilterPlugin_class, _loc4_, "matrix")));
@@ -224,11 +226,11 @@ bool ColorMatrixFilterPlugin_onInitTween(ColorMatrixFilterPlugin *self, Any para
 		_loc5_ = ColorMatrixFilterPlugin_setHue(_loc5_, any_to_num(dyn_get_site(&_dx10, &ColorMatrixFilterPlugin_class, _loc4_, "hue")));
 		_loc5_ = ColorMatrixFilterPlugin_setSaturation(_loc5_, any_to_num(dyn_get_site(&_dx11, &ColorMatrixFilterPlugin_class, _loc4_, "saturation")));
 		_loc5_ = ColorMatrixFilterPlugin_setThreshold(_loc5_, any_to_num(dyn_get_site(&_dx12, &ColorMatrixFilterPlugin_class, _loc4_, "threshold")));
-		if (!(isnan(any_to_num(dyn_get_site(&_dx13, &ColorMatrixFilterPlugin_class, _loc4_, "colorize"))))) {
+		if (!(isnan((Number)(any_to_num(dyn_get_site(&_dx13, &ColorMatrixFilterPlugin_class, _loc4_, "colorize")))))) {
 			_loc5_ = ColorMatrixFilterPlugin_colorize(_loc5_, any_to_num(dyn_get_site(&_dx14, &ColorMatrixFilterPlugin_class, _loc4_, "colorize")), any_to_num(dyn_get_site(&_dx15, &ColorMatrixFilterPlugin_class, _loc4_, "amount")));
 		}
 	}
-	AS3_STORE_FIELD(EndArrayPlugin *, self, self->_matrixTween, EndArrayPlugin_new());
+	_t4 = self, AS3_STORE_FIELD(EndArrayPlugin *, AS3_NN(ColorMatrixFilterPlugin *, _t4), AS3_NN(ColorMatrixFilterPlugin *, _t4)->_matrixTween, EndArrayPlugin_new());
 	EndArrayPlugin_init((EndArrayPlugin *)self->_matrixTween, self->_matrix, _loc5_);
 	return true;
 	return false;

@@ -68,9 +68,10 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 	HexColorsPlugin *_loc7_ = NULL;
 	As3List *_loc4_ = NULL;
 	Any _loc8_ = ANY_NULL;
-	As3List *_t1;
-	uint32_t _t2;
-	PropTween *_t3;
+	FilterPlugin *_t1;
+	As3List *_t2;
+	uint32_t _t3;
+	PropTween *_t4;
 	AS3_SELF(self);
 	_loc5_ = NULL;
 	_loc6_ = 0;
@@ -90,7 +91,7 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 		}
 	}
 	if (((self->_index == (-1)) || any_is_null(List_get(_loc4_, self->_index))) || any_eq(dyn_get_site(&_dx4, NULL, _loc8_, "addFilter"), any_bool(true))) {
-		self->_index = (!any_is_null(dyn_get_site(&_dx6, NULL, _loc8_, "index")) ? AS3_INT(any_to_num(dyn_get_site(&_dx5, NULL, _loc8_, "index"))) : (int32_t)(AS3_NN(As3List *, _loc4_)->length));
+		_t1 = self, AS3_NN(FilterPlugin *, _t1)->_index = (!any_is_null(dyn_get_site(&_dx5, NULL, _loc8_, "index")) ? AS3_INT(any_to_num(dyn_get_site(&_dx6, NULL, _loc8_, "index"))) : (int32_t)(AS3_NN(As3List *, _loc4_)->length));
 		List_set(_loc4_, self->_index, any_obj(param2));
 		dyn_set_site(&_dx7, NULL, self->_target, "filters", any_obj(_loc4_));
 	}
@@ -106,7 +107,7 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 			if ((as3_streq(_loc5_, "color") || as3_streq(_loc5_, "highlightColor")) || as3_streq(_loc5_, "shadowColor")) {
 				_loc7_ = HexColorsPlugin_new();
 				HexColorsPlugin_initColor((HexColorsPlugin *)_loc7_, any_obj(self->_filter), _loc5_, AS3_UINT(any_to_num(dyn_index_in(NULL, any_obj(self->_filter), any_str(_loc5_)))), AS3_UINT(any_to_num(dyn_index_in(NULL, param1, any_str(_loc5_)))));
-				_t1 = self->_tweens, _t2 = AS3_NN(As3List *, self->_tweens)->length, _t3 = PropTween_new(any_obj(_loc7_), "changeFactor", 0, 1, _loc5_, false, NULL, 0), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+				_t2 = self->_tweens, _t3 = AS3_NN(As3List *, self->_tweens)->length, _t4 = PropTween_new(any_obj(_loc7_), "changeFactor", 0, 1, _loc5_, false, NULL, 0), List_set(_t2, (int32_t)(_t3), any_obj(_t4));
 			} else if (((as3_streq(_loc5_, "quality") || as3_streq(_loc5_, "inner")) || as3_streq(_loc5_, "knockout")) || as3_streq(_loc5_, "hideObject")) {
 				dyn_index_set_in(NULL, any_obj(self->_filter), any_str(_loc5_), dyn_index_in(NULL, param1, any_str(_loc5_)));
 			} else {

@@ -133,8 +133,9 @@ SaveFile *SaveFile_new(SaveGroup *param1)
 
 void SaveFile_ctor(SaveFile *self, SaveGroup *param1)
 {
+	SaveFile *_t1;
 	SUPER(APIEventDispatcher_ctor((APIEventDispatcher *)self));
-	AS3_STORE_FIELD(BitmapLoader *, self, self->_iconLoader, BitmapLoader_new(SaveFile_DEFAULT_ICON, NULL));
+	_t1 = self, AS3_STORE_FIELD(BitmapLoader *, AS3_NN(SaveFile *, _t1), AS3_NN(SaveFile *, _t1)->_iconLoader, BitmapLoader_new(SaveFile_DEFAULT_ICON, NULL));
 	AS3_STORE_FIELD(SaveGroup *, self, self->_group, param1);
 	AS3_STORE_WB_ANY(self->_keys, any_obj(Dict_new()));
 	AS3_STORE_WB_ANY(self->_ratings, any_obj(Dict_new()));
@@ -619,6 +620,7 @@ void SaveFile_encodeObject(SaveFile *self)
 	Any _loc2_ = ANY_NULL;
 	const char *_loc3_ = NULL;
 	Any _loc4_ = ANY_NULL;
+	Any _t1;
 	AS3_SELF(self);
 	_loc5_ = any_obj(NULL);
 	if (!(AS3_NN(As3List *, self->_encoderQueue)->length != 0)) {
@@ -637,7 +639,7 @@ void SaveFile_encodeObject(SaveFile *self)
 	if (self->_encoding) {
 		_loc5_ = any_obj(Dict_of(4, "type", any_str("__bitmap"), "width", dyn_get_site(&_dx37, &SaveFile_class, _loc4_, "width"), "height", dyn_get_site(&_dx38, &SaveFile_class, _loc4_, "height"), "transparent", dyn_get_site(&_dx39, &SaveFile_class, _loc4_, "transparent")));
 		dyn_index_set_in(&SaveFile_class, _loc2_, any_str(_loc3_), _loc5_);
-		dyn_set_site(&_dx40, &SaveFile_class, _loc5_, "data", any_obj(As3Bytes_new()));
+		_t1 = _loc5_, dyn_set_site(&_dx40, &SaveFile_class, _t1, "data", any_obj(As3Bytes_new()));
 		dyn_callv_site(&_dx42, &SaveFile_class, dyn_get_site(&_dx41, &SaveFile_class, _loc5_, "data"), "writeBytes", 1, (Any[]){dyn_callv_site(&_dx43, &SaveFile_class, _loc4_, "getPixels", 1, (Any[]){dyn_get_site(&_dx44, &SaveFile_class, _loc4_, "rect")})});
 		dyn_set_site(&_dx46, &SaveFile_class, dyn_get_site(&_dx45, &SaveFile_class, _loc5_, "data"), "position", any_num(0));
 	} else {
@@ -671,6 +673,7 @@ void SaveFile_onDataLoaded(SaveFile *self, Any volatile param1)
 {
 	As3Bytes *volatile byteArray = NULL;
 	Any volatile data = ANY_UNDEF;
+	SaveFile *_t2;
 	AS3_SELF(self);
 	byteArray = NULL;
 	data = param1;
@@ -682,7 +685,7 @@ void SaveFile_onDataLoaded(SaveFile *self, Any volatile param1)
 			if (any_to_bool(data)) {
 				byteArray = ((As3Bytes *)any_to_obj(data));
 				As3Bytes_uncompress(byteArray, NULL);
-				AS3_STORE_WB_ANY(self->_data, As3Bytes_readObject(byteArray));
+				_t2 = self, AS3_STORE_WB_ANY(AS3_NN(SaveFile *, _t2)->_data, As3Bytes_readObject(byteArray));
 				SaveFile_encodeData((SaveFile *)self, false);
 			}
 			as3_try_leave();
@@ -709,12 +712,13 @@ void SaveFile_onDataError(SaveFile *self, const char *param1)
 
 void SaveFile_onSaveComplete(SaveFile *self, APIEvent *param1)
 {
+	SaveFile *_t1;
 	AS3_SELF(self);
 	if (APIEvent_get_success(param1)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str(AS3_CAT("File \"", self->_name, "\" saved!"))));
 		if (any_to_bool(APIEvent_get_data(param1))) {
 			self->_id = AS3_UINT(any_to_num(dyn_get_site(&_dx53, &SaveFile_class, APIEvent_get_data(param1), "save_id")));
-			AS3_STORE_FIELD(const char *, self, self->_dataURL, pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx54, &SaveFile_class, APIEvent_get_data(param1), "file_url"))));
+			_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _t1), AS3_NN(SaveFile *, _t1)->_dataURL, pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx54, &SaveFile_class, APIEvent_get_data(param1), "file_url"))));
 		}
 		V_EventDispatcher_dispatchEvent(self, (Event *)APIEvent_new(APIEvent_FILE_SAVED, any_obj(self), NULL));
 	} else {
@@ -734,7 +738,7 @@ void SaveFile_sendVote(SaveFile *self, const char *param1, Number param2)
 		return;
 	}
 	param2 = SaveRating_validateValue((SaveRating *)_loc3_, any_num(param2));
-	if (isnan(param2)) {
+	if (isnan((Number)param2)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("Invalid vote (", as3_num_str(param2), "). ", param1, " allows a range of ", as3_num_str(SaveRating_get_minimum(_loc3_)), "-", as3_num_str(SaveRating_get_maximum(_loc3_)), "."))));
 		V_EventDispatcher_dispatchEvent(self, (Event *)APIEvent_new(APIEvent_VOTE_COMPLETE, any_obj(Dict_new()), APIEvent_ERROR_INVALID_ARGUMENT));
 		return;
@@ -813,6 +817,7 @@ SaveFile *SaveFile_clone(SaveFile *self)
 
 void SaveFile_load(SaveFile *self)
 {
+	SaveFile *_t1;
 	AS3_SELF(self);
 	SaveFile__currentFile = self;
 	self->_dataLoaded = false;
@@ -821,7 +826,7 @@ void SaveFile_load(SaveFile *self)
 		V_EventDispatcher_addEventListener(self->_iconLoader, APIEvent_ICON_LOADED, any_fn(self, (void *)SaveFile_onIconLoaded), false, 0, false);
 		BitmapLoader_load((BitmapLoader *)self->_iconLoader);
 	}
-	AS3_STORE_FIELD(URLLoader *, self, self->_dataLoader, URLLoader_new(NULL));
+	_t1 = self, AS3_STORE_FIELD(URLLoader *, AS3_NN(SaveFile *, _t1), AS3_NN(SaveFile *, _t1)->_dataLoader, URLLoader_new(NULL));
 	AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->_dataLoader)->dataFormat, URLLoaderDataFormat_BINARY);
 	V_EventDispatcher_addEventListener(self->_dataLoader, Event_COMPLETE, any_fn(self, (void *)SaveFile_as3DataLoaded), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_dataLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)SaveFile_as3DataError), false, 0, false);

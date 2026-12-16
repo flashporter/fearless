@@ -55,15 +55,17 @@ bool TintPlugin_onInitTween(TintPlugin *self, Any param1, Any param2, TweenLite 
 {
 	ColorTransform *_loc4_ = NULL;
 	ColorTransform *_loc5_ = NULL;
+	ColorTransform *_t1;
+	TintPlugin *_t2;
 	AS3_SELF(self);
 	if (!(as3_is(any_to_inst(param1), &DisplayObject_class))) {
 		return false;
 	}
 	_loc4_ = as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform));
 	if (!any_is_null(param2) && !any_eq(dyn_get_site(&_dx1, NULL, AS3_NN(TweenLite *, param3)->vars, "removeTint"), any_bool(true))) {
-		ColorTransform_set_color(_loc4_, AS3_UINT(any_to_num(param2)));
+		_t1 = _loc4_, ColorTransform_set_color(_t1, AS3_UINT(any_to_num(param2)));
 	}
-	AS3_STORE_FIELD(Transform *, self, self->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));
+	_t2 = self, AS3_STORE_FIELD(Transform *, AS3_NN(TintPlugin *, _t2), AS3_NN(TintPlugin *, _t2)->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));
 	_loc5_ = Transform_get_colorTransform(self->_transform);
 	_loc4_->alphaMultiplier = _loc5_->alphaMultiplier;
 	_loc4_->alphaOffset = _loc5_->alphaOffset;

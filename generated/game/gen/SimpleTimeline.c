@@ -52,13 +52,14 @@ void SimpleTimeline_ctor(SimpleTimeline *self, Any param1)
 TweenCore *SimpleTimeline_insert(SimpleTimeline *self, TweenCore *param1, Any param2)
 {
 	SimpleTimeline *_loc3_ = NULL;
+	TweenCore *_t1;
 	AS3_SELF(self);
 	_loc3_ = AS3_NN(TweenCore *, param1)->timeline;
 	if (!(AS3_NN(TweenCore *, param1)->cachedOrphan) && (_loc3_ != NULL)) {
 		SimpleTimeline_remove((SimpleTimeline *)_loc3_, param1, true);
 	}
 	AS3_STORE_FIELD(SimpleTimeline *, AS3_NN(TweenCore *, param1), AS3_NN(TweenCore *, param1)->timeline, self);
-	AS3_NN(TweenCore *, param1)->cachedStartTime = (any_to_num(param2) + TweenCore_get_delay(param1));
+	_t1 = param1, AS3_NN(TweenCore *, _t1)->cachedStartTime = (any_to_num(param2) + TweenCore_get_delay(param1));
 	if (AS3_NN(TweenCore *, param1)->gc) {
 		V_TweenCore_setEnabled(param1, true, true);
 	}

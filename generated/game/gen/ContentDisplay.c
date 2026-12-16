@@ -173,8 +173,10 @@ void ContentDisplay__update(ContentDisplay *self)
 	Matrix *_loc4_ = NULL;
 	Number _t1;
 	Number _t2;
-	DisplayObject *_t3;
+	ContentDisplay *_t3;
 	DisplayObject *_t4;
+	Sprite *_t5;
+	DisplayObject *_t6;
 	AS3_SELF(self);
 	_loc5_ = any_obj(NULL);
 	_loc6_ = NAN;
@@ -248,18 +250,18 @@ void ContentDisplay__update(ContentDisplay *self)
 		}
 		if (self->_crop) {
 			if ((self->_cropContainer == NULL) || ((void *)DisplayObject_get_parent(_loc3_) != (void *)self->_cropContainer)) {
-				AS3_STORE_FIELD(Sprite *, self, self->_cropContainer, Sprite_new());
-				_t3 = (DisplayObject *)self->_cropContainer, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t3, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, _loc3_));
+				_t3 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(ContentDisplay *, _t3), AS3_NN(ContentDisplay *, _t3)->_cropContainer, Sprite_new());
+				_t4 = (DisplayObject *)self->_cropContainer, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t4, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, _loc3_));
 				DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_cropContainer, _loc3_);
 			}
 			AS3_NN(Sprite *, self->_cropContainer)->x = _loc1_;
 			AS3_NN(Sprite *, self->_cropContainer)->y = _loc2_;
-			AS3_STORE_WB(Rectangle *, AS3_NN(Sprite *, self->_cropContainer)->scrollRect, Rectangle_alloc(0, 0, self->_fitWidth, self->_fitHeight));
+			_t5 = self->_cropContainer, AS3_STORE_FIELD(Rectangle *, AS3_NN(Sprite *, _t5), AS3_NN(Sprite *, _t5)->scrollRect, Rectangle_alloc(0, 0, self->_fitWidth, self->_fitHeight));
 			AS3_NN(DisplayObject *, _loc3_)->x = _loc10_;
 			AS3_NN(DisplayObject *, _loc3_)->y = _loc11_;
 		} else {
 			if (self->_cropContainer != NULL) {
-				_t4 = _loc3_, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t4, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, (DisplayObject *)self->_cropContainer));
+				_t6 = _loc3_, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t6, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, (DisplayObject *)self->_cropContainer));
 				AS3_STORE_FIELD(Sprite *, self, self->_cropContainer, NULL);
 			}
 			AS3_NN(DisplayObject *, _loc3_)->x = (_loc1_ + _loc10_);
@@ -308,9 +310,10 @@ const char *ContentDisplay_get_scaleMode(ContentDisplay *self)
 
 void ContentDisplay_set_scaleMode(ContentDisplay *self, const char *param1)
 {
+	DisplayObject *_t1;
 	AS3_SELF(self);
 	if (self->_rawContent != NULL) {
-		AS3_NN(DisplayObject *, self->_rawContent)->scaleX = (AS3_NN(DisplayObject *, self->_rawContent)->scaleY = 1);
+		_t1 = self->_rawContent, AS3_NN(DisplayObject *, _t1)->scaleX = (AS3_NN(DisplayObject *, self->_rawContent)->scaleY = 1);
 	}
 	AS3_STORE_FIELD(const char *, self, self->_scaleMode, param1);
 	ContentDisplay__update((ContentDisplay *)self);
@@ -409,6 +412,7 @@ Any ContentDisplay_get_rawContent(ContentDisplay *self)
 
 void ContentDisplay_set_rawContent(ContentDisplay *self, Any param1)
 {
+	ContentDisplay *_t1;
 	AS3_SELF(self);
 	if ((self->_rawContent != NULL) && !any_eq(any_obj(self->_rawContent), param1)) {
 		if ((void *)DisplayObject_get_parent(self->_rawContent) == (void *)self) {
@@ -426,7 +430,7 @@ void ContentDisplay_set_rawContent(ContentDisplay *self, Any param1)
 	if ((DisplayObject_get_parent(self->_rawContent) == NULL) || (((void *)DisplayObject_get_parent(self->_rawContent) != (void *)self) && ((void *)DisplayObject_get_parent(self->_rawContent) != (void *)self->_cropContainer))) {
 		DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, AS3_AS((void *)self->_rawContent, DisplayObject), 0);
 	}
-	AS3_STORE_FIELD(Rectangle *, self, self->_nativeRect, Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_rawContent), V_DisplayObject_get_height(self->_rawContent)));
+	_t1 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(ContentDisplay *, _t1), AS3_NN(ContentDisplay *, _t1)->_nativeRect, Rectangle_alloc(0, 0, V_DisplayObject_get_width(self->_rawContent), V_DisplayObject_get_height(self->_rawContent)));
 	ContentDisplay__update((ContentDisplay *)self);
 }
 
@@ -445,6 +449,12 @@ void ContentDisplay_set_loader(ContentDisplay *self, LoaderItem *param1)
 	As3List *_l1;
 	const char *_t2;
 	Any _t3;
+	ContentDisplay *_t4;
+	ContentDisplay *_t5;
+	ContentDisplay *_t6;
+	ContentDisplay *_t7;
+	Any _t8;
+	Any _t9;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
@@ -463,18 +473,18 @@ void ContentDisplay_set_loader(ContentDisplay *self, LoaderItem *param1)
 			_t2 = _loc3_, _t3 = (as3_streq(_loc2_, "number") ? any_num(any_to_num(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_)))) : ((as3_streq(_loc2_, "string") ? any_str(any_String(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_)))) : any_bool(any_to_bool(dyn_index_in(NULL, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_))))))), dyn_index_set_in(NULL, any_obj(self), any_str(_t2), _t3);
 		}
 	}
-	self->_bgColor = AS3_UINT(any_to_num(dyn_get_site(&_dx7, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgColor")));
-	self->_bgAlpha = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgAlpha")) ? any_to_num(dyn_get_site(&_dx8, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgAlpha")) : ((dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgColor")) ? 1 : 0)));
-	self->_fitWidth = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitWidth")) ? any_to_num(dyn_get_site(&_dx9, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitWidth")) : any_to_num(dyn_get_site(&_dx10, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "width")));
-	self->_fitHeight = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitHeight")) ? any_to_num(dyn_get_site(&_dx11, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitHeight")) : any_to_num(dyn_get_site(&_dx12, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "height")));
+	_t4 = self, AS3_NN(ContentDisplay *, _t4)->_bgColor = AS3_UINT(any_to_num(dyn_get_site(&_dx7, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgColor")));
+	_t5 = self, AS3_NN(ContentDisplay *, _t5)->_bgAlpha = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgAlpha")) ? any_to_num(dyn_get_site(&_dx8, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "bgAlpha")) : ((dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("bgColor")) ? 1 : 0)));
+	_t6 = self, AS3_NN(ContentDisplay *, _t6)->_fitWidth = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitWidth")) ? any_to_num(dyn_get_site(&_dx9, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitWidth")) : any_to_num(dyn_get_site(&_dx10, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "width")));
+	_t7 = self, AS3_NN(ContentDisplay *, _t7)->_fitHeight = (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str("fitHeight")) ? any_to_num(dyn_get_site(&_dx11, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "fitHeight")) : any_to_num(dyn_get_site(&_dx12, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "height")));
 	ContentDisplay__update((ContentDisplay *)self);
 	if (as3_is(any_to_inst(dyn_get_site(&_dx13, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), &DisplayObjectContainer_class)) {
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_AS(any_to_inst(dyn_get_site(&_dx14, NULL, AS3_NN(LoaderItem *, self->_loader)->vars, "container")), DisplayObjectContainer)), (DisplayObject *)self);
 	}
 	if (!any_eq(V_LoaderCore_get_content(self->_loader), any_obj(self))) {
-		dyn_callv_site(&_dx15, NULL, (any_obj(self->_loader)), "setContentDisplay", 1, (Any[]){any_obj(self)});
+		dyn_callv_site(&_dx15, NULL, (((_t8 = any_obj(self->_loader)), any_is_null(_t8) ? ANY_NULL : _t8)), "setContentDisplay", 1, (Any[]){any_obj(self)});
 	}
-	ContentDisplay_set_rawContent(self, dyn_get_site(&_dx16, NULL, (any_obj(self->_loader)), "rawContent"));
+	ContentDisplay_set_rawContent(self, dyn_get_site(&_dx16, NULL, (((_t9 = any_obj(self->_loader)), any_is_null(_t9) ? ANY_NULL : _t9)), "rawContent"));
 }
 
 bool ContentDisplay_inited;

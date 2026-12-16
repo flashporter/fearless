@@ -107,11 +107,12 @@ void ImageLoader__load(ImageLoader *self)
 
 void ImageLoader__initHandler(ImageLoader *self, Event *param1)
 {
+	Any _t1;
 	AS3_SELF(self);
 	DisplayObjectLoader__determineScriptAccess((DisplayObjectLoader *)self);
 	if (!self->_scriptAccessDenied) {
 		AS3_STORE_WB_ANY(self->_content, any_obj(((Bitmap *)as3_cast((void *)(Loader_get_content(self->_loader)), &Bitmap_class))));
-		dyn_set_site(&_dx6, &ImageLoader_class, self->_content, "smoothing", any_bool(!any_eq(dyn_get_site(&_dx5, &ImageLoader_class, self->vars, "smoothing"), any_bool(false))));
+		_t1 = self->_content, dyn_set_site(&_dx6, &ImageLoader_class, _t1, "smoothing", any_bool(!any_eq(dyn_get_site(&_dx5, &ImageLoader_class, self->vars, "smoothing"), any_bool(false))));
 	} else {
 		AS3_STORE_WB_ANY(self->_content, any_obj(self->_loader));
 	}

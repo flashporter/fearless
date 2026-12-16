@@ -174,13 +174,15 @@ void MedalPopup_medalPopupEnterFrame(MedalPopup *self, Event *volatile param1)
 
 Any MedalPopup_frame15(MedalPopup *self)
 {
+	TextField *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	if (self->_unlockedMedal != NULL) {
 		if ((self->medalNameClip != NULL) && dyn_bool_site(&_dx3, NULL, any_obj(self->medalNameClip), "textField")) {
 			dyn_set_site(&_dx5, NULL, dyn_get_site(&_dx4, NULL, any_obj(self->medalNameClip), "textField"), "text", any_str(Medal_get_name(self->_unlockedMedal)));
 		}
 		if (self->medalPointsText != NULL) {
-			TextField_set_text(self->medalPointsText, as3_num_toString(Medal_get_value(self->_unlockedMedal), 10));
+			_t1 = self->medalPointsText, TextField_set_text(_t1, (_t2 = as3_num_toString(Medal_get_value(self->_unlockedMedal), 10)));
 		}
 		if (any_to_num(dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(self->medalNameClip), "textField"), "textWidth")) > V_DisplayObject_get_width(self->medalNameClip)) {
 			AS3_STORE_FIELD(Rectangle *, self, self->_medalScrollRect, Rectangle_alloc((-(V_DisplayObject_get_width(self->medalNameClip))), 0, V_DisplayObject_get_width(self->medalNameClip), V_DisplayObject_get_height(self->medalNameClip)));

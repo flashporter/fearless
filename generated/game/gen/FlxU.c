@@ -332,8 +332,7 @@ const char *FlxU_formatMoney(Number param1, bool param2, bool param3)
 	const char *_loc7_ = NULL;
 	const char *_loc8_ = NULL;
 	int32_t _t1;
-	Number _t2;
-	int32_t _t3;
+	int32_t _t2;
 	_loc4_ = 0;
 	_loc5_ = AS3_INT(param1);
 	_loc6_ = "";
@@ -349,7 +348,7 @@ const char *FlxU_formatMoney(Number param1, bool param2, bool param3)
 		}
 		_loc8_ = "";
 		_loc4_ = AS3_INT((_t1 = _loc5_, (_t1 - ((Number)(AS3_INT(((Number)_loc5_ / 1000))) * 1000))));
-		_t2 = ((Number)_loc5_ / 1000), _loc5_ = AS3_INT(_t2), _t2;
+		_loc5_ = AS3_INT(((Number)_loc5_ / 1000));
 		if (_loc5_ > 0) {
 			if (_loc4_ < 100) {
 				_loc8_ = AS3_CAT(_loc8_, "0");
@@ -361,7 +360,7 @@ const char *FlxU_formatMoney(Number param1, bool param2, bool param3)
 		_loc6_ = AS3_CAT(as3_str_or_empty(_loc8_), as3_num_str(_loc4_), _loc7_, _loc6_);
 	}
 	if (param2) {
-		_loc5_ = AS3_INT((_t3 = AS3_INT((param1 * 100)), (_t3 - ((Number)(AS3_INT(param1)) * 100))));
+		_loc5_ = AS3_INT((_t2 = AS3_INT((param1 * 100)), (_t2 - ((Number)(AS3_INT(param1)) * 100))));
 		_loc6_ = AS3_CAT(_loc6_, AS3_CAT(as3_str_or_empty(((param3 ? "." : ","))), as3_num_str(_loc5_)));
 		if (_loc5_ < 10) {
 			_loc6_ = AS3_CAT(_loc6_, "0");
@@ -391,7 +390,8 @@ bool FlxU_compareClassNames(Any param1, Any param2)
 
 const void *FlxU_getClass(const char *param1)
 {
-	return (const void *)as3_getDefinitionByName(param1);
+	Any _t1;
+	return ((_t1 = any_classref(as3_getDefinitionByName(param1))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
 	return NULL;
 }
 

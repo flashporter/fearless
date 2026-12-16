@@ -31,8 +31,9 @@ DebugPathDisplay *DebugPathDisplay_new(void)
 
 void DebugPathDisplay_ctor(DebugPathDisplay *self)
 {
+	DebugPathDisplay *_t1;
 	SUPER(FlxBasic_ctor((FlxBasic *)self));
-	AS3_STORE_FIELD(As3List *, self, self->_paths, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(DebugPathDisplay *, _t1), AS3_NN(DebugPathDisplay *, _t1)->_paths, List_new());
 	self->active = false;
 }
 

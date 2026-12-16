@@ -65,25 +65,25 @@ void FlxReplay_load(FlxReplay *self, const char *param1)
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
 	Number _loc6_ = NAN;
-	As3List *_t1;
-	uint32_t _t2;
-	As3List *_t3;
-	Number _t4;
-	FrameRecord *_t5;
-	Number _t6;
+	FlxReplay *_t1;
+	As3List *_t2;
+	uint32_t _t3;
+	As3List *_t4;
+	Number _t5;
+	FrameRecord *_t6;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	FlxReplay_init((FlxReplay *)self);
 	_loc2_ = as3_str_split(AS3_NN(const char *, param1), "\n", 0x7fffffff);
-	self->seed = any_to_num(List_get(_loc2_, 0));
+	_t1 = self, AS3_NN(FlxReplay *, _t1)->seed = any_to_num(List_get(_loc2_, 0));
 	_loc4_ = 1;
 	_loc5_ = AS3_NN(As3List *, _loc2_)->length;
 	while (_loc4_ < _loc5_) {
-		_loc3_ = any_coerce_str(any_as_prim((_t1 = _loc2_, _t2 = _loc4_++, List_get(_t1, (int32_t)(_t2))), 's'));
+		_loc3_ = any_coerce_str(any_as_prim((_t2 = _loc2_, _t3 = _loc4_++, List_get(_t2, (int32_t)(_t3))), 's'));
 		if (as3_strlen(AS3_NN(const char *, _loc3_)) > 3) {
-			_t3 = self->_frames, _t4 = _loc6_ = self->frameCount++, _t5 = FrameRecord_load((FrameRecord *)(FrameRecord_new()), _loc3_), List_set(_t3, AS3_INT(_t4), any_obj(_t5));
+			_t4 = self->_frames, _t5 = _loc6_ = self->frameCount++, _t6 = FrameRecord_load((FrameRecord *)(FrameRecord_new()), _loc3_), List_set(_t4, AS3_INT(_t5), any_obj(_t6));
 			if (self->frameCount >= self->_capacity) {
-				_t6 = ((Number)self->_capacity * 2), self->_capacity = AS3_INT(_t6), _t6;
+				self->_capacity = AS3_INT(((Number)self->_capacity * 2));
 				List_setLength(self->_frames, AS3_UINT(self->_capacity), ANY_UNDEF);
 			}
 		}
@@ -93,9 +93,10 @@ void FlxReplay_load(FlxReplay *self, const char *param1)
 
 void FlxReplay_init(FlxReplay *self)
 {
+	FlxReplay *_t1;
 	AS3_SELF(self);
 	self->_capacity = 100;
-	AS3_STORE_FIELD(As3List *, self, self->_frames, List_newLength(self->_capacity));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxReplay *, _t1), AS3_NN(FlxReplay *, _t1)->_frames, List_newLength(self->_capacity));
 	self->frameCount = 0;
 }
 
@@ -128,7 +129,6 @@ void FlxReplay_recordFrame(FlxReplay *self)
 	FrameRecord *_t3;
 	Number _t4;
 	FrameRecord *_t5;
-	Number _t6;
 	AS3_SELF(self);
 	_loc1_ = Input_record((Input *)FlxG_keys);
 	_loc2_ = Mouse_record((Mouse *)FlxG_mouse);
@@ -138,7 +138,7 @@ void FlxReplay_recordFrame(FlxReplay *self)
 	}
 	_t1 = self->_frames, _t2 = self->frameCount++, _t5 = (_t3 = FrameRecord_new(), _t4 = self->frame++, FrameRecord_create((FrameRecord *)_t3, _t4, _loc1_, _loc2_)), List_set(_t1, _t2, any_obj(_t5));
 	if (self->frameCount >= self->_capacity) {
-		_t6 = ((Number)self->_capacity * 2), self->_capacity = AS3_INT(_t6), _t6;
+		self->_capacity = AS3_INT(((Number)self->_capacity * 2));
 		List_setLength(self->_frames, AS3_UINT(self->_capacity), ANY_UNDEF);
 	}
 }

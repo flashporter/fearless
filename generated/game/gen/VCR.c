@@ -123,6 +123,18 @@ VCR *VCR_new(void)
 void VCR_ctor(VCR *self)
 {
 	uint32_t _loc1_ = 0;
+	VCR *_t1;
+	VCR *_t2;
+	VCR *_t3;
+	VCR *_t4;
+	VCR *_t5;
+	VCR *_t6;
+	VCR *_t7;
+	VCR *_t8;
+	VCR *_t9;
+	VCR *_t10;
+	TextField *_t11;
+	TextFormat *_t12;
 	AS3_STORE_FIELD(const void *, self, self->ImgOpen, &VCR_ImgOpen_class);
 	AS3_STORE_FIELD(const void *, self, self->ImgRecordOff, &VCR_ImgRecordOff_class);
 	AS3_STORE_FIELD(const void *, self, self->ImgRecordOn, &VCR_ImgRecordOn_class);
@@ -134,43 +146,43 @@ void VCR_ctor(VCR *self)
 	AS3_STORE_FIELD(const void *, self, self->ImgStep, &VCR_ImgStep_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	_loc1_ = 7;
-	AS3_STORE_FIELD(Bitmap *, self, self->_open, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgOpen, 0, NULL), &Bitmap_class));
+	_t1 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t1), AS3_NN(VCR *, _t1)->_open, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgOpen, 0, NULL), &Bitmap_class));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_open);
-	AS3_STORE_FIELD(Bitmap *, self, self->_recordOff, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgRecordOff, 0, NULL), &Bitmap_class));
+	_t2 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t2), AS3_NN(VCR *, _t2)->_recordOff, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgRecordOff, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_recordOff)->x = ((AS3_NN(Bitmap *, self->_open)->x + V_DisplayObject_get_width(self->_open)) + _loc1_);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_recordOff);
-	AS3_STORE_FIELD(Bitmap *, self, self->_recordOn, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgRecordOn, 0, NULL), &Bitmap_class));
+	_t3 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t3), AS3_NN(VCR *, _t3)->_recordOn, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgRecordOn, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_recordOn)->x = AS3_NN(Bitmap *, self->_recordOff)->x;
 	AS3_NN(Bitmap *, self->_recordOn)->visible = false;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_recordOn);
-	AS3_STORE_FIELD(Bitmap *, self, self->_stop, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgStop, 0, NULL), &Bitmap_class));
+	_t4 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t4), AS3_NN(VCR *, _t4)->_stop, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgStop, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_stop)->x = AS3_NN(Bitmap *, self->_recordOff)->x;
 	AS3_NN(Bitmap *, self->_stop)->visible = false;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_stop);
-	AS3_STORE_FIELD(Bitmap *, self, self->_flixel, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgFlixel, 0, NULL), &Bitmap_class));
+	_t5 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t5), AS3_NN(VCR *, _t5)->_flixel, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgFlixel, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_flixel)->x = ((AS3_NN(Bitmap *, self->_recordOff)->x + V_DisplayObject_get_width(self->_recordOff)) + _loc1_);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_flixel);
-	AS3_STORE_FIELD(Bitmap *, self, self->_restart, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgRestart, 0, NULL), &Bitmap_class));
+	_t6 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t6), AS3_NN(VCR *, _t6)->_restart, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgRestart, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_restart)->x = ((AS3_NN(Bitmap *, self->_flixel)->x + V_DisplayObject_get_width(self->_flixel)) + _loc1_);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_restart);
-	AS3_STORE_FIELD(Bitmap *, self, self->_pause, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgPause, 0, NULL), &Bitmap_class));
+	_t7 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t7), AS3_NN(VCR *, _t7)->_pause, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgPause, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_pause)->x = ((AS3_NN(Bitmap *, self->_restart)->x + V_DisplayObject_get_width(self->_restart)) + _loc1_);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_pause);
-	AS3_STORE_FIELD(Bitmap *, self, self->_play, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgPlay, 0, NULL), &Bitmap_class));
+	_t8 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t8), AS3_NN(VCR *, _t8)->_play, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgPlay, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_play)->x = AS3_NN(Bitmap *, self->_pause)->x;
 	AS3_NN(Bitmap *, self->_play)->visible = false;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_play);
-	AS3_STORE_FIELD(Bitmap *, self, self->_step, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgStep, 0, NULL), &Bitmap_class));
+	_t9 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(VCR *, _t9), AS3_NN(VCR *, _t9)->_step, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgStep, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_step)->x = ((AS3_NN(Bitmap *, self->_pause)->x + V_DisplayObject_get_width(self->_pause)) + _loc1_);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_step);
-	AS3_STORE_FIELD(TextField *, self, self->_runtimeDisplay, TextField_new());
+	_t10 = self, AS3_STORE_FIELD(TextField *, AS3_NN(VCR *, _t10), AS3_NN(VCR *, _t10)->_runtimeDisplay, TextField_new());
 	V_DisplayObject_set_width(self->_runtimeDisplay, V_DisplayObject_get_width(self));
 	AS3_NN(TextField *, self->_runtimeDisplay)->x = V_DisplayObject_get_width(self);
 	AS3_NN(TextField *, self->_runtimeDisplay)->y = (-2);
 	TextField_set_multiline(self->_runtimeDisplay, false);
 	TextField_set_wordWrap(self->_runtimeDisplay, false);
 	AS3_NN(TextField *, self->_runtimeDisplay)->selectable = false;
-	TextField_set_defaultTextFormat(self->_runtimeDisplay, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t11 = self->_runtimeDisplay, TextField_set_defaultTextFormat(_t11, (_t12 = TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, "center", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	AS3_NN(TextField *, self->_runtimeDisplay)->visible = false;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_runtimeDisplay);
 	self->_runtime = 0;
@@ -235,10 +247,11 @@ void VCR_playing(VCR *self)
 
 void VCR_updateRuntime(VCR *self, uint32_t param1)
 {
-	Number _t1;
+	TextField *_t1;
+	const char *_t2;
 	AS3_SELF(self);
-	_t1 = ((int64_t)self->_runtime + param1), self->_runtime = AS3_UINT(_t1), _t1;
-	TextField_set_text(self->_runtimeDisplay, FlxU_formatTime(((Number)self->_runtime / 1000), true));
+	self->_runtime = (uint32_t)(((int64_t)self->_runtime + param1));
+	_t1 = self->_runtimeDisplay, TextField_set_text(_t1, (_t2 = FlxU_formatTime(((Number)self->_runtime / 1000), true)));
 	if (!(AS3_NN(TextField *, self->_runtimeDisplay)->visible)) {
 		AS3_NN(TextField *, self->_runtimeDisplay)->visible = true;
 	}
@@ -246,8 +259,9 @@ void VCR_updateRuntime(VCR *self, uint32_t param1)
 
 void VCR_onOpen(VCR *self)
 {
+	VCR *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(FileReference *, self, self->_file, FileReference_new());
+	_t1 = self, AS3_STORE_FIELD(FileReference *, AS3_NN(VCR *, _t1), AS3_NN(VCR *, _t1)->_file, FileReference_new());
 	V_EventDispatcher_addEventListener(self->_file, Event_SELECT, any_fn(self, (void *)VCR_onOpenSelect), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_file, Event_CANCEL, any_fn(self, (void *)VCR_onOpenCancel), false, 0, false);
 	FileReference_browse((FileReference *)self->_file, VCR_FILE_TYPES);
@@ -312,10 +326,11 @@ void VCR_onRecord(VCR *self, bool param1)
 void VCR_stopRecording(VCR *self)
 {
 	const char *_loc1_ = NULL;
+	VCR *_t1;
 	AS3_SELF(self);
 	_loc1_ = FlxG_stopRecording();
 	if ((_loc1_ != NULL) && (as3_strlen(AS3_NN(const char *, _loc1_)) > 0)) {
-		AS3_STORE_FIELD(FileReference *, self, self->_file, FileReference_new());
+		_t1 = self, AS3_STORE_FIELD(FileReference *, AS3_NN(VCR *, _t1), AS3_NN(VCR *, _t1)->_file, FileReference_new());
 		V_EventDispatcher_addEventListener(self->_file, Event_COMPLETE, any_fn(self, (void *)VCR_onSaveComplete), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_file, Event_CANCEL, any_fn(self, (void *)VCR_onSaveCancel), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_file, IOErrorEvent_IO_ERROR, any_fn(self, (void *)VCR_onSaveError), false, 0, false);
@@ -466,8 +481,12 @@ void VCR_onMouseUp(VCR *self, MouseEvent *param1)
 
 bool VCR_checkOver(VCR *self)
 {
+	VCR *_t1;
+	VCR *_t2;
+	VCR *_t3;
+	VCR *_t4;
 	AS3_SELF(self);
-	self->_overOpen = (self->_overRecord = (self->_overRestart = (self->_overPause = (self->_overStep = false))));
+	_t1 = self, AS3_NN(VCR *, _t1)->_overOpen = ((_t2 = self, AS3_NN(VCR *, _t2)->_overRecord = ((_t3 = self, AS3_NN(VCR *, _t3)->_overRestart = ((_t4 = self, AS3_NN(VCR *, _t4)->_overPause = (self->_overStep = false)))))));
 	if ((((DisplayObject_get_mouseX((DisplayObject *)self) < 0) || (DisplayObject_get_mouseX((DisplayObject *)self) > V_DisplayObject_get_width(self))) || (DisplayObject_get_mouseY((DisplayObject *)self) < 0)) || (DisplayObject_get_mouseY((DisplayObject *)self) > 15)) {
 		return false;
 	}
@@ -501,9 +520,18 @@ void VCR_unpress(VCR *self)
 
 void VCR_updateGUI(VCR *self)
 {
+	Bitmap *_t1;
+	Bitmap *_t2;
+	Bitmap *_t3;
+	Bitmap *_t4;
+	Bitmap *_t5;
+	Bitmap *_t6;
+	Bitmap *_t7;
+	Bitmap *_t8;
+	Bitmap *_t9;
 	AS3_SELF(self);
 	if (AS3_NN(Bitmap *, self->_recordOn)->visible) {
-		AS3_NN(Bitmap *, self->_open)->alpha = (AS3_NN(Bitmap *, self->_restart)->alpha = (AS3_NN(Bitmap *, self->_pause)->alpha = (AS3_NN(Bitmap *, self->_step)->alpha = 0.35)));
+		_t1 = self->_open, AS3_NN(Bitmap *, _t1)->alpha = ((_t2 = self->_restart, AS3_NN(Bitmap *, _t2)->alpha = ((_t3 = self->_pause, AS3_NN(Bitmap *, _t3)->alpha = (AS3_NN(Bitmap *, self->_step)->alpha = 0.35)))));
 		AS3_NN(Bitmap *, self->_recordOn)->alpha = 1;
 		return;
 	}
@@ -513,9 +541,9 @@ void VCR_updateGUI(VCR *self)
 		AS3_NN(Bitmap *, self->_open)->alpha = 0.8;
 	}
 	if (self->_overRecord && (AS3_NN(Bitmap *, self->_recordOff)->alpha != 1)) {
-		AS3_NN(Bitmap *, self->_recordOff)->alpha = (AS3_NN(Bitmap *, self->_recordOn)->alpha = (AS3_NN(Bitmap *, self->_stop)->alpha = 1));
+		_t4 = self->_recordOff, AS3_NN(Bitmap *, _t4)->alpha = ((_t5 = self->_recordOn, AS3_NN(Bitmap *, _t5)->alpha = (AS3_NN(Bitmap *, self->_stop)->alpha = 1)));
 	} else if (!self->_overRecord && (AS3_NN(Bitmap *, self->_recordOff)->alpha != 0.8)) {
-		AS3_NN(Bitmap *, self->_recordOff)->alpha = (AS3_NN(Bitmap *, self->_recordOn)->alpha = (AS3_NN(Bitmap *, self->_stop)->alpha = 0.8));
+		_t6 = self->_recordOff, AS3_NN(Bitmap *, _t6)->alpha = ((_t7 = self->_recordOn, AS3_NN(Bitmap *, _t7)->alpha = (AS3_NN(Bitmap *, self->_stop)->alpha = 0.8)));
 	}
 	if (self->_overRestart && (AS3_NN(Bitmap *, self->_restart)->alpha != 1)) {
 		AS3_NN(Bitmap *, self->_restart)->alpha = 1;
@@ -523,9 +551,9 @@ void VCR_updateGUI(VCR *self)
 		AS3_NN(Bitmap *, self->_restart)->alpha = 0.8;
 	}
 	if (self->_overPause && (AS3_NN(Bitmap *, self->_pause)->alpha != 1)) {
-		AS3_NN(Bitmap *, self->_pause)->alpha = (AS3_NN(Bitmap *, self->_play)->alpha = 1);
+		_t8 = self->_pause, AS3_NN(Bitmap *, _t8)->alpha = (AS3_NN(Bitmap *, self->_play)->alpha = 1);
 	} else if (!self->_overPause && (AS3_NN(Bitmap *, self->_pause)->alpha != 0.8)) {
-		AS3_NN(Bitmap *, self->_pause)->alpha = (AS3_NN(Bitmap *, self->_play)->alpha = 0.8);
+		_t9 = self->_pause, AS3_NN(Bitmap *, _t9)->alpha = (AS3_NN(Bitmap *, self->_play)->alpha = 0.8);
 	}
 	if (self->_overStep && (AS3_NN(Bitmap *, self->_step)->alpha != 1)) {
 		AS3_NN(Bitmap *, self->_step)->alpha = 1;

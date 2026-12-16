@@ -48,6 +48,7 @@ const char *APIConnection_get_hostURL(APIConnection *self)
 void APIConnection_set_hostURL(APIConnection *self, const char *param1)
 {
 	As3List *_loc2_ = NULL;
+	APIConnection *_t1;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	AS3_STORE_FIELD(const char *, self, self->_hostURL, param1);
@@ -55,7 +56,7 @@ void APIConnection_set_hostURL(APIConnection *self, const char *param1)
 	if (as3_str_truthy(self->_hostURL)) {
 		_loc2_ = as3_str_split(AS3_NN(const char *, self->_hostURL), "/", 0x7fffffff);
 		if (!as3_streq(any_to_str(List_get(_loc2_, 0)), "file:") && !as3_streq(self->_hostURL, "localhost")) {
-			AS3_STORE_FIELD(const char *, self, self->hostDomain, List_join(AS3_NN(As3List *, List_splice(AS3_NN(As3List *, _loc2_), 0, 3, NULL)), "/"));
+			_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, _t1), AS3_NN(APIConnection *, _t1)->hostDomain, List_join(AS3_NN(As3List *, List_splice(AS3_NN(As3List *, _loc2_), 0, 3, NULL)), "/"));
 		}
 	}
 	if (!(as3_str_truthy(self->hostDomain))) {

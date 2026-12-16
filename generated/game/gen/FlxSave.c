@@ -48,6 +48,7 @@ void FlxSave_destroy(FlxSave *self)
 bool FlxSave_bind(FlxSave *self, const char *volatile param1)
 {
 	const char *volatile Name = NULL;
+	FlxSave *_t2;
 	AS3_SELF(self);
 	Name = param1;
 	FlxSave_destroy((FlxSave *)self);
@@ -57,7 +58,7 @@ bool FlxSave_bind(FlxSave *self, const char *volatile param1)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			AS3_STORE_FIELD(SharedObject *, self, self->_sharedObject, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(self->name, NULL, false)));
+			_t2 = self, AS3_STORE_FIELD(SharedObject *, AS3_NN(FlxSave *, _t2), AS3_NN(FlxSave *, _t2)->_sharedObject, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(self->name, NULL, false)));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {

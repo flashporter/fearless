@@ -64,7 +64,7 @@ Any SaveKey_validateValue(SaveKey *self, Any param1)
 	switch (_s1) {
 	case 0:
 		param1 = any_num(any_to_num(param1));
-		if (!(isnan(any_to_num(param1)))) {
+		if (!(isnan((Number)(any_to_num(param1))))) {
 			_loc2_ = AS3_INT(any_to_num(param1));
 			if (!any_eq(any_num(_loc2_), param1)) {
 				(Logger_inited ? (void)0 : Logger_static_init()), Logger_logWarning(LIST(any_str(AS3_CAT("Float value ", any_to_str(param1), " given for integer key \"", self->_name, "\". Clamping to ", as3_num_str(_loc2_), "."))));
@@ -74,8 +74,8 @@ Any SaveKey_validateValue(SaveKey *self, Any param1)
 		break;
 	case 1:
 		param1 = any_num(any_to_num(param1));
-		if (!(isnan(any_to_num(param1)))) {
-			return any_bool(isnan(any_to_num(param1)));
+		if (!(isnan((Number)(any_to_num(param1))))) {
+			return any_bool(isnan((Number)(any_to_num(param1))));
 		}
 		break;
 	case 2:

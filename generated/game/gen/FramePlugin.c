@@ -50,7 +50,7 @@ void FramePlugin_ctor(FramePlugin *self)
 bool FramePlugin_onInitTween(FramePlugin *self, Any param1, Any param2, TweenLite *param3)
 {
 	AS3_SELF(self);
-	if (!(as3_is(any_to_inst(param1), &MovieClip_class)) || isnan(any_to_num(param2))) {
+	if (!(as3_is(any_to_inst(param1), &MovieClip_class)) || isnan((Number)(any_to_num(param2)))) {
 		return false;
 	}
 	AS3_STORE_FIELD(MovieClip *, self, self->_target, AS3_AS(any_to_inst(param1), MovieClip));

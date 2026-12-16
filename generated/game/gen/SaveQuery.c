@@ -110,8 +110,10 @@ uint32_t SaveQuery_get_resultsPerPage(SaveQuery *self)
 
 void SaveQuery_set_resultsPerPage(SaveQuery *self, uint32_t param1)
 {
+	SaveQuery *_t1;
+	Number _t2;
 	AS3_SELF(self);
-	self->_resultsPerPage = AS3_UINT(Math_min(Math_max((Number)(param1), 1), 100));
+	_t1 = self, (_t2 = Math_min(Math_max((Number)(param1), 1), 100), AS3_NN(SaveQuery *, _t1)->_resultsPerPage = AS3_UINT(_t2), _t2);
 }
 
 uint32_t SaveQuery_get_page(SaveQuery *self)
@@ -123,20 +125,22 @@ uint32_t SaveQuery_get_page(SaveQuery *self)
 
 void SaveQuery_set_page(SaveQuery *self, uint32_t param1)
 {
+	SaveQuery *_t1;
+	Number _t2;
 	AS3_SELF(self);
-	self->_page = AS3_UINT(Math_max((Number)(param1), 1));
+	_t1 = self, (_t2 = Math_max((Number)(param1), 1), AS3_NN(SaveQuery *, _t1)->_page = AS3_UINT(_t2), _t2);
 }
 
 void SaveQuery_prevPage(SaveQuery *self)
 {
 	AS3_SELF(self);
-	SaveQuery_set_page(self, (uint32_t)(((int64_t)(SaveQuery_get_page(self)) - 1)));
+	SaveQuery_set_page(self, (uint32_t)(((int64_t)(+(SaveQuery_get_page(self))) - 1)));
 }
 
 void SaveQuery_nextPage(SaveQuery *self)
 {
 	AS3_SELF(self);
-	SaveQuery_set_page(self, (uint32_t)(((int64_t)(SaveQuery_get_page(self)) + 1)));
+	SaveQuery_set_page(self, (uint32_t)(((int64_t)(+(SaveQuery_get_page(self))) + 1)));
 }
 
 bool SaveQuery_get_isRandomized(SaveQuery *self)
@@ -178,16 +182,21 @@ void SaveQuery_reset(SaveQuery *self)
 SaveQuery *SaveQuery_clone(SaveQuery *self)
 {
 	SaveQuery *_loc1_ = NULL;
+	SaveQuery *_t1;
+	SaveQuery *_t2;
+	SaveQuery *_t3;
+	SaveQuery *_t4;
+	SaveQuery *_t5;
 	AS3_SELF(self);
 	_loc1_ = SaveQuery_new(self->_group);
 	AS3_NN(SaveQuery *, _loc1_)->_page = self->_page;
 	AS3_NN(SaveQuery *, _loc1_)->_resultsPerPage = self->_resultsPerPage;
 	AS3_NN(SaveQuery *, _loc1_)->_isRandomized = self->_isRandomized;
-	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_lookupKeys, List_slice(AS3_NN(As3List *, self->_lookupKeys), 0, 0x7fffffff));
-	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_lookupRatings, List_slice(AS3_NN(As3List *, self->_lookupRatings), 0, 0x7fffffff));
-	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_fileConditions, List_slice(AS3_NN(As3List *, self->_fileConditions), 0, 0x7fffffff));
-	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_keyConditions, List_slice(AS3_NN(As3List *, self->_keyConditions), 0, 0x7fffffff));
-	AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _loc1_), AS3_NN(SaveQuery *, _loc1_)->_ratingConditions, List_slice(AS3_NN(As3List *, self->_ratingConditions), 0, 0x7fffffff));
+	_t1 = _loc1_, AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _t1), AS3_NN(SaveQuery *, _t1)->_lookupKeys, List_slice(AS3_NN(As3List *, self->_lookupKeys), 0, 0x7fffffff));
+	_t2 = _loc1_, AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _t2), AS3_NN(SaveQuery *, _t2)->_lookupRatings, List_slice(AS3_NN(As3List *, self->_lookupRatings), 0, 0x7fffffff));
+	_t3 = _loc1_, AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _t3), AS3_NN(SaveQuery *, _t3)->_fileConditions, List_slice(AS3_NN(As3List *, self->_fileConditions), 0, 0x7fffffff));
+	_t4 = _loc1_, AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _t4), AS3_NN(SaveQuery *, _t4)->_keyConditions, List_slice(AS3_NN(As3List *, self->_keyConditions), 0, 0x7fffffff));
+	_t5 = _loc1_, AS3_STORE_FIELD(As3List *, AS3_NN(SaveQuery *, _t5), AS3_NN(SaveQuery *, _t5)->_ratingConditions, List_slice(AS3_NN(As3List *, self->_ratingConditions), 0, 0x7fffffff));
 	return _loc1_;
 	return NULL;
 }

@@ -46,9 +46,11 @@ Input *Input_new(void)
 
 void Input_ctor(Input *self)
 {
+	Input *_t1;
+	Input *_t2;
 	/* super() */ (void)0;
-	AS3_STORE_WB_ANY(self->_lookup, any_obj(Dict_new()));
-	AS3_STORE_FIELD(As3List *, self, self->_map, List_newLength((Number)(self->_total)));
+	_t1 = self, AS3_STORE_WB_ANY(AS3_NN(Input *, _t1)->_lookup, any_obj(Dict_new()));
+	_t2 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Input *, _t2), AS3_NN(Input *, _t2)->_map, List_newLength((Number)(self->_total)));
 }
 
 void Input_update(Input *self)

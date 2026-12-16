@@ -70,25 +70,30 @@ TweenCore *TweenCore_new(Number param1, Any param2)
 void TweenCore_ctor(TweenCore *self, Number param1, Any param2)
 {
 	SimpleTimeline *_loc3_ = NULL;
+	TweenCore *_t1;
+	TweenCore *_t2;
+	TweenCore *_t3;
+	TweenCore *_t4;
+	TweenCore *_t5;
 	/* super() */ (void)0;
 	AS3_STORE_WB_ANY(self->vars, (!any_is_null(param2) ? param2 : any_obj(Dict_new())));
 	if (dyn_bool_site(&_dx1, NULL, self->vars, "isGSVars")) {
 		AS3_STORE_WB_ANY(self->vars, dyn_get_site(&_dx2, NULL, self->vars, "vars"));
 	}
-	self->cachedDuration = (self->cachedTotalDuration = param1);
-	self->_delay = (dyn_bool_site(&_dx4, NULL, self->vars, "delay") ? any_to_num(dyn_get_site(&_dx3, NULL, self->vars, "delay")) : 0);
-	self->cachedTimeScale = (dyn_bool_site(&_dx6, NULL, self->vars, "timeScale") ? any_to_num(dyn_get_site(&_dx5, NULL, self->vars, "timeScale")) : 1);
-	self->active = (((param1 == 0) && (self->_delay == 0)) && !any_eq(dyn_get_site(&_dx7, NULL, self->vars, "immediateRender"), any_bool(false)));
-	self->cachedTotalTime = (self->cachedTime = 0);
+	_t1 = self, AS3_NN(TweenCore *, _t1)->cachedDuration = (self->cachedTotalDuration = param1);
+	_t2 = self, AS3_NN(TweenCore *, _t2)->_delay = (dyn_bool_site(&_dx3, NULL, self->vars, "delay") ? any_to_num(dyn_get_site(&_dx4, NULL, self->vars, "delay")) : 0);
+	_t3 = self, AS3_NN(TweenCore *, _t3)->cachedTimeScale = (dyn_bool_site(&_dx5, NULL, self->vars, "timeScale") ? any_to_num(dyn_get_site(&_dx6, NULL, self->vars, "timeScale")) : 1);
+	_t4 = self, AS3_NN(TweenCore *, _t4)->active = (((param1 == 0) && (self->_delay == 0)) && !any_eq(dyn_get_site(&_dx7, NULL, self->vars, "immediateRender"), any_bool(false)));
+	_t5 = self, AS3_NN(TweenCore *, _t5)->cachedTotalTime = (self->cachedTime = 0);
 	AS3_STORE_WB_ANY(self->data, dyn_get_site(&_dx8, NULL, self->vars, "data"));
 	if (!TweenCore__classInitted) {
-		if (!(isnan(TweenLite_rootFrame))) {
+		if (!(isnan((Number)TweenLite_rootFrame))) {
 			return;
 		}
 		(TweenLite_inited ? (void)0 : TweenLite_static_init()), TweenLite_initClass();
 		TweenCore__classInitted = true;
 	}
-	_loc3_ = AS3_ANY_TO(SimpleTimeline *, (as3_is(any_to_inst(dyn_get_site(&_dx11, NULL, self->vars, "timeline")), &SimpleTimeline_class) ? dyn_get_site(&_dx9, NULL, self->vars, "timeline") : any_obj(((dyn_bool_site(&_dx10, NULL, self->vars, "useFrames") ? TweenLite_rootFramesTimeline : TweenLite_rootTimeline)))), &SimpleTimeline_class);
+	_loc3_ = AS3_ANY_TO(SimpleTimeline *, (as3_is(any_to_inst(dyn_get_site(&_dx9, NULL, self->vars, "timeline")), &SimpleTimeline_class) ? dyn_get_site(&_dx10, NULL, self->vars, "timeline") : any_obj(((dyn_bool_site(&_dx11, NULL, self->vars, "useFrames") ? TweenLite_rootFramesTimeline : TweenLite_rootTimeline)))), &SimpleTimeline_class);
 	SimpleTimeline_insert((SimpleTimeline *)_loc3_, self, any_num(AS3_NN(SimpleTimeline *, _loc3_)->cachedTotalTime));
 	if (dyn_bool_site(&_dx12, NULL, self->vars, "reversed")) {
 		self->cachedReversed = true;
@@ -169,10 +174,11 @@ void TweenCore_invalidate(TweenCore *self)
 
 bool TweenCore_setEnabled(TweenCore *self, bool param1, bool param2)
 {
+	TweenCore *_t1;
 	AS3_SELF(self);
 	self->gc = !param1;
 	if (param1) {
-		self->active = ((!self->cachedPaused && (self->cachedTotalTime > 0)) && (self->cachedTotalTime < self->cachedTotalDuration));
+		_t1 = self, AS3_NN(TweenCore *, _t1)->active = ((!self->cachedPaused && (self->cachedTotalTime > 0)) && (self->cachedTotalTime < self->cachedTotalDuration));
 		if (!param2 && self->cachedOrphan) {
 			SimpleTimeline_insert((SimpleTimeline *)self->timeline, self, any_num((self->cachedStartTime - self->_delay)));
 		}
@@ -251,9 +257,10 @@ Number TweenCore_get_duration(TweenCore *self)
 void TweenCore_set_duration(TweenCore *self, Number param1)
 {
 	Number _loc2_ = NAN;
+	TweenCore *_t1;
 	AS3_SELF(self);
 	_loc2_ = ((Number)param1 / self->cachedDuration);
-	self->cachedDuration = (self->cachedTotalDuration = param1);
+	_t1 = self, AS3_NN(TweenCore *, _t1)->cachedDuration = (self->cachedTotalDuration = param1);
 	TweenCore_setDirtyCache((TweenCore *)self, true);
 	if ((self->active && !self->cachedPaused) && (param1 != 0)) {
 		TweenCore_setTotalTime((TweenCore *)self, (self->cachedTotalTime * _loc2_), true);
@@ -341,6 +348,7 @@ bool TweenCore_get_paused(TweenCore *self)
 
 void TweenCore_set_paused(TweenCore *self, bool param1)
 {
+	TweenCore *_t1;
 	AS3_SELF(self);
 	if ((param1 != self->cachedPaused) && (self->timeline != NULL)) {
 		if (param1) {
@@ -351,7 +359,7 @@ void TweenCore_set_paused(TweenCore *self, bool param1)
 			TweenCore_setDirtyCache((TweenCore *)self, false);
 		}
 		self->cachedPaused = param1;
-		self->active = ((!self->cachedPaused && (self->cachedTotalTime > 0)) && (self->cachedTotalTime < self->cachedTotalDuration));
+		_t1 = self, AS3_NN(TweenCore *, _t1)->active = ((!self->cachedPaused && (self->cachedTotalTime > 0)) && (self->cachedTotalTime < self->cachedTotalDuration));
 	}
 	if (!param1 && self->gc) {
 		V_TweenCore_setEnabled(self, true, false);

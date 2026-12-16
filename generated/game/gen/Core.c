@@ -429,9 +429,11 @@ void Core_Load(void)
 
 void Core_Save(void)
 {
+	Any _t1;
+	Any _t2;
 	dyn_set_site(&_dx23, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Coins", any_num(Core_Coins));
-	dyn_set_site(&_dx24, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Upgrades", any_obj(List_slice(AS3_NN(As3List *, Core_Upgrades), 0, 16777215)));
-	dyn_set_site(&_dx25, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals", any_obj(List_slice(AS3_NN(As3List *, Core_Medals), 0, 16777215)));
+	_t1 = AS3_NN(FlxSave *, Core_file)->data, dyn_set_site(&_dx24, &Core_class, _t1, "Upgrades", any_obj(List_slice(AS3_NN(As3List *, Core_Upgrades), 0, 16777215)));
+	_t2 = AS3_NN(FlxSave *, Core_file)->data, dyn_set_site(&_dx25, &Core_class, _t2, "Medals", any_obj(List_slice(AS3_NN(As3List *, Core_Medals), 0, 16777215)));
 	dyn_set_site(&_dx26, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vDist", any_num(Core_vDist));
 	dyn_set_site(&_dx27, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vTime", any_num(Core_vTime));
 	dyn_set_site(&_dx28, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDist", any_num(Core_totalDist));
@@ -478,6 +480,8 @@ void Core_poststateload(void)
 	Any _t7;
 	Any _t8;
 	Any _t9;
+	Any _t10;
+	Any _t11;
 	_loc1_ = Core_iJump;
 	_loc2_ = Core_iAtk;
 	Core_iJump = 90;
@@ -489,7 +493,7 @@ void Core_poststateload(void)
 	dyn_set_site(&_dx42, &Core_class, List_get(Core_sfx, 2), "volume", any_num(0.6));
 	dyn_set_site(&_dx43, &Core_class, List_get(Core_sfx, 4), "volume", any_num(0.8));
 	dyn_set_site(&_dx44, &Core_class, List_get(Core_sfx, 6), "volume", any_num(0.5));
-	dyn_set_site(&_dx47, &Core_class, List_get(Core_sfx, 7), "volume", dyn_set_site(&_dx46, &Core_class, List_get(Core_sfx, 8), "volume", dyn_set_site(&_dx45, &Core_class, List_get(Core_sfx, 9), "volume", any_num(0.5))));
+	_t10 = List_get(Core_sfx, 7), dyn_set_site(&_dx47, &Core_class, _t10, "volume", (_t11 = List_get(Core_sfx, 8), dyn_set_site(&_dx46, &Core_class, _t11, "volume", dyn_set_site(&_dx45, &Core_class, List_get(Core_sfx, 9), "volume", any_num(0.5)))));
 }
 
 void Core_NGReport(void)

@@ -90,18 +90,21 @@ FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
 	As3List *_loc4_ = NULL;
 	const char *_loc5_ = NULL;
 	const char *_loc6_ = NULL;
-	As3List *_t1;
-	uint32_t _t2;
-	Any _t3;
-	int32_t _t4;
-	int32_t _t5;
-	int32_t _t6;
+	FrameRecord *_t1;
+	As3List *_t2;
+	uint32_t _t3;
+	FrameRecord *_t4;
+	Any _t5;
+	FrameRecord *_t6;
+	int32_t _t7;
+	int32_t _t8;
+	int32_t _t9;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
 	_loc7_ = NULL;
 	_loc4_ = as3_str_split(AS3_NN(const char *, param1), "k", 0x7fffffff);
-	self->frame = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's')));
+	_t1 = self, AS3_NN(FrameRecord *, _t1)->frame = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's')));
 	_loc4_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx3, NULL, (any_as_prim(List_get(_loc4_, 1), 's')), "split", 1, (Any[]){any_str("m")})));
 	_loc5_ = any_coerce_str(List_get(_loc4_, 0));
 	_loc6_ = any_coerce_str(List_get(_loc4_, 1));
@@ -110,19 +113,19 @@ FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
 		_loc2_ = 0;
 		_loc3_ = AS3_NN(As3List *, _loc4_)->length;
 		while (_loc2_ < _loc3_) {
-			_loc7_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, NULL, (any_as_prim((_t1 = _loc4_, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), 's')), "split", 1, (Any[]){any_str(":")})));
+			_loc7_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, NULL, (any_as_prim((_t2 = _loc4_, _t3 = _loc2_++, List_get(_t2, (int32_t)(_t3))), 's')), "split", 1, (Any[]){any_str(":")})));
 			if ((int64_t)(AS3_NN(As3List *, _loc7_)->length) == (int64_t)2) {
 				if (self->keys == NULL) {
-					AS3_STORE_FIELD(As3List *, self, self->keys, List_new());
+					_t4 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FrameRecord *, _t4), AS3_NN(FrameRecord *, _t4)->keys, List_new());
 				}
-				List_push(AS3_NN(As3List *, self->keys), (_t3 = any_num(AS3_INT(any_to_num(any_as_prim(List_get(_loc7_, 0), 's')))), any_obj(Dict_of(2, "code", _t3, "value", any_num(AS3_INT(any_to_num(any_as_prim(List_get(_loc7_, 1), 's'))))))));
+				List_push(AS3_NN(As3List *, self->keys), (_t5 = any_num(AS3_INT(any_to_num(any_as_prim(List_get(_loc7_, 0), 's')))), any_obj(Dict_of(2, "code", _t5, "value", any_num(AS3_INT(any_to_num(any_as_prim(List_get(_loc7_, 1), 's'))))))));
 			}
 		}
 	}
 	if (as3_strlen(AS3_NN(const char *, _loc6_)) > 0) {
 		_loc4_ = as3_str_split(AS3_NN(const char *, _loc6_), ",", 0x7fffffff);
 		if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) >= (int64_t)4) {
-			AS3_STORE_FIELD(MouseRecord *, self, self->mouse, (_t4 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's'))), _t5 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 1), 's'))), _t6 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 2), 's'))), MouseRecord_new(_t4, _t5, _t6, AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 3), 's'))))));
+			_t6 = self, AS3_STORE_FIELD(MouseRecord *, AS3_NN(FrameRecord *, _t6), AS3_NN(FrameRecord *, _t6)->mouse, (_t7 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's'))), _t8 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 1), 's'))), _t9 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 2), 's'))), MouseRecord_new(_t7, _t8, _t9, AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 3), 's'))))));
 		}
 	}
 	return self;

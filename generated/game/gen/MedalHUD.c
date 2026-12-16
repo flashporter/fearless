@@ -40,13 +40,18 @@ MedalHUD *MedalHUD_new(void)
 
 void MedalHUD_ctor(MedalHUD *self)
 {
+	MedalHUD *_t1;
+	MedalHUD *_t2;
+	MedalHUD *_t3;
+	MedalHUD *_t4;
+	MedalHUD *_t5;
 	AS3_STORE_FIELD(As3List *, self, self->queue, List_new());
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 5));
-	AS3_STORE_FIELD(FlxSprite *, self, self->bkgt, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
-	AS3_STORE_FIELD(FlxSprite *, self, self->bkgpre, FlxSprite_new(350, 18, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
-	AS3_STORE_FIELD(FlxSprite *, self, self->bkgm, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed1_))));
-	FlxText_setFormat((FlxText *)(AS3_STORE_FIELD(FlxTextAuto *, self, self->text, FlxTextAuto_new(9, 2, 165, "", self->bkgt))), NULL, 8, 16052955, NULL, 0, 0, false);
-	FlxSprite_loadGraphic((FlxSprite *)(AS3_STORE_FIELD(FlxSpriteAuto *, self, self->medal, FlxSpriteAuto_new(9, 1, self->bkgm))), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gMedals_)), true, false, 40, 40, false);
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(MedalHUD *, _t1), AS3_NN(MedalHUD *, _t1)->bkgt, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
+	_t2 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(MedalHUD *, _t2), AS3_NN(MedalHUD *, _t2)->bkgpre, FlxSprite_new(350, 18, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed2_))));
+	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(MedalHUD *, _t3), AS3_NN(MedalHUD *, _t3)->bkgm, FlxSprite_new(350, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_bMed1_))));
+	FlxText_setFormat((FlxText *)((_t4 = self, AS3_STORE_FIELD(FlxTextAuto *, AS3_NN(MedalHUD *, _t4), AS3_NN(MedalHUD *, _t4)->text, FlxTextAuto_new(9, 2, 165, "", self->bkgt)))), NULL, 8, 16052955, NULL, 0, 0, false);
+	FlxSprite_loadGraphic((FlxSprite *)((_t5 = self, AS3_STORE_FIELD(FlxSpriteAuto *, AS3_NN(MedalHUD *, _t5), AS3_NN(MedalHUD *, _t5)->medal, FlxSpriteAuto_new(9, 1, self->bkgm)))), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gMedals_)), true, false, 40, 40, false);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->bkgt);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->text);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->bkgpre);
@@ -71,6 +76,8 @@ void MedalHUD__hide(MedalHUD *self)
 
 void MedalHUD_update(MedalHUD *self)
 {
+	FlxSprite *_t1;
+	FlxSprite *_t2;
 	AS3_SELF(self);
 	if (self->visible) {
 		if (((!self->preon && ((int64_t)(AS3_NN(As3List *, self->queue)->length) > (int64_t)1)) && ((int64_t)self->time_ > (int64_t)15)) && ((int64_t)self->time_ < (int64_t)95)) {
@@ -82,7 +89,7 @@ void MedalHUD_update(MedalHUD *self)
 			(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_delayedCall(0.5, any_fn(self, (void *)MedalHUD__hide), NULL, false);
 		}
 	} else if ((int64_t)(AS3_NN(As3List *, self->queue)->length) > (int64_t)0) {
-		AS3_NN(FlxSprite *, self->bkgm)->x = (AS3_NN(FlxSprite *, self->bkgt)->x = (AS3_NN(FlxSprite *, self->bkgpre)->x = 350));
+		_t1 = self->bkgm, AS3_NN(FlxSprite *, _t1)->x = ((_t2 = self->bkgt, AS3_NN(FlxSprite *, _t2)->x = (AS3_NN(FlxSprite *, self->bkgpre)->x = 350)));
 		self->time_ = 0;
 		self->visible = true;
 		FlxSprite_set_frame((FlxSprite *)self->medal, AS3_UINT(any_to_num(List_get(self->queue, 0))));

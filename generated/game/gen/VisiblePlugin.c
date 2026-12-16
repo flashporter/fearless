@@ -54,11 +54,12 @@ void VisiblePlugin_ctor(VisiblePlugin *self)
 
 bool VisiblePlugin_onInitTween(VisiblePlugin *self, Any param1, Any param2, TweenLite *param3)
 {
+	VisiblePlugin *_t1;
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
 	AS3_STORE_FIELD(TweenLite *, self, self->_tween, param3);
 	self->_initVal = dyn_bool_site(&_dx1, NULL, self->_target, "visible");
-	self->_visible = any_to_bool(param2);
+	_t1 = self, AS3_NN(VisiblePlugin *, _t1)->_visible = any_to_bool(param2);
 	return true;
 	return false;
 }

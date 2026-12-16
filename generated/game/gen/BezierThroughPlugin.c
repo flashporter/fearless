@@ -58,7 +58,7 @@ bool BezierThroughPlugin_onInitTween(BezierThroughPlugin *self, Any param1, Any 
 	if (!(as3_is(any_to_inst(param2), &As3List_class))) {
 		return false;
 	}
-	BezierPlugin_init((BezierPlugin *)self, param3, ((As3List *)any_to_obj(param2)), true);
+	BezierPlugin_init((BezierPlugin *)self, param3, (As3List *)as3_as(any_to_inst(param2), &As3List_class), true);
 	return true;
 	return false;
 }

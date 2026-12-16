@@ -35,10 +35,12 @@ void SaveGroup_ctor(SaveGroup *self, APIConnection *param1, const char *param2, 
 	uint32_t _loc7_ = 0;
 	SaveKey *_loc8_ = NULL;
 	SaveRating *_loc9_ = NULL;
-	uint32_t _i1;
-	As3List *_l1;
-	uint32_t _i2;
-	As3List *_l2;
+	SaveGroup *_t1;
+	SaveGroup *_t2;
+	uint32_t _i3;
+	As3List *_l3;
+	uint32_t _i4;
+	As3List *_l4;
 	_loc7_ = 0;
 	_loc8_ = NULL;
 	_loc9_ = NULL;
@@ -49,18 +51,18 @@ void SaveGroup_ctor(SaveGroup *self, APIConnection *param1, const char *param2, 
 	self->_type = param4;
 	AS3_STORE_FIELD(As3List *, self, self->_keysArray, param5);
 	AS3_STORE_FIELD(As3List *, self, self->_ratingsArray, param6);
-	AS3_STORE_WB_ANY(self->_keys, any_obj(Dict_new()));
-	AS3_STORE_WB_ANY(self->_ratings, any_obj(Dict_new()));
-	for (_l1 = param5, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
-		if (!list_has_item(_l1, _i1))
+	_t1 = self, AS3_STORE_WB_ANY(AS3_NN(SaveGroup *, _t1)->_keys, any_obj(Dict_new()));
+	_t2 = self, AS3_STORE_WB_ANY(AS3_NN(SaveGroup *, _t2)->_ratings, any_obj(Dict_new()));
+	for (_l3 = param5, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		if (!list_has_item(_l3, _i3))
 			continue;
-		_loc8_ = AS3_ITEM_TO(SaveKey *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SaveKey_class);
+		_loc8_ = AS3_ITEM_TO(SaveKey *, List_get(_l3, _i3), List_getObj(_l3, _i3), &SaveKey_class);
 		dyn_index_set_in(&SaveGroup_class, self->_keys, any_str(SaveKey_get_name(_loc8_)), any_obj(_loc8_));
 	}
-	for (_l2 = param6, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
-		if (!list_has_item(_l2, _i2))
+	for (_l4 = param6, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+		if (!list_has_item(_l4, _i4))
 			continue;
-		_loc9_ = AS3_ITEM_TO(SaveRating *, List_get(_l2, _i2), List_getObj(_l2, _i2), &SaveRating_class);
+		_loc9_ = AS3_ITEM_TO(SaveRating *, List_get(_l4, _i4), List_getObj(_l4, _i4), &SaveRating_class);
 		dyn_index_set_in(&SaveGroup_class, self->_ratings, any_str(SaveRating_get_name(_loc9_)), any_obj(_loc9_));
 	}
 }

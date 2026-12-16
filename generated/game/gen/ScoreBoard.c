@@ -107,8 +107,10 @@ uint32_t ScoreBoard_get_firstResult(ScoreBoard *self)
 
 void ScoreBoard_set_firstResult(ScoreBoard *self, uint32_t param1)
 {
+	ScoreBoard *_t1;
+	Number _t2;
 	AS3_SELF(self);
-	self->_firstResult = AS3_UINT(Math_max(1, (Number)(param1)));
+	_t1 = self, (_t2 = Math_max(1, (Number)(param1)), AS3_NN(ScoreBoard *, _t1)->_firstResult = AS3_UINT(_t2), _t2);
 }
 
 uint32_t ScoreBoard_get_numResults(ScoreBoard *self)
@@ -167,7 +169,7 @@ void ScoreBoard_loadScores(ScoreBoard *self)
 void ScoreBoard_postScore(ScoreBoard *self, Number param1, const char *param2)
 {
 	AS3_SELF(self);
-	if (isnan(param1)) {
+	if (isnan((Number)param1)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("Cannot post invalid score: ", as3_num_str(param1)))));
 		V_EventDispatcher_dispatchEvent(self, (Event *)APIEvent_new(APIEvent_SCORE_POSTED, any_obj(NULL), APIEvent_ERROR_INVALID_ARGUMENT));
 		return;

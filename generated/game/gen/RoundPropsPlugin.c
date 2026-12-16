@@ -61,9 +61,10 @@ void RoundPropsPlugin_ctor(RoundPropsPlugin *self)
 
 bool RoundPropsPlugin_onInitTween(RoundPropsPlugin *self, Any param1, Any param2, TweenLite *param3)
 {
+	RoundPropsPlugin *_t1;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(TweenLite *, self, self->_tween, param3);
-	AS3_STORE_FIELD(As3List *, self, self->overwriteProps, List_concat(AS3_NN(As3List *, self->overwriteProps), any_obj(((As3List *)any_to_obj(param2)))));
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(RoundPropsPlugin *, _t1), AS3_NN(RoundPropsPlugin *, _t1)->overwriteProps, List_concat(AS3_NN(As3List *, self->overwriteProps), any_obj((As3List *)as3_as(any_to_inst(param2), &As3List_class))));
 	return true;
 	return false;
 }

@@ -96,12 +96,14 @@ MenuBtn *MenuBtn_new(Number param1, Number param2, const void *param3, uint32_t 
 
 void MenuBtn_ctor(MenuBtn *self, Number param1, Number param2, const void *param3, uint32_t param4, uint32_t param5, Any param6)
 {
-	Number _t1;
-	self->Lock = (self->usestate = (self->uselist = (self->usexst = false)));
+	MenuBtn *_t1;
+	MenuBtn *_t2;
+	Number _t3;
+	self->Lock = ((_t1 = self, AS3_NN(MenuBtn *, _t1)->usestate = ((_t2 = self, AS3_NN(MenuBtn *, _t2)->uselist = (self->usexst = false)))));
 	self->w = param4;
 	self->h = param5;
 	AS3_STORE_WB_ANY(self->Clickback, param6);
-	_t1 = (self->ox = param1), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, (self->oy = param2), NULL));
+	_t3 = (self->ox = param1), SUPER(FlxSprite_ctor((FlxSprite *)self, _t3, (self->oy = param2), NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, param3, true, false, param4, param5, false);
 	FlxSprite_setOriginToCorner((FlxSprite *)self);
 }
@@ -172,8 +174,9 @@ MenuBtn *MenuBtn_Auto(MenuBtn *self, FlxSprite *param1)
 
 void MenuBtn_Set(MenuBtn *self, bool param1)
 {
+	int32_t _t1;
 	AS3_SELF(self);
-	FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(((self->list = param1) ? 0 : 2)));
+	FlxSprite_set_frame((FlxSprite *)self, AS3_UINT((_t1 = ((self->list = param1) ? 0 : 2))));
 }
 
 void MenuBtn_update(MenuBtn *self)

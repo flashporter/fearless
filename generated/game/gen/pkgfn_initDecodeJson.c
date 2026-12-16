@@ -264,7 +264,7 @@ static Any pkgfn_initDecodeJson_fn3_thunk(void *_penv, int argc, const Any *argv
 static void pkgfn_initDecodeJson_fn4(pkgfn_initDecodeJson_call_env *_penv, Number param1)
 {
 	(void)_penv;
-	if (_penv->blockNonFiniteNumbers && !(isfinite(param1))) {
+	if (_penv->blockNonFiniteNumbers && !(isfinite((Number)param1))) {
 		as3_throw(any_obj(Error_new(AS3_CAT("Number ", as3_num_str(param1), " is not encodable"), 0)));
 	}
 	dyn_callv_site(&_dx16, NULL, _penv->result, "writeUTFBytes", 1, (Any[]){any_str(as3_num_str(param1))});
@@ -364,7 +364,7 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 			case 2:
 				break;
 			case 3:
-				if (_penv->blockNonFiniteNumbers && !(isfinite(any_to_num(any_as_prim(input, 'n'))))) {
+				if (_penv->blockNonFiniteNumbers && !(isfinite((Number)(any_to_num(any_as_prim(input, 'n')))))) {
 					as3_throw(any_obj(Error_new(AS3_CAT("Number ", any_to_str(input), " is not encodable"), 0)));
 				}
 				{ const char *_ret = any_String(input);
@@ -402,7 +402,6 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 		if (_try1_pass)
 			as3_throw(_try1.error);
 	}
-	return NULL;
 	return NULL;
 }
 

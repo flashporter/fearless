@@ -31,8 +31,9 @@ TimerManager *TimerManager_new(void)
 
 void TimerManager_ctor(TimerManager *self)
 {
+	TimerManager *_t1;
 	SUPER(FlxBasic_ctor((FlxBasic *)self));
-	AS3_STORE_FIELD(As3List *, self, self->_timers, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(TimerManager *, _t1), AS3_NN(TimerManager *, _t1)->_timers, List_new());
 	self->visible = false;
 }
 

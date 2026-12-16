@@ -115,16 +115,20 @@ Log *Log_new(const char *param1, Number param2, Number param3, bool param4, Rect
 
 void Log_ctor(Log *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
+	Log *_t1;
+	TextField *_t2;
+	TextFormat *_t3;
+	Log *_t4;
 	SUPER(FlxWindow_ctor((FlxWindow *)self, param1, param2, param3, param4, param5, param6, param7));
-	AS3_STORE_FIELD(TextField *, self, self->_text, TextField_new());
+	_t1 = self, AS3_STORE_FIELD(TextField *, AS3_NN(Log *, _t1), AS3_NN(Log *, _t1)->_text, TextField_new());
 	AS3_NN(TextField *, self->_text)->x = 2;
 	AS3_NN(TextField *, self->_text)->y = 15;
 	TextField_set_multiline(self->_text, true);
 	TextField_set_wordWrap(self->_text, true);
 	AS3_NN(TextField *, self->_text)->selectable = true;
-	TextField_set_defaultTextFormat(self->_text, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t2 = self->_text, TextField_set_defaultTextFormat(_t2, (_t3 = TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
-	AS3_STORE_FIELD(As3List *, self, self->_lines, List_new());
+	_t4 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Log *, _t4), AS3_NN(Log *, _t4)->_lines, List_new());
 }
 
 void Log_destroy(Log *self)

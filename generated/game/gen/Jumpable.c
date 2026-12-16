@@ -90,6 +90,7 @@ Jumpable *Jumpable_new(void)
 
 void Jumpable_ctor(Jumpable *self)
 {
+	Jumpable *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("mushroom"), any_str("mushtrip"), any_str("tomb"), any_str("tombtrip"), any_str("skull"), any_str("skulltrip"), any_str("bunny"), any_str("bunnytrip"), any_str("pitglow"), any_str("pitburn")));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gJumpObj_)), true, false, 43, 49, false);
@@ -105,7 +106,7 @@ void Jumpable_ctor(Jumpable *self)
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 8)), LIST(any_num(38), any_num(39)), 10, true);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 9)), LIST(any_num(40), any_num(41), any_num(42), any_num(43), any_num(44), any_num(45), any_num(46), any_num(47)), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Jumpable_AnimFix));
-	AS3_STORE_FIELD(FlxRect *, self, self->rect, FlxRect_new(2, 25, 17, 16));
+	_t1 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(Jumpable *, _t1), AS3_NN(Jumpable *, _t1)->rect, FlxRect_new(2, 25, 17, 16));
 	self->exists = (self->alive = false);
 }
 

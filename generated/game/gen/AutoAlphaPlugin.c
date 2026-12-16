@@ -62,17 +62,19 @@ bool AutoAlphaPlugin_onInitTween(AutoAlphaPlugin *self, Any param1, Any param2, 
 
 void AutoAlphaPlugin_killProps(AutoAlphaPlugin *self, Any param1)
 {
+	AutoAlphaPlugin *_t1;
 	AS3_SELF(self);
 	SUPER(TweenPlugin_killProps((TweenPlugin *)self, param1));
-	self->_ignoreVisible = dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("visible"));
+	_t1 = self, AS3_NN(AutoAlphaPlugin *, _t1)->_ignoreVisible = dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("visible"));
 }
 
 void AutoAlphaPlugin_set_changeFactor(AutoAlphaPlugin *self, Number param1)
 {
+	Any _t1;
 	AS3_SELF(self);
 	TweenPlugin_updateTweens((TweenPlugin *)self, param1);
 	if (!self->_ignoreVisible) {
-		dyn_set_site(&_dx3, NULL, self->_target, "visible", any_bool(!any_eq(dyn_get_site(&_dx2, NULL, self->_target, "alpha"), any_num(0))));
+		_t1 = self->_target, dyn_set_site(&_dx3, NULL, _t1, "visible", any_bool(!any_eq(dyn_get_site(&_dx2, NULL, self->_target, "alpha"), any_num(0))));
 	}
 }
 

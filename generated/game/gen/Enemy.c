@@ -87,6 +87,7 @@ Enemy *Enemy_new(void)
 
 void Enemy_ctor(Enemy *self)
 {
+	Enemy *_t1;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("fox"), any_str("foxatk"), any_str("foxdead"), any_str("wolf"), any_str("wolfatk"), any_str("wolfdead"), any_str("bear"), any_str("bearatk"), any_str("beardead")));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gEnemies_)), true, false, 40, 65, false);
@@ -101,7 +102,7 @@ void Enemy_ctor(Enemy *self)
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 7)), LIST(any_num(63), any_num(64), any_num(65), any_num(66), any_num(67), any_num(68), any_num(69)), 15, false);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 8)), LIST(any_num(70), any_num(71), any_num(72), any_num(73), any_num(74), any_num(75), any_num(76), any_num(77), any_num(78), any_num(79), any_num(80), any_num(81), any_num(82), any_num(83)), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Enemy_AnimFix));
-	AS3_STORE_FIELD(FlxRect *, self, self->rect, FlxRect_new(1, 12, 31, 52));
+	_t1 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(Enemy *, _t1), AS3_NN(Enemy *, _t1)->rect, FlxRect_new(1, 12, 31, 52));
 	self->exists = (self->alive = false);
 }
 

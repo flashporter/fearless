@@ -173,13 +173,17 @@ TweenMax *TweenMax_new(Any param1, Number param2, Any param3)
 
 void TweenMax_ctor(TweenMax *self, Any param1, Number param2, Any param3)
 {
+	TweenMax *_t1;
+	TweenMax *_t2;
+	Number _t3;
+	TweenMax *_t4;
 	SUPER(TweenLite_ctor((TweenLite *)self, param1, param2, param3));
 	if (TweenLite_version < 11.2) {
 		as3_throw(any_obj(Error_new("TweenMax error! Please update your TweenLite class or try deleting your ASO files. TweenMax requires a more recent version. Download updates at http://www.TweenMax.com.", 0)));
 	}
-	self->yoyo = dyn_bool_site(&_dx1, &TweenMax_class, self->vars, "yoyo");
-	self->_repeat = (int32_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx2, &TweenMax_class, self->vars, "repeat"))));
-	self->_repeatDelay = (dyn_bool_site(&_dx4, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_dx3, &TweenMax_class, self->vars, "repeatDelay")) : 0);
+	_t1 = self, AS3_NN(TweenMax *, _t1)->yoyo = dyn_bool_site(&_dx1, &TweenMax_class, self->vars, "yoyo");
+	_t2 = self, (_t3 = AS3_UINT(any_to_num(dyn_get_site(&_dx2, &TweenMax_class, self->vars, "repeat"))), AS3_NN(TweenMax *, _t2)->_repeat = AS3_INT(_t3), _t3);
+	_t4 = self, AS3_NN(TweenMax *, _t4)->_repeatDelay = (dyn_bool_site(&_dx3, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_dx4, &TweenMax_class, self->vars, "repeatDelay")) : 0);
 	self->cacheIsDirty = true;
 	if (((((dyn_bool_site(&_dx5, &TweenMax_class, self->vars, "onCompleteListener") || dyn_bool_site(&_dx6, &TweenMax_class, self->vars, "onInitListener")) || dyn_bool_site(&_dx7, &TweenMax_class, self->vars, "onUpdateListener")) || dyn_bool_site(&_dx8, &TweenMax_class, self->vars, "onStartListener")) || dyn_bool_site(&_dx9, &TweenMax_class, self->vars, "onRepeatListener")) || dyn_bool_site(&_dx10, &TweenMax_class, self->vars, "onReverseCompleteListener")) {
 		TweenMax_initDispatcher((TweenMax *)self);
@@ -488,6 +492,7 @@ void TweenMax_set_globalTimeScale(Number param1)
 {
 	SimpleTimeline *_loc2_ = NULL;
 	Number _loc3_ = NAN;
+	SimpleTimeline *_t1;
 	if (param1 == 0) {
 		param1 = 0.0001;
 	}
@@ -500,7 +505,7 @@ void TweenMax_set_globalTimeScale(Number param1)
 	_loc2_ = TweenLite_rootFramesTimeline;
 	_loc3_ = TweenLite_rootFrame;
 	AS3_NN(SimpleTimeline *, _loc2_)->cachedStartTime = (_loc3_ - ((Number)(((_loc3_ - AS3_NN(SimpleTimeline *, _loc2_)->cachedStartTime)) * AS3_NN(SimpleTimeline *, _loc2_)->cachedTimeScale) / param1));
-	AS3_NN(SimpleTimeline *, TweenLite_rootFramesTimeline)->cachedTimeScale = (AS3_NN(SimpleTimeline *, TweenLite_rootTimeline)->cachedTimeScale = param1);
+	_t1 = TweenLite_rootFramesTimeline, AS3_NN(SimpleTimeline *, _t1)->cachedTimeScale = (AS3_NN(SimpleTimeline *, TweenLite_rootTimeline)->cachedTimeScale = param1);
 }
 
 void TweenMax_init(TweenMax *self)
@@ -525,10 +530,13 @@ void TweenMax_init(TweenMax *self)
 
 void TweenMax_invalidate(TweenMax *self)
 {
+	TweenMax *_t1;
+	TweenMax *_t2;
+	TweenMax *_t3;
 	AS3_SELF(self);
-	self->yoyo = any_eq(dyn_get_site(&_dx60, &TweenMax_class, self->vars, "yoyo"), any_bool(true));
-	self->_repeat = (dyn_bool_site(&_dx62, &TweenMax_class, self->vars, "repeat") ? AS3_INT(any_to_num(dyn_get_site(&_dx61, &TweenMax_class, self->vars, "repeat"))) : 0);
-	self->_repeatDelay = (dyn_bool_site(&_dx64, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_dx63, &TweenMax_class, self->vars, "repeatDelay")) : 0);
+	_t1 = self, AS3_NN(TweenMax *, _t1)->yoyo = any_eq(dyn_get_site(&_dx60, &TweenMax_class, self->vars, "yoyo"), any_bool(true));
+	_t2 = self, AS3_NN(TweenMax *, _t2)->_repeat = (dyn_bool_site(&_dx61, &TweenMax_class, self->vars, "repeat") ? AS3_INT(any_to_num(dyn_get_site(&_dx62, &TweenMax_class, self->vars, "repeat"))) : 0);
+	_t3 = self, AS3_NN(TweenMax *, _t3)->_repeatDelay = (dyn_bool_site(&_dx63, &TweenMax_class, self->vars, "repeatDelay") ? any_to_num(dyn_get_site(&_dx64, &TweenMax_class, self->vars, "repeatDelay")) : 0);
 	self->_hasUpdateListener = false;
 	if ((!any_is_null(dyn_get_site(&_dx65, &TweenMax_class, self->vars, "onCompleteListener")) || !any_is_null(dyn_get_site(&_dx66, &TweenMax_class, self->vars, "onUpdateListener"))) || !any_is_null(dyn_get_site(&_dx67, &TweenMax_class, self->vars, "onStartListener"))) {
 		TweenMax_initDispatcher((TweenMax *)self);
@@ -630,6 +638,15 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 	Number _loc5_ = NAN;
 	Number _loc6_ = NAN;
 	PropTween *_loc10_ = NULL;
+	TweenMax *_t1;
+	TweenMax *_t2;
+	TweenMax *_t3;
+	TweenMax *_t4;
+	TweenMax *_t5;
+	TweenMax *_t6;
+	TweenMax *_t7;
+	TweenMax *_t8;
+	TweenMax *_t9;
 	AS3_SELF(self);
 	_loc7_ = false;
 	_loc8_ = false;
@@ -665,12 +682,12 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 		} else if ((param1 == 0) && !self->initted) {
 			param3 = true;
 		}
-		self->cachedTotalTime = (self->cachedTime = (self->ratio = 0));
+		_t1 = self, AS3_NN(TweenMax *, _t1)->cachedTotalTime = ((_t2 = self, AS3_NN(TweenMax *, _t2)->cachedTime = (self->ratio = 0)));
 		if (self->cachedReversed && (_loc6_ != 0)) {
 			_loc7_ = true;
 		}
 	} else {
-		self->cachedTotalTime = (self->cachedTime = param1);
+		_t3 = self, AS3_NN(TweenMax *, _t3)->cachedTotalTime = (self->cachedTime = param1);
 		_loc9_ = true;
 	}
 	if (self->_repeat != 0) {
@@ -682,7 +699,7 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 		_loc8_ = (_loc12_ != self->_cyclesComplete);
 		if (_loc7_) {
 			if (self->yoyo && as3_truthy(as3_mod(self->_repeat, 2))) {
-				self->cachedTime = (self->ratio = 0);
+				_t4 = self, AS3_NN(TweenMax *, _t4)->cachedTime = (self->ratio = 0);
 			}
 		} else if (param1 > 0) {
 			self->cachedTime = (self->cachedTotalTime - (self->_cyclesComplete * _loc11_));
@@ -694,7 +711,7 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 				_loc9_ = false;
 			}
 			if (self->cachedTime <= 0) {
-				self->cachedTime = (self->ratio = 0);
+				_t5 = self, AS3_NN(TweenMax *, _t5)->cachedTime = (self->ratio = 0);
 				_loc9_ = false;
 			}
 		} else {
@@ -715,7 +732,7 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 			_loc13_ = self->_easePower;
 			_loc14_ = ((Number)self->cachedTime / self->cachedDuration);
 			if (self->_easeType == 2) {
-				self->ratio = (_loc14_ = (1 - _loc14_));
+				_t6 = self, AS3_NN(TweenMax *, _t6)->ratio = (_loc14_ = (1 - _loc14_));
 				while (--_loc13_ > (-1)) {
 					self->ratio = (_loc14_ * self->ratio);
 				}
@@ -726,20 +743,20 @@ void TweenMax_renderTime(TweenMax *self, Number param1, bool param2, bool param3
 					self->ratio = (_loc14_ * self->ratio);
 				}
 			} else if (_loc14_ < 0.5) {
-				self->ratio = (_loc14_ = (_loc14_ * 2));
+				_t7 = self, AS3_NN(TweenMax *, _t7)->ratio = (_loc14_ = (_loc14_ * 2));
 				while (--_loc13_ > (-1)) {
 					self->ratio = (_loc14_ * self->ratio);
 				}
 				self->ratio *= 0.5;
 			} else {
-				self->ratio = (_loc14_ = (((1 - _loc14_)) * 2));
+				_t8 = self, AS3_NN(TweenMax *, _t8)->ratio = (_loc14_ = (((1 - _loc14_)) * 2));
 				while (--_loc13_ > (-1)) {
 					self->ratio = (_loc14_ * self->ratio);
 				}
 				self->ratio = (1 - (0.5 * self->ratio));
 			}
 		} else {
-			self->ratio = any_to_num(any_callv(self->_ease, 4, (Any[]){any_num(self->cachedTime), any_num(0), any_num(1), any_num(self->cachedDuration)}));
+			_t9 = self, AS3_NN(TweenMax *, _t9)->ratio = any_to_num(any_callv(self->_ease, 4, (Any[]){any_num(self->cachedTime), any_num(0), any_num(1), any_num(self->cachedDuration)}));
 		}
 	}
 	if (((_loc6_ == 0) && (((self->cachedTotalTime != 0) || (self->cachedDuration == 0)))) && !param2) {
@@ -792,9 +809,10 @@ void TweenMax_complete(TweenMax *self, bool param1, bool param2)
 
 void TweenMax_initDispatcher(TweenMax *self)
 {
+	TweenMax *_t1;
 	AS3_SELF(self);
 	if (self->_dispatcher == NULL) {
-		AS3_STORE_FIELD(EventDispatcher *, self, self->_dispatcher, EventDispatcher_new((void *)self));
+		_t1 = self, AS3_STORE_FIELD(EventDispatcher *, AS3_NN(TweenMax *, _t1), AS3_NN(TweenMax *, _t1)->_dispatcher, EventDispatcher_new((void *)self));
 	}
 	if (as3_is(any_to_inst(dyn_get_site(&_dx79, &TweenMax_class, self->vars, "onInitListener")), &As3Closure_class)) {
 		V_EventDispatcher_addEventListener(self->_dispatcher, TweenEvent_INIT, dyn_get_site(&_dx80, &TweenMax_class, self->vars, "onInitListener"), false, 0, true);

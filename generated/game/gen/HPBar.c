@@ -64,11 +64,12 @@ void HPBar_Reset(HPBar *self, Number param1)
 {
 	uint32_t _loc2_ = 0;
 	FlxSprite *_loc3_ = NULL;
+	HPBar *_t1;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = NULL;
 	self->hp = 0.1;
-	self->minhp = (self->maxhp = param1);
+	_t1 = self, AS3_NN(HPBar *, _t1)->minhp = (self->maxhp = param1);
 	self->recoverstart = true;
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)4) {
@@ -84,6 +85,10 @@ void HPBar_Reset(HPBar *self, Number param1)
 void HPBar_update(HPBar *self)
 {
 	uint32_t _loc1_ = 0;
+	HPBar *_t1;
+	HPBar *_t2;
+	Any _t3;
+	Any _t4;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	if (self->recoverstart) {
@@ -92,18 +97,18 @@ void HPBar_update(HPBar *self)
 	} else if (Core_TutorialON) {
 		self->hp += ((Number)((Number)1 / 30) / 3);
 	} else {
-		self->minhp = FlxU_min(self->minhp, self->hp);
+		_t1 = self, AS3_NN(HPBar *, _t1)->minhp = FlxU_min(self->minhp, self->hp);
 	}
-	self->hp = FlxU_min(self->maxhp, any_to_num(any_add(any_num(self->hp), dyn_index_in(&HPBar_class, any_obj(self->recoverrate), List_get(Core_Upgrades, 0)))));
+	_t2 = self, AS3_NN(HPBar *, _t2)->hp = FlxU_min(self->maxhp, any_to_num(any_add(any_num(self->hp), dyn_index_in(&HPBar_class, any_obj(self->recoverrate), List_get(Core_Upgrades, 0)))));
 	if ((!(any_to_bool(List_get(Core_Medals, 8))) && (self->hp == self->maxhp)) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 8)) > self->minhp)) {
 		(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(8);
 	}
 	_loc1_ = 0;
 	while (_loc1_ < self->length) {
 		if (any_to_num(dyn_get_site(&_dx1, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame")) <= 11) {
-			dyn_set_site(&_dx2, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame", any_num(FlxU_min(11, FlxU_max(0, (((self->hp - _loc1_)) * 11)))));
+			_t3 = List_get(self->members, (int32_t)(_loc1_)), dyn_set_site(&_dx2, &HPBar_class, _t3, "frame", any_num(FlxU_min(11, FlxU_max(0, (((self->hp - _loc1_)) * 11)))));
 		} else {
-			dyn_set_site(&_dx3, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame", any_num((12 + FlxU_max(0, (((self->hp - _loc1_)) * 10)))));
+			_t4 = List_get(self->members, (int32_t)(_loc1_)), dyn_set_site(&_dx3, &HPBar_class, _t4, "frame", any_num((12 + FlxU_max(0, (((self->hp - _loc1_)) * 10)))));
 		}
 		_loc1_++;
 	}

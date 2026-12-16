@@ -90,11 +90,10 @@ void TooltipBtn_ctor(TooltipBtn *self, uint32_t param1, uint32_t param2, FlxSpri
 {
 	uint32_t _loc5_ = 0;
 	uint32_t _loc6_ = 0;
-	Number _t1;
-	const void *_t2;
-	Number _t3;
-	uint32_t _t4;
-	Number _t5;
+	const void *_t1;
+	Number _t2;
+	uint32_t _t3;
+	Number _t4;
 	self->Lock = (self->usestate = false);
 	_loc5_ = 0;
 	_loc6_ = 0;
@@ -110,13 +109,13 @@ void TooltipBtn_ctor(TooltipBtn *self, uint32_t param1, uint32_t param2, FlxSpri
 		self->gx = AS3_UINT(as3_mod(param2, 3));
 		self->gy = AS3_UINT(((Number)param2 / 3));
 		self->gz = AS3_UINT(((Number)self->gy / 3));
-		_t1 = (self->gy - ((Number)3 * self->gz)), self->gy = AS3_UINT(_t1), _t1;
+		self->gy = AS3_UINT((self->gy - ((Number)3 * self->gz)));
 		_loc5_ = AS3_UINT((210 + ((Number)45 * self->gx)));
 		_loc6_ = AS3_UINT(((25 + ((Number)45 * self->gy)) - ((Number)160 * self->gz)));
 	}
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (Number)(_loc5_), (Number)(_loc6_), NULL));
 	if ((int64_t)self->t == (int64_t)0) {
-		_t2 = (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), _t4 = AS3_UINT((_t3 = 23, self->w = AS3_UINT(_t3), _t3)), FlxSprite_loadGraphic((FlxSprite *)self, _t2, true, false, _t4, AS3_UINT((_t5 = 21, self->h = AS3_UINT(_t5), _t5)), false);
+		_t1 = (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), _t3 = AS3_UINT((_t2 = 23, self->w = AS3_UINT(_t2), _t2)), FlxSprite_loadGraphic((FlxSprite *)self, _t1, true, false, _t3, AS3_UINT((_t4 = 21, self->h = AS3_UINT(_t4), _t4)), false);
 		FlxSprite_addAnimation((FlxSprite *)self, "spin", LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(4)), 15, false);
 		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(((any_to_num(List_get(Core_Upgrades, (int32_t)(self->gy))) > self->gx) ? 4 : 0)));
 	} else {

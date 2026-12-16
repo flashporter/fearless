@@ -39,8 +39,9 @@ Parallax *Parallax_new(const void *param1, Number param2)
 
 void Parallax_ctor(Parallax *self, const void *param1, Number param2)
 {
+	Parallax *_t1;
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 1));
-	AS3_STORE_FIELD(FlxSprite *, self, self->forest, FlxSprite_new(0, 0, param1));
+	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Parallax *, _t1), AS3_NN(Parallax *, _t1)->forest, FlxSprite_new(0, 0, param1));
 	self->sx = param2;
 	Parallax_Reset((Parallax *)self);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->forest);
@@ -48,9 +49,10 @@ void Parallax_ctor(Parallax *self, const void *param1, Number param2)
 
 void Parallax_Reset(Parallax *self)
 {
-	Number _t1;
+	Parallax *_t1;
+	Number _t2;
 	AS3_SELF(self);
-	self->ox = (Number)(AS3_UINT((_t1 = self->wx, (_t1 * FlxG_random()))));
+	_t1 = self, AS3_NN(Parallax *, _t1)->ox = (Number)(AS3_UINT((_t2 = self->wx, (_t2 * FlxG_random()))));
 	self->wx = (AS3_NN(FlxSprite *, self->forest)->width - 350);
 	AS3_NN(FlxSprite *, self->forest)->x = (-self->ox);
 	AS3_NN(FlxSprite *, self->forest)->y = 0;

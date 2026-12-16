@@ -156,6 +156,7 @@ void ScoreBrowser_ctor(ScoreBrowser *self)
 
 Any ScoreBrowser_frame11(ScoreBrowser *self)
 {
+	Any _t1;
 	AS3_SELF(self);
 	self->i = 0;
 	AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, AS3_ANY_TO(MovieClip *, dyn_get_site(&_dx1, NULL, any_obj(self->scoreContainer), "score0"), &MovieClip_class));
@@ -163,7 +164,7 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 		AS3_STORE_FIELD(Score *, self, self->score, AS3_AS(any_to_inst(List_get(ScoreBoard_get_scores(self->_scoreBoard), (int32_t)(self->i))), Score));
 		if (self->score != NULL) {
 			if (dyn_bool_site(&_dx2, NULL, any_obj(self->scoreClip), "rankText")) {
-				dyn_set_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(self->scoreClip), "rankText"), "text", any_str(as3_num_toString(Score_get_rank(self->score), 10)));
+				_t1 = dyn_get_site(&_dx3, NULL, any_obj(self->scoreClip), "rankText"), dyn_set_site(&_dx4, NULL, _t1, "text", any_str(as3_num_toString(Score_get_rank(self->score), 10)));
 			}
 			if (dyn_bool_site(&_dx5, NULL, any_obj(self->scoreClip), "usernameText")) {
 				dyn_set_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(self->scoreClip), "usernameText"), "text", any_str(Score_get_username(self->score)));

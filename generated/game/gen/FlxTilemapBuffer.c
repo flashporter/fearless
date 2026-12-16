@@ -25,22 +25,28 @@ FlxTilemapBuffer *FlxTilemapBuffer_new(Number param1, Number param2, uint32_t pa
 
 void FlxTilemapBuffer_ctor(FlxTilemapBuffer *self, Number param1, Number param2, uint32_t param3, uint32_t param4, FlxCamera *param5)
 {
+	FlxTilemapBuffer *_t1;
+	Number _t2;
+	FlxTilemapBuffer *_t3;
+	Number _t4;
+	FlxTilemapBuffer *_t5;
+	FlxTilemapBuffer *_t6;
 	/* super() */ (void)0;
 	if (param5 == NULL) {
 		param5 = FlxG_camera;
 	}
-	self->columns = AS3_UINT((FlxU_ceil(((Number)(AS3_NN(FlxCamera *, param5)->width) / param1)) + 1));
+	_t1 = self, (_t2 = (FlxU_ceil(((Number)(AS3_NN(FlxCamera *, param5)->width) / param1)) + 1), AS3_NN(FlxTilemapBuffer *, _t1)->columns = AS3_UINT(_t2), _t2);
 	if (self->columns > param3) {
 		self->columns = param3;
 	}
-	self->rows = AS3_UINT((FlxU_ceil(((Number)(AS3_NN(FlxCamera *, param5)->height) / param2)) + 1));
+	_t3 = self, (_t4 = (FlxU_ceil(((Number)(AS3_NN(FlxCamera *, param5)->height) / param2)) + 1), AS3_NN(FlxTilemapBuffer *, _t3)->rows = AS3_UINT(_t4), _t4);
 	if (self->rows > param4) {
 		self->rows = param4;
 	}
-	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, BitmapData_new(AS3_INT((self->columns * param1)), AS3_INT((self->rows * param2)), true, 0));
+	_t5 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxTilemapBuffer *, _t5), AS3_NN(FlxTilemapBuffer *, _t5)->_pixels, BitmapData_new(AS3_INT((self->columns * param1)), AS3_INT((self->rows * param2)), true, 0));
 	self->width = self->_pixels->width;
 	self->height = self->_pixels->height;
-	AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, Rectangle_alloc(0, 0, self->width, self->height));
+	_t6 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(FlxTilemapBuffer *, _t6), AS3_NN(FlxTilemapBuffer *, _t6)->_flashRect, Rectangle_alloc(0, 0, self->width, self->height));
 	self->dirty = true;
 }
 

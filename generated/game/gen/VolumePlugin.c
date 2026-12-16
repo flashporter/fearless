@@ -54,7 +54,7 @@ void VolumePlugin_ctor(VolumePlugin *self)
 bool VolumePlugin_onInitTween(VolumePlugin *self, Any param1, Any param2, TweenLite *param3)
 {
 	AS3_SELF(self);
-	if ((isnan(any_to_num(param2)) || dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("volume"))) || !(dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("soundTransform")))) {
+	if ((isnan((Number)(any_to_num(param2))) || dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("volume"))) || !(dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str("soundTransform")))) {
 		return false;
 	}
 	AS3_STORE_WB_ANY(self->_target, param1);

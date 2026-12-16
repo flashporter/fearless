@@ -26,17 +26,22 @@ Mouse *Mouse_new(Sprite *param1)
 
 void Mouse_ctor(Mouse *self, Sprite *param1)
 {
+	Mouse *_t1;
+	Mouse *_t2;
+	Mouse *_t3;
+	Mouse *_t4;
+	Mouse *_t5;
 	AS3_STORE_FIELD(const void *, self, self->ImgDefaultCursor, &Mouse_ImgDefaultCursor_class);
 	SUPER(FlxPoint_ctor((FlxPoint *)self, 0, 0));
 	AS3_STORE_FIELD(Sprite *, self, self->_cursorContainer, param1);
-	self->_lastX = (self->screenX = 0);
-	self->_lastY = (self->screenY = 0);
-	self->_lastWheel = (self->wheel = 0);
+	_t1 = self, AS3_NN(Mouse *, _t1)->_lastX = (self->screenX = 0);
+	_t2 = self, AS3_NN(Mouse *, _t2)->_lastY = (self->screenY = 0);
+	_t3 = self, AS3_NN(Mouse *, _t3)->_lastWheel = (self->wheel = 0);
 	self->_current = 0;
 	self->_last = 0;
 	AS3_STORE_FIELD(Bitmap *, self, self->_cursor, NULL);
-	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->_globalScreenPosition, FlxPoint_new(0, 0));
+	_t4 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(Mouse *, _t4), AS3_NN(Mouse *, _t4)->_point, FlxPoint_new(0, 0));
+	_t5 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(Mouse *, _t5), AS3_NN(Mouse *, _t5)->_globalScreenPosition, FlxPoint_new(0, 0));
 }
 
 void Mouse_destroy(Mouse *self)
@@ -74,6 +79,7 @@ bool Mouse_get_visible(Mouse *self)
 
 void Mouse_load(Mouse *self, const void *param1, Number param2, int32_t param3, int32_t param4)
 {
+	Mouse *_t1;
 	AS3_SELF(self);
 	if (self->_cursor != NULL) {
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_cursorContainer, (DisplayObject *)self->_cursor);
@@ -81,7 +87,7 @@ void Mouse_load(Mouse *self, const void *param1, Number param2, int32_t param3, 
 	if (param1 == NULL) {
 		param1 = self->ImgDefaultCursor;
 	}
-	AS3_STORE_FIELD(Bitmap *, self, self->_cursor, AS3_ANY_TO(Bitmap *, as3_newv(param1, 0, NULL), &Bitmap_class));
+	_t1 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(Mouse *, _t1), AS3_NN(Mouse *, _t1)->_cursor, AS3_ANY_TO(Bitmap *, as3_newv(param1, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_cursor)->x = param3;
 	AS3_NN(Bitmap *, self->_cursor)->y = param4;
 	AS3_NN(Bitmap *, self->_cursor)->scaleX = param2;

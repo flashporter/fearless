@@ -93,12 +93,13 @@ bool TweenPlugin_activate(As3List *param1)
 {
 	Any _loc3_ = ANY_NULL;
 	Number _loc2_ = NAN;
+	Any _t1;
 	_loc3_ = any_obj(NULL);
 	TweenLite_onPluginEvent = any_fn(NULL, (void *)TweenPlugin_onTweenEvent);
 	_loc2_ = (int32_t)(AS3_NN(As3List *, param1)->length);
 	while (as3_truthy(_loc2_--)) {
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, List_get(param1, AS3_INT(_loc2_)), any_str("API"))) {
-			_loc3_ = as3_newv((any_to_classref(List_get(param1, AS3_INT(_loc2_)))), 0, NULL);
+			_loc3_ = as3_newv((((_t1 = List_get(param1, AS3_INT(_loc2_))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL)), 0, NULL);
 			dyn_index_set_in(&TweenPlugin_class, (*((TweenLite_inited ? (void)0 : TweenLite_static_init()), &TweenLite_plugins)), dyn_get_site(&_dx2, &TweenPlugin_class, _loc3_, "propName"), List_get(param1, AS3_INT(_loc2_)));
 		}
 	}

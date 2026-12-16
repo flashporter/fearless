@@ -93,6 +93,7 @@ Coin *Coin_new(void)
 
 void Coin_ctor(Coin *self)
 {
+	Coin *_t1;
 	AS3_STORE_FIELD(As3List *, self, self->val, LIST(any_num(1), any_num(5), any_num(10)));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("spin1"), any_str("spin5")));
@@ -101,7 +102,7 @@ void Coin_ctor(Coin *self)
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(4)), 15, false);
 	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 1)), LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(8)), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Coin_AnimFix));
-	AS3_STORE_FIELD(FlxRect *, self, self->rect, FlxRect_new(0, 0, 0, 0));
+	_t1 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(Coin *, _t1), AS3_NN(Coin *, _t1)->rect, FlxRect_new(0, 0, 0, 0));
 	self->exists = (self->alive = false);
 }
 
@@ -113,12 +114,16 @@ void Coin_AnimFix(Coin *self, const char *param1, uint32_t param2, uint32_t para
 
 Coin *Coin_Create(Coin *self, Number param1, Number param2, uint32_t param3)
 {
+	Coin *_t1;
+	Coin *_t2;
+	Coin *_t3;
+	Coin *_t4;
 	AS3_SELF(self);
 	any_callv((*((TweenMax_inited ? (void)0 : TweenMax_static_init()), &TweenMax_killTweensOf)), 1, (Any[]){any_obj(self)});
-	self->sx = (self->x = param1);
-	self->sy = (self->y = param2);
+	_t1 = self, AS3_NN(Coin *, _t1)->sx = (self->x = param1);
+	_t2 = self, AS3_NN(Coin *, _t2)->sy = (self->y = param2);
 	self->type = param3;
-	self->wx = (self->wy = (self->mx = 0));
+	_t3 = self, AS3_NN(Coin *, _t3)->wx = ((_t4 = self, AS3_NN(Coin *, _t4)->wy = (self->mx = 0)));
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
 	self->exists = (self->alive = true);
 	self->deadtime = 0;

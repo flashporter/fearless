@@ -8,6 +8,7 @@ struct URLStream_load_env {
 	URLRequest *request;
 	As3Bytes *data;
 	URLStream *self_;
+	int32_t id;
 };
 static void URLStream_fn1(URLStream_load_env *_penv);
 static Any URLStream_fn1_thunk(void *_penv, int argc, const Any *argv);
@@ -28,7 +29,7 @@ static const As3GcRef URLStream_gcRefs[] = {
 	{(uint16_t)offsetof(URLStream, _listeners), 1},
 	{(uint16_t)offsetof(URLStream, _dispatchTarget), 1},
 	{(uint16_t)offsetof(URLStream, _bytes), 0},
-	{(uint16_t)offsetof(URLStream, endian), 0},
+	{(uint16_t)offsetof(URLStream, _endian), 0},
 };
 const As3Class URLStream_class = {
 	"URLStream", &EventDispatcher_class, (void *(*)(void))URLStream_new,
@@ -49,6 +50,20 @@ URLStream *URLStream_new(void)
 	return self;
 }
 
+const char *URLStream_get_endian(URLStream *self)
+{
+	AS3_SELF(self);
+	return self->_endian;
+	return NULL;
+}
+
+void URLStream_set_endian(URLStream *self, const char *value)
+{
+	AS3_SELF(self);
+	AS3_STORE_FIELD(const char *, self, self->_endian, value);
+	AS3_STORE_WB(const char *, AS3_NN(As3Bytes *, self->_bytes)->endian, value);
+}
+
 void URLStream_ctor(URLStream *self)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
@@ -63,9 +78,11 @@ void URLStream_load(URLStream *self, URLRequest *request)
 	_env->request = request;
 	_env->data = NULL;
 	_env->self_ = NULL;
+	_env->id = 0;
 	/* the file whole and binary: a text read stops at a NUL byte and changes what is not UTF-8 */
 	AS3_STORE_WB(As3Bytes *, _env->data, (((URLLoader_inited ? (void)0 : URLLoader_static_init()), URLLoader_isLocal(AS3_NN(URLRequest *, _env->request)->url)) ? NativeFile_readBytes(AS3_NN(URLRequest *, _env->request)->url) : NULL));
 	AS3_STORE_WB(URLStream *, _env->self_, self);
+	_env->id = ++self->_loading;
 	(TimerQueue_inited ? (void)0 : TimerQueue_static_init()), TimerQueue_add(any_fn4(_env, (void *)URLStream_fn1, URLStream_fn1_thunk, 0), 0, List_new(), false);
 }
 
@@ -106,6 +123,7 @@ int32_t URLStream_readInt(URLStream *self)
 void URLStream_close(URLStream *self)
 {
 	AS3_SELF(self);
+	self->_loading++;
 	self->connected = false;
 }
 
@@ -113,8 +131,9 @@ void URLStream_close(URLStream *self)
 void URLStream_fields(URLStream *self)
 {
 	AS3_STORE_FIELD(As3Bytes *, self, self->_bytes, As3Bytes_new());
+	AS3_STORE_FIELD(const char *, self, self->_endian, "bigEndian");
+	self->_loading = 0;
 	self->connected = false;
-	AS3_STORE_FIELD(const char *, self, self->endian, "bigEndian");
 	self->objectEncoding = 3;
 }
 
@@ -132,14 +151,21 @@ static void URLStream_fn1(URLStream_load_env *_penv)
 	(void)_penv;
 	URLStream *self = _penv->self;
 	(void)self;
+	if (_penv->id != AS3_NN(URLStream *, _penv->self_)->_loading) {
+		return;
+	}
 	if (_penv->data == NULL) {
 		V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", AS3_NN(URLRequest *, _penv->request)->url), 2032));
 		return;
 	}
 	AS3_STORE_WB(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes, _penv->data);
+	AS3_STORE_WB(const char *, AS3_NN(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes)->endian, AS3_NN(URLStream *, _penv->self_)->_endian);
 	AS3_NN(As3Bytes *, AS3_NN(URLStream *, _penv->self_)->_bytes)->position = 0;
 	AS3_NN(URLStream *, _penv->self_)->connected = true;
 	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_OPEN, false, false));
+	if (_penv->id != AS3_NN(URLStream *, _penv->self_)->_loading) {
+		return;
+	}
 	V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_COMPLETE, false, false));
 }
 

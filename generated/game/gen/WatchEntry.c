@@ -29,19 +29,23 @@ WatchEntry *WatchEntry_new(Number param1, Number param2, Number param3, Any para
 
 void WatchEntry_ctor(WatchEntry *self, Number param1, Number param2, Number param3, Any param4, const char *param5, const char *param6)
 {
+	WatchEntry *_t1;
+	WatchEntry *_t2;
+	WatchEntry *_t3;
+	WatchEntry *_t4;
 	/* super() */ (void)0;
 	self->editing = false;
 	AS3_STORE_WB_ANY(self->object, param4);
 	AS3_STORE_FIELD(const char *, self, self->field, param5);
 	AS3_STORE_FIELD(const char *, self, self->custom, param6);
-	AS3_STORE_FIELD(TextFormat *, self, self->_whiteText, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
-	AS3_STORE_FIELD(TextFormat *, self, self->_blackText, TextFormat_new("Courier", any_num(12), any_num(0), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
-	AS3_STORE_FIELD(TextField *, self, self->nameDisplay, TextField_new());
+	_t1 = self, AS3_STORE_FIELD(TextFormat *, AS3_NN(WatchEntry *, _t1), AS3_NN(WatchEntry *, _t1)->_whiteText, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t2 = self, AS3_STORE_FIELD(TextFormat *, AS3_NN(WatchEntry *, _t2), AS3_NN(WatchEntry *, _t2)->_blackText, TextFormat_new("Courier", any_num(12), any_num(0), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t3 = self, AS3_STORE_FIELD(TextField *, AS3_NN(WatchEntry *, _t3), AS3_NN(WatchEntry *, _t3)->nameDisplay, TextField_new());
 	AS3_NN(TextField *, self->nameDisplay)->y = param1;
 	TextField_set_multiline(self->nameDisplay, false);
 	AS3_NN(TextField *, self->nameDisplay)->selectable = true;
 	TextField_set_defaultTextFormat(self->nameDisplay, self->_whiteText);
-	AS3_STORE_FIELD(TextField *, self, self->valueDisplay, TextField_new());
+	_t4 = self, AS3_STORE_FIELD(TextField *, AS3_NN(WatchEntry *, _t4), AS3_NN(WatchEntry *, _t4)->valueDisplay, TextField_new());
 	AS3_NN(TextField *, self->valueDisplay)->y = param1;
 	V_DisplayObject_set_height(self->valueDisplay, 15);
 	TextField_set_multiline(self->valueDisplay, false);
@@ -93,11 +97,13 @@ void WatchEntry_updateWidth(WatchEntry *self, Number param1, Number param2)
 
 bool WatchEntry_updateValue(WatchEntry *self)
 {
+	TextField *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	if (self->editing) {
 		return false;
 	}
-	TextField_set_text(self->valueDisplay, any_to_str(dyn_index_in(NULL, self->object, any_str(self->field))));
+	_t1 = self->valueDisplay, TextField_set_text(_t1, (_t2 = any_to_str(dyn_index_in(NULL, self->object, any_str(self->field)))));
 	return true;
 	return false;
 }
@@ -126,8 +132,10 @@ void WatchEntry_onKeyUp(WatchEntry *self, KeyboardEvent *param1)
 
 void WatchEntry_cancel(WatchEntry *self)
 {
+	TextField *_t1;
+	const char *_t2;
 	AS3_SELF(self);
-	TextField_set_text(self->valueDisplay, any_to_str(self->oldValue));
+	_t1 = self->valueDisplay, TextField_set_text(_t1, (_t2 = any_to_str(self->oldValue)));
 	WatchEntry_doneEditing((WatchEntry *)self);
 }
 

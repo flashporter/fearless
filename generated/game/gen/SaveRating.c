@@ -72,7 +72,7 @@ Number SaveRating_validateValue(SaveRating *self, Any param1)
 	AS3_SELF(self);
 	_loc3_ = 0;
 	_loc2_ = any_to_num(param1);
-	if (isnan(_loc2_)) {
+	if (isnan((Number)_loc2_)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("Invalid value for rating \"", self->_name, "\"."))));
 		return NAN;
 	}

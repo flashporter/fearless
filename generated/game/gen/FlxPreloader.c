@@ -144,6 +144,7 @@ void FlxPreloader_ctor(FlxPreloader *self)
 	RegExp *volatile re = NULL;
 	TextFormat *volatile format = NULL;
 	TextField *volatile textField = NULL;
+	const void *_t2;
 	tmp = NULL;
 	re = NULL;
 	format = NULL;
@@ -168,8 +169,8 @@ void FlxPreloader_ctor(FlxPreloader *self)
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
 			Error *E = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)E;
-			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
-			FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)E));
+			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), any_str(""));
+			_t2 = &FlxG_class, FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)E));
 		}
 		else
 			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
@@ -206,13 +207,14 @@ void FlxPreloader_ctor(FlxPreloader *self)
 void FlxPreloader_loadExternals(FlxPreloader *self, Any param1, As3List *param2, As3List *param3)
 {
 	uint32_t _loc4_ = 0;
+	FlxPreloader *_t1;
 	AS3_SELF(self);
 	_loc4_ = 0;
 	self->extdone = false;
 	AS3_STORE_WB_ANY(self->extobj, param1);
 	AS3_STORE_FIELD(As3List *, self, self->extvars, param2);
 	AS3_STORE_FIELD(As3List *, self, self->extload, List_new());
-	AS3_STORE_FIELD(LoaderMax *, self, self->extqueue, LoaderMax_new(any_obj(Dict_of(1, "onComplete", any_fn(self, (void *)FlxPreloader__extloaded)))));
+	_t1 = self, AS3_STORE_FIELD(LoaderMax *, AS3_NN(FlxPreloader *, _t1), AS3_NN(FlxPreloader *, _t1)->extqueue, LoaderMax_new(any_obj(Dict_of(1, "onComplete", any_fn(self, (void *)FlxPreloader__extloaded)))));
 	_loc4_ = 0;
 	while (_loc4_ < AS3_NN(As3List *, self->extvars)->length) {
 		List_push(AS3_NN(As3List *, self->extload), any_obj(ImageLoader_new(List_get(param3, (int32_t)(_loc4_)), any_obj(NULL))));
@@ -293,12 +295,24 @@ void FlxPreloader_create(FlxPreloader *self)
 	Bitmap *_loc1_ = NULL;
 	Number _loc2_ = NAN;
 	Bitmap *_loc3_ = NULL;
+	FlxPreloader *_t1;
+	FlxPreloader *_t2;
+	FlxPreloader *_t3;
+	TextField *_t4;
+	TextFormat *_t5;
+	TextField *_t6;
+	FlxPreloader *_t7;
+	FlxPreloader *_t8;
+	FlxPreloader *_t9;
+	FlxPreloader *_t10;
+	FlxPreloader *_t11;
+	FlxPreloader *_t12;
 	AS3_SELF(self);
 	self->_min = 0;
 	if (!FlxG_debug) {
 		self->_min = AS3_UINT((self->minDisplayTime * 1000));
 	}
-	AS3_STORE_FIELD(Sprite *, self, self->_buffer, Sprite_new());
+	_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(FlxPreloader *, _t1), AS3_NN(FlxPreloader *, _t1)->_buffer, Sprite_new());
 	AS3_NN(Sprite *, self->_buffer)->scaleX = 2;
 	AS3_NN(Sprite *, self->_buffer)->scaleY = 2;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_buffer);
@@ -309,31 +323,31 @@ void FlxPreloader_create(FlxPreloader *self)
 	AS3_NN(Bitmap *, _loc1_)->scaleX = _loc2_;
 	AS3_NN(Bitmap *, _loc1_)->scaleY = _loc2_;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc1_);
-	AS3_STORE_FIELD(Bitmap *, self, self->_bmpBar, Bitmap_new(BitmapData_new(1, AS3_INT((4 * _loc2_)), false, 16052955), "auto", false));
+	_t2 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxPreloader *, _t2), AS3_NN(FlxPreloader *, _t2)->_bmpBar, Bitmap_new(BitmapData_new(1, AS3_INT((4 * _loc2_)), false, 16052955), "auto", false));
 	AS3_NN(Bitmap *, self->_bmpBar)->x = (4 * _loc2_);
 	AS3_NN(Bitmap *, self->_bmpBar)->y = (self->_height - (8 * _loc2_));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_bmpBar);
-	AS3_STORE_FIELD(TextField *, self, self->_text, TextField_new());
-	TextField_set_defaultTextFormat(self->_text, TextFormat_new("system", any_num(8), any_num(16052955), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t3 = self, AS3_STORE_FIELD(TextField *, AS3_NN(FlxPreloader *, _t3), AS3_NN(FlxPreloader *, _t3)->_text, TextField_new());
+	_t4 = self->_text, TextField_set_defaultTextFormat(_t4, (_t5 = TextFormat_new("system", any_num(8), any_num(16052955), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	AS3_NN(TextField *, self->_text)->embedFonts = true;
 	AS3_NN(TextField *, self->_text)->selectable = false;
 	TextField_set_multiline(self->_text, false);
-	AS3_NN(TextField *, self->_text)->scaleX = (AS3_NN(TextField *, self->_text)->scaleY = _loc2_);
+	_t6 = self->_text, AS3_NN(TextField *, _t6)->scaleX = (AS3_NN(TextField *, self->_text)->scaleY = _loc2_);
 	AS3_NN(TextField *, self->_text)->x = ((-1) * _loc2_);
 	AS3_NN(TextField *, self->_text)->y = (AS3_NN(Bitmap *, self->_bmpBar)->y - (13 * _loc2_));
 	V_DisplayObject_set_width(self->_text, 160);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_text);
-	AS3_STORE_FIELD(Bitmap *, self, self->_tinno, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgAnna, 0, NULL), &Bitmap_class));
-	AS3_STORE_FIELD(BitmapData *, self, self->_inno, BitmapData_new(60, 60, true, 4294967295));
-	AS3_STORE_FIELD(Rectangle *, self, self->rinno, Rectangle_alloc(0, 0, 60, 60));
-	AS3_STORE_FIELD(Point *, self, self->pzero, Point_alloc(0, 0));
+	_t7 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxPreloader *, _t7), AS3_NN(FlxPreloader *, _t7)->_tinno, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgAnna, 0, NULL), &Bitmap_class));
+	_t8 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxPreloader *, _t8), AS3_NN(FlxPreloader *, _t8)->_inno, BitmapData_new(60, 60, true, 4294967295));
+	_t9 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(FlxPreloader *, _t9), AS3_NN(FlxPreloader *, _t9)->rinno, Rectangle_alloc(0, 0, 60, 60));
+	_t10 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxPreloader *, _t10), AS3_NN(FlxPreloader *, _t10)->pzero, Point_alloc(0, 0));
 	BitmapData_copyPixels((BitmapData *)self->_inno, (const BitmapData *)AS3_NN(Bitmap *, self->_tinno)->bitmapData, (*self->rinno), (*self->pzero), false);
 	_loc3_ = Bitmap_new(self->_inno, "auto", false);
 	AS3_NN(Bitmap *, _loc3_)->x = (((Number)((self->_width - V_DisplayObject_get_width(_loc3_))) / 4) - 32);
 	AS3_NN(Bitmap *, _loc3_)->y = (((Number)((self->_height - V_DisplayObject_get_height(_loc3_))) / 2) - 20);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc3_);
-	AS3_STORE_FIELD(Bitmap *, self, self->_tanna, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgInnomin, 0, NULL), &Bitmap_class));
-	AS3_STORE_FIELD(BitmapData *, self, self->_anna, BitmapData_new(32, 64, true, 4294967295));
+	_t11 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxPreloader *, _t11), AS3_NN(FlxPreloader *, _t11)->_tanna, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgInnomin, 0, NULL), &Bitmap_class));
+	_t12 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxPreloader *, _t12), AS3_NN(FlxPreloader *, _t12)->_anna, BitmapData_new(32, 64, true, 4294967295));
 	self->rinno->x = 320;
 	BitmapData_copyPixels((BitmapData *)self->_anna, (const BitmapData *)AS3_NN(Bitmap *, self->_tanna)->bitmapData, (*self->rinno), (*self->pzero), false);
 	_loc3_ = Bitmap_new(self->_anna, "auto", false);
@@ -356,10 +370,11 @@ void FlxPreloader_destroy(FlxPreloader *self)
 void FlxPreloader_update(FlxPreloader *self, Number param1)
 {
 	uint32_t _loc2_ = 0;
-	Number _t1;
+	TextField *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	_loc2_ = 0;
-	_t1 = ((int64_t)self->fct + 1), self->fct = AS3_UINT(_t1), _t1;
+	self->fct = (uint32_t)(((int64_t)self->fct + 1));
 	if (as3_mod(self->fct, 3) == 0) {
 		_loc2_ = AS3_UINT(((Number)self->fct / 3));
 		self->rinno->x = (60 * (as3_mod(_loc2_, 8)));
@@ -378,7 +393,7 @@ void FlxPreloader_update(FlxPreloader *self, Number param1)
 	} else if (self->ldpercent >= 1) {
 		TextField_set_text(self->_text, "loaded 100% - please wait.");
 	} else {
-		TextField_set_text(self->_text, AS3_CAT("loading... ", as3_num_str(as3_floor((self->ldpercent * 100))), "%"));
+		_t1 = self->_text, TextField_set_text(_t1, (_t2 = AS3_CAT("loading... ", as3_num_str(as3_floor((self->ldpercent * 100))), "%")));
 	}
 	TextField_setTextFormat((TextField *)self->_text, TextField_get_defaultTextFormat(self->_text), (-1), (-1));
 	if (!self->mochiWait && (param1 > 0.9)) {

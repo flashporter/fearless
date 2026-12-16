@@ -88,11 +88,12 @@ Loader *BitmapLoader_createLoader(BitmapLoader *self)
 {
 	Loader *_loc1_ = NULL;
 	URLRequest *_loc2_ = NULL;
+	URLRequest *_t1;
 	AS3_SELF(self);
 	_loc1_ = Loader_new();
 	_loc2_ = URLRequest_new(self->_url);
 	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, _loc2_), AS3_NN(URLRequest *, _loc2_)->method, URLRequestMethod_GET);
-	AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _loc2_)->data, any_str(as3_num_toString(BitmapLoader__cacheSeed, 10)));
+	_t1 = _loc2_, AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _t1)->data, any_str(as3_num_toString(BitmapLoader__cacheSeed, 10)));
 	Loader_load((Loader *)_loc1_, _loc2_, any_obj(BitmapLoader_LOADER_CONTEXT));
 	return _loc1_;
 	return NULL;
@@ -127,13 +128,14 @@ void BitmapLoader_disposeLoader(BitmapLoader *self)
 
 void BitmapLoader_load(BitmapLoader *self)
 {
+	BitmapLoader *_t1;
 	AS3_SELF(self);
 	if (!(as3_str_truthy(self->_url)) || as3_streq(self->_url, "")) {
 		BitmapLoader_onLoadComplete((BitmapLoader *)self, NULL);
 		return;
 	}
 	BitmapLoader_disposeLoader((BitmapLoader *)self);
-	AS3_STORE_FIELD(Loader *, self, self->_loader, BitmapLoader_createLoader((BitmapLoader *)self));
+	_t1 = self, AS3_STORE_FIELD(Loader *, AS3_NN(BitmapLoader *, _t1), AS3_NN(BitmapLoader *, _t1)->_loader, BitmapLoader_createLoader((BitmapLoader *)self));
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), Event_COMPLETE, any_fn(self, (void *)BitmapLoader_onLoadComplete), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_loader), IOErrorEvent_IO_ERROR, any_fn(self, (void *)BitmapLoader_onLoadComplete), false, 0, false);
 }

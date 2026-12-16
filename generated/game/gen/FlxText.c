@@ -85,13 +85,16 @@ FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, const char *
 void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, const char *param4, bool param5)
 {
 	TextFormat *_loc6_ = NULL;
+	FlxText *_t1;
+	TextField *_t2;
+	uint32_t _t3;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self, param3, 1, 0, false, NULL);
 	if (param4 == NULL) {
 		param4 = "";
 	}
-	AS3_STORE_FIELD(TextField *, self, self->_textField, TextField_new());
-	V_DisplayObject_set_width(self->_textField, (Number)((self->_tboxwidth = param3)));
+	_t1 = self, AS3_STORE_FIELD(TextField *, AS3_NN(FlxText *, _t1), AS3_NN(FlxText *, _t1)->_textField, TextField_new());
+	_t2 = self->_textField, V_DisplayObject_set_width(_t2, (Number)((_t3 = (self->_tboxwidth = param3))));
 	AS3_NN(TextField *, self->_textField)->embedFonts = param5;
 	AS3_NN(TextField *, self->_textField)->selectable = false;
 	AS3_NN(TextField *, self->_textField)->sharpness = 100;
@@ -122,6 +125,7 @@ void FlxText_destroy(FlxText *self)
 FlxText *FlxText_setFormat(FlxText *self, const char *param1, Number param2, uint32_t param3, const char *param4, uint32_t param5, uint32_t param6, bool param7)
 {
 	TextFormat *_loc8_ = NULL;
+	Number _t1;
 	AS3_SELF(self);
 	if (param1 == NULL) {
 		param1 = "";
@@ -140,7 +144,7 @@ FlxText *FlxText_setFormat(FlxText *self, const char *param1, Number param2, uin
 	TextField_set_defaultTextFormat(self->_textField, _loc8_);
 	TextField_setTextFormat((TextField *)self->_textField, _loc8_, (-1), (-1));
 	if (param7) {
-		self->width = (V_DisplayObject_set_width(self->_textField, (TextField_get_textWidth(self->_textField) + 5)), (TextField_get_textWidth(self->_textField) + 5));
+		self->width = (V_DisplayObject_set_width(self->_textField, (_t1 = (TextField_get_textWidth(self->_textField) + 5))), _t1);
 	}
 	self->_shadow = param5;
 	self->_regen = true;

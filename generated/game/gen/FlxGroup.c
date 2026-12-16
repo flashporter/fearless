@@ -36,8 +36,9 @@ FlxGroup *FlxGroup_new(uint32_t param1)
 
 void FlxGroup_ctor(FlxGroup *self, uint32_t param1)
 {
+	FlxGroup *_t1;
 	SUPER(FlxBasic_ctor((FlxBasic *)self));
-	AS3_STORE_FIELD(As3List *, self, self->members, List_new());
+	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FlxGroup *, _t1), AS3_NN(FlxGroup *, _t1)->members, List_new());
 	self->length = 0;
 	self->_maxSize = param1;
 	self->_marker = 0;
@@ -122,6 +123,7 @@ void FlxGroup_set_maxSize(FlxGroup *self, uint32_t param1)
 	uint32_t _loc4_ = 0;
 	As3List *_t1;
 	uint32_t _t2;
+	FlxGroup *_t3;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	self->_maxSize = param1;
@@ -139,7 +141,7 @@ void FlxGroup_set_maxSize(FlxGroup *self, uint32_t param1)
 			V_FlxBasic_destroy(_loc2_);
 		}
 	}
-	self->length = (Number)(List_setLength(self->members, self->_maxSize, ANY_UNDEF));
+	_t3 = self, AS3_NN(FlxGroup *, _t3)->length = (Number)(List_setLength(self->members, self->_maxSize, ANY_UNDEF));
 }
 
 FlxBasic *FlxGroup_add(FlxGroup *self, FlxBasic *param1)
@@ -451,8 +453,9 @@ FlxBasic *FlxGroup_getRandom(FlxGroup *self, uint32_t param1, uint32_t param2)
 
 void FlxGroup_clear(FlxGroup *self)
 {
+	FlxGroup *_t1;
 	AS3_SELF(self);
-	self->length = (Number)(List_setLength(self->members, 0, ANY_UNDEF));
+	_t1 = self, AS3_NN(FlxGroup *, _t1)->length = (Number)(List_setLength(self->members, 0, ANY_UNDEF));
 }
 
 void FlxGroup_kill(FlxGroup *self)

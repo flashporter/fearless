@@ -281,6 +281,8 @@ As3List *API_get_saveGroups(void)
 void API_connect(DisplayObject *param1, const char *param2, const char *param3, const char *param4)
 {
 	uint32_t _loc5_ = 0;
+	APIConnection *_t1;
+	APIConnection *_t2;
 	_loc5_ = 0;
 	(APIEventDispatcher_inited ? (void)0 : APIEventDispatcher_static_init()), APIEventDispatcher_set_globalDispatcher((EventDispatcher *)API__dispatcher);
 	Security_loadPolicyFile("http://apifiles.ngfiles.com/crossdomain.xml");
@@ -305,9 +307,9 @@ void API_connect(DisplayObject *param1, const char *param2, const char *param3, 
 	AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->apiId, param2);
 	_loc5_ = AS3_UINT(as3_str_indexOf(AS3_NN(const char *, param2), ":", 0));
 	if ((int64_t)_loc5_ != (int64_t)(-1)) {
-		AS3_NN(APIConnection *, API__connection)->trackerId = AS3_UINT(as3_str_num(as3_str_substring(AS3_NN(const char *, param2), 0, (Number)(_loc5_))));
+		_t1 = API__connection, AS3_NN(APIConnection *, _t1)->trackerId = AS3_UINT(as3_str_num(as3_str_substring(AS3_NN(const char *, param2), 0, (Number)(_loc5_))));
 	} else {
-		AS3_NN(APIConnection *, API__connection)->trackerId = AS3_UINT(as3_str_num(param2));
+		_t2 = API__connection, AS3_NN(APIConnection *, _t2)->trackerId = AS3_UINT(as3_str_num(param2));
 	}
 	if (!(AS3_NN(APIConnection *, API__connection)->trackerId != 0)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logError(LIST(any_str(AS3_CAT("Invalid API ID: ", param2))));
@@ -413,7 +415,7 @@ void API_onConnect(APIEvent *param1)
 		APIConnection_reset((APIConnection *)API__connection);
 		return;
 	}
-	API__movieName = any_coerce_str((dyn_bool_site(&_dx24, &API_class, _loc2_, "movieName") ? dyn_get_site(&_dx23, &API_class, _loc2_, "movieName") : any_str("")));
+	API__movieName = any_coerce_str((dyn_bool_site(&_dx23, &API_class, _loc2_, "movieName") ? dyn_get_site(&_dx24, &API_class, _loc2_, "movieName") : any_str("")));
 	(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str("Connecting to the Newgrounds API Gateway..."), any_str(AS3_CAT("----- ", any_to_str(dyn_get_site(&_dx25, &API_class, _loc2_, "movie_name")), " -----"))));
 	if (as3_streq(API__debugMode, API_DEBUG_MODE_NEW_VERSION)) {
 		dyn_set_site(&_dx26, &API_class, _loc2_, "movie_version", any_str("Debug Mode"));
@@ -961,6 +963,7 @@ bool API_saveLocal(const char *volatile param1, Any volatile param2)
 	Any _t2;
 	const char *_t3;
 	SharedObject *_t4;
+	Any _t5;
 	sharedObject = NULL;
 	sharedObjectName = NULL;
 	saveId = param1;
@@ -975,7 +978,7 @@ bool API_saveLocal(const char *volatile param1, Any volatile param2)
 				_t2 = API__sharedObjects, _t3 = saveId, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(sharedObjectName, NULL, false)), dyn_index_set_in(&API_class, _t2, any_str(_t3), any_obj(_t4));
 			}
 			sharedObject = AS3_ANY_TO(SharedObject *, dyn_index_in(&API_class, API__sharedObjects, any_str(saveId)), &SharedObject_class);
-			dyn_set_site(&_dx88, &API_class, AS3_NN(SharedObject *, sharedObject)->data, "data", any_str(API_encodeData(saveData)));
+			_t5 = AS3_NN(SharedObject *, sharedObject)->data, dyn_set_site(&_dx88, &API_class, _t5, "data", any_str(API_encodeData(saveData)));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
@@ -1058,6 +1061,7 @@ const char *API_encodeData(Any param1)
 
 Any API_decodeData(const char *volatile param1)
 {
+	Any _t2;
 	if (!(APIConnection_assertInitialized((APIConnection *)API__connection))) {
 		return any_obj(NULL);
 	}
@@ -1066,7 +1070,7 @@ Any API_decodeData(const char *volatile param1)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			{ Any _ret = com_newgrounds_encoders_json_JSON_decode(((RC4_inited ? (void)0 : RC4_static_init()), RC4_decrypt(param1, AS3_NN(APIConnection *, API__connection)->encryptionKey)));
+			{ Any _ret = ((_t2 = com_newgrounds_encoders_json_JSON_decode(((RC4_inited ? (void)0 : RC4_static_init()), RC4_decrypt(param1, AS3_NN(APIConnection *, API__connection)->encryptionKey)))), any_is_null(_t2) ? ANY_NULL : _t2);
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();

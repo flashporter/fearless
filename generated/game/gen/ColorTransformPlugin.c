@@ -64,6 +64,19 @@ bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, An
 	ColorTransform *_loc5_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	ColorTransform *_t2;
+	ColorTransform *_t3;
+	ColorTransform *_t4;
+	ColorTransform *_t5;
+	ColorTransform *_t6;
+	ColorTransform *_t7;
+	ColorTransform *_t8;
+	ColorTransform *_t9;
+	ColorTransform *_t10;
+	ColorTransform *_t11;
+	ColorTransform *_t12;
+	ColorTransform *_t13;
+	ColorTransform *_t14;
 	AS3_SELF(self);
 	_loc4_ = NULL;
 	_loc6_ = NULL;
@@ -83,24 +96,24 @@ bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, An
 		_loc6_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc6_, "tint") || as3_streq(_loc6_, "color")) {
 			if (!any_is_null(dyn_index_in(NULL, param2, any_str(_loc6_)))) {
-				ColorTransform_set_color(_loc5_, AS3_UINT(AS3_INT(any_to_num(dyn_index_in(NULL, param2, any_str(_loc6_))))));
+				_t2 = _loc5_, ColorTransform_set_color(_t2, AS3_UINT(AS3_INT(any_to_num(dyn_index_in(NULL, param2, any_str(_loc6_))))));
 			}
 		} else if (!(((as3_streq(_loc6_, "tintAmount") || as3_streq(_loc6_, "exposure")) || as3_streq(_loc6_, "brightness")))) {
 			dyn_index_set_in(NULL, any_raw(_loc5_), any_str(_loc6_), dyn_index_in(NULL, param2, any_str(_loc6_)));
 		}
 	}
-	if (!(isnan(any_to_num(dyn_get_site(&_dx1, NULL, param2, "tintAmount"))))) {
+	if (!(isnan((Number)(any_to_num(dyn_get_site(&_dx1, NULL, param2, "tintAmount")))))) {
 		_loc7_ = ((Number)(any_to_num(dyn_get_site(&_dx2, NULL, param2, "tintAmount"))) / ((1 - ((Number)(((_loc5_->redMultiplier + _loc5_->greenMultiplier) + _loc5_->blueMultiplier)) / 3))));
 		_loc5_->redOffset *= _loc7_;
 		_loc5_->greenOffset *= _loc7_;
 		_loc5_->blueOffset *= _loc7_;
-		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = (1 - any_to_num(dyn_get_site(&_dx3, NULL, param2, "tintAmount")))));
-	} else if (!(isnan(any_to_num(dyn_get_site(&_dx4, NULL, param2, "exposure"))))) {
-		_loc5_->redOffset = (_loc5_->greenOffset = (_loc5_->blueOffset = (255 * ((any_to_num(dyn_get_site(&_dx5, NULL, param2, "exposure")) - 1)))));
-		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = 1));
-	} else if (!(isnan(any_to_num(dyn_get_site(&_dx6, NULL, param2, "brightness"))))) {
-		_loc5_->redOffset = (_loc5_->greenOffset = (_loc5_->blueOffset = Math_max(0, (((any_to_num(dyn_get_site(&_dx7, NULL, param2, "brightness")) - 1)) * 255))));
-		_loc5_->redMultiplier = (_loc5_->greenMultiplier = (_loc5_->blueMultiplier = (1 - Math_abs((any_to_num(dyn_get_site(&_dx8, NULL, param2, "brightness")) - 1)))));
+		_t3 = _loc5_, _t3->redMultiplier = ((_t4 = _loc5_, _t4->greenMultiplier = (_loc5_->blueMultiplier = (1 - any_to_num(dyn_get_site(&_dx3, NULL, param2, "tintAmount"))))));
+	} else if (!(isnan((Number)(any_to_num(dyn_get_site(&_dx4, NULL, param2, "exposure")))))) {
+		_t5 = _loc5_, _t5->redOffset = ((_t6 = _loc5_, _t6->greenOffset = (_loc5_->blueOffset = (255 * ((any_to_num(dyn_get_site(&_dx5, NULL, param2, "exposure")) - 1))))));
+		_t7 = _loc5_, _t7->redMultiplier = ((_t8 = _loc5_, _t8->greenMultiplier = (_loc5_->blueMultiplier = 1)));
+	} else if (!(isnan((Number)(any_to_num(dyn_get_site(&_dx6, NULL, param2, "brightness")))))) {
+		_t9 = _loc5_, _t9->redOffset = ((_t10 = _loc5_, _t10->greenOffset = ((_t11 = _loc5_, _t11->blueOffset = Math_max(0, (((any_to_num(dyn_get_site(&_dx7, NULL, param2, "brightness")) - 1)) * 255))))));
+		_t12 = _loc5_, _t12->redMultiplier = ((_t13 = _loc5_, _t13->greenMultiplier = ((_t14 = _loc5_, _t14->blueMultiplier = (1 - Math_abs((any_to_num(dyn_get_site(&_dx8, NULL, param2, "brightness")) - 1)))))));
 	}
 	TintPlugin_init((TintPlugin *)self, _loc4_, _loc5_);
 	return true;

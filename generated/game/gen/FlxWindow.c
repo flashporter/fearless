@@ -111,36 +111,47 @@ FlxWindow *FlxWindow_new(const char *param1, Number param2, Number param3, bool 
 
 void FlxWindow_ctor(FlxWindow *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
+	FlxWindow *_t1;
+	FlxWindow *_t2;
+	FlxWindow *_t3;
+	FlxWindow *_t4;
+	FlxWindow *_t5;
+	FlxWindow *_t6;
+	FlxWindow *_t7;
+	FlxWindow *_t8;
+	TextField *_t9;
+	TextFormat *_t10;
+	FlxWindow *_t11;
 	AS3_STORE_FIELD(const void *, self, self->ImgHandle, &FlxWindow_ImgHandle_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	self->_width = AS3_UINT(param2);
 	self->_height = AS3_UINT(param3);
 	AS3_STORE_FIELD(Rectangle *, self, self->_bounds, param5);
-	AS3_STORE_FIELD(Point *, self, self->minSize, Point_alloc(50, 30));
+	_t1 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxWindow *, _t1), AS3_NN(FlxWindow *, _t1)->minSize, Point_alloc(50, 30));
 	if (self->_bounds != NULL) {
-		AS3_STORE_FIELD(Point *, self, self->maxSize, Point_alloc(self->_bounds->width, self->_bounds->height));
+		_t2 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxWindow *, _t2), AS3_NN(FlxWindow *, _t2)->maxSize, Point_alloc(self->_bounds->width, self->_bounds->height));
 	} else {
-		AS3_STORE_FIELD(Point *, self, self->maxSize, Point_alloc(1.7976931348623157e+308, 1.7976931348623157e+308));
+		_t3 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxWindow *, _t3), AS3_NN(FlxWindow *, _t3)->maxSize, Point_alloc(1.7976931348623157e+308, 1.7976931348623157e+308));
 	}
-	AS3_STORE_FIELD(Point *, self, self->_drag, Point_alloc(0, 0));
+	_t4 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxWindow *, _t4), AS3_NN(FlxWindow *, _t4)->_drag, Point_alloc(0, 0));
 	self->_resizable = param4;
-	AS3_STORE_FIELD(Bitmap *, self, self->_shadow, Bitmap_new(BitmapData_new(1, 2, true, 4278190080u), "auto", false));
+	_t5 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxWindow *, _t5), AS3_NN(FlxWindow *, _t5)->_shadow, Bitmap_new(BitmapData_new(1, 2, true, 4278190080u), "auto", false));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_shadow);
-	AS3_STORE_FIELD(Bitmap *, self, self->_background, Bitmap_new(BitmapData_new(1, 1, true, param6), "auto", false));
+	_t6 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxWindow *, _t6), AS3_NN(FlxWindow *, _t6)->_background, Bitmap_new(BitmapData_new(1, 1, true, param6), "auto", false));
 	AS3_NN(Bitmap *, self->_background)->y = 15;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_background);
-	AS3_STORE_FIELD(Bitmap *, self, self->_header, Bitmap_new(BitmapData_new(1, 15, true, param7), "auto", false));
+	_t7 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxWindow *, _t7), AS3_NN(FlxWindow *, _t7)->_header, Bitmap_new(BitmapData_new(1, 15, true, param7), "auto", false));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_header);
-	AS3_STORE_FIELD(TextField *, self, self->_title, TextField_new());
+	_t8 = self, AS3_STORE_FIELD(TextField *, AS3_NN(FlxWindow *, _t8), AS3_NN(FlxWindow *, _t8)->_title, TextField_new());
 	AS3_NN(TextField *, self->_title)->x = 2;
 	V_DisplayObject_set_height(self->_title, 16);
 	AS3_NN(TextField *, self->_title)->selectable = false;
 	TextField_set_multiline(self->_title, false);
-	TextField_set_defaultTextFormat(self->_title, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t9 = self->_title, TextField_set_defaultTextFormat(_t9, (_t10 = TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	TextField_set_text(self->_title, param1);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_title);
 	if (self->_resizable) {
-		AS3_STORE_FIELD(Bitmap *, self, self->_handle, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgHandle, 0, NULL), &Bitmap_class));
+		_t11 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxWindow *, _t11), AS3_NN(FlxWindow *, _t11)->_handle, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgHandle, 0, NULL), &Bitmap_class));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_handle);
 	}
 	if (((int64_t)self->_width != (int64_t)0) || ((int64_t)self->_height != (int64_t)0)) {
@@ -201,6 +212,7 @@ void FlxWindow_init(FlxWindow *self, Event *param1)
 
 void FlxWindow_onMouseMove(FlxWindow *self, MouseEvent *param1)
 {
+	FlxWindow *_t1;
 	AS3_SELF(self);
 	if (self->_dragging) {
 		self->_overHeader = true;
@@ -214,7 +226,7 @@ void FlxWindow_onMouseMove(FlxWindow *self, MouseEvent *param1)
 			self->_overHandle = ((DisplayObject_get_mouseX((DisplayObject *)self) >= (self->_width - V_DisplayObject_get_width(self->_handle))) && (DisplayObject_get_mouseY((DisplayObject *)self) >= (self->_height - V_DisplayObject_get_height(self->_handle))));
 		}
 	} else {
-		self->_overHandle = (self->_overHeader = false);
+		_t1 = self, AS3_NN(FlxWindow *, _t1)->_overHandle = (self->_overHeader = false);
 	}
 	FlxWindow_updateGUI((FlxWindow *)self);
 }
@@ -251,9 +263,13 @@ void FlxWindow_bound(FlxWindow *self)
 
 void FlxWindow_updateSize(FlxWindow *self)
 {
+	FlxWindow *_t1;
+	Number _t2;
+	FlxWindow *_t3;
+	Number _t4;
 	AS3_SELF(self);
-	self->_width = AS3_UINT(FlxU_bound((Number)(self->_width), self->minSize->x, self->maxSize->x));
-	self->_height = AS3_UINT(FlxU_bound((Number)(self->_height), self->minSize->y, self->maxSize->y));
+	_t1 = self, (_t2 = FlxU_bound((Number)(self->_width), self->minSize->x, self->maxSize->x), AS3_NN(FlxWindow *, _t1)->_width = AS3_UINT(_t2), _t2);
+	_t3 = self, (_t4 = FlxU_bound((Number)(self->_height), self->minSize->y, self->maxSize->y), AS3_NN(FlxWindow *, _t3)->_height = AS3_UINT(_t4), _t4);
 	AS3_NN(Bitmap *, self->_header)->scaleX = (Number)(self->_width);
 	AS3_NN(Bitmap *, self->_background)->scaleX = (Number)(self->_width);
 	AS3_NN(Bitmap *, self->_background)->scaleY = (Number)(((int64_t)self->_height - 15));

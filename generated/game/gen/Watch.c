@@ -117,16 +117,19 @@ Watch *Watch_new(const char *param1, Number param2, Number param3, bool param4, 
 
 void Watch_ctor(Watch *self, const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
 {
+	Watch *_t1;
+	Watch *_t2;
+	Watch *_t3;
 	SUPER(FlxWindow_ctor((FlxWindow *)self, param1, param2, param3, param4, param5, param6, param7));
-	AS3_STORE_FIELD(Sprite *, self, self->_names, Sprite_new());
+	_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(Watch *, _t1), AS3_NN(Watch *, _t1)->_names, Sprite_new());
 	AS3_NN(Sprite *, self->_names)->x = 2;
 	AS3_NN(Sprite *, self->_names)->y = 15;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_names);
-	AS3_STORE_FIELD(Sprite *, self, self->_values, Sprite_new());
+	_t2 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(Watch *, _t2), AS3_NN(Watch *, _t2)->_values, Sprite_new());
 	AS3_NN(Sprite *, self->_values)->x = 2;
 	AS3_NN(Sprite *, self->_values)->y = 15;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_values);
-	AS3_STORE_FIELD(As3List *, self, self->_watching, List_new());
+	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(Watch *, _t3), AS3_NN(Watch *, _t3)->_watching, List_new());
 	self->editing = false;
 	Watch_removeAll((Watch *)self);
 }

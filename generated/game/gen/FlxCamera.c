@@ -69,6 +69,15 @@ FlxCamera *FlxCamera_new(int32_t param1, int32_t param2, int32_t param3, int32_t
 
 void FlxCamera_ctor(FlxCamera *self, int32_t param1, int32_t param2, int32_t param3, int32_t param4, Number param5)
 {
+	FlxCamera *_t1;
+	FlxCamera *_t2;
+	FlxCamera *_t3;
+	FlxCamera *_t4;
+	FlxCamera *_t5;
+	FlxCamera *_t6;
+	FlxCamera *_t7;
+	FlxCamera *_t8;
+	FlxCamera *_t9;
 	SUPER(FlxBasic_ctor((FlxBasic *)self));
 	self->x = param1;
 	self->y = param2;
@@ -76,27 +85,27 @@ void FlxCamera_ctor(FlxCamera *self, int32_t param1, int32_t param2, int32_t par
 	self->height = AS3_UINT(param4);
 	AS3_STORE_FIELD(FlxObject *, self, self->target, NULL);
 	AS3_STORE_FIELD(FlxRect *, self, self->deadzone, NULL);
-	AS3_STORE_FIELD(FlxPoint *, self, self->scroll, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxPoint *, self, self->_point, FlxPoint_new(0, 0));
+	_t1 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxCamera *, _t1), AS3_NN(FlxCamera *, _t1)->scroll, FlxPoint_new(0, 0));
+	_t2 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxCamera *, _t2), AS3_NN(FlxCamera *, _t2)->_point, FlxPoint_new(0, 0));
 	AS3_STORE_FIELD(FlxRect *, self, self->bounds, NULL);
-	AS3_STORE_FIELD(FlxSprite *, self, self->screen, FlxSprite_new(0, 0, NULL));
+	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(FlxCamera *, _t3), AS3_NN(FlxCamera *, _t3)->screen, FlxSprite_new(0, 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->screen, self->width, self->height, 0, true, NULL);
 	FlxSprite_setOriginToCorner((FlxSprite *)self->screen);
 	AS3_STORE_FIELD(BitmapData *, self, self->buffer, FlxSprite_get_pixels(self->screen));
 	self->bgColor = FlxG_get_bgColor();
 	self->_color = 16777215;
-	AS3_STORE_FIELD(Bitmap *, self, self->_flashBitmap, Bitmap_new(self->buffer, "auto", false));
+	_t4 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxCamera *, _t4), AS3_NN(FlxCamera *, _t4)->_flashBitmap, Bitmap_new(self->buffer, "auto", false));
 	AS3_NN(Bitmap *, self->_flashBitmap)->x = ((-(Number)self->width) * 0.5);
 	AS3_NN(Bitmap *, self->_flashBitmap)->y = ((-(Number)self->height) * 0.5);
-	AS3_STORE_FIELD(Sprite *, self, self->_flashSprite, Sprite_new());
+	_t5 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(FlxCamera *, _t5), AS3_NN(FlxCamera *, _t5)->_flashSprite, Sprite_new());
 	FlxCamera_set_zoom(self, param5);
 	self->_flashOffsetX = ((self->width * 0.5) * FlxCamera_get_zoom(self));
 	self->_flashOffsetY = ((self->height * 0.5) * FlxCamera_get_zoom(self));
 	AS3_NN(Sprite *, self->_flashSprite)->x = (self->x + self->_flashOffsetX);
 	AS3_NN(Sprite *, self->_flashSprite)->y = (self->y + self->_flashOffsetY);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_flashSprite, (DisplayObject *)self->_flashBitmap);
-	AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, Rectangle_alloc(0, 0, (Number)(self->width), (Number)(self->height)));
-	AS3_STORE_FIELD(Point *, self, self->_flashPoint, Point_alloc(0, 0));
+	_t6 = self, AS3_STORE_FIELD(Rectangle *, AS3_NN(FlxCamera *, _t6), AS3_NN(FlxCamera *, _t6)->_flashRect, Rectangle_alloc(0, 0, (Number)(self->width), (Number)(self->height)));
+	_t7 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxCamera *, _t7), AS3_NN(FlxCamera *, _t7)->_flashPoint, Point_alloc(0, 0));
 	self->_fxFlashColor = 0;
 	self->_fxFlashDuration = 0;
 	AS3_STORE_WB_ANY(self->_fxFlashComplete, any_obj(NULL));
@@ -108,9 +117,9 @@ void FlxCamera_ctor(FlxCamera *self, int32_t param1, int32_t param2, int32_t par
 	self->_fxShakeIntensity = 0;
 	self->_fxShakeDuration = 0;
 	AS3_STORE_WB_ANY(self->_fxShakeComplete, any_obj(NULL));
-	AS3_STORE_FIELD(FlxPoint *, self, self->_fxShakeOffset, FlxPoint_new(0, 0));
+	_t8 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxCamera *, _t8), AS3_NN(FlxCamera *, _t8)->_fxShakeOffset, FlxPoint_new(0, 0));
 	self->_fxShakeDirection = 0;
-	AS3_STORE_FIELD(BitmapData *, self, self->_fill, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 0));
+	_t9 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(FlxCamera *, _t9), AS3_NN(FlxCamera *, _t9)->_fill, BitmapData_new((int32_t)(self->width), (int32_t)(self->height), true, 0));
 }
 
 void FlxCamera_destroy(FlxCamera *self)
@@ -138,6 +147,8 @@ void FlxCamera_update(FlxCamera *self)
 	Number _loc1_ = NAN;
 	Number _loc2_ = NAN;
 	Number _loc3_ = NAN;
+	FlxPoint *_t1;
+	FlxPoint *_t2;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NAN;
@@ -204,10 +215,10 @@ void FlxCamera_update(FlxCamera *self)
 			}
 		} else {
 			if ((self->_fxShakeDirection == FlxCamera_SHAKE_BOTH_AXES) || (self->_fxShakeDirection == FlxCamera_SHAKE_HORIZONTAL_ONLY)) {
-				AS3_NN(FlxPoint *, self->_fxShakeOffset)->x = ((((((FlxG_random() * self->_fxShakeIntensity) * self->width) * 2) - (self->_fxShakeIntensity * self->width))) * self->_zoom);
+				_t1 = self->_fxShakeOffset, AS3_NN(FlxPoint *, _t1)->x = ((((((FlxG_random() * self->_fxShakeIntensity) * self->width) * 2) - (self->_fxShakeIntensity * self->width))) * self->_zoom);
 			}
 			if ((self->_fxShakeDirection == FlxCamera_SHAKE_BOTH_AXES) || (self->_fxShakeDirection == FlxCamera_SHAKE_VERTICAL_ONLY)) {
-				AS3_NN(FlxPoint *, self->_fxShakeOffset)->y = ((((((FlxG_random() * self->_fxShakeIntensity) * self->height) * 2) - (self->_fxShakeIntensity * self->height))) * self->_zoom);
+				_t2 = self->_fxShakeOffset, AS3_NN(FlxPoint *, _t2)->y = ((((((FlxG_random() * self->_fxShakeIntensity) * self->height) * 2) - (self->_fxShakeIntensity * self->height))) * self->_zoom);
 			}
 		}
 	}
@@ -220,6 +231,9 @@ void FlxCamera_follow(FlxCamera *self, FlxObject *param1, uint32_t param2)
 	Number _loc5_ = NAN;
 	int _s1;
 	uint32_t _t2;
+	FlxCamera *_t3;
+	FlxCamera *_t4;
+	FlxCamera *_t5;
 	AS3_SELF(self);
 	_loc3_ = NAN;
 	_loc4_ = NAN;
@@ -231,15 +245,15 @@ void FlxCamera_follow(FlxCamera *self, FlxObject *param1, uint32_t param2)
 	case 0:
 		_loc4_ = ((Number)self->width / 8);
 		_loc5_ = ((Number)self->height / 3);
-		AS3_STORE_FIELD(FlxRect *, self, self->deadzone, FlxRect_new(((Number)((self->width - _loc4_)) / 2), (((Number)((self->height - _loc5_)) / 2) - (_loc5_ * 0.25)), _loc4_, _loc5_));
+		_t3 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t3), AS3_NN(FlxCamera *, _t3)->deadzone, FlxRect_new(((Number)((self->width - _loc4_)) / 2), (((Number)((self->height - _loc5_)) / 2) - (_loc5_ * 0.25)), _loc4_, _loc5_));
 		break;
 	case 1:
 		_loc3_ = ((Number)(FlxU_max((Number)(self->width), (Number)(self->height))) / 4);
-		AS3_STORE_FIELD(FlxRect *, self, self->deadzone, FlxRect_new(((Number)((self->width - _loc3_)) / 2), ((Number)((self->height - _loc3_)) / 2), _loc3_, _loc3_));
+		_t4 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t4), AS3_NN(FlxCamera *, _t4)->deadzone, FlxRect_new(((Number)((self->width - _loc3_)) / 2), ((Number)((self->height - _loc3_)) / 2), _loc3_, _loc3_));
 		break;
 	case 2:
 		_loc3_ = ((Number)(FlxU_max((Number)(self->width), (Number)(self->height))) / 8);
-		AS3_STORE_FIELD(FlxRect *, self, self->deadzone, FlxRect_new(((Number)((self->width - _loc3_)) / 2), ((Number)((self->height - _loc3_)) / 2), _loc3_, _loc3_));
+		_t5 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t5), AS3_NN(FlxCamera *, _t5)->deadzone, FlxRect_new(((Number)((self->width - _loc3_)) / 2), ((Number)((self->height - _loc3_)) / 2), _loc3_, _loc3_));
 		break;
 	case 3:
 	case 4:
@@ -258,9 +272,10 @@ void FlxCamera_focusOn(FlxCamera *self, FlxPoint *param1)
 
 void FlxCamera_setBounds(FlxCamera *self, Number param1, Number param2, Number param3, Number param4, bool param5)
 {
+	FlxCamera *_t1;
 	AS3_SELF(self);
 	if (self->bounds == NULL) {
-		AS3_STORE_FIELD(FlxRect *, self, self->bounds, FlxRect_new(0, 0, 0, 0));
+		_t1 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t1), AS3_NN(FlxCamera *, _t1)->bounds, FlxRect_new(0, 0, 0, 0));
 	}
 	FlxRect_make((FlxRect *)self->bounds, param1, param2, param3, param4);
 	if (param5) {
@@ -333,12 +348,14 @@ void FlxCamera_stopFX(FlxCamera *self)
 
 FlxCamera *FlxCamera_copyFrom(FlxCamera *self, FlxCamera *param1)
 {
+	FlxCamera *_t1;
+	FlxCamera *_t2;
 	AS3_SELF(self);
 	if (AS3_NN(FlxCamera *, param1)->bounds == NULL) {
 		AS3_STORE_FIELD(FlxRect *, self, self->bounds, NULL);
 	} else {
 		if (self->bounds == NULL) {
-			AS3_STORE_FIELD(FlxRect *, self, self->bounds, FlxRect_new(0, 0, 0, 0));
+			_t1 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t1), AS3_NN(FlxCamera *, _t1)->bounds, FlxRect_new(0, 0, 0, 0));
 		}
 		FlxRect_copyFrom((FlxRect *)self->bounds, AS3_NN(FlxCamera *, param1)->bounds);
 	}
@@ -348,7 +365,7 @@ FlxCamera *FlxCamera_copyFrom(FlxCamera *self, FlxCamera *param1)
 			AS3_STORE_FIELD(FlxRect *, self, self->deadzone, NULL);
 		} else {
 			if (self->deadzone == NULL) {
-				AS3_STORE_FIELD(FlxRect *, self, self->deadzone, FlxRect_new(0, 0, 0, 0));
+				_t2 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(FlxCamera *, _t2), AS3_NN(FlxCamera *, _t2)->deadzone, FlxRect_new(0, 0, 0, 0));
 			}
 			FlxRect_copyFrom((FlxRect *)self->deadzone, AS3_NN(FlxCamera *, param1)->deadzone);
 		}

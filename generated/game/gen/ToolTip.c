@@ -38,10 +38,13 @@ ToolTip *ToolTip_new(void)
 
 void ToolTip_ctor(ToolTip *self)
 {
+	ToolTip *_t1;
+	ToolTip *_t2;
+	ToolTip *_t3;
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 2));
-	AS3_STORE_FIELD(FlxPoint *, self, self->mpos, FlxPoint_new(0, 0));
-	AS3_STORE_FIELD(FlxText *, self, self->tip, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
-	AS3_STORE_FIELD(FlxText *, self, self->tip2, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
+	_t1 = self, AS3_STORE_FIELD(FlxPoint *, AS3_NN(ToolTip *, _t1), AS3_NN(ToolTip *, _t1)->mpos, FlxPoint_new(0, 0));
+	_t2 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(ToolTip *, _t2), AS3_NN(ToolTip *, _t2)->tip, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
+	_t3 = self, AS3_STORE_FIELD(FlxText *, AS3_NN(ToolTip *, _t3), AS3_NN(ToolTip *, _t3)->tip2, FlxText_setFormat((FlxText *)(FlxText_new(0, 0, 350, NULL, true)), NULL, 8, 16777215, NULL, 0, 0, false));
 	ToolTip_Reset((ToolTip *)self);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->tip);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->tip2);
