@@ -134,6 +134,7 @@ static const As3GcRef Core_mStripe_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mStripe, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_mStripe, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_mStripe, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_mStripe, _clipBd), 0},
 	{(uint16_t)offsetof(Core_mStripe, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_mStripe, _ct), 0},
 	{(uint16_t)offsetof(Core_mStripe, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_mStripe_class = {
 	"Core_mStripe", &BitmapAsset_class, (void *(*)(void))Core_mStripe_new,
 	.gvt = &Core_mStripe_gvt,
 	.gcRefs = Core_mStripe_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_mStripe *Core_mStripe_new(void)

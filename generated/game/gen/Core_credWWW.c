@@ -134,6 +134,7 @@ static const As3GcRef Core_credWWW_gcRefs[] = {
 	{(uint16_t)offsetof(Core_credWWW, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_credWWW, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_credWWW, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_credWWW, _clipBd), 0},
 	{(uint16_t)offsetof(Core_credWWW, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_credWWW, _ct), 0},
 	{(uint16_t)offsetof(Core_credWWW, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_credWWW_class = {
 	"Core_credWWW", &BitmapAsset_class, (void *(*)(void))Core_credWWW_new,
 	.gvt = &Core_credWWW_gvt,
 	.gcRefs = Core_credWWW_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_credWWW *Core_credWWW_new(void)

@@ -134,6 +134,7 @@ static const As3GcRef Core_mHouse_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mHouse, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_mHouse, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_mHouse, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_mHouse, _clipBd), 0},
 	{(uint16_t)offsetof(Core_mHouse, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_mHouse, _ct), 0},
 	{(uint16_t)offsetof(Core_mHouse, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_mHouse_class = {
 	"Core_mHouse", &BitmapAsset_class, (void *(*)(void))Core_mHouse_new,
 	.gvt = &Core_mHouse_gvt,
 	.gcRefs = Core_mHouse_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_mHouse *Core_mHouse_new(void)

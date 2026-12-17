@@ -134,6 +134,7 @@ static const As3GcRef Core_bPause_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bPause, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_bPause, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bPause, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_bPause, _clipBd), 0},
 	{(uint16_t)offsetof(Core_bPause, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bPause, _ct), 0},
 	{(uint16_t)offsetof(Core_bPause, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_bPause_class = {
 	"Core_bPause", &BitmapAsset_class, (void *(*)(void))Core_bPause_new,
 	.gvt = &Core_bPause_gvt,
 	.gcRefs = Core_bPause_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_bPause *Core_bPause_new(void)

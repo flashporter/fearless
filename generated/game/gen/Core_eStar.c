@@ -134,6 +134,7 @@ static const As3GcRef Core_eStar_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eStar, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_eStar, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_eStar, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_eStar, _clipBd), 0},
 	{(uint16_t)offsetof(Core_eStar, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eStar, _ct), 0},
 	{(uint16_t)offsetof(Core_eStar, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_eStar_class = {
 	"Core_eStar", &BitmapAsset_class, (void *(*)(void))Core_eStar_new,
 	.gvt = &Core_eStar_gvt,
 	.gcRefs = Core_eStar_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_eStar *Core_eStar_new(void)

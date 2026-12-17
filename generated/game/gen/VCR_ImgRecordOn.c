@@ -134,6 +134,7 @@ static const As3GcRef VCR_ImgRecordOn_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgRecordOn, opaqueBackground), 1},
 	{(uint16_t)offsetof(VCR_ImgRecordOn, accessibilityProperties), 1},
 	{(uint16_t)offsetof(VCR_ImgRecordOn, scale9Grid), 0},
+	{(uint16_t)offsetof(VCR_ImgRecordOn, _clipBd), 0},
 	{(uint16_t)offsetof(VCR_ImgRecordOn, _cacheBd), 0},
 	{(uint16_t)offsetof(VCR_ImgRecordOn, _ct), 0},
 	{(uint16_t)offsetof(VCR_ImgRecordOn, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class VCR_ImgRecordOn_class = {
 	"VCR_ImgRecordOn", &BitmapAsset_class, (void *(*)(void))VCR_ImgRecordOn_new,
 	.gvt = &VCR_ImgRecordOn_gvt,
 	.gcRefs = VCR_ImgRecordOn_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 VCR_ImgRecordOn *VCR_ImgRecordOn_new(void)

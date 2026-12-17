@@ -134,6 +134,7 @@ static const As3GcRef Core_eSpark_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eSpark, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_eSpark, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_eSpark, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_eSpark, _clipBd), 0},
 	{(uint16_t)offsetof(Core_eSpark, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eSpark, _ct), 0},
 	{(uint16_t)offsetof(Core_eSpark, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_eSpark_class = {
 	"Core_eSpark", &BitmapAsset_class, (void *(*)(void))Core_eSpark_new,
 	.gvt = &Core_eSpark_gvt,
 	.gcRefs = Core_eSpark_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_eSpark *Core_eSpark_new(void)

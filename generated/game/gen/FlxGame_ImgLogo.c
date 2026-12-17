@@ -134,6 +134,7 @@ static const As3GcRef FlxGame_ImgLogo_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgLogo, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, _clipBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, _ct), 0},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class FlxGame_ImgLogo_class = {
 	"FlxGame_ImgLogo", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgLogo_new,
 	.gvt = &FlxGame_ImgLogo_gvt,
 	.gcRefs = FlxGame_ImgLogo_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 FlxGame_ImgLogo *FlxGame_ImgLogo_new(void)

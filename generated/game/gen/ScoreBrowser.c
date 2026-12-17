@@ -94,6 +94,7 @@ static const As3GcRef ScoreBrowser_gcRefs[] = {
 	{(uint16_t)offsetof(ScoreBrowser, opaqueBackground), 1},
 	{(uint16_t)offsetof(ScoreBrowser, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ScoreBrowser, scale9Grid), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _clipBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _cacheBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _ct), 0},
 	{(uint16_t)offsetof(ScoreBrowser, focusRect), 1},
@@ -128,7 +129,7 @@ const As3Class ScoreBrowser_class = {
 	"ScoreBrowser", &MovieClip_class, (void *(*)(void))ScoreBrowser_new,
 	.gvt = &ScoreBrowser_gvt,
 	.gcRefs = ScoreBrowser_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 };
 
 ScoreBrowser *ScoreBrowser_new(void)

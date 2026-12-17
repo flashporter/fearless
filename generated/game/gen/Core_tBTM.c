@@ -134,6 +134,7 @@ static const As3GcRef Core_tBTM_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tBTM, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_tBTM, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tBTM, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tBTM, _clipBd), 0},
 	{(uint16_t)offsetof(Core_tBTM, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tBTM, _ct), 0},
 	{(uint16_t)offsetof(Core_tBTM, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_tBTM_class = {
 	"Core_tBTM", &BitmapAsset_class, (void *(*)(void))Core_tBTM_new,
 	.gvt = &Core_tBTM_gvt,
 	.gcRefs = Core_tBTM_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_tBTM *Core_tBTM_new(void)

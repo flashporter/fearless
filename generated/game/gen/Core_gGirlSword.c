@@ -134,6 +134,7 @@ static const As3GcRef Core_gGirlSword_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gGirlSword, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_gGirlSword, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gGirlSword, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gGirlSword, _clipBd), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, _ct), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_gGirlSword_class = {
 	"Core_gGirlSword", &BitmapAsset_class, (void *(*)(void))Core_gGirlSword_new,
 	.gvt = &Core_gGirlSword_gvt,
 	.gcRefs = Core_gGirlSword_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_gGirlSword *Core_gGirlSword_new(void)

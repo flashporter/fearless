@@ -134,6 +134,7 @@ static const As3GcRef Core_gDot_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gDot, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_gDot, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gDot, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gDot, _clipBd), 0},
 	{(uint16_t)offsetof(Core_gDot, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gDot, _ct), 0},
 	{(uint16_t)offsetof(Core_gDot, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_gDot_class = {
 	"Core_gDot", &BitmapAsset_class, (void *(*)(void))Core_gDot_new,
 	.gvt = &Core_gDot_gvt,
 	.gcRefs = Core_gDot_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_gDot *Core_gDot_new(void)

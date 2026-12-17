@@ -68,6 +68,7 @@ static const As3GcRef FlxWindow_gcRefs[] = {
 	{(uint16_t)offsetof(FlxWindow, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxWindow, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxWindow, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxWindow, _clipBd), 0},
 	{(uint16_t)offsetof(FlxWindow, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxWindow, _ct), 0},
 	{(uint16_t)offsetof(FlxWindow, focusRect), 1},
@@ -91,7 +92,7 @@ const As3Class FlxWindow_class = {
 	"FlxWindow", &Sprite_class, NULL,
 	.gvt = &FlxWindow_gvt,
 	.gcRefs = FlxWindow_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 32,
 };
 
 FlxWindow *FlxWindow_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)

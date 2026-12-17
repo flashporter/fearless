@@ -134,6 +134,7 @@ static const As3GcRef Core_bRetro_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bRetro, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_bRetro, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bRetro, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_bRetro, _clipBd), 0},
 	{(uint16_t)offsetof(Core_bRetro, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bRetro, _ct), 0},
 	{(uint16_t)offsetof(Core_bRetro, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_bRetro_class = {
 	"Core_bRetro", &BitmapAsset_class, (void *(*)(void))Core_bRetro_new,
 	.gvt = &Core_bRetro_gvt,
 	.gcRefs = Core_bRetro_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_bRetro *Core_bRetro_new(void)

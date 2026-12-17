@@ -134,6 +134,7 @@ static const As3GcRef Core_bf1_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bf1, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_bf1, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bf1, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_bf1, _clipBd), 0},
 	{(uint16_t)offsetof(Core_bf1, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bf1, _ct), 0},
 	{(uint16_t)offsetof(Core_bf1, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_bf1_class = {
 	"Core_bf1", &BitmapAsset_class, (void *(*)(void))Core_bf1_new,
 	.gvt = &Core_bf1_gvt,
 	.gcRefs = Core_bf1_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_bf1 *Core_bf1_new(void)

@@ -134,6 +134,7 @@ static const As3GcRef Core_gBigSword_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBigSword, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_gBigSword, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gBigSword, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gBigSword, _clipBd), 0},
 	{(uint16_t)offsetof(Core_gBigSword, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gBigSword, _ct), 0},
 	{(uint16_t)offsetof(Core_gBigSword, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_gBigSword_class = {
 	"Core_gBigSword", &BitmapAsset_class, (void *(*)(void))Core_gBigSword_new,
 	.gvt = &Core_gBigSword_gvt,
 	.gcRefs = Core_gBigSword_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_gBigSword *Core_gBigSword_new(void)

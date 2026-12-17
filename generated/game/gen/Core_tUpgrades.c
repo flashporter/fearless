@@ -134,6 +134,7 @@ static const As3GcRef Core_tUpgrades_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tUpgrades, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_tUpgrades, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tUpgrades, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, _clipBd), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, _ct), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_tUpgrades_class = {
 	"Core_tUpgrades", &BitmapAsset_class, (void *(*)(void))Core_tUpgrades_new,
 	.gvt = &Core_tUpgrades_gvt,
 	.gcRefs = Core_tUpgrades_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_tUpgrades *Core_tUpgrades_new(void)

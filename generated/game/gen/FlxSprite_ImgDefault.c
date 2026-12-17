@@ -134,6 +134,7 @@ static const As3GcRef FlxSprite_ImgDefault_gcRefs[] = {
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, _clipBd), 0},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, _ct), 0},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class FlxSprite_ImgDefault_class = {
 	"FlxSprite_ImgDefault", &BitmapAsset_class, (void *(*)(void))FlxSprite_ImgDefault_new,
 	.gvt = &FlxSprite_ImgDefault_gvt,
 	.gcRefs = FlxSprite_ImgDefault_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 FlxSprite_ImgDefault *FlxSprite_ImgDefault_new(void)

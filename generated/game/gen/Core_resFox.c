@@ -134,6 +134,7 @@ static const As3GcRef Core_resFox_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resFox, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_resFox, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_resFox, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_resFox, _clipBd), 0},
 	{(uint16_t)offsetof(Core_resFox, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resFox, _ct), 0},
 	{(uint16_t)offsetof(Core_resFox, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_resFox_class = {
 	"Core_resFox", &BitmapAsset_class, (void *(*)(void))Core_resFox_new,
 	.gvt = &Core_resFox_gvt,
 	.gcRefs = Core_resFox_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_resFox *Core_resFox_new(void)

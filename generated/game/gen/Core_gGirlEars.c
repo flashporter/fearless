@@ -134,6 +134,7 @@ static const As3GcRef Core_gGirlEars_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gGirlEars, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_gGirlEars, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gGirlEars, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gGirlEars, _clipBd), 0},
 	{(uint16_t)offsetof(Core_gGirlEars, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gGirlEars, _ct), 0},
 	{(uint16_t)offsetof(Core_gGirlEars, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_gGirlEars_class = {
 	"Core_gGirlEars", &BitmapAsset_class, (void *(*)(void))Core_gGirlEars_new,
 	.gvt = &Core_gGirlEars_gvt,
 	.gcRefs = Core_gGirlEars_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_gGirlEars *Core_gGirlEars_new(void)

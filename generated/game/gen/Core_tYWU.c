@@ -134,6 +134,7 @@ static const As3GcRef Core_tYWU_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tYWU, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_tYWU, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tYWU, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tYWU, _clipBd), 0},
 	{(uint16_t)offsetof(Core_tYWU, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tYWU, _ct), 0},
 	{(uint16_t)offsetof(Core_tYWU, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_tYWU_class = {
 	"Core_tYWU", &BitmapAsset_class, (void *(*)(void))Core_tYWU_new,
 	.gvt = &Core_tYWU_gvt,
 	.gcRefs = Core_tYWU_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_tYWU *Core_tYWU_new(void)

@@ -134,6 +134,7 @@ static const As3GcRef Core_mTitle_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mTitle, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_mTitle, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_mTitle, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_mTitle, _clipBd), 0},
 	{(uint16_t)offsetof(Core_mTitle, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_mTitle, _ct), 0},
 	{(uint16_t)offsetof(Core_mTitle, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_mTitle_class = {
 	"Core_mTitle", &BitmapAsset_class, (void *(*)(void))Core_mTitle_new,
 	.gvt = &Core_mTitle_gvt,
 	.gcRefs = Core_mTitle_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_mTitle *Core_mTitle_new(void)

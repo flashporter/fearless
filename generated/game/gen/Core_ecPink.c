@@ -134,6 +134,7 @@ static const As3GcRef Core_ecPink_gcRefs[] = {
 	{(uint16_t)offsetof(Core_ecPink, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_ecPink, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_ecPink, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_ecPink, _clipBd), 0},
 	{(uint16_t)offsetof(Core_ecPink, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_ecPink, _ct), 0},
 	{(uint16_t)offsetof(Core_ecPink, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_ecPink_class = {
 	"Core_ecPink", &BitmapAsset_class, (void *(*)(void))Core_ecPink_new,
 	.gvt = &Core_ecPink_gvt,
 	.gcRefs = Core_ecPink_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_ecPink *Core_ecPink_new(void)

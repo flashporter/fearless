@@ -134,6 +134,7 @@ static const As3GcRef Core_gMedals_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gMedals, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_gMedals, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gMedals, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gMedals, _clipBd), 0},
 	{(uint16_t)offsetof(Core_gMedals, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gMedals, _ct), 0},
 	{(uint16_t)offsetof(Core_gMedals, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_gMedals_class = {
 	"Core_gMedals", &BitmapAsset_class, (void *(*)(void))Core_gMedals_new,
 	.gvt = &Core_gMedals_gvt,
 	.gcRefs = Core_gMedals_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_gMedals *Core_gMedals_new(void)

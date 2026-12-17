@@ -134,6 +134,7 @@ static const As3GcRef Core_tMark_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tMark, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_tMark, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tMark, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tMark, _clipBd), 0},
 	{(uint16_t)offsetof(Core_tMark, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tMark, _ct), 0},
 	{(uint16_t)offsetof(Core_tMark, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_tMark_class = {
 	"Core_tMark", &BitmapAsset_class, (void *(*)(void))Core_tMark_new,
 	.gvt = &Core_tMark_gvt,
 	.gcRefs = Core_tMark_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_tMark *Core_tMark_new(void)

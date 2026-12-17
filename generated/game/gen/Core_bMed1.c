@@ -134,6 +134,7 @@ static const As3GcRef Core_bMed1_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bMed1, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_bMed1, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bMed1, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_bMed1, _clipBd), 0},
 	{(uint16_t)offsetof(Core_bMed1, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bMed1, _ct), 0},
 	{(uint16_t)offsetof(Core_bMed1, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_bMed1_class = {
 	"Core_bMed1", &BitmapAsset_class, (void *(*)(void))Core_bMed1_new,
 	.gvt = &Core_bMed1_gvt,
 	.gcRefs = Core_bMed1_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_bMed1 *Core_bMed1_new(void)

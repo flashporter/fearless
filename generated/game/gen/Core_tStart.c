@@ -134,6 +134,7 @@ static const As3GcRef Core_tStart_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tStart, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_tStart, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tStart, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tStart, _clipBd), 0},
 	{(uint16_t)offsetof(Core_tStart, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tStart, _ct), 0},
 	{(uint16_t)offsetof(Core_tStart, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_tStart_class = {
 	"Core_tStart", &BitmapAsset_class, (void *(*)(void))Core_tStart_new,
 	.gvt = &Core_tStart_gvt,
 	.gcRefs = Core_tStart_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_tStart *Core_tStart_new(void)

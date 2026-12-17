@@ -134,6 +134,7 @@ static const As3GcRef Core_resClock_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resClock, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_resClock, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_resClock, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_resClock, _clipBd), 0},
 	{(uint16_t)offsetof(Core_resClock, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resClock, _ct), 0},
 	{(uint16_t)offsetof(Core_resClock, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_resClock_class = {
 	"Core_resClock", &BitmapAsset_class, (void *(*)(void))Core_resClock_new,
 	.gvt = &Core_resClock_gvt,
 	.gcRefs = Core_resClock_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_resClock *Core_resClock_new(void)

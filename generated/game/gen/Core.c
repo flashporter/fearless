@@ -239,6 +239,7 @@ static const As3GcRef Core_gcRefs[] = {
 	{(uint16_t)offsetof(Core, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core, scale9Grid), 0},
+	{(uint16_t)offsetof(Core, _clipBd), 0},
 	{(uint16_t)offsetof(Core, _cacheBd), 0},
 	{(uint16_t)offsetof(Core, _ct), 0},
 	{(uint16_t)offsetof(Core, focusRect), 1},
@@ -267,7 +268,7 @@ const As3Class Core_class = {
 	"Core", &FlxGame_class, (void *(*)(void))Core_new,
 	.gvt = &Core_gvt,
 	.gcRefs = Core_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 37,
 };
 
 Core *Core_new(void)

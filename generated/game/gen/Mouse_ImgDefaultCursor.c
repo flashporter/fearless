@@ -134,6 +134,7 @@ static const As3GcRef Mouse_ImgDefaultCursor_gcRefs[] = {
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, opaqueBackground), 1},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, scale9Grid), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _clipBd), 0},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _cacheBd), 0},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _ct), 0},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Mouse_ImgDefaultCursor_class = {
 	"Mouse_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))Mouse_ImgDefaultCursor_new,
 	.gvt = &Mouse_ImgDefaultCursor_gvt,
 	.gcRefs = Mouse_ImgDefaultCursor_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Mouse_ImgDefaultCursor *Mouse_ImgDefaultCursor_new(void)

@@ -134,6 +134,7 @@ static const As3GcRef FlxGame_PauseTxt_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_PauseTxt, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, _clipBd), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _ct), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class FlxGame_PauseTxt_class = {
 	"FlxGame_PauseTxt", &BitmapAsset_class, (void *(*)(void))FlxGame_PauseTxt_new,
 	.gvt = &FlxGame_PauseTxt_gvt,
 	.gcRefs = FlxGame_PauseTxt_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 FlxGame_PauseTxt *FlxGame_PauseTxt_new(void)

@@ -134,6 +134,7 @@ static const As3GcRef VCR_ImgFlixel_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgFlixel, opaqueBackground), 1},
 	{(uint16_t)offsetof(VCR_ImgFlixel, accessibilityProperties), 1},
 	{(uint16_t)offsetof(VCR_ImgFlixel, scale9Grid), 0},
+	{(uint16_t)offsetof(VCR_ImgFlixel, _clipBd), 0},
 	{(uint16_t)offsetof(VCR_ImgFlixel, _cacheBd), 0},
 	{(uint16_t)offsetof(VCR_ImgFlixel, _ct), 0},
 	{(uint16_t)offsetof(VCR_ImgFlixel, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class VCR_ImgFlixel_class = {
 	"VCR_ImgFlixel", &BitmapAsset_class, (void *(*)(void))VCR_ImgFlixel_new,
 	.gvt = &VCR_ImgFlixel_gvt,
 	.gcRefs = VCR_ImgFlixel_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 VCR_ImgFlixel *VCR_ImgFlixel_new(void)

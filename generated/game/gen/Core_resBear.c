@@ -134,6 +134,7 @@ static const As3GcRef Core_resBear_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resBear, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_resBear, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_resBear, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_resBear, _clipBd), 0},
 	{(uint16_t)offsetof(Core_resBear, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resBear, _ct), 0},
 	{(uint16_t)offsetof(Core_resBear, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_resBear_class = {
 	"Core_resBear", &BitmapAsset_class, (void *(*)(void))Core_resBear_new,
 	.gvt = &Core_resBear_gvt,
 	.gcRefs = Core_resBear_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_resBear *Core_resBear_new(void)

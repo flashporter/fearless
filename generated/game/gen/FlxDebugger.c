@@ -66,6 +66,7 @@ static const As3GcRef FlxDebugger_gcRefs[] = {
 	{(uint16_t)offsetof(FlxDebugger, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxDebugger, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxDebugger, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxDebugger, _clipBd), 0},
 	{(uint16_t)offsetof(FlxDebugger, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxDebugger, _ct), 0},
 	{(uint16_t)offsetof(FlxDebugger, focusRect), 1},
@@ -85,7 +86,7 @@ const As3Class FlxDebugger_class = {
 	"FlxDebugger", &Sprite_class, NULL,
 	.gvt = &FlxDebugger_gvt,
 	.gcRefs = FlxDebugger_gcRefs,
-	.gcRefCount = 27,
+	.gcRefCount = 28,
 };
 
 FlxDebugger *FlxDebugger_new(Number param1, Number param2)

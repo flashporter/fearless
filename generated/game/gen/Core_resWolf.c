@@ -134,6 +134,7 @@ static const As3GcRef Core_resWolf_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resWolf, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_resWolf, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_resWolf, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_resWolf, _clipBd), 0},
 	{(uint16_t)offsetof(Core_resWolf, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resWolf, _ct), 0},
 	{(uint16_t)offsetof(Core_resWolf, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_resWolf_class = {
 	"Core_resWolf", &BitmapAsset_class, (void *(*)(void))Core_resWolf_new,
 	.gvt = &Core_resWolf_gvt,
 	.gcRefs = Core_resWolf_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_resWolf *Core_resWolf_new(void)

@@ -134,6 +134,7 @@ static const As3GcRef Core_tUpBig_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tUpBig, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_tUpBig, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tUpBig, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_tUpBig, _clipBd), 0},
 	{(uint16_t)offsetof(Core_tUpBig, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tUpBig, _ct), 0},
 	{(uint16_t)offsetof(Core_tUpBig, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_tUpBig_class = {
 	"Core_tUpBig", &BitmapAsset_class, (void *(*)(void))Core_tUpBig_new,
 	.gvt = &Core_tUpBig_gvt,
 	.gcRefs = Core_tUpBig_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_tUpBig *Core_tUpBig_new(void)

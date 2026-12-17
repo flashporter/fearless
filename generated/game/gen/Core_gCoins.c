@@ -134,6 +134,7 @@ static const As3GcRef Core_gCoins_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gCoins, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_gCoins, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gCoins, scale9Grid), 0},
+	{(uint16_t)offsetof(Core_gCoins, _clipBd), 0},
 	{(uint16_t)offsetof(Core_gCoins, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gCoins, _ct), 0},
 	{(uint16_t)offsetof(Core_gCoins, bitmapData), 0},
@@ -146,7 +147,7 @@ const As3Class Core_gCoins_class = {
 	"Core_gCoins", &BitmapAsset_class, (void *(*)(void))Core_gCoins_new,
 	.gvt = &Core_gCoins_gvt,
 	.gcRefs = Core_gCoins_gcRefs,
-	.gcRefCount = 20,
+	.gcRefCount = 21,
 };
 
 Core_gCoins *Core_gCoins_new(void)
