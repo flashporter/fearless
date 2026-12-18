@@ -240,6 +240,7 @@ static const As3GcRef Core_gcRefs[] = {
 	{(uint16_t)offsetof(Core, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core, scale9Grid), 0},
 	{(uint16_t)offsetof(Core, _clipBd), 0},
+	{(uint16_t)offsetof(Core, _filterBd), 0},
 	{(uint16_t)offsetof(Core, _cacheBd), 0},
 	{(uint16_t)offsetof(Core, _ct), 0},
 	{(uint16_t)offsetof(Core, focusRect), 1},
@@ -268,7 +269,7 @@ const As3Class Core_class = {
 	"Core", &FlxGame_class, (void *(*)(void))Core_new,
 	.gvt = &Core_gvt,
 	.gcRefs = Core_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 38,
 };
 
 Core *Core_new(void)
@@ -298,19 +299,19 @@ void Core_ctor(Core *self)
 
 Number Core_Jumps(void)
 {
-	return any_to_num(dyn_index_in(&Core_class, any_obj(Core_jct), List_get(Core_Upgrades, 2)));
+	return any_to_num(List_index_in(&Core_class, Core_jct, List_get(Core_Upgrades, 2)));
 	return NAN;
 }
 
 Number Core_JumpHt(void)
 {
-	return any_to_num(dyn_index_in(&Core_class, any_obj(Core_jht), List_get(Core_Upgrades, 2)));
+	return any_to_num(List_index_in(&Core_class, Core_jht, List_get(Core_Upgrades, 2)));
 	return NAN;
 }
 
 Number Core_JumpRate(void)
 {
-	return any_to_num(dyn_index_in(&Core_class, any_obj(Core_jrt), List_get(Core_Upgrades, 2)));
+	return any_to_num(List_index_in(&Core_class, Core_jrt, List_get(Core_Upgrades, 2)));
 	return NAN;
 }
 
@@ -369,10 +370,10 @@ int32_t Core_GetValidSetKey(void)
 
 void Core_AwardMedal(uint32_t param1)
 {
-	if (any_to_bool(List_get(Core_Medals, (int32_t)(param1)))) {
+	if (any_to_bool(List_getU(Core_Medals, param1))) {
 		return;
 	}
-	List_set(Core_Medals, (int32_t)(param1), any_bool(true));
+	List_setU(Core_Medals, param1, any_bool(true));
 	MedalHUD_Award((MedalHUD *)Core_medhud, param1);
 	if (!(any_to_bool(List_get(Core_Medals, 3)))) {
 		Core_AwardMedal(3);
@@ -453,7 +454,7 @@ void Core_Save(void)
 
 void Core_Play(uint32_t param1, bool param2)
 {
-	dyn_callv_site(&_dx39, &Core_class, List_get(Core_sfx, (int32_t)(param1)), "play", 1, (Any[]){any_bool(param2)});
+	dyn_callv_site(&_dx39, &Core_class, List_getU(Core_sfx, param1), "play", 1, (Any[]){any_bool(param2)});
 }
 
 void Core_Init(void)
@@ -509,13 +510,13 @@ void Core_NGReport(void)
 		_loc2_ = 0;
 		_loc3_ = 0;
 		_loc1_ = 0;
-		while (_loc1_ < AS3_NN(As3List *, Core_Upgrades)->length) {
-			_loc2_ = AS3_UINT(any_to_num(any_add(any_num(_loc2_), List_get(Core_Upgrades, (int32_t)(_loc1_)))));
+		while (_loc1_ < List_length(AS3_NN(As3List *, Core_Upgrades))) {
+			_loc2_ = AS3_UINT(any_to_num(any_add(any_num(_loc2_), List_getU(Core_Upgrades, _loc1_))));
 			_loc1_++;
 		}
 		_loc1_ = 0;
-		while (_loc1_ < AS3_NN(As3List *, Core_Medals)->length) {
-			if (any_to_bool(List_get(Core_Medals, (int32_t)(_loc1_)))) {
+		while (_loc1_ < List_length(AS3_NN(As3List *, Core_Medals))) {
+			if (any_to_bool(List_getU(Core_Medals, _loc1_))) {
 				_loc3_++;
 			}
 			_loc1_++;

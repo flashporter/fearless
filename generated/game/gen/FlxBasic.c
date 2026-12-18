@@ -76,9 +76,9 @@ void FlxBasic_draw(FlxBasic *self)
 		AS3_STORE_FIELD(As3List *, self, self->cameras, FlxG_cameras);
 	}
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, self->cameras)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, self->cameras));
 	while (_loc2_ < _loc3_) {
-		_loc1_ = AS3_ITEM_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->cameras, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))), &FlxCamera_class);
+		_loc1_ = AS3_ANY_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc2_++, List_getU(_t1, _t2)), &FlxCamera_class);
 		++FlxBasic__VISIBLECOUNT;
 		if (FlxG_visualDebug && !self->ignoreDrawDebug) {
 			V_FlxBasic_drawDebug(self, _loc1_);

@@ -69,6 +69,7 @@ static const As3GcRef Perf_gcRefs[] = {
 	{(uint16_t)offsetof(Perf, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Perf, scale9Grid), 0},
 	{(uint16_t)offsetof(Perf, _clipBd), 0},
+	{(uint16_t)offsetof(Perf, _filterBd), 0},
 	{(uint16_t)offsetof(Perf, _cacheBd), 0},
 	{(uint16_t)offsetof(Perf, _ct), 0},
 	{(uint16_t)offsetof(Perf, focusRect), 1},
@@ -98,7 +99,7 @@ const As3Class Perf_class = {
 	"Perf", &FlxWindow_class, NULL,
 	.gvt = &Perf_gvt,
 	.gcRefs = Perf_gcRefs,
-	.gcRefCount = 38,
+	.gcRefCount = 39,
 };
 
 Perf *Perf_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
@@ -214,7 +215,7 @@ void Perf_update(Perf *self)
 		_loc6_ = 0;
 		_loc4_ = 0;
 		while (_loc4_ < self->_flashMarker) {
-			_loc6_ = any_to_num((_t3 = _loc6_, any_add(any_num(_t3), (_t1 = self->_flash, _t2 = _loc4_++, List_get(_t1, (int32_t)(_t2))))));
+			_loc6_ = any_to_num((_t3 = _loc6_, any_add(any_num(_t3), (_t1 = self->_flash, _t2 = _loc4_++, List_getU(_t1, _t2)))));
 		}
 		_loc6_ /= self->_flashMarker;
 		_loc5_ = AS3_CAT(_loc5_, AS3_CAT(as3_num_str(AS3_UINT(((Number)1 / (((Number)_loc6_ / 1000))))), "/", as3_num_str(FlxG_get_flashFramerate()), "fps\n"));
@@ -222,26 +223,26 @@ void Perf_update(Perf *self)
 		_loc7_ = 0;
 		_loc4_ = 0;
 		while (_loc4_ < self->_flixelUpdateMarker) {
-			_loc7_ = AS3_UINT(any_to_num((_t6 = _loc7_, any_add(any_num(_t6), (_t4 = self->_flixelUpdate, _t5 = _loc4_++, List_get(_t4, (int32_t)(_t5)))))));
+			_loc7_ = AS3_UINT(any_to_num((_t6 = _loc7_, any_add(any_num(_t6), (_t4 = self->_flixelUpdate, _t5 = _loc4_++, List_getU(_t4, _t5))))));
 		}
 		_loc8_ = 0;
 		_loc9_ = 0;
 		_loc4_ = 0;
 		while (_loc4_ < self->_objectMarker) {
-			_loc8_ = AS3_UINT(any_to_num(any_add(any_num(_loc8_), List_get(self->_activeObject, (int32_t)(_loc4_)))));
-			_loc11_ = AS3_UINT(any_to_num((_t9 = _loc11_, any_add(any_num(_t9), (_t7 = self->_visibleObject, _t8 = _loc4_++, List_get(_t7, (int32_t)(_t8)))))));
+			_loc8_ = AS3_UINT(any_to_num(any_add(any_num(_loc8_), List_getU(self->_activeObject, _loc4_))));
+			_loc11_ = AS3_UINT(any_to_num((_t9 = _loc11_, any_add(any_num(_t9), (_t7 = self->_visibleObject, _t8 = _loc4_++, List_getU(_t7, _t8))))));
 		}
 		_loc8_ = AS3_UINT(((Number)_loc8_ / self->_objectMarker));
 		_loc5_ = AS3_CAT(_loc5_, AS3_CAT("U:", as3_num_str(_loc8_), " ", as3_num_str(AS3_UINT(((Number)_loc7_ / self->_flixelDrawMarker))), "ms\n"));
 		_loc10_ = 0;
 		_loc4_ = 0;
 		while (_loc4_ < self->_flixelDrawMarker) {
-			_loc10_ = AS3_UINT(any_to_num((_t12 = _loc10_, any_add(any_num(_t12), (_t10 = self->_flixelDraw, _t11 = _loc4_++, List_get(_t10, (int32_t)(_t11)))))));
+			_loc10_ = AS3_UINT(any_to_num((_t12 = _loc10_, any_add(any_num(_t12), (_t10 = self->_flixelDraw, _t11 = _loc4_++, List_getU(_t10, _t11))))));
 		}
 		_loc11_ = 0;
 		_loc4_ = 0;
 		while (_loc4_ < self->_visibleObjectMarker) {
-			_loc11_ = AS3_UINT(any_to_num((_t15 = _loc11_, any_add(any_num(_t15), (_t13 = self->_visibleObject, _t14 = _loc4_++, List_get(_t13, (int32_t)(_t14)))))));
+			_loc11_ = AS3_UINT(any_to_num((_t15 = _loc11_, any_add(any_num(_t15), (_t13 = self->_visibleObject, _t14 = _loc4_++, List_getU(_t13, _t14))))));
 		}
 		_loc11_ = AS3_UINT(((Number)_loc11_ / self->_visibleObjectMarker));
 		_loc5_ = AS3_CAT(_loc5_, AS3_CAT("D:", as3_num_str(_loc11_), " ", as3_num_str(AS3_UINT(((Number)_loc10_ / self->_flixelDrawMarker))), "ms"));
@@ -261,7 +262,7 @@ void Perf_flixelUpdate(Perf *self, int32_t param1)
 	uint32_t _t2;
 	int32_t _t3;
 	AS3_SELF(self);
-	_t1 = self->_flixelUpdate, _t2 = self->_flixelUpdateMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	_t1 = self->_flixelUpdate, _t2 = self->_flixelUpdateMarker++, _t3 = param1, List_setU(_t1, _t2, any_num(_t3));
 }
 
 void Perf_flixelDraw(Perf *self, int32_t param1)
@@ -270,7 +271,7 @@ void Perf_flixelDraw(Perf *self, int32_t param1)
 	uint32_t _t2;
 	int32_t _t3;
 	AS3_SELF(self);
-	_t1 = self->_flixelDraw, _t2 = self->_flixelDrawMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	_t1 = self->_flixelDraw, _t2 = self->_flixelDrawMarker++, _t3 = param1, List_setU(_t1, _t2, any_num(_t3));
 }
 
 void Perf_flash(Perf *self, int32_t param1)
@@ -279,7 +280,7 @@ void Perf_flash(Perf *self, int32_t param1)
 	uint32_t _t2;
 	int32_t _t3;
 	AS3_SELF(self);
-	_t1 = self->_flash, _t2 = self->_flashMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	_t1 = self->_flash, _t2 = self->_flashMarker++, _t3 = param1, List_setU(_t1, _t2, any_num(_t3));
 }
 
 void Perf_activeObjects(Perf *self, int32_t param1)
@@ -288,7 +289,7 @@ void Perf_activeObjects(Perf *self, int32_t param1)
 	uint32_t _t2;
 	int32_t _t3;
 	AS3_SELF(self);
-	_t1 = self->_activeObject, _t2 = self->_objectMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	_t1 = self->_activeObject, _t2 = self->_objectMarker++, _t3 = param1, List_setU(_t1, _t2, any_num(_t3));
 }
 
 void Perf_visibleObjects(Perf *self, int32_t param1)
@@ -297,7 +298,7 @@ void Perf_visibleObjects(Perf *self, int32_t param1)
 	uint32_t _t2;
 	int32_t _t3;
 	AS3_SELF(self);
-	_t1 = self->_visibleObject, _t2 = self->_visibleObjectMarker++, _t3 = param1, List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	_t1 = self->_visibleObject, _t2 = self->_visibleObjectMarker++, _t3 = param1, List_setU(_t1, _t2, any_num(_t3));
 }
 
 bool Perf_inited;

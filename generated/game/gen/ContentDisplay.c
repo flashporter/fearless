@@ -86,6 +86,7 @@ static const As3GcRef ContentDisplay_gcRefs[] = {
 	{(uint16_t)offsetof(ContentDisplay, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ContentDisplay, scale9Grid), 0},
 	{(uint16_t)offsetof(ContentDisplay, _clipBd), 0},
+	{(uint16_t)offsetof(ContentDisplay, _filterBd), 0},
 	{(uint16_t)offsetof(ContentDisplay, _cacheBd), 0},
 	{(uint16_t)offsetof(ContentDisplay, _ct), 0},
 	{(uint16_t)offsetof(ContentDisplay, focusRect), 1},
@@ -108,7 +109,7 @@ const As3Class ContentDisplay_class = {
 	"ContentDisplay", &Sprite_class, NULL,
 	.gvt = &ContentDisplay_gvt,
 	.gcRefs = ContentDisplay_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 32,
 };
 
 ContentDisplay *ContentDisplay_new(LoaderItem *param1)

@@ -73,7 +73,7 @@ void HPBar_Reset(HPBar *self, Number param1)
 	self->recoverstart = true;
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)4) {
-		_loc3_ = AS3_ITEM_TO(FlxSprite *, List_get(self->members, (int32_t)(_loc2_)), List_getObj(self->members, (int32_t)(_loc2_)), &FlxSprite_class);
+		_loc3_ = AS3_ANY_TO(FlxSprite *, List_getU(self->members, _loc2_), &FlxSprite_class);
 		FlxSprite_set_alpha(_loc3_, 1);
 		if (AS3_NN(FlxSprite *, _loc3_)->visible = (_loc2_ < param1)) {
 			FlxSprite_set_frame(_loc3_, AS3_UINT((((_loc2_ + 0.5) >= param1) ? 17 : 11)));
@@ -99,16 +99,16 @@ void HPBar_update(HPBar *self)
 	} else {
 		_t1 = self, AS3_NN(HPBar *, _t1)->minhp = FlxU_min(self->minhp, self->hp);
 	}
-	_t2 = self, AS3_NN(HPBar *, _t2)->hp = FlxU_min(self->maxhp, any_to_num(any_add(any_num(self->hp), dyn_index_in(&HPBar_class, any_obj(self->recoverrate), List_get(Core_Upgrades, 0)))));
+	_t2 = self, AS3_NN(HPBar *, _t2)->hp = FlxU_min(self->maxhp, any_to_num(any_add(any_num(self->hp), List_index_in(&HPBar_class, self->recoverrate, List_get(Core_Upgrades, 0)))));
 	if ((!(any_to_bool(List_get(Core_Medals, 8))) && (self->hp == self->maxhp)) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 8)) > self->minhp)) {
 		(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(8);
 	}
 	_loc1_ = 0;
 	while (_loc1_ < self->length) {
-		if (any_to_num(dyn_get_site(&_dx1, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "frame")) <= 11) {
-			_t3 = List_get(self->members, (int32_t)(_loc1_)), dyn_set_site(&_dx2, &HPBar_class, _t3, "frame", any_num(FlxU_min(11, FlxU_max(0, (((self->hp - _loc1_)) * 11)))));
+		if (any_to_num(dyn_get_site(&_dx1, &HPBar_class, List_getU(self->members, _loc1_), "frame")) <= 11) {
+			_t3 = List_getU(self->members, _loc1_), dyn_set_site(&_dx2, &HPBar_class, _t3, "frame", any_num(FlxU_min(11, FlxU_max(0, (((self->hp - _loc1_)) * 11)))));
 		} else {
-			_t4 = List_get(self->members, (int32_t)(_loc1_)), dyn_set_site(&_dx3, &HPBar_class, _t4, "frame", any_num((12 + FlxU_max(0, (((self->hp - _loc1_)) * 10)))));
+			_t4 = List_getU(self->members, _loc1_), dyn_set_site(&_dx3, &HPBar_class, _t4, "frame", any_num((12 + FlxU_max(0, (((self->hp - _loc1_)) * 10)))));
 		}
 		_loc1_++;
 	}
@@ -118,7 +118,7 @@ void HPBar_update(HPBar *self)
 	if (((int64_t)Core_GameState == (int64_t)11) && (any_to_num(dyn_get_site(&_dx5, &HPBar_class, List_get(self->members, 0), "alpha")) > 0)) {
 		_loc1_ = 0;
 		while ((int64_t)_loc1_ < (int64_t)4) {
-			dyn_set_site(&_dx6, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "alpha", any_num((any_to_num(dyn_get_site(&_dx6, &HPBar_class, List_get(self->members, (int32_t)(_loc1_)), "alpha")) - 0.05)));
+			dyn_set_site(&_dx6, &HPBar_class, List_getU(self->members, _loc1_), "alpha", any_num((any_to_num(dyn_get_site(&_dx6, &HPBar_class, List_getU(self->members, _loc1_), "alpha")) - 0.05)));
 			_loc1_++;
 		}
 	}
@@ -138,7 +138,7 @@ int32_t HPBar_gposfuture(HPBar *self, uint32_t param1)
 	if (Core_TutorialON) {
 		return AS3_INT((60 + (96 * (((Number)((self->hp + ((Number)((Number)param1 / 30) / 3))) / self->maxhp)))));
 	}
-	return AS3_INT((60 + (96 * (((Number)((self->hp + (param1 * any_to_num(dyn_index_in(&HPBar_class, any_obj(self->recoverrate), List_get(Core_Upgrades, 0)))))) / self->maxhp)))));
+	return AS3_INT((60 + (96 * (((Number)((self->hp + (param1 * any_to_num(List_index_in(&HPBar_class, self->recoverrate, List_get(Core_Upgrades, 0)))))) / self->maxhp)))));
 	return 0;
 }
 

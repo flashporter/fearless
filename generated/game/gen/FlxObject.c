@@ -408,9 +408,9 @@ void FlxObject_draw(FlxObject *self)
 		AS3_STORE_FIELD(As3List *, self, self->cameras, FlxG_cameras);
 	}
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, self->cameras)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, self->cameras));
 	while (_loc2_ < _loc3_) {
-		_loc1_ = AS3_ITEM_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->cameras, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))), &FlxCamera_class);
+		_loc1_ = AS3_ANY_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc2_++, List_getU(_t1, _t2)), &FlxCamera_class);
 		if (V_FlxObject_onScreen(self, _loc1_)) {
 			++FlxBasic__VISIBLECOUNT;
 			if (FlxG_visualDebug && !self->ignoreDrawDebug) {
@@ -472,7 +472,7 @@ void FlxObject_followPath(FlxObject *self, FlxPath *param1, Number param2, uint3
 {
 	FlxObject *_t1;
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, param1)->nodes)->length) <= (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, param1)->nodes))) <= (int64_t)0) {
 		FlxG_log(any_str("WARNING: Paths need at least one node in them to be followed."));
 		return;
 	}
@@ -481,7 +481,7 @@ void FlxObject_followPath(FlxObject *self, FlxPath *param1, Number param2, uint3
 	self->_pathMode = param3;
 	self->_pathRotate = param4;
 	if ((self->_pathMode == FlxObject_PATH_BACKWARD) || (self->_pathMode == FlxObject_PATH_LOOP_BACKWARD)) {
-		self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length) - 1));
+		self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes))) - 1));
 		self->_pathInc = (-1);
 	} else {
 		self->_pathNodeIndex = 0;
@@ -522,20 +522,20 @@ FlxPoint *FlxObject_advancePath(FlxObject *self, bool param1)
 			self->pathSpeed = 0;
 		}
 	} else if ((((int32_t)(self->_pathMode) & (int32_t)(FlxObject_PATH_LOOP_FORWARD))) > 0) {
-		if ((int64_t)self->_pathNodeIndex >= (int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length)) {
+		if ((int64_t)self->_pathNodeIndex >= (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)))) {
 			self->_pathNodeIndex = 0;
 		}
 	} else if ((((int32_t)(self->_pathMode) & (int32_t)(FlxObject_PATH_LOOP_BACKWARD))) > 0) {
 		if (self->_pathNodeIndex < 0) {
-			self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length) - 1));
+			self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes))) - 1));
 			if (self->_pathNodeIndex < 0) {
 				self->_pathNodeIndex = 0;
 			}
 		}
 	} else if ((((int32_t)(self->_pathMode) & (int32_t)(FlxObject_PATH_YOYO))) > 0) {
 		if (self->_pathInc > 0) {
-			if ((int64_t)self->_pathNodeIndex >= (int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length)) {
-				self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length) - 2));
+			if ((int64_t)self->_pathNodeIndex >= (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)))) {
+				self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes))) - 2));
 				if (self->_pathNodeIndex < 0) {
 					self->_pathNodeIndex = 0;
 				}
@@ -543,16 +543,16 @@ FlxPoint *FlxObject_advancePath(FlxObject *self, bool param1)
 			}
 		} else if (self->_pathNodeIndex < 0) {
 			self->_pathNodeIndex = 1;
-			if ((int64_t)self->_pathNodeIndex >= (int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length)) {
-				self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length) - 1));
+			if ((int64_t)self->_pathNodeIndex >= (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)))) {
+				self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes))) - 1));
 			}
 			if (self->_pathNodeIndex < 0) {
 				self->_pathNodeIndex = 0;
 			}
 			self->_pathInc = AS3_INT((-(Number)self->_pathInc));
 		}
-	} else if ((int64_t)self->_pathNodeIndex >= (int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length)) {
-		self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)->length) - 1));
+	} else if ((int64_t)self->_pathNodeIndex >= (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes)))) {
+		self->_pathNodeIndex = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxPath *, self->path)->nodes))) - 1));
 		self->pathSpeed = 0;
 	}
 	return AS3_ITEM_TO(FlxPoint *, List_get(AS3_NN(FlxPath *, self->path)->nodes, self->_pathNodeIndex), List_getObj(AS3_NN(FlxPath *, self->path)->nodes, self->_pathNodeIndex), &FlxPoint_class);
@@ -640,7 +640,7 @@ bool FlxObject_overlaps(FlxObject *self, FlxBasic *param1, bool param2, FlxCamer
 		_loc7_ = 0;
 		_loc8_ = AS3_NN(FlxGroup *, (AS3_AS((void *)param1, FlxGroup)))->members;
 		while ((int64_t)_loc7_ < (int64_t)4) {
-			if (_t3 = AS3_ITEM_TO(FlxBasic *, (_t1 = _loc8_, _t2 = _loc7_++, List_get(_t1, (int32_t)(_t2))), (_t1 = _loc8_, _t2 = _loc7_++, List_getObj(_t1, (int32_t)(_t2))), &FlxBasic_class), V_FlxObject_overlaps(self, _t3, param2, param3)) {
+			if (_t3 = AS3_ANY_TO(FlxBasic *, (_t1 = _loc8_, _t2 = _loc7_++, List_getU(_t1, _t2)), &FlxBasic_class), V_FlxObject_overlaps(self, _t3, param2, param3)) {
 				_loc6_ = true;
 			}
 		}
@@ -691,7 +691,7 @@ bool FlxObject_overlapsAt(FlxObject *self, Number param1, Number param2, FlxBasi
 		_loc10_ = 0;
 		_loc11_ = AS3_NN(FlxGroup *, (AS3_AS((void *)param3, FlxGroup)))->members;
 		while ((int64_t)_loc10_ < (int64_t)4) {
-			if (_t1 = param1, _t2 = param2, _t5 = AS3_ITEM_TO(FlxBasic *, (_t3 = _loc11_, _t4 = _loc10_++, List_get(_t3, (int32_t)(_t4))), (_t3 = _loc11_, _t4 = _loc10_++, List_getObj(_t3, (int32_t)(_t4))), &FlxBasic_class), V_FlxObject_overlapsAt(self, _t1, _t2, _t5, param4, param5)) {
+			if (_t1 = param1, _t2 = param2, _t5 = AS3_ANY_TO(FlxBasic *, (_t3 = _loc11_, _t4 = _loc10_++, List_getU(_t3, _t4)), &FlxBasic_class), V_FlxObject_overlapsAt(self, _t1, _t2, _t5, param4, param5)) {
 				_loc8_ = true;
 			}
 		}

@@ -135,6 +135,7 @@ static const As3GcRef Core_gJumpObj_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gJumpObj, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gJumpObj, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _clipBd), 0},
+	{(uint16_t)offsetof(Core_gJumpObj, _filterBd), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _ct), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_gJumpObj_class = {
 	"Core_gJumpObj", &BitmapAsset_class, (void *(*)(void))Core_gJumpObj_new,
 	.gvt = &Core_gJumpObj_gvt,
 	.gcRefs = Core_gJumpObj_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_gJumpObj *Core_gJumpObj_new(void)

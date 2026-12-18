@@ -183,7 +183,7 @@ void FlxQuadTree_add(FlxQuadTree *self, FlxBasic *param1, uint32_t param2)
 		_loc5_ = AS3_NN(FlxGroup *, (AS3_AS((void *)param1, FlxGroup)))->members;
 		_loc6_ = AS3_UINT(AS3_NN(FlxGroup *, (AS3_AS((void *)param1, FlxGroup)))->length);
 		while (_loc3_ < _loc6_) {
-			_loc4_ = AS3_AS(any_to_inst((_t1 = _loc5_, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+			_loc4_ = AS3_AS(any_to_inst((_t1 = _loc5_, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic);
 			if ((_loc4_ != NULL) && AS3_NN(FlxBasic *, _loc4_)->exists) {
 				if (as3_is((void *)_loc4_, &FlxGroup_class)) {
 					FlxQuadTree_add((FlxQuadTree *)self, _loc4_, param2);

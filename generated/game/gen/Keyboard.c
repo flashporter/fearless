@@ -112,7 +112,7 @@ const char *Keyboard_strAtIx(Keyboard *self, uint32_t param1, bool param2)
 {
 	AS3_SELF(self);
 	if (!param2) {
-		return any_coerce_str(dyn_get_site(&_dx1, NULL, List_get(self->_map, (int32_t)(param1)), "name"));
+		return any_coerce_str(dyn_get_site(&_dx1, NULL, List_getU(self->_map, param1), "name"));
 	}
 	if (((int64_t)param1 >= (int64_t)48) && ((int64_t)param1 <= (int64_t)90)) {
 		return as3_fromCharCode((int32_t)(param1));
@@ -121,10 +121,10 @@ const char *Keyboard_strAtIx(Keyboard *self, uint32_t param1, bool param2)
 		return " ";
 	}
 	if (((int64_t)param1 >= (int64_t)186) && ((int64_t)param1 <= (int64_t)191)) {
-		return any_coerce_str(List_get(Keyboard___asc0, (int32_t)(uint32_t)(((int64_t)param1 - 186))));
+		return any_coerce_str(List_getN(Keyboard___asc0, (Number)(((int64_t)param1 - 186))));
 	}
 	if (((int64_t)param1 >= (int64_t)219) && ((int64_t)param1 <= (int64_t)222)) {
-		return any_coerce_str(List_get(Keyboard___asc1, (int32_t)(uint32_t)(((int64_t)param1 - 219))));
+		return any_coerce_str(List_getN(Keyboard___asc1, (Number)(((int64_t)param1 - 219))));
 	}
 	return NULL;
 	return NULL;
@@ -134,7 +134,7 @@ void Keyboard_handleKeyDown(Keyboard *self, KeyboardEvent *param1)
 {
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
-	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
+	_loc2_ = List_getU(self->_map, AS3_NN(KeyboardEvent *, param1)->keyCode);
 	if (any_is_null(_loc2_)) {
 		return;
 	}
@@ -150,7 +150,7 @@ void Keyboard_handleKeyUp(Keyboard *self, KeyboardEvent *param1)
 {
 	Any _loc2_ = ANY_NULL;
 	AS3_SELF(self);
-	_loc2_ = List_get(self->_map, (int32_t)(AS3_NN(KeyboardEvent *, param1)->keyCode));
+	_loc2_ = List_getU(self->_map, AS3_NN(KeyboardEvent *, param1)->keyCode);
 	if (any_is_null(_loc2_)) {
 		return;
 	}

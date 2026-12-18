@@ -149,17 +149,17 @@ void Gen_update(Gen *self)
 		}
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->jset)->length) {
-			dyn_set_site(&_dx1, &Gen_class, List_get(AS3_NN(FlxGroup *, self->jset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
+			dyn_set_site(&_dx1, &Gen_class, List_getU(AS3_NN(FlxGroup *, self->jset)->members, _loc1_), "alpha", any_num(self->_alpha));
 			_loc1_++;
 		}
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->eset)->length) {
-			dyn_set_site(&_dx2, &Gen_class, List_get(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
+			dyn_set_site(&_dx2, &Gen_class, List_getU(AS3_NN(FlxGroup *, self->eset)->members, _loc1_), "alpha", any_num(self->_alpha));
 			_loc1_++;
 		}
 		_loc1_ = 0;
 		while (_loc1_ < AS3_NN(FlxGroup *, self->cset)->length) {
-			dyn_set_site(&_dx3, &Gen_class, List_get(AS3_NN(FlxGroup *, self->cset)->members, (int32_t)(_loc1_)), "alpha", any_num(self->_alpha));
+			dyn_set_site(&_dx3, &Gen_class, List_getU(AS3_NN(FlxGroup *, self->cset)->members, _loc1_), "alpha", any_num(self->_alpha));
 			_loc1_++;
 		}
 	}
@@ -208,7 +208,7 @@ void Gen_Handle(Gen *self)
 		while (_loc1_ < AS3_NN(FlxGroup *, self->cset)->length) {
 			AS3_STORE_FIELD(Coin *, self, self->c, AS3_ITEM_TO(Coin *, List_get(AS3_NN(FlxGroup *, self->cset)->members, _loc1_), List_getObj(AS3_NN(FlxGroup *, self->cset)->members, _loc1_), &Coin_class));
 			if (AS3_NN(Coin *, self->c)->alive) {
-				FlxSprite_play((FlxSprite *)self->c, any_coerce_str(List_get(AS3_NN(Coin *, self->c)->anim, (int32_t)(uint32_t)(((int64_t)(AS3_NN(Coin *, self->c)->type) - 1)))), false, 0);
+				FlxSprite_play((FlxSprite *)self->c, any_coerce_str(List_getN(AS3_NN(Coin *, self->c)->anim, (Number)(((int64_t)(AS3_NN(Coin *, self->c)->type) - 1)))), false, 0);
 			}
 			_loc1_++;
 		}
@@ -265,7 +265,7 @@ Enemy *Gen_CurrentEnemy(Gen *self)
 	_loc3_ = (-1);
 	_loc1_ = 0;
 	while (_loc1_ < AS3_NN(FlxGroup *, self->eset)->length) {
-		AS3_STORE_FIELD(Enemy *, self, self->e, AS3_ITEM_TO(Enemy *, List_get(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_)), List_getObj(AS3_NN(FlxGroup *, self->eset)->members, (int32_t)(_loc1_)), &Enemy_class));
+		AS3_STORE_FIELD(Enemy *, self, self->e, AS3_ANY_TO(Enemy *, List_getU(AS3_NN(FlxGroup *, self->eset)->members, _loc1_), &Enemy_class));
 		if ((AS3_NN(Enemy *, self->e)->alive && (AS3_NN(Enemy *, self->e)->x < _loc2_)) && ((AS3_NN(Enemy *, self->e)->x + 35) > AS3_NN(FlxSprite *, AS3_NN(Girl *, Core_girl)->girl)->x)) {
 			_loc2_ = AS3_NN(Enemy *, self->e)->x;
 			_loc3_ = (int32_t)(_loc1_);
@@ -310,8 +310,8 @@ void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 	_loc7_ = 0;
 	_loc8_ = 0;
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, param2)->length) {
-		_t1 = param3, _t2 = dyn_get_site(&_dx4, &Gen_class, ((_loc5_ = List_get(param2, (int32_t)(_loc4_)))), "name"), dyn_index_set_in(&Gen_class, _t1, _t2, any_bool(false));
+	while (_loc4_ < List_length(AS3_NN(As3List *, param2))) {
+		_t1 = param3, _t2 = dyn_get_site(&_dx4, &Gen_class, ((_loc5_ = List_getU(param2, _loc4_))), "name"), dyn_index_set_in(&Gen_class, _t1, _t2, any_bool(false));
 		if (param1 <= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx5, &Gen_class, _loc5_, "a"), any_num(0)))) {
 			_t3 = _loc5_, dyn_set_site(&_dx7, &Gen_class, _t3, "p", any_num((_loc7_ = AS3_UINT(any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx6, &Gen_class, _loc5_, "a"), any_num(1)))))));
 		} else if (param1 >= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx8, &Gen_class, _loc5_, "a"), any_num((any_to_num(dyn_get_site(&_dx10, &Gen_class, dyn_get_site(&_dx9, &Gen_class, _loc5_, "a"), "length")) - 2))))) {
@@ -328,9 +328,9 @@ void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 	}
 	_loc7_ = AS3_UINT((_t10 = _loc8_, (_t10 * FlxG_random())));
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, param2)->length) {
-		if (0 >= ((_t11 = (_loc7_ - any_to_num(dyn_get_site(&_dx24, &Gen_class, List_get(param2, (int32_t)(_loc4_)), "p"))), _loc7_ = AS3_UINT(_t11), _t11))) {
-			dyn_index_set_in(&Gen_class, param3, dyn_get_site(&_dx25, &Gen_class, List_get(param2, (int32_t)(_loc4_)), "name"), any_bool(true));
+	while (_loc4_ < List_length(AS3_NN(As3List *, param2))) {
+		if (0 >= ((_t11 = (_loc7_ - any_to_num(dyn_get_site(&_dx24, &Gen_class, List_getU(param2, _loc4_), "p"))), _loc7_ = AS3_UINT(_t11), _t11))) {
+			dyn_index_set_in(&Gen_class, param3, dyn_get_site(&_dx25, &Gen_class, List_getU(param2, _loc4_), "name"), any_bool(true));
 			return;
 		}
 		_loc4_++;

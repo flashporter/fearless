@@ -153,7 +153,7 @@ void TweenLite_ctor(TweenLite *self, Any param1, Number param2, Any param3)
 		}
 		Dict_set(TweenLite_masterList, param1, any_obj(LIST(any_obj(self))));
 	} else {
-		List_set(_loc4_, (int32_t)(AS3_NN(As3List *, _loc4_)->length), any_obj(self));
+		List_setU(_loc4_, List_length(AS3_NN(As3List *, _loc4_)), any_obj(self));
 	}
 	if (self->active || dyn_bool_site(&_dx7, &TweenLite_class, self->vars, "immediateRender")) {
 		V_TweenCore_renderTime(self, 0, false, true);
@@ -222,13 +222,13 @@ void TweenLite_updateAll(Event *param1)
 		for (_l2 = any_keys(any_obj(_loc2_)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			_loc3_ = List_get(_l2, _i2);
 			_loc4_ = ((As3List *)any_to_obj(Dict_get(_loc2_, _loc3_)));
-			_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+			_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 			while (--_loc5_ > (-1)) {
 				if (AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc5_), &TweenLite_class)))->gc) {
 					List_spliceDrop(AS3_NN(As3List *, _loc4_), _loc5_, 1, NULL);
 				}
 			}
-			if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) == (int64_t)0) {
+			if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) == (int64_t)0) {
 				dyn_delete(any_obj(_loc2_), _loc3_);
 			}
 		}
@@ -245,7 +245,7 @@ void TweenLite_killTweensOf(Any param1, bool param2, Any param3)
 	_loc6_ = NULL;
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(TweenLite_masterList), param1)) {
 		_loc4_ = ((As3List *)any_to_obj(Dict_get(TweenLite_masterList, param1)));
-		_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+		_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		while (--_loc5_ > (-1)) {
 			_loc6_ = AS3_ITEM_TO(TweenLite *, List_get(_loc4_, _loc5_), List_getObj(_loc4_, _loc5_), &TweenLite_class);
 			if (!(AS3_NN(TweenLite *, _loc6_)->gc)) {
@@ -353,7 +353,7 @@ void TweenLite_init(TweenLite *self)
 			V_TweenCore_setEnabled(self, false, false);
 		}
 	}
-	if ((((self->_overwrite > 1) && (self->cachedPT1 != NULL)) && (((_loc5_ = ((As3List *)any_to_obj(Dict_get(TweenLite_masterList, self->target)))) != NULL))) && ((int64_t)(AS3_NN(As3List *, _loc5_)->length) > (int64_t)1)) {
+	if ((((self->_overwrite > 1) && (self->cachedPT1 != NULL)) && (((_loc5_ = ((As3List *)any_to_obj(Dict_get(TweenLite_masterList, self->target)))) != NULL))) && ((int64_t)(List_length(AS3_NN(As3List *, _loc5_))) > (int64_t)1)) {
 		if (any_to_bool(dyn_callv_site(&_dx33, &TweenLite_class, TweenLite_overwriteManager, "manageOverwrites", 4, (Any[]){any_obj(self), self->propTweenLookup, any_obj(_loc5_), any_num(self->_overwrite)}))) {
 			V_TweenLite_init(self);
 		}
@@ -512,7 +512,7 @@ bool TweenLite_setEnabled(TweenLite *self, bool param1, bool param2)
 		if (!(_loc3_ != NULL)) {
 			Dict_set(TweenLite_masterList, self->target, any_obj(LIST(any_obj(self))));
 		} else if (List_indexOf(AS3_NN(As3List *, _loc3_), any_obj(self)) == (-1)) {
-			List_set(_loc3_, (int32_t)(AS3_NN(As3List *, _loc3_)->length), any_obj(self));
+			List_setU(_loc3_, List_length(AS3_NN(As3List *, _loc3_)), any_obj(self));
 		}
 	}
 	SUPER(TweenCore_setEnabled((TweenCore *)self, param1, param2));

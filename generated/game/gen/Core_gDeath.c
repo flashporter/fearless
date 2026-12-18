@@ -135,6 +135,7 @@ static const As3GcRef Core_gDeath_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gDeath, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gDeath, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gDeath, _clipBd), 0},
+	{(uint16_t)offsetof(Core_gDeath, _filterBd), 0},
 	{(uint16_t)offsetof(Core_gDeath, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gDeath, _ct), 0},
 	{(uint16_t)offsetof(Core_gDeath, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_gDeath_class = {
 	"Core_gDeath", &BitmapAsset_class, (void *(*)(void))Core_gDeath_new,
 	.gvt = &Core_gDeath_gvt,
 	.gcRefs = Core_gDeath_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_gDeath *Core_gDeath_new(void)

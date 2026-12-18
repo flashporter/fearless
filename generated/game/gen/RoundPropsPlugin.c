@@ -81,7 +81,7 @@ void RoundPropsPlugin__initAllProps(RoundPropsPlugin *self)
 	_loc2_ = NULL;
 	_loc4_ = NULL;
 	_loc3_ = ((As3List *)any_to_obj(dyn_get_site(&_dx1, NULL, AS3_NN(TweenLite *, self->_tween)->vars, "roundProps")));
-	_loc5_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+	_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 	while (--_loc5_ > (-1)) {
 		_loc1_ = any_coerce_str(List_get(_loc3_, _loc5_));
 		_loc4_ = AS3_NN(TweenLite *, self->_tween)->cachedPT1;
@@ -125,7 +125,7 @@ void RoundPropsPlugin_add(RoundPropsPlugin *self, Any param1, const char *param2
 {
 	AS3_SELF(self);
 	TweenPlugin_addTween((TweenPlugin *)self, param1, param2, param3, any_num((param3 + param4)), param2);
-	List_set(self->overwriteProps, (int32_t)(AS3_NN(As3List *, self->overwriteProps)->length), any_str(param2));
+	List_setU(self->overwriteProps, List_length(AS3_NN(As3List *, self->overwriteProps)), any_str(param2));
 }
 
 void RoundPropsPlugin_static_init(void)

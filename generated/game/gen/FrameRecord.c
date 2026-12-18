@@ -65,12 +65,12 @@ const char *FrameRecord_save(FrameRecord *self)
 	_loc1_ = AS3_CAT(as3_num_str(self->frame), "k");
 	if (self->keys != NULL) {
 		_loc3_ = 0;
-		_loc4_ = AS3_NN(As3List *, self->keys)->length;
+		_loc4_ = List_length(AS3_NN(As3List *, self->keys));
 		while (_loc3_ < _loc4_) {
 			if ((int64_t)_loc3_ > (int64_t)0) {
 				_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, ",");
 			}
-			_loc2_ = (_t1 = self->keys, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)));
+			_loc2_ = (_t1 = self->keys, _t2 = _loc3_++, List_getU(_t1, _t2));
 			_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT(any_to_str(dyn_get_site(&_dx1, NULL, _loc2_, "code")), ":", any_to_str(dyn_get_site(&_dx2, NULL, _loc2_, "value"))));
 		}
 	}
@@ -111,10 +111,10 @@ FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
 	if (as3_strlen(AS3_NN(const char *, _loc5_)) > 0) {
 		_loc4_ = as3_str_split(AS3_NN(const char *, _loc5_), ",", 0x7fffffff);
 		_loc2_ = 0;
-		_loc3_ = AS3_NN(As3List *, _loc4_)->length;
+		_loc3_ = List_length(AS3_NN(As3List *, _loc4_));
 		while (_loc2_ < _loc3_) {
-			_loc7_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, NULL, (any_as_prim((_t2 = _loc4_, _t3 = _loc2_++, List_get(_t2, (int32_t)(_t3))), 's')), "split", 1, (Any[]){any_str(":")})));
-			if ((int64_t)(AS3_NN(As3List *, _loc7_)->length) == (int64_t)2) {
+			_loc7_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx4, NULL, (any_as_prim((_t2 = _loc4_, _t3 = _loc2_++, List_getU(_t2, _t3)), 's')), "split", 1, (Any[]){any_str(":")})));
+			if ((int64_t)(List_length(AS3_NN(As3List *, _loc7_))) == (int64_t)2) {
 				if (self->keys == NULL) {
 					_t4 = self, AS3_STORE_FIELD(As3List *, AS3_NN(FrameRecord *, _t4), AS3_NN(FrameRecord *, _t4)->keys, List_new());
 				}
@@ -124,7 +124,7 @@ FrameRecord *FrameRecord_load(FrameRecord *self, const char *param1)
 	}
 	if (as3_strlen(AS3_NN(const char *, _loc6_)) > 0) {
 		_loc4_ = as3_str_split(AS3_NN(const char *, _loc6_), ",", 0x7fffffff);
-		if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) >= (int64_t)4) {
+		if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) >= (int64_t)4) {
 			_t6 = self, AS3_STORE_FIELD(MouseRecord *, AS3_NN(FrameRecord *, _t6), AS3_NN(FrameRecord *, _t6)->mouse, (_t7 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 0), 's'))), _t8 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 1), 's'))), _t9 = AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 2), 's'))), MouseRecord_new(_t7, _t8, _t9, AS3_INT(any_to_num(any_as_prim(List_get(_loc4_, 3), 's'))))));
 		}
 	}

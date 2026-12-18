@@ -95,6 +95,7 @@ static const As3GcRef ScoreBrowser_gcRefs[] = {
 	{(uint16_t)offsetof(ScoreBrowser, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ScoreBrowser, scale9Grid), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _clipBd), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _filterBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _cacheBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _ct), 0},
 	{(uint16_t)offsetof(ScoreBrowser, focusRect), 1},
@@ -129,7 +130,7 @@ const As3Class ScoreBrowser_class = {
 	"ScoreBrowser", &MovieClip_class, (void *(*)(void))ScoreBrowser_new,
 	.gvt = &ScoreBrowser_gvt,
 	.gcRefs = ScoreBrowser_gcRefs,
-	.gcRefCount = 44,
+	.gcRefCount = 45,
 };
 
 ScoreBrowser *ScoreBrowser_new(void)
@@ -162,7 +163,7 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 	self->i = 0;
 	AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, AS3_ANY_TO(MovieClip *, dyn_get_site(&_dx1, NULL, any_obj(self->scoreContainer), "score0"), &MovieClip_class));
 	while (self->scoreClip != NULL) {
-		AS3_STORE_FIELD(Score *, self, self->score, AS3_AS(any_to_inst(List_get(ScoreBoard_get_scores(self->_scoreBoard), (int32_t)(self->i))), Score));
+		AS3_STORE_FIELD(Score *, self, self->score, AS3_AS(any_to_inst(List_getU(ScoreBoard_get_scores(self->_scoreBoard), self->i)), Score));
 		if (self->score != NULL) {
 			if (dyn_bool_site(&_dx2, NULL, any_obj(self->scoreClip), "rankText")) {
 				_t1 = dyn_get_site(&_dx3, NULL, any_obj(self->scoreClip), "rankText"), dyn_set_site(&_dx4, NULL, _t1, "text", any_str(as3_num_toString(Score_get_rank(self->score), 10)));

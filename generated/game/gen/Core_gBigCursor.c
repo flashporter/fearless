@@ -135,6 +135,7 @@ static const As3GcRef Core_gBigCursor_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBigCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gBigCursor, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, _clipBd), 0},
+	{(uint16_t)offsetof(Core_gBigCursor, _filterBd), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, _ct), 0},
 	{(uint16_t)offsetof(Core_gBigCursor, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_gBigCursor_class = {
 	"Core_gBigCursor", &BitmapAsset_class, (void *(*)(void))Core_gBigCursor_new,
 	.gvt = &Core_gBigCursor_gvt,
 	.gcRefs = Core_gBigCursor_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_gBigCursor *Core_gBigCursor_new(void)

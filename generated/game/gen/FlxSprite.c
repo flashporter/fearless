@@ -139,9 +139,9 @@ void FlxSprite_destroy(FlxSprite *self)
 	_loc3_ = 0;
 	if (self->_animations != NULL) {
 		_loc2_ = 0;
-		_loc3_ = AS3_NN(As3List *, self->_animations)->length;
+		_loc3_ = List_length(AS3_NN(As3List *, self->_animations));
 		while (_loc2_ < _loc3_) {
-			_loc1_ = AS3_ITEM_TO(FlxAnim *, (_t1 = self->_animations, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->_animations, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))), &FlxAnim_class);
+			_loc1_ = AS3_ANY_TO(FlxAnim *, (_t1 = self->_animations, _t2 = _loc2_++, List_getU(_t1, _t2)), &FlxAnim_class);
 			if (_loc1_ != NULL) {
 				FlxAnim_destroy((FlxAnim *)_loc1_);
 			}
@@ -401,9 +401,9 @@ void FlxSprite_draw(FlxSprite *self)
 		AS3_STORE_FIELD(As3List *, self, self->cameras, FlxG_cameras);
 	}
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, self->cameras)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, self->cameras));
 	while (_loc2_ < _loc3_) {
-		_loc1_ = AS3_ITEM_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->cameras, _t2 = _loc2_++, List_getObj(_t1, (int32_t)(_t2))), &FlxCamera_class);
+		_loc1_ = AS3_ANY_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc2_++, List_getU(_t1, _t2)), &FlxCamera_class);
 		if (V_FlxObject_onScreen(self, _loc1_)) {
 			_t3 = self->_point, AS3_NN(FlxPoint *, _t3)->x = ((_t4 = self->x, (_t4 - AS3_INT((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, _loc1_)->scroll)->x * AS3_NN(FlxPoint *, self->scrollFactor)->x)))) - AS3_NN(FlxPoint *, self->offset)->x);
 			_t5 = self->_point, AS3_NN(FlxPoint *, _t5)->y = ((_t6 = self->y, (_t6 - AS3_INT((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, _loc1_)->scroll)->y * AS3_NN(FlxPoint *, self->scrollFactor)->y)))) - AS3_NN(FlxPoint *, self->offset)->y);
@@ -509,7 +509,7 @@ void FlxSprite_updateAnimation(FlxSprite *self)
 		self->_frameTimer += FlxG_elapsed;
 		while (self->_frameTimer > AS3_NN(FlxAnim *, self->_curAnim)->delay) {
 			self->_frameTimer -= AS3_NN(FlxAnim *, self->_curAnim)->delay;
-			if ((int64_t)self->_curFrame == (int64_t)((int64_t)(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames)->length) - 1)) {
+			if ((int64_t)self->_curFrame == (int64_t)((int64_t)(List_length(AS3_NN(As3List *, AS3_NN(FlxAnim *, self->_curAnim)->frames))) - 1)) {
 				if (AS3_NN(FlxAnim *, self->_curAnim)->looped) {
 					self->_curFrame = 0;
 				}
@@ -517,7 +517,7 @@ void FlxSprite_updateAnimation(FlxSprite *self)
 			} else {
 				++self->_curFrame;
 			}
-			self->_curIndex = AS3_UINT(any_to_num(List_get(AS3_NN(FlxAnim *, self->_curAnim)->frames, (int32_t)(self->_curFrame))));
+			self->_curIndex = AS3_UINT(any_to_num(List_getU(AS3_NN(FlxAnim *, self->_curAnim)->frames, self->_curFrame)));
 			self->dirty = true;
 		}
 	}
@@ -558,10 +558,10 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2, Number par
 	self->_curIndex = 0;
 	self->_frameTimer = 0;
 	_loc4_ = 0;
-	_loc5_ = AS3_NN(As3List *, self->_animations)->length;
+	_loc5_ = List_length(AS3_NN(As3List *, self->_animations));
 	while (_loc4_ < _loc5_) {
-		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_get(self->_animations, (int32_t)(_loc4_)), "name")), param1)) {
-			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, AS3_ITEM_TO(FlxAnim *, List_get(self->_animations, (int32_t)(_loc4_)), List_getObj(self->_animations, (int32_t)(_loc4_)), &FlxAnim_class));
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, &FlxSprite_class, List_getU(self->_animations, _loc4_), "name")), param1)) {
+			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, AS3_ANY_TO(FlxAnim *, List_getU(self->_animations, _loc4_), &FlxAnim_class));
 			if (param3 > 0) {
 				AS3_NN(FlxAnim *, self->_curAnim)->delay = param3;
 			}
@@ -570,7 +570,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2, Number par
 			} else {
 				self->finished = false;
 			}
-			self->_curIndex = AS3_UINT(any_to_num(List_get(AS3_NN(FlxAnim *, self->_curAnim)->frames, (int32_t)(self->_curFrame))));
+			self->_curIndex = AS3_UINT(any_to_num(List_getU(AS3_NN(FlxAnim *, self->_curAnim)->frames, self->_curFrame)));
 			self->dirty = true;
 			return;
 		}

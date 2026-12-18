@@ -217,7 +217,7 @@ bool Coin_Hit(Coin *self, FlxRect *param1)
 		FlxSprite_set_frame((FlxSprite *)self, self->type);
 		self->x = (AS3_NN(FlxSprite *, AS3_NN(Girl *, Core_girl)->girl)->x + 17);
 		self->y = (AS3_NN(FlxSprite *, AS3_NN(Girl *, Core_girl)->girl)->y - 8);
-		Girl_Get((Girl *)Core_girl, AS3_UINT(any_to_num(List_get(self->val, (int32_t)(uint32_t)(((int64_t)self->type - 1))))));
+		Girl_Get((Girl *)Core_girl, AS3_UINT(any_to_num(List_getN(self->val, (Number)(((int64_t)self->type - 1))))));
 		return true;
 	}
 	return false;

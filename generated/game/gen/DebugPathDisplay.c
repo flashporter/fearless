@@ -59,9 +59,9 @@ void DebugPathDisplay_draw(DebugPathDisplay *self)
 		AS3_STORE_FIELD(As3List *, self, self->cameras, FlxG_cameras);
 	}
 	_loc1_ = 0;
-	_loc2_ = AS3_NN(As3List *, self->cameras)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, self->cameras));
 	while (_loc1_ < _loc2_) {
-		V_FlxBasic_drawDebug(self, AS3_ITEM_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->cameras, _t2 = _loc1_++, List_getObj(_t1, (int32_t)(_t2))), &FlxCamera_class));
+		V_FlxBasic_drawDebug(self, AS3_ANY_TO(FlxCamera *, (_t1 = self->cameras, _t2 = _loc1_++, List_getU(_t1, _t2)), &FlxCamera_class));
 	}
 }
 
@@ -76,9 +76,9 @@ void DebugPathDisplay_drawDebug(DebugPathDisplay *self, FlxCamera *param1)
 	if (param1 == NULL) {
 		param1 = FlxG_camera;
 	}
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_paths)->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_paths))) - 1));
 	while (_loc2_ >= 0) {
-		_loc3_ = AS3_AS(any_to_inst((_t1 = self->_paths, _t2 = _loc2_--, List_get(_t1, AS3_INT(_t2)))), FlxPath);
+		_loc3_ = AS3_AS(any_to_inst((_t1 = self->_paths, _t2 = _loc2_--, List_getN(_t1, _t2))), FlxPath);
 		if ((_loc3_ != NULL) && !(AS3_NN(FlxPath *, _loc3_)->ignoreDrawDebug)) {
 			FlxPath_drawDebug((FlxPath *)_loc3_, param1);
 		}
@@ -109,9 +109,9 @@ void DebugPathDisplay_clear(DebugPathDisplay *self)
 	Number _t2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_paths)->length) - 1));
+	_loc1_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_paths))) - 1));
 	while (_loc1_ >= 0) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = self->_paths, _t2 = _loc1_--, List_get(_t1, AS3_INT(_t2)))), FlxPath);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = self->_paths, _t2 = _loc1_--, List_getN(_t1, _t2))), FlxPath);
 		if (_loc2_ != NULL) {
 			FlxPath_destroy((FlxPath *)_loc2_);
 		}

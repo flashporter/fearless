@@ -162,14 +162,14 @@ static void pkgfn_initDecodeJson_fn1(pkgfn_initDecodeJson_call_env *_penv, As3Li
 	int32_t _loc3_ = 0;
 	dyn_callv_site(&_dx1, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(91)});
 	_loc2_ = 0;
-	_loc3_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, param1)->length) - 1));
+	_loc3_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, param1))) - 1));
 	if (_loc3_ >= 0) {
 		while (_loc2_ < _loc3_) {
-			dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(List_get(param1, AS3_INT(_loc2_)))), 1, (Any[]){List_get(param1, AS3_INT(_loc2_))});
+			dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(List_getN(param1, _loc2_))), 1, (Any[]){List_getN(param1, _loc2_)});
 			dyn_callv_site(&_dx2, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(44)});
 			_loc2_++;
 		}
-		dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(List_get(param1, AS3_INT(_loc2_)))), 1, (Any[]){List_get(param1, AS3_INT(_loc2_))});
+		dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(List_getN(param1, _loc2_))), 1, (Any[]){List_getN(param1, _loc2_)});
 	}
 	dyn_callv_site(&_dx3, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(93)});
 }

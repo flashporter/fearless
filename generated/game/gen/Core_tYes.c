@@ -135,6 +135,7 @@ static const As3GcRef Core_tYes_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tYes, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tYes, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tYes, _clipBd), 0},
+	{(uint16_t)offsetof(Core_tYes, _filterBd), 0},
 	{(uint16_t)offsetof(Core_tYes, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tYes, _ct), 0},
 	{(uint16_t)offsetof(Core_tYes, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_tYes_class = {
 	"Core_tYes", &BitmapAsset_class, (void *(*)(void))Core_tYes_new,
 	.gvt = &Core_tYes_gvt,
 	.gcRefs = Core_tYes_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_tYes *Core_tYes_new(void)

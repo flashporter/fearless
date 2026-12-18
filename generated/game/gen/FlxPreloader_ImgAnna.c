@@ -135,6 +135,7 @@ static const As3GcRef FlxPreloader_ImgAnna_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _ct), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class FlxPreloader_ImgAnna_class = {
 	"FlxPreloader_ImgAnna", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgAnna_new,
 	.gvt = &FlxPreloader_ImgAnna_gvt,
 	.gcRefs = FlxPreloader_ImgAnna_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 FlxPreloader_ImgAnna *FlxPreloader_ImgAnna_new(void)

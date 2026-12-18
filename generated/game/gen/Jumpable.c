@@ -126,7 +126,7 @@ Jumpable *Jumpable_Create(Jumpable *self, Number param1, uint32_t param2, uint32
 	self->willhurt = true;
 	self->pdelay = 0;
 	if ((int64_t)self->type < (int64_t)4) {
-		FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(self->anim, AS3_INT(((Number)self->type * 2)))), false, 0);
+		FlxSprite_play((FlxSprite *)self, any_coerce_str(List_getN(self->anim, ((Number)self->type * 2))), false, 0);
 	} else {
 		FlxSprite_set_frame((FlxSprite *)self, 38);
 		self->willhurt = false;
@@ -184,7 +184,7 @@ bool Jumpable_Hit(Jumpable *self, FlxRect *param1)
 		self->alive = false;
 		self->counted = true;
 		if ((int64_t)self->type < (int64_t)4) {
-			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(self->anim, AS3_INT((((Number)self->type * 2) + 1)))), false, 0);
+			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_getN(self->anim, (((Number)self->type * 2) + 1))), false, 0);
 		}
 		if ((!Core_TutorialON && !(any_to_bool(List_get(Core_Medals, 15)))) && ((int64_t)self->type == (int64_t)3)) {
 			(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(15);
@@ -232,9 +232,9 @@ void Jumpable_postUpdate(Jumpable *self)
 {
 	AS3_SELF(self);
 	SUPER(FlxSprite_postUpdate((FlxSprite *)self));
-	if (self->finished && as3_streq(self->curanim, any_to_str(List_get(self->anim, AS3_INT((((Number)self->type * 2) + 1)))))) {
+	if (self->finished && as3_streq(self->curanim, any_to_str(List_getN(self->anim, (((Number)self->type * 2) + 1))))) {
 		if ((int64_t)self->type < (int64_t)4) {
-			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(self->anim, AS3_INT(((Number)self->type * 2)))), false, 0);
+			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_getN(self->anim, ((Number)self->type * 2))), false, 0);
 		} else {
 			self->pdelay = self->PitTime;
 			self->willhurt = false;

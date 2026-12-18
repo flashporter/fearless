@@ -66,13 +66,13 @@ bool TweenPlugin_onTweenEvent(const char *param1, TweenLite *param2)
 		_loc5_ = List_new();
 		_loc6_ = 0;
 		while (_loc3_ != NULL) {
-			_t1 = _loc5_, _t2 = _loc7_ = _loc6_++, _t3 = _loc3_, List_set(_t1, AS3_INT(_t2), any_obj(_t3));
+			_t1 = _loc5_, _t2 = _loc7_ = _loc6_++, _t3 = _loc3_, List_setN(_t1, _t2, any_obj(_t3));
 			_loc3_ = AS3_NN(PropTween *, _loc3_)->nextNode;
 		}
 		List_sortOn(AS3_NN(As3List *, _loc5_), 2, any_str("priority"), any_num(((int32_t)(Array_NUMERIC) | (int32_t)(Array_DESCENDING))));
 		while (--_loc6_ > (-1)) {
-			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->nextNode, AS3_ITEM_TO(PropTween *, List_get(_loc5_, AS3_INT((_loc6_ + 1))), List_getObj(_loc5_, AS3_INT((_loc6_ + 1))), &PropTween_class));
-			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(_loc5_, AS3_INT(_loc6_)), &PropTween_class)))->prevNode, AS3_ITEM_TO(PropTween *, List_get(_loc5_, AS3_INT((_loc6_ - 1))), List_getObj(_loc5_, AS3_INT((_loc6_ - 1))), &PropTween_class));
+			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_getN(_loc5_, _loc6_), &PropTween_class)))->nextNode, AS3_ANY_TO(PropTween *, List_getN(_loc5_, (_loc6_ + 1)), &PropTween_class));
+			AS3_STORE_WB(PropTween *, AS3_NN(PropTween *, ((PropTween *)any_cast(List_getN(_loc5_, _loc6_), &PropTween_class)))->prevNode, AS3_ANY_TO(PropTween *, List_getN(_loc5_, (_loc6_ - 1)), &PropTween_class));
 		}
 		_loc3_ = (AS3_STORE_FIELD(PropTween *, AS3_NN(TweenLite *, param2), AS3_NN(TweenLite *, param2)->cachedPT1, AS3_ITEM_TO(PropTween *, List_get(_loc5_, 0), List_getObj(_loc5_, 0), &PropTween_class)));
 	}
@@ -96,11 +96,11 @@ bool TweenPlugin_activate(As3List *param1)
 	Any _t1;
 	_loc3_ = any_obj(NULL);
 	TweenLite_onPluginEvent = any_fn(NULL, (void *)TweenPlugin_onTweenEvent);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	while (as3_truthy(_loc2_--)) {
-		if (dyn_has_in(AS3_SCOPE_PUBLIC, List_get(param1, AS3_INT(_loc2_)), any_str("API"))) {
-			_loc3_ = as3_newv((((_t1 = List_get(param1, AS3_INT(_loc2_))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL)), 0, NULL);
-			dyn_index_set_in(&TweenPlugin_class, (*((TweenLite_inited ? (void)0 : TweenLite_static_init()), &TweenLite_plugins)), dyn_get_site(&_dx2, &TweenPlugin_class, _loc3_, "propName"), List_get(param1, AS3_INT(_loc2_)));
+		if (dyn_has_in(AS3_SCOPE_PUBLIC, List_getN(param1, _loc2_), any_str("API"))) {
+			_loc3_ = as3_newv((((_t1 = List_getN(param1, _loc2_)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL)), 0, NULL);
+			dyn_index_set_in(&TweenPlugin_class, (*((TweenLite_inited ? (void)0 : TweenLite_static_init()), &TweenLite_plugins)), dyn_get_site(&_dx2, &TweenPlugin_class, _loc3_, "propName"), List_getN(param1, _loc2_));
 		}
 	}
 	return true;
@@ -127,7 +127,7 @@ void TweenPlugin_addTween(TweenPlugin *self, Any param1, const char *param2, Num
 	if (!any_is_null(param4)) {
 		_loc6_ = (as3_streq(any_typeof(param4), "number") ? (any_to_num(param4) - param3) : any_to_num(param4));
 		if (_loc6_ != 0) {
-			_t1 = self->_tweens, _t2 = AS3_NN(As3List *, self->_tweens)->length, _t4 = PropTween_new(param1, param2, param3, _loc6_, ((_t3 = param5), as3_str_truthy(_t3) ? _t3 : param2), false, NULL, 0), List_set(_t1, (int32_t)(_t2), any_obj(_t4));
+			_t1 = self->_tweens, _t2 = List_length(AS3_NN(As3List *, self->_tweens)), _t4 = PropTween_new(param1, param2, param3, _loc6_, ((_t3 = param5), as3_str_truthy(_t3) ? _t3 : param2), false, NULL, 0), List_setU(_t1, _t2, any_obj(_t4));
 		}
 	}
 }
@@ -140,7 +140,7 @@ void TweenPlugin_updateTweens(TweenPlugin *self, Number param1)
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc4_ = NAN;
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_tweens)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_tweens)));
 	if (self->round_) {
 		while (--_loc2_ > (-1)) {
 			_loc3_ = AS3_ITEM_TO(PropTween *, List_get(self->_tweens, _loc2_), List_getObj(self->_tweens, _loc2_), &PropTween_class);
@@ -179,13 +179,13 @@ void TweenPlugin_killProps(TweenPlugin *self, Any param1)
 	const char *_t1;
 	Any _t2;
 	AS3_SELF(self);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->overwriteProps)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->overwriteProps)));
 	while (--_loc2_ > (-1)) {
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, param1, List_get(self->overwriteProps, _loc2_))) {
 			List_spliceDrop(AS3_NN(As3List *, self->overwriteProps), _loc2_, 1, NULL);
 		}
 	}
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_tweens)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_tweens)));
 	while (--_loc2_ > (-1)) {
 		if (_t1 = AS3_NN(PropTween *, ((PropTween *)any_cast(List_get(self->_tweens, _loc2_), &PropTween_class)))->name, _t2 = param1, dyn_has_in(AS3_SCOPE_PUBLIC, _t2, any_str(_t1))) {
 			List_spliceDrop(AS3_NN(As3List *, self->_tweens), _loc2_, 1, NULL);

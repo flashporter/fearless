@@ -131,7 +131,7 @@ Any LoaderMax_parse(Any param1, Any param2, Any param3)
 		_loc7_ = any_coerce_str(List_get(as3_str_split(AS3_NN(const char *, as3_str_toLowerCase(AS3_NN(const char *, _loc7_))), "?", 0x7fffffff), 0));
 		_loc7_ = as3_str_substr(AS3_NN(const char *, _loc7_), (Number)(((int64_t)(as3_str_lastIndexOf(AS3_NN(const char *, _loc7_), ".", 0x7fffffff)) + 1)), 0x7fffffff);
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, (*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__extensions)), any_str(_loc7_))) {
-			return as3_newv(any_to_classref(dyn_index_in(NULL, (*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__extensions)), any_str(_loc7_))), 2, (Any[]){param1, param2});
+			return as3_new_value(dyn_index_in(NULL, (*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__extensions)), any_str(_loc7_)), 2, (Any[]){param1, param2});
 		}
 	} else if (as3_is(any_to_inst(param1), &LoaderCore_class)) {
 		return any_obj(AS3_AS(any_to_inst(param1), LoaderCore));
@@ -169,7 +169,7 @@ void LoaderMax__load(LoaderMax *self)
 LoaderCore *LoaderMax_append(LoaderMax *self, LoaderCore *param1)
 {
 	AS3_SELF(self);
-	return LoaderMax_insert((LoaderMax *)self, param1, AS3_NN(As3List *, self->_loaders)->length);
+	return LoaderMax_insert((LoaderMax *)self, param1, List_length(AS3_NN(As3List *, self->_loaders)));
 	return NULL;
 }
 
@@ -196,8 +196,8 @@ LoaderCore *LoaderMax_insert(LoaderMax *self, LoaderCore *param1, uint32_t param
 	if (LoaderCore_get_rootLoader(param1) == LoaderCore__globalRootLoader) {
 		LoaderMax_remove((LoaderMax *)(LoaderCore_get_rootLoader(param1)), param1);
 	}
-	if (param2 > AS3_NN(As3List *, self->_loaders)->length) {
-		param2 = AS3_NN(As3List *, self->_loaders)->length;
+	if (param2 > List_length(AS3_NN(As3List *, self->_loaders))) {
+		param2 = List_length(AS3_NN(As3List *, self->_loaders));
 	}
 	List_spliceDrop(AS3_NN(As3List *, self->_loaders), (int32_t)(param2), 0, LIST(any_obj(param1)));
 	if (self != LoaderCore__globalRootLoader) {
@@ -262,7 +262,7 @@ void LoaderMax_empty(LoaderMax *self, bool param1, bool param2)
 {
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
-	_loc3_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc3_ > (-1)) {
 		if (param1) {
 			LoaderCore_dispose((LoaderCore *)((LoaderCore *)any_cast(List_get(self->_loaders, _loc3_), &LoaderCore_class)), param2);
@@ -291,7 +291,7 @@ void LoaderMax__dump(LoaderMax *self, int32_t param1, int32_t param2, bool param
 		LoaderMax__cancelActiveLoaders((LoaderMax *)self);
 	}
 	if (param1 == 1) {
-		_loc4_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+		_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 		while (--_loc4_ > (-1)) {
 			LoaderCore_unload((LoaderCore *)((LoaderCore *)any_cast(List_get(self->_loaders, _loc4_), &LoaderCore_class)));
 		}
@@ -310,7 +310,7 @@ void LoaderMax__calculateProgress(LoaderMax *self)
 	_loc3_ = 0;
 	self->_cachedBytesLoaded = 0;
 	self->_cachedBytesTotal = 0;
-	_loc1_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc1_ > (-1)) {
 		_loc2_ = AS3_ITEM_TO(LoaderCore *, List_get(self->_loaders, _loc1_), List_getObj(self->_loaders, _loc1_), &LoaderCore_class);
 		_loc3_ = V_LoaderCore_get_status(_loc2_);
@@ -328,7 +328,7 @@ void LoaderMax__cancelActiveLoaders(LoaderMax *self)
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	_loc1_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc1_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc1_ > (-1)) {
 		_loc2_ = AS3_ITEM_TO(LoaderCore *, List_get(self->_loaders, _loc1_), List_getObj(self->_loaders, _loc1_), &LoaderCore_class);
 		if (V_LoaderCore_get_status(_loc2_) == LoaderStatus_LOADING) {
@@ -370,7 +370,7 @@ As3List *LoaderMax_getChildrenByStatus(LoaderMax *self, int32_t param1, bool par
 	AS3_SELF(self);
 	_loc3_ = List_new();
 	_loc4_ = LoaderMax_getChildren((LoaderMax *)self, param2, false);
-	_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	_loc6_ = 0;
 	while (_loc6_ < _loc5_) {
 		if (V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(_loc4_, _loc6_), &LoaderCore_class))) == param1) {
@@ -396,7 +396,7 @@ As3List *LoaderMax_getChildren(LoaderMax *self, bool param1, bool param2)
 	int32_t _loc5_ = 0;
 	AS3_SELF(self);
 	_loc3_ = List_new();
-	_loc4_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		if (!param2 || !(as3_is(any_to_inst(List_get(self->_loaders, _loc5_)), &LoaderMax_class))) {
@@ -419,7 +419,7 @@ void LoaderMax_prependURLs(LoaderMax *self, const char *param1, bool param2)
 	const char *_t2;
 	AS3_SELF(self);
 	_loc3_ = LoaderMax_getChildren((LoaderMax *)self, param2, true);
-	_loc4_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 	while (--_loc4_ > (-1)) {
 		_t1 = ((LoaderItem *)any_cast(List_get(_loc3_, _loc4_), &LoaderItem_class)), LoaderItem_set_url(_t1, (_t2 = AS3_CAT(param1, LoaderItem_get_url(((LoaderItem *)any_cast(List_get(_loc3_, _loc4_), &LoaderItem_class))))));
 	}
@@ -436,7 +436,7 @@ void LoaderMax_replaceURLText(LoaderMax *self, const char *param1, const char *p
 	AS3_SELF(self);
 	_loc5_ = NULL;
 	_loc4_ = LoaderMax_getChildren((LoaderMax *)self, param3, true);
-	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	while (--_loc6_ > (-1)) {
 		_loc5_ = AS3_ITEM_TO(LoaderItem *, List_get(_loc4_, _loc6_), List_getObj(_loc4_, _loc6_), &LoaderItem_class);
 		_t1 = _loc5_, LoaderItem_set_url(_t1, (_t2 = List_join(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, LoaderItem_get_url(_loc5_)), param1, 0x7fffffff)), param2)));
@@ -459,7 +459,7 @@ Any LoaderMax_getLoader(LoaderMax *self, const char *param1)
 	Any _t1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc2_ > (-1)) {
 		_loc3_ = AS3_ITEM_TO(LoaderCore *, List_get(self->_loaders, _loc2_), List_getObj(self->_loaders, _loc2_), &LoaderCore_class);
 		if (as3_streq(AS3_NN(LoaderCore *, _loc3_)->name, param1) || (as3_is((void *)_loc3_, &LoaderItem_class) && as3_streq(LoaderItem_get_url((AS3_AS((void *)_loc3_, LoaderItem))), param1))) {
@@ -495,7 +495,7 @@ uint32_t LoaderMax_getChildIndex(LoaderMax *self, LoaderCore *param1)
 {
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc2_ > (-1)) {
 		if (any_eq(List_get(self->_loaders, _loc2_), any_obj(param1))) {
 			return AS3_UINT(_loc2_);
@@ -527,7 +527,7 @@ void LoaderMax__auditSize(LoaderMax *self, Event *param1)
 		dyn_callv_site(&_dx18, NULL, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str("auditedSize"), any_fn(self, (void *)LoaderMax__auditSize)});
 		dyn_callv_site(&_dx19, NULL, AS3_NN(Event *, param1)->target, "removeEventListener", 2, (Any[]){any_str(LoaderEvent_FAIL), any_fn(self, (void *)LoaderMax__auditSize)});
 	}
-	_loc2_ = AS3_NN(As3List *, self->_loaders)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, self->_loaders));
 	_loc3_ = (self->skipPaused ? LoaderStatus_COMPLETED : LoaderStatus_PAUSED);
 	_loc6_ = 0;
 	while ((int64_t)_loc6_ < (int64_t)_loc2_) {
@@ -583,7 +583,7 @@ void LoaderMax__loadNext(LoaderMax *self, Event *param1)
 			return;
 		}
 		_loc4_ = List_slice(AS3_NN(As3List *, self->_loaders), 0, 0x7fffffff);
-		_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+		_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		_loc6_ = 0;
 		V_LoaderCore__calculateProgress(self);
 		_loc7_ = 0;
@@ -669,7 +669,7 @@ void LoaderMax__prioritizeHandler(LoaderMax *self, Event *param1)
 uint32_t LoaderMax_get_numChildren(LoaderMax *self)
 {
 	AS3_SELF(self);
-	return AS3_NN(As3List *, self->_loaders)->length;
+	return List_length(AS3_NN(As3List *, self->_loaders));
 	return 0;
 }
 
@@ -682,7 +682,7 @@ Any LoaderMax_get_content(LoaderMax *self)
 	Any _t3;
 	AS3_SELF(self);
 	_loc1_ = List_new();
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc2_ > (-1)) {
 		_t1 = _loc1_, _t2 = _loc2_, _t3 = V_LoaderCore_get_content(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class))), List_set(_t1, _t2, _t3);
 	}
@@ -701,7 +701,7 @@ int32_t LoaderMax_get_status(LoaderMax *self)
 	_loc2_ = 0;
 	if (self->_status == LoaderStatus_COMPLETED) {
 		_loc1_ = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
-		_loc2_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 		while (--_loc2_ > (-1)) {
 			_t1 = _loc1_, _t2 = V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class))), List_set(_t1, _t2, any_num(((+(any_to_num(List_get(_t1, _t2)))) + 1)));
 		}
@@ -722,7 +722,7 @@ bool LoaderMax_get_auditedSize(LoaderMax *self)
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc1_ = (self->skipPaused ? LoaderStatus_COMPLETED : LoaderStatus_PAUSED);
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc2_ > (-1)) {
 		if (!(V_LoaderCore_get_auditedSize(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class)))) && (V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class))) <= _loc1_)) {
 			return false;
@@ -742,7 +742,7 @@ Number LoaderMax_get_rawProgress(LoaderMax *self)
 	_loc3_ = 0;
 	_loc1_ = 0;
 	_loc2_ = 0;
-	_loc4_ = (int32_t)(AS3_NN(As3List *, self->_loaders)->length);
+	_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 	while (--_loc4_ > (-1)) {
 		_loc3_ = V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(self->_loaders, _loc4_), &LoaderCore_class)));
 		if (((_loc3_ != LoaderStatus_DISPOSED) && !(((_loc3_ == LoaderStatus_PAUSED) && self->skipPaused))) && !(((_loc3_ == LoaderStatus_FAILED) && self->skipFailed))) {

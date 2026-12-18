@@ -135,6 +135,7 @@ static const As3GcRef Core_gBigRange_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBigRange, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gBigRange, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gBigRange, _clipBd), 0},
+	{(uint16_t)offsetof(Core_gBigRange, _filterBd), 0},
 	{(uint16_t)offsetof(Core_gBigRange, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gBigRange, _ct), 0},
 	{(uint16_t)offsetof(Core_gBigRange, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_gBigRange_class = {
 	"Core_gBigRange", &BitmapAsset_class, (void *(*)(void))Core_gBigRange_new,
 	.gvt = &Core_gBigRange_gvt,
 	.gcRefs = Core_gBigRange_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_gBigRange *Core_gBigRange_new(void)

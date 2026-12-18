@@ -78,6 +78,7 @@ static const As3GcRef MedalPopup_gcRefs[] = {
 	{(uint16_t)offsetof(MedalPopup, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MedalPopup, scale9Grid), 0},
 	{(uint16_t)offsetof(MedalPopup, _clipBd), 0},
+	{(uint16_t)offsetof(MedalPopup, _filterBd), 0},
 	{(uint16_t)offsetof(MedalPopup, _cacheBd), 0},
 	{(uint16_t)offsetof(MedalPopup, _ct), 0},
 	{(uint16_t)offsetof(MedalPopup, focusRect), 1},
@@ -105,7 +106,7 @@ const As3Class MedalPopup_class = {
 	"MedalPopup", &MovieClip_class, (void *(*)(void))MedalPopup_new,
 	.gvt = &MedalPopup_gvt,
 	.gcRefs = MedalPopup_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 38,
 };
 
 MedalPopup *MedalPopup_new(void)
@@ -243,7 +244,7 @@ void MedalPopup_showNextUnlock(MedalPopup *self)
 	if (self->_unlockedMedal != NULL) {
 		return;
 	}
-	if (!(AS3_NN(As3List *, self->_medalQueue)->length != 0)) {
+	if (!(List_length(AS3_NN(As3List *, self->_medalQueue)) != 0)) {
 		MovieClip_gotoAndStop((MovieClip *)self, any_str("hidden"), NULL);
 		V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)MedalPopup_medalPopupEnterFrame), false);
 		return;

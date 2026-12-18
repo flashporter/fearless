@@ -63,7 +63,7 @@ void Input_update(Input *self)
 	_loc2_ = any_obj(NULL);
 	_loc1_ = 0;
 	while (_loc1_ < self->_total) {
-		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)));
+		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_getU(_t1, _t2));
 		if (!any_is_null(_loc2_)) {
 			if (any_eq(dyn_get_site(&_dx1, NULL, _loc2_, "last"), any_num((-1))) && any_eq(dyn_get_site(&_dx2, NULL, _loc2_, "current"), any_num((-1)))) {
 				dyn_set_site(&_dx3, NULL, _loc2_, "current", any_num(0));
@@ -85,7 +85,7 @@ void Input_reset(Input *self)
 	_loc2_ = any_obj(NULL);
 	_loc1_ = 0;
 	while (_loc1_ < self->_total) {
-		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)));
+		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_getU(_t1, _t2));
 		if (!any_is_null(_loc2_)) {
 			dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_dx9, NULL, _loc2_, "name"), any_bool(false));
 			dyn_set_site(&_dx10, NULL, _loc2_, "current", any_num(0));
@@ -104,14 +104,14 @@ bool Input_pressed(Input *self, const char *param1)
 bool Input_justPressed(Input *self, const char *param1)
 {
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_dx12, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num(2));
+	return any_eq(dyn_get_site(&_dx12, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num(2));
 	return false;
 }
 
 bool Input_justReleased(Input *self, const char *param1)
 {
 	AS3_SELF(self);
-	return any_eq(dyn_get_site(&_dx13, NULL, dyn_index_in(NULL, any_obj(self->_map), dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num((-1)));
+	return any_eq(dyn_get_site(&_dx13, NULL, List_index_in(NULL, self->_map, dyn_index_in(NULL, self->_lookup, any_str(param1))), "current"), any_num((-1)));
 	return false;
 }
 
@@ -127,7 +127,7 @@ As3List *Input_record(Input *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	while (_loc2_ < self->_total) {
-		_loc3_ = (_t1 = self->_map, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)));
+		_loc3_ = (_t1 = self->_map, _t2 = _loc2_++, List_getU(_t1, _t2));
 		if (!((any_is_null(_loc3_) || any_eq(dyn_get_site(&_dx14, NULL, _loc3_, "current"), any_num(0))))) {
 			if (_loc1_ == NULL) {
 				_loc1_ = List_new();
@@ -151,10 +151,10 @@ void Input_playback(Input *self, As3List *param1)
 	_loc4_ = any_obj(NULL);
 	_loc5_ = any_obj(NULL);
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, param1)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, param1));
 	while (_loc2_ < _loc3_) {
-		_loc4_ = (_t1 = param1, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)));
-		_loc5_ = dyn_index_in(NULL, any_obj(self->_map), dyn_get_site(&_dx16, NULL, _loc4_, "code"));
+		_loc4_ = (_t1 = param1, _t2 = _loc2_++, List_getU(_t1, _t2));
+		_loc5_ = List_index_in(NULL, self->_map, dyn_get_site(&_dx16, NULL, _loc4_, "code"));
 		dyn_set_site(&_dx18, NULL, _loc5_, "current", dyn_get_site(&_dx17, NULL, _loc4_, "value"));
 		if (any_to_num(dyn_get_site(&_dx19, NULL, _loc4_, "value")) > 0) {
 			dyn_index_set_in(NULL, any_obj(self), dyn_get_site(&_dx20, NULL, _loc5_, "name"), any_bool(true));
@@ -179,7 +179,7 @@ bool Input_any(Input *self)
 	_loc2_ = any_obj(NULL);
 	_loc1_ = 0;
 	while (_loc1_ < self->_total) {
-		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)));
+		_loc2_ = (_t1 = self->_map, _t2 = _loc1_++, List_getU(_t1, _t2));
 		if (!any_is_null(_loc2_) && (any_to_num(dyn_get_site(&_dx21, NULL, _loc2_, "current")) > 0)) {
 			return true;
 		}
@@ -194,7 +194,7 @@ int32_t Input_anyJust(Input *self, uint32_t param1)
 	AS3_SELF(self);
 	_loc2_ = any_obj(NULL);
 	while (param1 < self->_total) {
-		_loc2_ = List_get(self->_map, (int32_t)(param1));
+		_loc2_ = List_getU(self->_map, param1);
 		if (!any_is_null(_loc2_) && any_eq(dyn_get_site(&_dx22, NULL, _loc2_, "current"), any_num(2))) {
 			return (int32_t)(param1);
 		}
@@ -208,7 +208,7 @@ void Input_addKey(Input *self, const char *param1, uint32_t param2)
 {
 	AS3_SELF(self);
 	dyn_index_set_in(NULL, self->_lookup, any_str(param1), any_num(param2));
-	List_set(self->_map, (int32_t)(param2), any_obj(Dict_of(3, "name", any_str(param1), "current", any_num(0), "last", any_num(0))));
+	List_setU(self->_map, param2, any_obj(Dict_of(3, "name", any_str(param1), "current", any_num(0), "last", any_num(0))));
 }
 
 void Input_destroy(Input *self)

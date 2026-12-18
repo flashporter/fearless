@@ -70,6 +70,7 @@ static const As3GcRef FlxPreloader_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPreloader, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPreloader, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPreloader, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPreloader, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPreloader, _ct), 0},
 	{(uint16_t)offsetof(FlxPreloader, focusRect), 1},
@@ -111,7 +112,7 @@ const As3Class FlxPreloader_class = {
 	"FlxPreloader", &MovieClip_class, (void *(*)(void))FlxPreloader_new,
 	.gvt = &FlxPreloader_gvt,
 	.gcRefs = FlxPreloader_gcRefs,
-	.gcRefCount = 51,
+	.gcRefCount = 52,
 };
 
 FlxPreloader *FlxPreloader_new(void)
@@ -217,9 +218,9 @@ void FlxPreloader_loadExternals(FlxPreloader *self, Any param1, As3List *param2,
 	AS3_STORE_FIELD(As3List *, self, self->extload, List_new());
 	_t1 = self, AS3_STORE_FIELD(LoaderMax *, AS3_NN(FlxPreloader *, _t1), AS3_NN(FlxPreloader *, _t1)->extqueue, LoaderMax_new(any_obj(Dict_of(1, "onComplete", any_fn(self, (void *)FlxPreloader__extloaded)))));
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, self->extvars)->length) {
-		List_push(AS3_NN(As3List *, self->extload), any_obj(ImageLoader_new(List_get(param3, (int32_t)(_loc4_)), any_obj(NULL))));
-		LoaderMax_append((LoaderMax *)self->extqueue, AS3_ITEM_TO(LoaderCore *, List_get(self->extload, (int32_t)(_loc4_)), List_getObj(self->extload, (int32_t)(_loc4_)), &LoaderCore_class));
+	while (_loc4_ < List_length(AS3_NN(As3List *, self->extvars))) {
+		List_push(AS3_NN(As3List *, self->extload), any_obj(ImageLoader_new(List_getU(param3, _loc4_), any_obj(NULL))));
+		LoaderMax_append((LoaderMax *)self->extqueue, AS3_ANY_TO(LoaderCore *, List_getU(self->extload, _loc4_), &LoaderCore_class));
 		_loc4_++;
 	}
 	LoaderCore_load((LoaderCore *)self->extqueue, false);
@@ -231,8 +232,8 @@ void FlxPreloader__extloaded(FlxPreloader *self, LoaderEvent *param1)
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, self->extvars)->length) {
-		dyn_index_set_in(&FlxPreloader_class, self->extobj, List_get(self->extvars, (int32_t)(_loc2_)), dyn_get_site(&_dx1, &FlxPreloader_class, List_get(self->extload, (int32_t)(_loc2_)), "rawContent"));
+	while (_loc2_ < List_length(AS3_NN(As3List *, self->extvars))) {
+		dyn_index_set_in(&FlxPreloader_class, self->extobj, List_getU(self->extvars, _loc2_), dyn_get_site(&_dx1, &FlxPreloader_class, List_getU(self->extload, _loc2_), "rawContent"));
 		_loc2_++;
 	}
 	AS3_STORE_WB_ANY(self->extobj, any_obj(NULL));

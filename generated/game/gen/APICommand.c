@@ -125,7 +125,7 @@ void APICommand_onThrottleTimer(Any param1)
 	if ((int64_t)((int64_t)(as3_getTimer()) - APICommand__throttleTimestamp) >= (int64_t)APICommand_THROTTLE_INTERVAL) {
 		APICommand__throttleCount = 0;
 		APICommand__throttleCount = 0;
-		while ((AS3_NN(As3List *, APICommand__commandQueue)->length != 0) && ((int64_t)APICommand__throttleCount < (int64_t)APICommand_THROTTLE_THRESHOLD)) {
+		while ((List_length(AS3_NN(As3List *, APICommand__commandQueue)) != 0) && ((int64_t)APICommand__throttleCount < (int64_t)APICommand_THROTTLE_THRESHOLD)) {
 			_loc2_ = List_shift(AS3_NN(As3List *, APICommand__commandQueue));
 			dyn_callv_site(&_dx4, &APICommand_class, dyn_get_site(&_dx3, &APICommand_class, _loc2_, "command"), "send", 1, (Any[]){dyn_get_site(&_dx5, &APICommand_class, _loc2_, "connection")});
 			++APICommand__throttleCount;
@@ -307,8 +307,8 @@ void APICommand_close(APICommand *self)
 		}
 		Timer_stop((Timer *)self->_timeoutTimer);
 		_loc1_ = 0;
-		while (_loc1_ < AS3_NN(As3List *, APICommand__pendingCommands)->length) {
-			if (any_eq(List_get(APICommand__pendingCommands, (int32_t)(_loc1_)), any_obj(self))) {
+		while (_loc1_ < List_length(AS3_NN(As3List *, APICommand__pendingCommands))) {
+			if (any_eq(List_getU(APICommand__pendingCommands, _loc1_), any_obj(self))) {
 				List_spliceDrop(AS3_NN(As3List *, APICommand__pendingCommands), (int32_t)(_loc1_), 1, NULL);
 				break;
 			}

@@ -44,7 +44,7 @@ void FlxReplay_destroy(FlxReplay *self)
 	}
 	_loc1_ = (int32_t)(uint32_t)(((int64_t)self->frameCount - 1));
 	while (_loc1_ >= 0) {
-		FrameRecord_destroy((FrameRecord *)(AS3_AS(any_to_inst((_t1 = self->_frames, _t2 = _loc1_--, List_get(_t1, AS3_INT(_t2)))), FrameRecord)));
+		FrameRecord_destroy((FrameRecord *)(AS3_AS(any_to_inst((_t1 = self->_frames, _t2 = _loc1_--, List_getN(_t1, _t2))), FrameRecord)));
 	}
 	AS3_STORE_FIELD(As3List *, self, self->_frames, NULL);
 }
@@ -77,11 +77,11 @@ void FlxReplay_load(FlxReplay *self, const char *param1)
 	_loc2_ = as3_str_split(AS3_NN(const char *, param1), "\n", 0x7fffffff);
 	_t1 = self, AS3_NN(FlxReplay *, _t1)->seed = any_to_num(List_get(_loc2_, 0));
 	_loc4_ = 1;
-	_loc5_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc5_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc4_ < _loc5_) {
-		_loc3_ = any_coerce_str(any_as_prim((_t2 = _loc2_, _t3 = _loc4_++, List_get(_t2, (int32_t)(_t3))), 's'));
+		_loc3_ = any_coerce_str(any_as_prim((_t2 = _loc2_, _t3 = _loc4_++, List_getU(_t2, _t3)), 's'));
 		if (as3_strlen(AS3_NN(const char *, _loc3_)) > 3) {
-			_t4 = self->_frames, _t5 = _loc6_ = self->frameCount++, _t6 = FrameRecord_load((FrameRecord *)(FrameRecord_new()), _loc3_), List_set(_t4, AS3_INT(_t5), any_obj(_t6));
+			_t4 = self->_frames, _t5 = _loc6_ = self->frameCount++, _t6 = FrameRecord_load((FrameRecord *)(FrameRecord_new()), _loc3_), List_setN(_t4, _t5, any_obj(_t6));
 			if (self->frameCount >= self->_capacity) {
 				self->_capacity = AS3_INT(((Number)self->_capacity * 2));
 				List_setLength(self->_frames, AS3_UINT(self->_capacity), ANY_UNDEF);
@@ -114,7 +114,7 @@ const char *FlxReplay_save(FlxReplay *self)
 	_loc1_ = AS3_CAT(as3_num_str(self->seed), "\n");
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)self->frameCount) {
-		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT(any_to_str(dyn_callv_site(&_dx1, NULL, (_t1 = self->_frames, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2))), "save", 0, NULL)), "\n"));
+		_loc1_ = AS3_CAT_OWN(&_loc1__own, _loc1_, AS3_CAT(any_to_str(dyn_callv_site(&_dx1, NULL, (_t1 = self->_frames, _t2 = _loc2_++, List_getU(_t1, _t2)), "save", 0, NULL)), "\n"));
 	}
 	return _loc1_;
 	return NULL;

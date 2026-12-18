@@ -135,6 +135,7 @@ static const As3GcRef FlxWindow_ImgHandle_gcRefs[] = {
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _clipBd), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, _filterBd), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _ct), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class FlxWindow_ImgHandle_class = {
 	"FlxWindow_ImgHandle", &BitmapAsset_class, (void *(*)(void))FlxWindow_ImgHandle_new,
 	.gvt = &FlxWindow_ImgHandle_gvt,
 	.gcRefs = FlxWindow_ImgHandle_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 FlxWindow_ImgHandle *FlxWindow_ImgHandle_new(void)

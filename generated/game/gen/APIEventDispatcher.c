@@ -76,13 +76,13 @@ void APIEventDispatcher_runEventQueue(Any param1)
 	_loc3_ = NULL;
 	_loc4_ = 0;
 	_loc5_ = any_obj(NULL);
-	_loc2_ = AS3_NN(As3List *, APIEventDispatcher__eventQueue)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, APIEventDispatcher__eventQueue));
 	if (_loc2_ != 0) {
 		_loc3_ = APIEventDispatcher__eventQueue;
 		APIEventDispatcher__eventQueue = List_new();
 		_loc4_ = 0;
 		while (_loc4_ < _loc2_) {
-			_loc5_ = List_get(_loc3_, (int32_t)(_loc4_));
+			_loc5_ = List_getU(_loc3_, _loc4_);
 			dyn_callv_site(&_dx2, &APIEventDispatcher_class, dyn_get_site(&_dx1, &APIEventDispatcher_class, _loc5_, "dispatcher"), "actualDispatchEvent", 1, (Any[]){dyn_get_site(&_dx3, &APIEventDispatcher_class, _loc5_, "event")});
 			_loc4_++;
 		}

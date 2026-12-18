@@ -4,6 +4,9 @@
 static const GameVT BevelFilter_gvt = {
 	.BitmapFilter_clone = (void *)BevelFilter_clone,
 	.BitmapFilter_applyTo = (void *)BevelFilter_applyTo,
+	.BitmapFilter_padX = (void *)BevelFilter_padX,
+	.BitmapFilter_padY = (void *)BevelFilter_padY,
+	.BitmapFilter_filterKey = (void *)BevelFilter_filterKey,
 };
 static const As3GcRef BevelFilter_gcRefs[] = {
 	{(uint16_t)offsetof(BevelFilter, type), 0},
@@ -54,20 +57,46 @@ void BevelFilter_applyTo(BevelFilter *self, BitmapData *target, BitmapData *sour
 	Number a = NAN;
 	Number dx = NAN;
 	Number dy = NAN;
-	BitmapData *tmp = NULL;
-	const BitmapData *_t1;
-	Rectangle _t2;
+	BitmapData *_t1;
+	BitmapData *_t2;
 	Rectangle *_t3;
 	AS3_SELF(self);
 	a = ((Number)(self->angle * Math_PI) / 180);
 	dx = (cos(a) * self->distance);
 	dy = (sin(a) * self->distance);
 	BitmapFilter_shadow(target, source, sourceRect, destPoint, self->shadowColor, self->shadowAlpha, self->blurX, self->blurY, self->strength, self->quality, dx, dy, true, self->knockout, false);
-	tmp = BitmapData_new(AS3_INT(sourceRect->width), AS3_INT(sourceRect->height), true, 0);
-	_t1 = (const BitmapData *)target, _t2 = (*Rectangle_alloc(destPoint->x, destPoint->y, sourceRect->width, sourceRect->height)), BitmapData_copyPixels((BitmapData *)tmp, _t1, _t2, (*Point_alloc(0, 0)), false);
-	_t3 = as3_alloc(sizeof(Rectangle));
-	*_t3 = BitmapData_get_rect(tmp);
-	BitmapFilter_shadow(target, tmp, _t3, destPoint, self->highlightColor, self->highlightAlpha, self->blurX, self->blurY, self->strength, self->quality, (-dx), (-dy), true, false, false);
+	_t1 = target, _t2 = target, _t3 = Rectangle_alloc(destPoint->x, destPoint->y, sourceRect->width, sourceRect->height), BitmapFilter_shadow(_t1, _t2, _t3, destPoint, self->highlightColor, self->highlightAlpha, self->blurX, self->blurY, self->strength, self->quality, (-dx), (-dy), true, false, false);
+}
+
+int32_t BevelFilter_padX(BevelFilter *self)
+{
+	Number _t1;
+	Number _t2;
+	AS3_SELF(self);
+	if (as3_streq(self->type, "inner")) {
+		return 0;
+	}
+	return AS3_INT(Math_min(64, ((_t2 = (_t1 = ceil((self->blurX * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality)))), (_t2 + ceil(Math_abs(self->distance)))) + 1)));
+	return 0;
+}
+
+int32_t BevelFilter_padY(BevelFilter *self)
+{
+	Number _t1;
+	Number _t2;
+	AS3_SELF(self);
+	if (as3_streq(self->type, "inner")) {
+		return 0;
+	}
+	return AS3_INT(Math_min(64, ((_t2 = (_t1 = ceil((self->blurY * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality)))), (_t2 + ceil(Math_abs(self->distance)))) + 1)));
+	return 0;
+}
+
+Number BevelFilter_filterKey(BevelFilter *self, Number h)
+{
+	AS3_SELF(self);
+	return ((((((((((((((((((((h * 0.97) + 5.0)) * 0.97) + (self->distance * 2.3)) + (self->angle * 2.9)) + (self->highlightColor * 0.0001)) + (self->highlightAlpha * 11.3))) * 0.97) + (self->shadowColor * 0.00013)) + (self->shadowAlpha * 13.7)) + (self->blurX * 3.1)) + (self->blurY * 5.3))) * 0.97) + (self->strength * 7.1)) + (self->quality * 17.0)) + ((self->knockout ? 19.0 : 0.0))));
+	return NAN;
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

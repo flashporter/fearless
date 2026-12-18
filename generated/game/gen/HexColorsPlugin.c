@@ -78,8 +78,8 @@ void HexColorsPlugin_initColor(HexColorsPlugin *self, Any param1, const char *pa
 		_loc5_ = AS3_SAR((int32_t)(param3), 16);
 		_loc6_ = (AS3_SAR((int32_t)(param3), 8) & 0xFF);
 		_loc7_ = ((int32_t)(param3) & 0xFF);
-		List_set(self->_colors, (int32_t)(AS3_NN(As3List *, self->_colors)->length), any_obj(LIST(param1, any_str(param2), any_num(_loc5_), any_num(((AS3_SAR((int32_t)(param4), 16)) - _loc5_)), any_num(_loc6_), any_num((((AS3_SAR((int32_t)(param4), 8) & 0xFF)) - _loc6_)), any_num(_loc7_), any_num(((((int32_t)(param4) & 0xFF)) - _loc7_)))));
-		List_set(self->overwriteProps, (int32_t)(AS3_NN(As3List *, self->overwriteProps)->length), any_str(param2));
+		List_setU(self->_colors, List_length(AS3_NN(As3List *, self->_colors)), any_obj(LIST(param1, any_str(param2), any_num(_loc5_), any_num(((AS3_SAR((int32_t)(param4), 16)) - _loc5_)), any_num(_loc6_), any_num((((AS3_SAR((int32_t)(param4), 8) & 0xFF)) - _loc6_)), any_num(_loc7_), any_num(((((int32_t)(param4) & 0xFF)) - _loc7_)))));
+		List_setU(self->overwriteProps, List_length(AS3_NN(As3List *, self->overwriteProps)), any_str(param2));
 	}
 }
 
@@ -87,9 +87,9 @@ void HexColorsPlugin_killProps(HexColorsPlugin *self, Any param1)
 {
 	Number _loc2_ = NAN;
 	AS3_SELF(self);
-	_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_colors)->length) - 1));
+	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_colors))) - 1));
 	while (_loc2_ > (-1)) {
-		if (!any_eq(dyn_index_in(NULL, param1, dyn_index_in(NULL, List_get(self->_colors, AS3_INT(_loc2_)), any_num(1))), ANY_UNDEF)) {
+		if (!any_eq(dyn_index_in(NULL, param1, dyn_index_in(NULL, List_getN(self->_colors, _loc2_), any_num(1))), ANY_UNDEF)) {
 			List_spliceDrop(AS3_NN(As3List *, self->_colors), AS3_INT(_loc2_), 1, NULL);
 		}
 		_loc2_--;
@@ -103,7 +103,7 @@ void HexColorsPlugin_set_changeFactor(HexColorsPlugin *self, Number param1)
 	int32_t _loc2_ = 0;
 	AS3_SELF(self);
 	_loc3_ = NULL;
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_colors)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_colors)));
 	while (--_loc2_ > (-1)) {
 		_loc3_ = ((As3List *)List_getObj(self->_colors, _loc2_));
 		dyn_index_set_in(NULL, List_get(_loc3_, 0), List_get(_loc3_, 1), any_num(((((int32_t)((uint32_t)(AS3_INT(any_to_num(any_add(List_get(_loc3_, 2), any_num((param1 * any_to_num(List_get(_loc3_, 3)))))))) << (16 & 31))) | ((int32_t)((uint32_t)(AS3_INT(any_to_num(any_add(List_get(_loc3_, 4), any_num((param1 * any_to_num(List_get(_loc3_, 5)))))))) << (8 & 31)))) | AS3_INT(any_to_num(any_add(List_get(_loc3_, 6), any_num((param1 * any_to_num(List_get(_loc3_, 7))))))))));

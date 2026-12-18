@@ -70,8 +70,8 @@ void FlxPath_add(FlxPath *self, Number param1, Number param2)
 void FlxPath_addAt(FlxPath *self, Number param1, Number param2, uint32_t param3)
 {
 	AS3_SELF(self);
-	if (param3 > AS3_NN(As3List *, self->nodes)->length) {
-		param3 = AS3_NN(As3List *, self->nodes)->length;
+	if (param3 > List_length(AS3_NN(As3List *, self->nodes))) {
+		param3 = List_length(AS3_NN(As3List *, self->nodes));
 	}
 	List_spliceDrop(AS3_NN(As3List *, self->nodes), (int32_t)(param3), 0, LIST(any_obj(FlxPoint_new(param1, param2))));
 }
@@ -89,8 +89,8 @@ void FlxPath_addPoint(FlxPath *self, FlxPoint *param1, bool param2)
 void FlxPath_addPointAt(FlxPath *self, FlxPoint *param1, uint32_t param2, bool param3)
 {
 	AS3_SELF(self);
-	if (param2 > AS3_NN(As3List *, self->nodes)->length) {
-		param2 = AS3_NN(As3List *, self->nodes)->length;
+	if (param2 > List_length(AS3_NN(As3List *, self->nodes))) {
+		param2 = List_length(AS3_NN(As3List *, self->nodes));
 	}
 	if (param3) {
 		List_spliceDrop(AS3_NN(As3List *, self->nodes), (int32_t)(param2), 0, LIST(any_obj(param1)));
@@ -114,11 +114,11 @@ FlxPoint *FlxPath_remove(FlxPath *self, FlxPoint *param1)
 FlxPoint *FlxPath_removeAt(FlxPath *self, uint32_t param1)
 {
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, self->nodes)->length) <= (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->nodes))) <= (int64_t)0) {
 		return NULL;
 	}
-	if (param1 >= AS3_NN(As3List *, self->nodes)->length) {
-		param1 = (uint32_t)(((int64_t)(AS3_NN(As3List *, self->nodes)->length) - 1));
+	if (param1 >= List_length(AS3_NN(As3List *, self->nodes))) {
+		param1 = (uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->nodes))) - 1));
 	}
 	return AS3_ITEM_TO(FlxPoint *, List_get(List_splice(AS3_NN(As3List *, self->nodes), (int32_t)(param1), 1, NULL), 0), List_getObj(List_splice(AS3_NN(As3List *, self->nodes), (int32_t)(param1), 1, NULL), 0), &FlxPoint_class);
 	return NULL;
@@ -127,7 +127,7 @@ FlxPoint *FlxPath_removeAt(FlxPath *self, uint32_t param1)
 FlxPoint *FlxPath_head(FlxPath *self)
 {
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, self->nodes)->length) > (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->nodes))) > (int64_t)0) {
 		return AS3_ITEM_TO(FlxPoint *, List_get(self->nodes, 0), List_getObj(self->nodes, 0), &FlxPoint_class);
 	}
 	return NULL;
@@ -137,8 +137,8 @@ FlxPoint *FlxPath_head(FlxPath *self)
 FlxPoint *FlxPath_tail(FlxPath *self)
 {
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, self->nodes)->length) > (int64_t)0) {
-		return AS3_ITEM_TO(FlxPoint *, List_get(self->nodes, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->nodes)->length) - 1))), List_getObj(self->nodes, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->nodes)->length) - 1))), &FlxPoint_class);
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->nodes))) > (int64_t)0) {
+		return AS3_ANY_TO(FlxPoint *, List_getN(self->nodes, (Number)(((int64_t)(List_length(AS3_NN(As3List *, self->nodes))) - 1))), &FlxPoint_class);
 	}
 	return NULL;
 	return NULL;
@@ -174,7 +174,7 @@ void FlxPath_drawDebug(FlxPath *self, FlxCamera *param1)
 	_loc7_ = 0;
 	_loc8_ = 0;
 	_loc9_ = NAN;
-	if ((int64_t)(AS3_NN(As3List *, self->nodes)->length) <= (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->nodes))) <= (int64_t)0) {
 		return;
 	}
 	if (param1 == NULL) {
@@ -183,9 +183,9 @@ void FlxPath_drawDebug(FlxPath *self, FlxCamera *param1)
 	_loc2_ = FlxG_flashGfx;
 	Graphics_clear((Graphics *)_loc2_);
 	_loc5_ = 0;
-	_loc6_ = AS3_NN(As3List *, self->nodes)->length;
+	_loc6_ = List_length(AS3_NN(As3List *, self->nodes));
 	while (_loc5_ < _loc6_) {
-		_loc3_ = AS3_AS(any_to_inst(List_get(self->nodes, (int32_t)(_loc5_))), FlxPoint);
+		_loc3_ = AS3_AS(any_to_inst(List_getU(self->nodes, _loc5_)), FlxPoint);
 		_t1 = self->_point, AS3_NN(FlxPoint *, _t1)->x = (_t2 = AS3_NN(FlxPoint *, _loc3_)->x, (_t2 - AS3_INT((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, param1)->scroll)->x * AS3_NN(FlxPoint *, self->debugScrollFactor)->x))));
 		_t3 = self->_point, AS3_NN(FlxPoint *, _t3)->y = (_t4 = AS3_NN(FlxPoint *, _loc3_)->y, (_t4 - AS3_INT((AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, param1)->scroll)->y * AS3_NN(FlxPoint *, self->debugScrollFactor)->y))));
 		_t5 = self->_point, AS3_NN(FlxPoint *, _t5)->x = AS3_INT((AS3_NN(FlxPoint *, self->_point)->x + (((AS3_NN(FlxPoint *, self->_point)->x > 0) ? 1e-7 : (-1e-7)))));
@@ -208,7 +208,7 @@ void FlxPath_drawDebug(FlxPath *self, FlxCamera *param1)
 		Graphics_endFill((Graphics *)_loc2_);
 		_loc9_ = 0.3;
 		if ((int64_t)_loc5_ < (int64_t)((int64_t)_loc6_ - 1)) {
-			_loc4_ = AS3_ITEM_TO(FlxPoint *, List_get(self->nodes, (int32_t)(uint32_t)(((int64_t)_loc5_ + 1))), List_getObj(self->nodes, (int32_t)(uint32_t)(((int64_t)_loc5_ + 1))), &FlxPoint_class);
+			_loc4_ = AS3_ANY_TO(FlxPoint *, List_getN(self->nodes, (Number)(((int64_t)_loc5_ + 1))), &FlxPoint_class);
 		} else {
 			_loc4_ = AS3_ITEM_TO(FlxPoint *, List_get(self->nodes, 0), List_getObj(self->nodes, 0), &FlxPoint_class);
 			_loc9_ = 0.15;

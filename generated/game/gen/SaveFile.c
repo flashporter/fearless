@@ -623,7 +623,7 @@ void SaveFile_encodeObject(SaveFile *self)
 	Any _t1;
 	AS3_SELF(self);
 	_loc5_ = any_obj(NULL);
-	if (!(AS3_NN(As3List *, self->_encoderQueue)->length != 0)) {
+	if (!(List_length(AS3_NN(As3List *, self->_encoderQueue)) != 0)) {
 		if (self->_encoding) {
 			SaveFile_doSave((SaveFile *)self);
 		} else {

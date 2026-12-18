@@ -135,6 +135,7 @@ static const As3GcRef Core_gHP_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gHP, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gHP, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gHP, _clipBd), 0},
+	{(uint16_t)offsetof(Core_gHP, _filterBd), 0},
 	{(uint16_t)offsetof(Core_gHP, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gHP, _ct), 0},
 	{(uint16_t)offsetof(Core_gHP, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_gHP_class = {
 	"Core_gHP", &BitmapAsset_class, (void *(*)(void))Core_gHP_new,
 	.gvt = &Core_gHP_gvt,
 	.gcRefs = Core_gHP_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_gHP *Core_gHP_new(void)

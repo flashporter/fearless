@@ -120,13 +120,13 @@ void LoaderItem__setRequestURL(LoaderItem *self, URLRequest *param1, const char 
 		_loc7_++;
 	}
 	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, param1), AS3_NN(URLRequest *, param1)->url, _loc6_);
-	if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) >= (int64_t)2) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) >= (int64_t)2) {
 		param3 = AS3_CAT(as3_str_add_any(param3, (as3_streq(param3, "") ? List_get(_loc4_, 1) : any_str(AS3_CAT("&", any_to_str(List_get(_loc4_, 1)))))));
 	}
 	if (!as3_streq(param3, "")) {
 		_loc8_ = (as3_is(any_to_inst(AS3_NN(URLRequest *, param1)->data), &URLVariables_class) ? AS3_AS(any_to_inst(AS3_NN(URLRequest *, param1)->data), URLVariables) : URLVariables_new(NULL));
 		_loc4_ = as3_str_split(AS3_NN(const char *, param3), "&", 0x7fffffff);
-		_loc7_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+		_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		while (--_loc7_ > (-1)) {
 			_loc9_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx3, NULL, List_get(_loc4_, _loc7_), "split", 1, (Any[]){any_str("=")})));
 			_t1 = _loc8_, _t2 = List_shift(AS3_NN(As3List *, _loc9_)), _t3 = List_join(AS3_NN(As3List *, _loc9_), "="), dyn_index_set_in(NULL, any_obj(_t1), _t2, any_str(_t3));

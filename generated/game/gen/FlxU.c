@@ -93,11 +93,11 @@ As3List *FlxU_shuffle(As3List *param1, uint32_t param2)
 	_loc6_ = any_obj(NULL);
 	_loc3_ = 0;
 	while (_loc3_ < param2) {
-		_loc4_ = AS3_UINT((Math_random() * AS3_NN(As3List *, param1)->length));
-		_loc5_ = AS3_UINT((Math_random() * AS3_NN(As3List *, param1)->length));
-		_loc6_ = List_get(param1, (int32_t)(_loc5_));
-		List_set(param1, (int32_t)(_loc5_), List_get(param1, (int32_t)(_loc4_)));
-		List_set(param1, (int32_t)(_loc4_), _loc6_);
+		_loc4_ = AS3_UINT((Math_random() * List_length(AS3_NN(As3List *, param1))));
+		_loc5_ = AS3_UINT((Math_random() * List_length(AS3_NN(As3List *, param1))));
+		_loc6_ = List_getU(param1, _loc5_);
+		List_setU(param1, _loc5_, List_getU(param1, _loc4_));
+		List_setU(param1, _loc4_, _loc6_);
 		_loc3_++;
 	}
 	return param1;
@@ -113,11 +113,11 @@ Any FlxU_getRandom(As3List *param1, uint32_t param2, uint32_t param3)
 	_loc4_ = 0;
 	if (param1 != NULL) {
 		_loc4_ = param3;
-		if (((int64_t)_loc4_ == (int64_t)0) || ((int64_t)_loc4_ > (int64_t)((int64_t)(AS3_NN(As3List *, param1)->length) - param2))) {
-			_loc4_ = (uint32_t)(((int64_t)(AS3_NN(As3List *, param1)->length) - param2));
+		if (((int64_t)_loc4_ == (int64_t)0) || ((int64_t)_loc4_ > (int64_t)((int64_t)(List_length(AS3_NN(As3List *, param1))) - param2))) {
+			_loc4_ = (uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, param1))) - param2));
 		}
 		if ((int64_t)_loc4_ > (int64_t)0) {
-			return (_t1 = param1, _t3 = (_t2 = param2, ((int64_t)_t2 + (AS3_UINT((Math_random() * _loc4_))))), List_get(_t1, (int32_t)(uint32_t)(_t3)));
+			return (_t1 = param1, _t3 = (_t2 = param2, ((int64_t)_t2 + (AS3_UINT((Math_random() * _loc4_))))), List_getN(_t1, (Number)(_t3)));
 		}
 	}
 	return any_obj(NULL);
@@ -311,14 +311,14 @@ const char *FlxU_formatArray(As3List *param1)
 	As3List *_t1;
 	uint32_t _t2;
 	As3StrOwn _loc2__own = {0};
-	if ((param1 == NULL) || ((int64_t)(AS3_NN(As3List *, param1)->length) <= (int64_t)0)) {
+	if ((param1 == NULL) || ((int64_t)(List_length(AS3_NN(As3List *, param1))) <= (int64_t)0)) {
 		return "";
 	}
 	_loc2_ = any_to_str(List_get(param1, 0));
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, param1)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, param1));
 	while (_loc3_ < _loc4_) {
-		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(", ", any_to_str((_t1 = param1, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2))))));
+		_loc2_ = AS3_CAT_OWN(&_loc2__own, _loc2_, AS3_CAT(", ", any_to_str((_t1 = param1, _t2 = _loc3_++, List_getU(_t1, _t2)))));
 	}
 	return _loc2_;
 	return NULL;

@@ -203,7 +203,7 @@ void ScoreBoard_onScoresLoaded(ScoreBoard *self, APIEvent *param1)
 		while (_loc4_ < any_to_num(dyn_get_site(&_dx5, &ScoreBoard_class, dyn_get_site(&_dx4, &ScoreBoard_class, _loc2_, "scores"), "length"))) {
 			_loc5_ = dyn_index_in(&ScoreBoard_class, dyn_get_site(&_dx6, &ScoreBoard_class, _loc2_, "scores"), any_num(_loc4_));
 			if (any_to_bool(_loc5_)) {
-				_t1 = self->_scores, _t2 = _loc4_, _t3 = Score_new(_loc3_, any_coerce_str(dyn_get_site(&_dx7, &ScoreBoard_class, _loc5_, "username")), any_coerce_str(dyn_get_site(&_dx8, &ScoreBoard_class, _loc5_, "value")), any_to_num(dyn_get_site(&_dx9, &ScoreBoard_class, _loc5_, "numeric_value")), any_coerce_str(dyn_get_site(&_dx10, &ScoreBoard_class, _loc5_, "tag"))), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+				_t1 = self->_scores, _t2 = _loc4_, _t3 = Score_new(_loc3_, any_coerce_str(dyn_get_site(&_dx7, &ScoreBoard_class, _loc5_, "username")), any_coerce_str(dyn_get_site(&_dx8, &ScoreBoard_class, _loc5_, "value")), any_to_num(dyn_get_site(&_dx9, &ScoreBoard_class, _loc5_, "numeric_value")), any_coerce_str(dyn_get_site(&_dx10, &ScoreBoard_class, _loc5_, "tag"))), List_setU(_t1, _t2, any_obj(_t3));
 			}
 			_loc4_++;
 			_loc3_++;

@@ -64,10 +64,10 @@ bool FrameLabelPlugin_onInitTween(FrameLabelPlugin *self, Any param1, Any param2
 	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->_target), "currentLabels")));
 	_loc5_ = any_coerce_str(param2);
 	_loc6_ = MovieClip_get_currentFrame(self->_target);
-	_loc7_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	while (as3_truthy(_loc7_--)) {
-		if (as3_streq(any_to_str(dyn_get_site(&_dx2, NULL, List_get(_loc4_, AS3_INT(_loc7_)), "name")), _loc5_)) {
-			_loc6_ = AS3_INT(any_to_num(dyn_get_site(&_dx3, NULL, List_get(_loc4_, AS3_INT(_loc7_)), "frame")));
+		if (as3_streq(any_to_str(dyn_get_site(&_dx2, NULL, List_getN(_loc4_, _loc7_), "name")), _loc5_)) {
+			_loc6_ = AS3_INT(any_to_num(dyn_get_site(&_dx3, NULL, List_getN(_loc4_, _loc7_), "frame")));
 			break;
 		}
 	}

@@ -120,7 +120,7 @@ Enemy *Enemy_Create(Enemy *self, Number param1, uint32_t param2)
 	self->type = param2;
 	FlxSprite_set_alpha((FlxSprite *)self, 1);
 	self->visible = (self->exists = (self->alive = true));
-	FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(self->anim, AS3_INT(((Number)self->type * 3)))), false, 0);
+	FlxSprite_play((FlxSprite *)self, any_coerce_str(List_getN(self->anim, ((Number)self->type * 3))), false, 0);
 	self->counted = false;
 	return self;
 	return NULL;
@@ -141,10 +141,10 @@ bool Enemy_Hit(Enemy *self, FlxRect *param1)
 		self->alive = false;
 		self->counted = true;
 		if (AS3_NN(Girl *, Core_girl)->slice) {
-			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(self->anim, AS3_INT((((Number)self->type * 3) + 2)))), false, 0);
+			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_getN(self->anim, (((Number)self->type * 3) + 2))), false, 0);
 			(Core_inited ? (void)0 : Core_static_init()), Core_Play(2, true);
 		} else {
-			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(self->anim, AS3_INT((((Number)self->type * 3) + 1)))), false, 0);
+			FlxSprite_play((FlxSprite *)self, any_coerce_str(List_getN(self->anim, (((Number)self->type * 3) + 1))), false, 0);
 		}
 		return true;
 	}
@@ -157,9 +157,9 @@ void Enemy_update(Enemy *self)
 	AS3_SELF(self);
 	if (self->exists) {
 		if (!self->alive && self->finished) {
-			if (as3_streq(self->curanim, any_to_str(List_get(self->anim, AS3_INT((((Number)self->type * 3) + 1)))))) {
+			if (as3_streq(self->curanim, any_to_str(List_getN(self->anim, (((Number)self->type * 3) + 1))))) {
 				self->alive = true;
-				FlxSprite_play((FlxSprite *)self, any_coerce_str(List_get(self->anim, AS3_INT(((Number)self->type * 3)))), false, 0);
+				FlxSprite_play((FlxSprite *)self, any_coerce_str(List_getN(self->anim, ((Number)self->type * 3))), false, 0);
 			} else {
 				self->visible = (self->exists = false);
 			}

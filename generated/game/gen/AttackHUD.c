@@ -93,7 +93,7 @@ void AttackHUD_Show(AttackHUD *self, uint32_t param1)
 	Number _t4;
 	AttackHUD *_t5;
 	AS3_SELF(self);
-	_t1 = self->range, FlxSprite_set_frame(_t1, AS3_UINT((_t2 = (any_to_num(List_get(self->sfrm, (int32_t)(param1))) - AS3_INT((self->decaytime * any_to_num(dyn_index_in(&AttackHUD_class, any_obj(self->upfrm), List_get(Core_Upgrades, 3)))))))));
+	_t1 = self->range, FlxSprite_set_frame(_t1, AS3_UINT((_t2 = (any_to_num(List_getU(self->sfrm, param1)) - AS3_INT((self->decaytime * any_to_num(List_index_in(&AttackHUD_class, self->upfrm, List_get(Core_Upgrades, 3)))))))));
 	FlxSprite_set_frame(self->cursor, 0);
 	_t3 = self->curve, TweenCore_set_totalTime((TweenCore *)_t3, (_t4 = (FlxG_random() * 2)));
 	(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_allFromTo(LIST(any_obj(self->sword), any_obj(self->range), any_obj(self->cursor)), 0.2, any_obj(Dict_of(1, "autoAlpha", any_num(0))), any_obj(Dict_of(1, "autoAlpha", any_num(1))), 0, any_obj(NULL), NULL);

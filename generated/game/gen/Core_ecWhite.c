@@ -135,6 +135,7 @@ static const As3GcRef Core_ecWhite_gcRefs[] = {
 	{(uint16_t)offsetof(Core_ecWhite, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_ecWhite, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_ecWhite, _clipBd), 0},
+	{(uint16_t)offsetof(Core_ecWhite, _filterBd), 0},
 	{(uint16_t)offsetof(Core_ecWhite, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_ecWhite, _ct), 0},
 	{(uint16_t)offsetof(Core_ecWhite, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_ecWhite_class = {
 	"Core_ecWhite", &BitmapAsset_class, (void *(*)(void))Core_ecWhite_new,
 	.gvt = &Core_ecWhite_gvt,
 	.gcRefs = Core_ecWhite_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_ecWhite *Core_ecWhite_new(void)

@@ -300,22 +300,22 @@ void SaveQuery_execute(SaveQuery *self)
 	if (self->_isRandomized) {
 		dyn_set_site(&_dx3, &SaveQuery_class, _loc1_, "randomize", any_num(1));
 	}
-	if ((self->_lookupKeys != NULL) && (AS3_NN(As3List *, self->_lookupKeys)->length != 0)) {
+	if ((self->_lookupKeys != NULL) && (List_length(AS3_NN(As3List *, self->_lookupKeys)) != 0)) {
 		dyn_set_site(&_dx4, &SaveQuery_class, _loc1_, "lookup_keys", any_obj(self->_lookupKeys));
 	}
-	if ((self->_lookupRatings != NULL) && (AS3_NN(As3List *, self->_lookupRatings)->length != 0)) {
+	if ((self->_lookupRatings != NULL) && (List_length(AS3_NN(As3List *, self->_lookupRatings)) != 0)) {
 		dyn_set_site(&_dx5, &SaveQuery_class, _loc1_, "lookup_ratings", any_obj(self->_lookupRatings));
 	}
-	if ((self->_fileConditions != NULL) && (AS3_NN(As3List *, self->_fileConditions)->length != 0)) {
+	if ((self->_fileConditions != NULL) && (List_length(AS3_NN(As3List *, self->_fileConditions)) != 0)) {
 		dyn_set_site(&_dx6, &SaveQuery_class, _loc1_, "file_conditions", any_obj(self->_fileConditions));
 	}
-	if ((self->_keyConditions != NULL) && (AS3_NN(As3List *, self->_keyConditions)->length != 0)) {
+	if ((self->_keyConditions != NULL) && (List_length(AS3_NN(As3List *, self->_keyConditions)) != 0)) {
 		dyn_set_site(&_dx7, &SaveQuery_class, _loc1_, "key_conditions", any_obj(self->_keyConditions));
 	}
-	if ((self->_ratingConditions != NULL) && (AS3_NN(As3List *, self->_ratingConditions)->length != 0)) {
+	if ((self->_ratingConditions != NULL) && (List_length(AS3_NN(As3List *, self->_ratingConditions)) != 0)) {
 		dyn_set_site(&_dx8, &SaveQuery_class, _loc1_, "rating_conditions", any_obj(self->_ratingConditions));
 	}
-	if ((self->_sortFields != NULL) && (AS3_NN(As3List *, self->_sortFields)->length != 0)) {
+	if ((self->_sortFields != NULL) && (List_length(AS3_NN(As3List *, self->_sortFields)) != 0)) {
 		dyn_set_site(&_dx9, &SaveQuery_class, _loc1_, "sort_conditions", any_obj(self->_sortFields));
 	}
 	APIConnection_sendSimpleCommand((APIConnection *)self->_connection, "lookupSaveFiles", any_fn(self, (void *)SaveQuery_onQueryComplete), any_obj(Dict_of(3, "publisher_id", any_num(AS3_NN(APIConnection *, self->_connection)->publisherId), "group_id", any_num(SaveGroup_get_id(self->_group)), "query", _loc1_)), any_obj(NULL));

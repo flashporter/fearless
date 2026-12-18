@@ -117,11 +117,11 @@ void TooltipBtn_ctor(TooltipBtn *self, uint32_t param1, uint32_t param2, FlxSpri
 	if ((int64_t)self->t == (int64_t)0) {
 		_t1 = (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), _t3 = AS3_UINT((_t2 = 23, self->w = AS3_UINT(_t2), _t2)), FlxSprite_loadGraphic((FlxSprite *)self, _t1, true, false, _t3, AS3_UINT((_t4 = 21, self->h = AS3_UINT(_t4), _t4)), false);
 		FlxSprite_addAnimation((FlxSprite *)self, "spin", LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(4)), 15, false);
-		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(((any_to_num(List_get(Core_Upgrades, (int32_t)(self->gy))) > self->gx) ? 4 : 0)));
+		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(((any_to_num(List_getU(Core_Upgrades, self->gy)) > self->gx) ? 4 : 0)));
 	} else {
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gMedals_)), true, false, 40, 40, false);
 		FlxSprite_set_frame((FlxSprite *)self, (self->mix = param2));
-		if (!(any_to_bool(List_get(Core_Medals, (int32_t)(param2))))) {
+		if (!(any_to_bool(List_getU(Core_Medals, param2)))) {
 			FlxSprite_set_frame((FlxSprite *)self, (uint32_t)(((int64_t)(FlxSprite_get_frame((FlxSprite *)self)) + 27)));
 		}
 	}
@@ -167,37 +167,37 @@ void TooltipBtn_update(TooltipBtn *self)
 		if ((int64_t)self->t == (int64_t)0) {
 			_loc1_ = ((((AS3_NN(Mouse *, FlxG_mouse)->x >= (self->x + 3)) && (AS3_NN(Mouse *, FlxG_mouse)->x < ((self->x + self->w) - 3))) && (AS3_NN(Mouse *, FlxG_mouse)->y >= (self->y + 2))) && (AS3_NN(Mouse *, FlxG_mouse)->y < ((self->y + self->h) - 2)));
 			if (_loc1_) {
-				if (any_to_num(List_get(Core_Upgrades, (int32_t)(self->gy))) < self->gx) {
-					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_in(&TooltipBtn_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), (int32_t)(self->gy)), any_num(self->gx))), "");
+				if (any_to_num(List_getU(Core_Upgrades, self->gy)) < self->gx) {
+					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), self->gy), any_num(self->gx))), "");
 				}
-				if (any_eq(List_get(Core_Upgrades, (int32_t)(self->gy)), any_num(self->gx))) {
-					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_in(&TooltipBtn_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), (int32_t)(self->gy)), any_num(self->gx))), AS3_CAT("COST: ", any_to_str(dyn_index_in(&TooltipBtn_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), (int32_t)(self->gy)), any_num(self->gx)))));
-					V_FlxSprite_set_color(AS3_NN(ToolTip *, Core_Tooltip)->tip2, AS3_UINT(((any_to_num(dyn_index_in(&TooltipBtn_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), (int32_t)(self->gy)), any_num(self->gx))) > Core_Coins) ? 15429208 : 16052955)));
-					if (_loc2_ && (any_to_num(dyn_index_in(&TooltipBtn_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), (int32_t)(self->gy)), any_num(self->gx))) <= Core_Coins)) {
+				if (any_eq(List_getU(Core_Upgrades, self->gy), any_num(self->gx))) {
+					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), self->gy), any_num(self->gx))), AS3_CAT("COST: ", any_to_str(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx)))));
+					V_FlxSprite_set_color(AS3_NN(ToolTip *, Core_Tooltip)->tip2, AS3_UINT(((any_to_num(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx))) > Core_Coins) ? 15429208 : 16052955)));
+					if (_loc2_ && (any_to_num(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx))) <= Core_Coins)) {
 						any_callv(self->Clickback, 2, (Any[]){any_num(self->gy), any_num(self->gx)});
 						FlxSprite_set_alpha((FlxSprite *)self, 1);
 					} else {
 						FlxSprite_set_alpha((FlxSprite *)self, 0.5);
 						FlxSprite_set_frame((FlxSprite *)self, 4);
-						if (any_to_num(dyn_index_in(&TooltipBtn_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), (int32_t)(self->gy)), any_num(self->gx))) > Core_Coins) {
+						if (any_to_num(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx))) > Core_Coins) {
 							FlxSprite_set_tint((FlxSprite *)self, 2147418112);
 						}
 					}
-				} else if (any_to_num(List_get(Core_Upgrades, (int32_t)(self->gy))) > self->gx) {
+				} else if (any_to_num(List_getU(Core_Upgrades, self->gy)) > self->gx) {
 					FlxSprite_play((FlxSprite *)self, "spin", false, 0);
 				}
 			} else {
 				ToolTip_Unset((ToolTip *)Core_Tooltip, any_obj(self));
-				FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(((any_to_num(List_get(Core_Upgrades, (int32_t)(self->gy))) > self->gx) ? 4 : 0)));
+				FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(((any_to_num(List_getU(Core_Upgrades, self->gy)) > self->gx) ? 4 : 0)));
 				FlxSprite_set_tint((FlxSprite *)self, 0);
 				FlxSprite_set_alpha((FlxSprite *)self, 1);
 			}
 		} else {
-			FlxSprite_set_frame((FlxSprite *)self, (any_to_bool(List_get(Core_Medals, (int32_t)(self->mix))) ? self->mix : (uint32_t)(((int64_t)self->mix + 27))));
+			FlxSprite_set_frame((FlxSprite *)self, (any_to_bool(List_getU(Core_Medals, self->mix)) ? self->mix : (uint32_t)(((int64_t)self->mix + 27))));
 			_loc1_ = ((((AS3_NN(Mouse *, FlxG_mouse)->x >= self->x) && (AS3_NN(Mouse *, FlxG_mouse)->x < (self->x + self->w))) && (AS3_NN(Mouse *, FlxG_mouse)->y >= self->y)) && (AS3_NN(Mouse *, FlxG_mouse)->y < (self->y + self->h)));
 			if (_loc1_) {
 				if (!((TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_isTweening(any_class(&TooltipBtn_class)))) {
-					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_MedTips)), (int32_t)(self->mix))), any_coerce_str(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_MedNames)), (int32_t)(self->mix))));
+					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_MedTips)), self->mix)), any_coerce_str(List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_MedNames)), self->mix)));
 					V_FlxSprite_set_color(AS3_NN(ToolTip *, Core_Tooltip)->tip2, 16052955);
 				}
 			} else {

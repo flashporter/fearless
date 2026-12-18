@@ -152,11 +152,11 @@ As3List *FlxG_shuffle(As3List *param1, uint32_t param2)
 	_loc6_ = any_obj(NULL);
 	_loc3_ = 0;
 	while (_loc3_ < param2) {
-		_loc4_ = AS3_UINT((FlxG_random() * AS3_NN(As3List *, param1)->length));
-		_loc5_ = AS3_UINT((FlxG_random() * AS3_NN(As3List *, param1)->length));
-		_loc6_ = List_get(param1, (int32_t)(_loc5_));
-		List_set(param1, (int32_t)(_loc5_), List_get(param1, (int32_t)(_loc4_)));
-		List_set(param1, (int32_t)(_loc4_), _loc6_);
+		_loc4_ = AS3_UINT((FlxG_random() * List_length(AS3_NN(As3List *, param1))));
+		_loc5_ = AS3_UINT((FlxG_random() * List_length(AS3_NN(As3List *, param1))));
+		_loc6_ = List_getU(param1, _loc5_);
+		List_setU(param1, _loc5_, List_getU(param1, _loc4_));
+		List_setU(param1, _loc4_, _loc6_);
 		_loc3_++;
 	}
 	return param1;
@@ -172,11 +172,11 @@ Any FlxG_getRandom(As3List *param1, uint32_t param2, uint32_t param3)
 	_loc4_ = 0;
 	if (param1 != NULL) {
 		_loc4_ = param3;
-		if (((int64_t)_loc4_ == (int64_t)0) || ((int64_t)_loc4_ > (int64_t)((int64_t)(AS3_NN(As3List *, param1)->length) - param2))) {
-			_loc4_ = (uint32_t)(((int64_t)(AS3_NN(As3List *, param1)->length) - param2));
+		if (((int64_t)_loc4_ == (int64_t)0) || ((int64_t)_loc4_ > (int64_t)((int64_t)(List_length(AS3_NN(As3List *, param1))) - param2))) {
+			_loc4_ = (uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, param1))) - param2));
 		}
 		if ((int64_t)_loc4_ > (int64_t)0) {
-			return (_t1 = param1, _t3 = (_t2 = param2, ((int64_t)_t2 + (AS3_UINT((FlxG_random() * _loc4_))))), List_get(_t1, (int32_t)(uint32_t)(_t3)));
+			return (_t1 = param1, _t3 = (_t2 = param2, ((int64_t)_t2 + (AS3_UINT((FlxG_random() * _loc4_))))), List_getN(_t1, (Number)(_t3)));
 		}
 	}
 	return any_obj(NULL);
@@ -338,9 +338,9 @@ void FlxG_destroySounds(bool param1)
 		FlxG_music = NULL;
 	}
 	_loc2_ = 0;
-	_loc4_ = AS3_NN(As3List *, AS3_NN(FlxGroup *, FlxG_sounds)->members)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, AS3_NN(FlxGroup *, FlxG_sounds)->members));
 	while (_loc2_ < _loc4_) {
-		_loc3_ = AS3_AS(any_to_inst((_t1 = AS3_NN(FlxGroup *, FlxG_sounds)->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc3_ = AS3_AS(any_to_inst((_t1 = AS3_NN(FlxGroup *, FlxG_sounds)->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxSound);
 		if ((_loc3_ != NULL) && ((param1 || !(AS3_NN(FlxSound *, _loc3_)->survive)))) {
 			V_FlxBasic_destroy(_loc3_);
 		}
@@ -371,7 +371,7 @@ void FlxG_pauseSounds(void)
 	_loc1_ = 0;
 	_loc3_ = AS3_UINT(AS3_NN(FlxGroup *, FlxG_sounds)->length);
 	while (_loc1_ < _loc3_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = AS3_NN(FlxGroup *, FlxG_sounds)->members, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = AS3_NN(FlxGroup *, FlxG_sounds)->members, _t2 = _loc1_++, List_getU(_t1, _t2))), FlxSound);
 		if (((_loc2_ != NULL) && AS3_NN(FlxSound *, _loc2_)->exists) && AS3_NN(FlxSound *, _loc2_)->active) {
 			FlxSound_pause((FlxSound *)_loc2_);
 		}
@@ -392,7 +392,7 @@ void FlxG_resumeSounds(void)
 	_loc1_ = 0;
 	_loc3_ = AS3_UINT(AS3_NN(FlxGroup *, FlxG_sounds)->length);
 	while (_loc1_ < _loc3_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = AS3_NN(FlxGroup *, FlxG_sounds)->members, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)))), FlxSound);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = AS3_NN(FlxGroup *, FlxG_sounds)->members, _t2 = _loc1_++, List_getU(_t1, _t2))), FlxSound);
 		if ((_loc2_ != NULL) && AS3_NN(FlxSound *, _loc2_)->exists) {
 			FlxSound_resume((FlxSound *)_loc2_);
 		}
@@ -569,9 +569,9 @@ void FlxG_resetCameras(FlxCamera *param1)
 	const void *_t3;
 	_loc2_ = NULL;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, FlxG_cameras)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, FlxG_cameras));
 	while (_loc3_ < _loc4_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxCamera);
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)FlxG__game, (DisplayObject *)AS3_NN(FlxCamera *, _loc2_)->_flashSprite);
 		V_FlxBasic_destroy(_loc2_);
 	}
@@ -589,9 +589,9 @@ void FlxG_flash(uint32_t param1, Number param2, Any param3, bool param4)
 	As3List *_t1;
 	uint32_t _t2;
 	_loc5_ = 0;
-	_loc6_ = AS3_NN(As3List *, FlxG_cameras)->length;
+	_loc6_ = List_length(AS3_NN(As3List *, FlxG_cameras));
 	while (_loc5_ < _loc6_) {
-		FlxCamera_flash((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc5_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera)), param1, param2, param3, param4);
+		FlxCamera_flash((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc5_++, List_getU(_t1, _t2))), FlxCamera)), param1, param2, param3, param4);
 	}
 }
 
@@ -602,9 +602,9 @@ void FlxG_fade(uint32_t param1, Number param2, Any param3, bool param4)
 	As3List *_t1;
 	uint32_t _t2;
 	_loc5_ = 0;
-	_loc6_ = AS3_NN(As3List *, FlxG_cameras)->length;
+	_loc6_ = List_length(AS3_NN(As3List *, FlxG_cameras));
 	while (_loc5_ < _loc6_) {
-		FlxCamera_fade((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc5_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera)), param1, param2, param3, param4);
+		FlxCamera_fade((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc5_++, List_getU(_t1, _t2))), FlxCamera)), param1, param2, param3, param4);
 	}
 }
 
@@ -615,9 +615,9 @@ void FlxG_unfade(void)
 	As3List *_t1;
 	uint32_t _t2;
 	_loc1_ = 0;
-	_loc2_ = AS3_NN(As3List *, FlxG_cameras)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, FlxG_cameras));
 	while (_loc1_ < _loc2_) {
-		FlxCamera_unfade((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc1_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera)));
+		FlxCamera_unfade((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc1_++, List_getU(_t1, _t2))), FlxCamera)));
 	}
 }
 
@@ -628,9 +628,9 @@ void FlxG_shake(Number param1, Number param2, Any param3, bool param4, uint32_t 
 	As3List *_t1;
 	uint32_t _t2;
 	_loc6_ = 0;
-	_loc7_ = AS3_NN(As3List *, FlxG_cameras)->length;
+	_loc7_ = List_length(AS3_NN(As3List *, FlxG_cameras));
 	while (_loc6_ < _loc7_) {
-		FlxCamera_shake((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc6_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera)), param1, param2, param3, param4, param5);
+		FlxCamera_shake((FlxCamera *)(AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc6_++, List_getU(_t1, _t2))), FlxCamera)), param1, param2, param3, param4, param5);
 	}
 }
 
@@ -650,9 +650,9 @@ void FlxG_set_bgColor(uint32_t param1)
 	As3List *_t1;
 	uint32_t _t2;
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, FlxG_cameras)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_cameras));
 	while (_loc2_ < _loc3_) {
-		AS3_NN(FlxCamera *, (AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera)))->bgColor = param1;
+		AS3_NN(FlxCamera *, (AS3_AS(any_to_inst((_t1 = FlxG_cameras, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxCamera)))->bgColor = param1;
 	}
 }
 
@@ -690,9 +690,9 @@ FlxBasic *FlxG_addPlugin(FlxBasic *param1)
 	uint32_t _t2;
 	_loc2_ = FlxG_plugins;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc3_ < _loc4_) {
-		if (as3_streq(any_to_str((_t1 = _loc2_, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic_toString((FlxBasic *)param1))) {
+		if (as3_streq(any_to_str((_t1 = _loc2_, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic_toString((FlxBasic *)param1))) {
 			return param1;
 		}
 	}
@@ -708,10 +708,10 @@ FlxBasic *FlxG_getPlugin(const void *param1)
 	uint32_t _loc4_ = 0;
 	_loc2_ = FlxG_plugins;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc3_ < _loc4_) {
-		if (as3_is_value(List_get(_loc2_, (int32_t)(_loc3_)), any_classref(param1))) {
-			return AS3_ITEM_TO(FlxBasic *, List_get(FlxG_plugins, (int32_t)(_loc3_)), List_getObj(FlxG_plugins, (int32_t)(_loc3_)), &FlxBasic_class);
+		if (as3_is_value(List_getU(_loc2_, _loc3_), any_classref(param1))) {
+			return AS3_ANY_TO(FlxBasic *, List_getU(FlxG_plugins, _loc3_), &FlxBasic_class);
 		}
 		_loc3_++;
 	}
@@ -724,9 +724,9 @@ FlxBasic *FlxG_removePlugin(FlxBasic *param1)
 	As3List *_loc2_ = NULL;
 	Number _loc3_ = NAN;
 	_loc2_ = FlxG_plugins;
-	_loc3_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc2_)->length) - 1));
+	_loc3_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc2_))) - 1));
 	while (_loc3_ >= 0) {
-		if (any_eq(List_get(_loc2_, AS3_INT(_loc3_)), any_obj(param1))) {
+		if (any_eq(List_getN(_loc2_, _loc3_), any_obj(param1))) {
 			List_spliceDrop(AS3_NN(As3List *, _loc2_), AS3_INT(_loc3_), 1, NULL);
 		}
 		_loc3_--;
@@ -742,9 +742,9 @@ bool FlxG_removePluginType(const void *param1)
 	Number _loc4_ = NAN;
 	_loc2_ = false;
 	_loc3_ = FlxG_plugins;
-	_loc4_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc3_)->length) - 1));
+	_loc4_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, _loc3_))) - 1));
 	while (_loc4_ >= 0) {
-		if (as3_is_value(List_get(_loc3_, AS3_INT(_loc4_)), any_classref(param1))) {
+		if (as3_is_value(List_getN(_loc3_, _loc4_), any_classref(param1))) {
 			List_spliceDrop(AS3_NN(As3List *, _loc3_), AS3_INT(_loc4_), 1, NULL);
 			_loc2_ = true;
 		}
@@ -833,9 +833,9 @@ void FlxG_lockCameras(void)
 	_loc1_ = NULL;
 	_loc2_ = FlxG_cameras;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc3_ < _loc4_) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxCamera);
 		if (!((((_loc1_ == NULL) || !(AS3_NN(FlxCamera *, _loc1_)->exists)) || !(AS3_NN(FlxCamera *, _loc1_)->visible)))) {
 			if (FlxG_useBufferLocking) {
 				BitmapData_lock((BitmapData *)(AS3_NN(FlxCamera *, _loc1_)->buffer));
@@ -857,9 +857,9 @@ void FlxG_unlockCameras(void)
 	_loc1_ = NULL;
 	_loc2_ = FlxG_cameras;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc3_ < _loc4_) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxCamera);
 		if (!((((_loc1_ == NULL) || !(AS3_NN(FlxCamera *, _loc1_)->exists)) || !(AS3_NN(FlxCamera *, _loc1_)->visible)))) {
 			FlxCamera_drawFX((FlxCamera *)_loc1_);
 			if (FlxG_useBufferLocking) {
@@ -880,9 +880,9 @@ void FlxG_updateCameras(void)
 	_loc1_ = NULL;
 	_loc2_ = FlxG_cameras;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc3_ < _loc4_) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxCamera);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxCamera);
 		if ((_loc1_ != NULL) && AS3_NN(FlxCamera *, _loc1_)->exists) {
 			if (AS3_NN(FlxCamera *, _loc1_)->active) {
 				V_FlxBasic_update(_loc1_);
@@ -905,9 +905,9 @@ void FlxG_updatePlugins(void)
 	_loc1_ = NULL;
 	_loc2_ = FlxG_plugins;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc3_ < _loc4_) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic);
 		if (AS3_NN(FlxBasic *, _loc1_)->exists && AS3_NN(FlxBasic *, _loc1_)->active) {
 			V_FlxBasic_update(_loc1_);
 		}
@@ -925,9 +925,9 @@ void FlxG_drawPlugins(void)
 	_loc1_ = NULL;
 	_loc2_ = FlxG_plugins;
 	_loc3_ = 0;
-	_loc4_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc2_));
 	while (_loc3_ < _loc4_) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = _loc2_, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic);
 		if (AS3_NN(FlxBasic *, _loc1_)->exists && AS3_NN(FlxBasic *, _loc1_)->visible) {
 			V_FlxBasic_draw(_loc1_);
 		}

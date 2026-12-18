@@ -82,16 +82,16 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 	if (!any_is_null(dyn_get_site(&_dx2, NULL, _loc8_, "index"))) {
 		self->_index = AS3_INT(any_to_num(dyn_get_site(&_dx3, NULL, _loc8_, "index")));
 	} else {
-		_loc6_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+		_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		while (as3_truthy(_loc6_--)) {
-			if (as3_is_value(List_get(_loc4_, AS3_INT(_loc6_)), any_classref(self->_type))) {
+			if (as3_is_value(List_getN(_loc4_, _loc6_), any_classref(self->_type))) {
 				self->_index = AS3_INT(_loc6_);
 				break;
 			}
 		}
 	}
 	if (((self->_index == (-1)) || any_is_null(List_get(_loc4_, self->_index))) || any_eq(dyn_get_site(&_dx4, NULL, _loc8_, "addFilter"), any_bool(true))) {
-		_t1 = self, AS3_NN(FilterPlugin *, _t1)->_index = (!any_is_null(dyn_get_site(&_dx5, NULL, _loc8_, "index")) ? AS3_INT(any_to_num(dyn_get_site(&_dx6, NULL, _loc8_, "index"))) : (int32_t)(AS3_NN(As3List *, _loc4_)->length));
+		_t1 = self, AS3_NN(FilterPlugin *, _t1)->_index = (!any_is_null(dyn_get_site(&_dx5, NULL, _loc8_, "index")) ? AS3_INT(any_to_num(dyn_get_site(&_dx6, NULL, _loc8_, "index"))) : (int32_t)(List_length(AS3_NN(As3List *, _loc4_))));
 		List_set(_loc4_, self->_index, any_obj(param2));
 		dyn_set_site(&_dx7, NULL, self->_target, "filters", any_obj(_loc4_));
 	}
@@ -100,14 +100,14 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 		self->_remove = true;
 		AS3_STORE_WB_ANY(self->onComplete, any_fn(self, (void *)FilterPlugin_onCompleteTween));
 	}
-	_loc6_ = (int32_t)(AS3_NN(As3List *, param3)->length);
+	_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, param3)));
 	while (as3_truthy(_loc6_--)) {
-		_loc5_ = any_coerce_str(List_get(param3, AS3_INT(_loc6_)));
+		_loc5_ = any_coerce_str(List_getN(param3, _loc6_));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, param1, any_str(_loc5_)) && !any_eq(dyn_index_in(NULL, any_obj(self->_filter), any_str(_loc5_)), dyn_index_in(NULL, param1, any_str(_loc5_)))) {
 			if ((as3_streq(_loc5_, "color") || as3_streq(_loc5_, "highlightColor")) || as3_streq(_loc5_, "shadowColor")) {
 				_loc7_ = HexColorsPlugin_new();
 				HexColorsPlugin_initColor((HexColorsPlugin *)_loc7_, any_obj(self->_filter), _loc5_, AS3_UINT(any_to_num(dyn_index_in(NULL, any_obj(self->_filter), any_str(_loc5_)))), AS3_UINT(any_to_num(dyn_index_in(NULL, param1, any_str(_loc5_)))));
-				_t2 = self->_tweens, _t3 = AS3_NN(As3List *, self->_tweens)->length, _t4 = PropTween_new(any_obj(_loc7_), "changeFactor", 0, 1, _loc5_, false, NULL, 0), List_set(_t2, (int32_t)(_t3), any_obj(_t4));
+				_t2 = self->_tweens, _t3 = List_length(AS3_NN(As3List *, self->_tweens)), _t4 = PropTween_new(any_obj(_loc7_), "changeFactor", 0, 1, _loc5_, false, NULL, 0), List_setU(_t2, _t3, any_obj(_t4));
 			} else if (((as3_streq(_loc5_, "quality") || as3_streq(_loc5_, "inner")) || as3_streq(_loc5_, "knockout")) || as3_streq(_loc5_, "hideObject")) {
 				dyn_index_set_in(NULL, any_obj(self->_filter), any_str(_loc5_), dyn_index_in(NULL, param1, any_str(_loc5_)));
 			} else {
@@ -127,9 +127,9 @@ void FilterPlugin_onCompleteTween(FilterPlugin *self)
 	if (self->_remove) {
 		_loc1_ = ((As3List *)any_to_obj(dyn_get_site(&_dx9, NULL, self->_target, "filters")));
 		if (!(as3_is_value(List_get(_loc1_, self->_index), any_classref(self->_type)))) {
-			_loc2_ = (int32_t)(AS3_NN(As3List *, _loc1_)->length);
+			_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, _loc1_)));
 			while (as3_truthy(_loc2_--)) {
-				if (as3_is_value(List_get(_loc1_, AS3_INT(_loc2_)), any_classref(self->_type))) {
+				if (as3_is_value(List_getN(_loc1_, _loc2_), any_classref(self->_type))) {
 					List_spliceDrop(AS3_NN(As3List *, _loc1_), AS3_INT(_loc2_), 1, NULL);
 					break;
 				}
@@ -149,16 +149,16 @@ void FilterPlugin_set_changeFactor(FilterPlugin *self, Number param1)
 	Number _t1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_tweens)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_tweens)));
 	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_dx11, NULL, self->_target, "filters")));
 	while (as3_truthy(_loc2_--)) {
-		_loc3_ = AS3_ITEM_TO(PropTween *, List_get(self->_tweens, AS3_INT(_loc2_)), List_getObj(self->_tweens, AS3_INT(_loc2_)), &PropTween_class);
+		_loc3_ = AS3_ANY_TO(PropTween *, List_getN(self->_tweens, _loc2_), &PropTween_class);
 		dyn_index_set_in(NULL, AS3_NN(PropTween *, _loc3_)->target, any_str(AS3_NN(PropTween *, _loc3_)->property), any_num((AS3_NN(PropTween *, _loc3_)->start + (AS3_NN(PropTween *, _loc3_)->change * param1))));
 	}
 	if (!(as3_is_value(List_get(_loc4_, self->_index), any_classref(self->_type)))) {
-		_loc2_ = AS3_INT((_t1 = AS3_NN(As3List *, _loc4_)->length, self->_index = AS3_INT(_t1), _t1));
+		_loc2_ = AS3_INT((_t1 = List_length(AS3_NN(As3List *, _loc4_)), self->_index = AS3_INT(_t1), _t1));
 		while (as3_truthy(_loc2_--)) {
-			if (as3_is_value(List_get(_loc4_, AS3_INT(_loc2_)), any_classref(self->_type))) {
+			if (as3_is_value(List_getN(_loc4_, _loc2_), any_classref(self->_type))) {
 				self->_index = AS3_INT(_loc2_);
 				break;
 			}

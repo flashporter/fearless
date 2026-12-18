@@ -67,6 +67,7 @@ static const As3GcRef SimpleButton_gcRefs[] = {
 	{(uint16_t)offsetof(SimpleButton, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SimpleButton, scale9Grid), 0},
 	{(uint16_t)offsetof(SimpleButton, _clipBd), 0},
+	{(uint16_t)offsetof(SimpleButton, _filterBd), 0},
 	{(uint16_t)offsetof(SimpleButton, _cacheBd), 0},
 	{(uint16_t)offsetof(SimpleButton, _ct), 0},
 	{(uint16_t)offsetof(SimpleButton, focusRect), 1},
@@ -81,7 +82,7 @@ const As3Class SimpleButton_class = {
 	"SimpleButton", &InteractiveObject_class, NULL,
 	.gvt = &SimpleButton_gvt,
 	.gcRefs = SimpleButton_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 SimpleButton *SimpleButton_new(DisplayObject *upState, DisplayObject *overState, DisplayObject *downState, DisplayObject *hitTestState)

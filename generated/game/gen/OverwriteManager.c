@@ -78,7 +78,7 @@ bool OverwriteManager_manageOverwrites(TweenLite *param1, Any param2, As3List *p
 	_loc17_ = NAN;
 	_loc18_ = NULL;
 	if (param4 >= 4) {
-		_loc13_ = (int32_t)(AS3_NN(As3List *, param3)->length);
+		_loc13_ = (int32_t)(List_length(AS3_NN(As3List *, param3)));
 		_loc5_ = 0;
 		while (_loc5_ < _loc13_) {
 			_loc7_ = AS3_ITEM_TO(TweenLite *, List_get(param3, _loc5_), List_getObj(param3, _loc5_), &TweenLite_class);
@@ -98,16 +98,16 @@ bool OverwriteManager_manageOverwrites(TweenLite *param1, Any param2, As3List *p
 	_loc10_ = List_new();
 	_loc11_ = 0;
 	_loc12_ = 0;
-	_loc5_ = (int32_t)(AS3_NN(As3List *, param3)->length);
+	_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, param3)));
 	while (--_loc5_ > (-1)) {
 		_loc7_ = AS3_ITEM_TO(TweenLite *, List_get(param3, _loc5_), List_getObj(param3, _loc5_), &TweenLite_class);
 		if (!((((_loc7_ == param1) || AS3_NN(TweenLite *, _loc7_)->gc) || (!(AS3_NN(TweenLite *, _loc7_)->initted) && ((_loc8_ - AS3_NN(TweenLite *, _loc7_)->cachedStartTime) <= 2e-10))))) {
 			if (AS3_NN(TweenLite *, _loc7_)->timeline != AS3_NN(TweenLite *, param1)->timeline) {
 				if (!(OverwriteManager_getGlobalPaused((TweenCore *)_loc7_))) {
-					_t1 = _loc10_, _t2 = _loc19_ = _loc11_++, _t3 = _loc7_, List_set(_t1, AS3_INT(_t2), any_obj(_t3));
+					_t1 = _loc10_, _t2 = _loc19_ = _loc11_++, _t3 = _loc7_, List_setN(_t1, _t2, any_obj(_t3));
 				}
 			} else if ((((AS3_NN(TweenLite *, _loc7_)->cachedStartTime <= _loc8_) && (((AS3_NN(TweenLite *, _loc7_)->cachedStartTime + V_TweenCore_get_totalDuration(_loc7_)) + 1e-10) > _loc8_)) && !(AS3_NN(TweenLite *, _loc7_)->cachedPaused)) && !(((AS3_NN(TweenLite *, param1)->cachedDuration == 0) && ((_loc8_ - AS3_NN(TweenLite *, _loc7_)->cachedStartTime) <= 2e-10)))) {
-				_t4 = _loc9_, _t5 = _loc19_ = _loc12_++, _t6 = _loc7_, List_set(_t4, AS3_INT(_t5), any_obj(_t6));
+				_t4 = _loc9_, _t5 = _loc19_ = _loc12_++, _t6 = _loc7_, List_setN(_t4, _t5, any_obj(_t6));
 			}
 		}
 	}
@@ -134,7 +134,7 @@ bool OverwriteManager_manageOverwrites(TweenLite *param1, Any param2, As3List *p
 			}
 			_loc17_ = (_loc14_ * _loc15_);
 			if ((_loc17_ <= _loc8_) && (((((_loc17_ + (V_TweenCore_get_totalDuration(_loc16_) * _loc14_)) + 1e-10) > _loc8_) || (AS3_NN(TweenCore *, _loc16_)->cachedDuration == 0)))) {
-				_t7 = _loc9_, _t8 = _loc19_ = _loc12_++, _t9 = _loc16_, List_set(_t7, AS3_INT(_t8), any_obj(_t9));
+				_t7 = _loc9_, _t8 = _loc19_ = _loc12_++, _t9 = _loc16_, List_setN(_t7, _t8, any_obj(_t9));
 			}
 		}
 	}

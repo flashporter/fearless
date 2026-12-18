@@ -145,7 +145,7 @@ bool LoaderCore__activateClass(const char *param1, const void *param2, const cha
 		_t1 = LoaderCore__types, _t2 = as3_str_toLowerCase(AS3_NN(const char *, param1)), _t3 = param2, dyn_index_set_in(NULL, _t1, any_str(_t2), any_classref(_t3));
 	}
 	_loc4_ = as3_str_split(AS3_NN(const char *, param3), ",", 0x7fffffff);
-	_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	while (--_loc5_ > (-1)) {
 		dyn_index_set_in(NULL, LoaderCore__extensions, List_get(_loc4_, _loc5_), any_classref(param2));
 	}

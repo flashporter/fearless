@@ -67,10 +67,10 @@ void EndArrayPlugin_init(EndArrayPlugin *self, As3List *param1, As3List *param2)
 	ArrayTweenInfo *_t3;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(As3List *, self, self->_a, param1);
-	_loc3_ = (int32_t)(AS3_NN(As3List *, param2)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, param2)));
 	while (as3_truthy(_loc3_--)) {
-		if (!any_eq(List_get(param1, AS3_INT(_loc3_)), List_get(param2, AS3_INT(_loc3_))) && !any_is_null(List_get(param1, AS3_INT(_loc3_)))) {
-			_t1 = self->_info, _t2 = AS3_NN(As3List *, self->_info)->length, _t3 = ArrayTweenInfo_new(AS3_UINT(_loc3_), any_to_num(List_get(self->_a, AS3_INT(_loc3_))), (any_to_num(List_get(param2, AS3_INT(_loc3_))) - any_to_num(List_get(self->_a, AS3_INT(_loc3_))))), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+		if (!any_eq(List_getN(param1, _loc3_), List_getN(param2, _loc3_)) && !any_is_null(List_getN(param1, _loc3_))) {
+			_t1 = self->_info, _t2 = List_length(AS3_NN(As3List *, self->_info)), _t3 = ArrayTweenInfo_new(AS3_UINT(_loc3_), any_to_num(List_getN(self->_a, _loc3_)), (any_to_num(List_getN(param2, _loc3_)) - any_to_num(List_getN(self->_a, _loc3_)))), List_setU(_t1, _t2, any_obj(_t3));
 		}
 	}
 }
@@ -83,21 +83,21 @@ void EndArrayPlugin_set_changeFactor(EndArrayPlugin *self, Number param1)
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc4_ = NAN;
-	_loc2_ = (int32_t)(AS3_NN(As3List *, self->_info)->length);
+	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_info)));
 	if (self->round_) {
 		while (as3_truthy(_loc2_--)) {
-			_loc3_ = AS3_ITEM_TO(ArrayTweenInfo *, List_get(self->_info, AS3_INT(_loc2_)), List_getObj(self->_info, AS3_INT(_loc2_)), &ArrayTweenInfo_class);
+			_loc3_ = AS3_ANY_TO(ArrayTweenInfo *, List_getN(self->_info, _loc2_), &ArrayTweenInfo_class);
 			_loc4_ = (AS3_NN(ArrayTweenInfo *, _loc3_)->start + (AS3_NN(ArrayTweenInfo *, _loc3_)->change * param1));
 			if (_loc4_ > 0) {
-				List_set(self->_a, (int32_t)(AS3_NN(ArrayTweenInfo *, _loc3_)->index_), any_num(AS3_SAR(AS3_INT((_loc4_ + 0.5)), 0)));
+				List_setU(self->_a, AS3_NN(ArrayTweenInfo *, _loc3_)->index_, any_num(AS3_SAR(AS3_INT((_loc4_ + 0.5)), 0)));
 			} else {
-				List_set(self->_a, (int32_t)(AS3_NN(ArrayTweenInfo *, _loc3_)->index_), any_num(AS3_SAR(AS3_INT((_loc4_ - 0.5)), 0)));
+				List_setU(self->_a, AS3_NN(ArrayTweenInfo *, _loc3_)->index_, any_num(AS3_SAR(AS3_INT((_loc4_ - 0.5)), 0)));
 			}
 		}
 	} else {
 		while (as3_truthy(_loc2_--)) {
-			_loc3_ = AS3_ITEM_TO(ArrayTweenInfo *, List_get(self->_info, AS3_INT(_loc2_)), List_getObj(self->_info, AS3_INT(_loc2_)), &ArrayTweenInfo_class);
-			List_set(self->_a, (int32_t)(AS3_NN(ArrayTweenInfo *, _loc3_)->index_), any_num((AS3_NN(ArrayTweenInfo *, _loc3_)->start + (AS3_NN(ArrayTweenInfo *, _loc3_)->change * param1))));
+			_loc3_ = AS3_ANY_TO(ArrayTweenInfo *, List_getN(self->_info, _loc2_), &ArrayTweenInfo_class);
+			List_setU(self->_a, AS3_NN(ArrayTweenInfo *, _loc3_)->index_, any_num((AS3_NN(ArrayTweenInfo *, _loc3_)->start + (AS3_NN(ArrayTweenInfo *, _loc3_)->change * param1))));
 		}
 	}
 }

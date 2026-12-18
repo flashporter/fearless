@@ -194,15 +194,15 @@ void Girl_update(Girl *self)
 		_loc1_ = 0;
 		_loc2_ = 0;
 		while (_loc2_ <= self->hurtix) {
-			_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), List_get(self->hurtspd, (int32_t)(_loc2_)))));
+			_loc1_ = AS3_UINT(any_to_num(any_add(any_num(_loc1_), List_getU(self->hurtspd, _loc2_))));
 			_loc2_++;
 		}
 		if (_t2 = (AS3_NN(FlxSprite *, self->girl)->x - _loc1_), (_t2 <= HPBar_gposfuture((HPBar *)self->hpbar, self->hurtix))) {
 			self->hurt = false;
 			FlxSprite_play((FlxSprite *)self->girl, "run", false, 0);
-		} else if ((int64_t)self->hurtix < (int64_t)((int64_t)(AS3_NN(As3List *, self->hurtspd)->length) - 1)) {
+		} else if ((int64_t)self->hurtix < (int64_t)((int64_t)(List_length(AS3_NN(As3List *, self->hurtspd))) - 1)) {
 			++self->hurtix;
-			AS3_NN(FlxSprite *, self->girl)->x -= any_to_num(List_get(self->hurtspd, (int32_t)(self->hurtix)));
+			AS3_NN(FlxSprite *, self->girl)->x -= any_to_num(List_getU(self->hurtspd, self->hurtix));
 		} else {
 			AS3_NN(FlxSprite *, self->girl)->x -= Core_Speed;
 		}
@@ -210,7 +210,7 @@ void Girl_update(Girl *self)
 	if (!self->hurt) {
 		if ((int64_t)self->hurtix > (int64_t)0) {
 			--self->hurtix;
-			AS3_NN(FlxSprite *, self->girl)->x -= any_to_num(List_get(self->hurtspd, (int32_t)(self->hurtix)));
+			AS3_NN(FlxSprite *, self->girl)->x -= any_to_num(List_getU(self->hurtspd, self->hurtix));
 		} else {
 			_t3 = self->girl, AS3_NN(FlxSprite *, _t3)->x = HPBar_gpos((HPBar *)self->hpbar);
 		}
@@ -334,15 +334,15 @@ void Girl_postUpdate(Girl *self)
 	if (AS3_NN(FlxSprite *, self->girl)->visible) {
 		_loc4_ = Gen_CurrentEnemy((Gen *)Core_gen);
 		_loc3_ = 0;
-		while (_loc3_ < AS3_NN(As3List *, _loc2_)->length) {
-			dyn_callv_site(&_dx1, &Girl_class, List_get(_loc2_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)});
+		while (_loc3_ < List_length(AS3_NN(As3List *, _loc2_))) {
+			dyn_callv_site(&_dx1, &Girl_class, List_getU(_loc2_, _loc3_), "Hit", 1, (Any[]){any_obj(self->rect)});
 			_loc3_++;
 		}
 		if (!self->hurt) {
 			_loc3_ = 0;
-			while (_loc3_ < AS3_NN(As3List *, _loc1_)->length) {
-				if (any_to_bool(dyn_callv_site(&_dx2, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "Hit", 1, (Any[]){any_obj(self->rect)}))) {
-					Girl_Hurt((Girl *)self, any_eq(dyn_get_site(&_dx3, &Girl_class, List_get(_loc1_, (int32_t)(_loc3_)), "type"), any_num(0)));
+			while (_loc3_ < List_length(AS3_NN(As3List *, _loc1_))) {
+				if (any_to_bool(dyn_callv_site(&_dx2, &Girl_class, List_getU(_loc1_, _loc3_), "Hit", 1, (Any[]){any_obj(self->rect)}))) {
+					Girl_Hurt((Girl *)self, any_eq(dyn_get_site(&_dx3, &Girl_class, List_getU(_loc1_, _loc3_), "type"), any_num(0)));
 				}
 				_loc3_++;
 			}

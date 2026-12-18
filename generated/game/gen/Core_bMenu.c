@@ -135,6 +135,7 @@ static const As3GcRef Core_bMenu_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bMenu, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_bMenu, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_bMenu, _clipBd), 0},
+	{(uint16_t)offsetof(Core_bMenu, _filterBd), 0},
 	{(uint16_t)offsetof(Core_bMenu, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bMenu, _ct), 0},
 	{(uint16_t)offsetof(Core_bMenu, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_bMenu_class = {
 	"Core_bMenu", &BitmapAsset_class, (void *(*)(void))Core_bMenu_new,
 	.gvt = &Core_bMenu_gvt,
 	.gcRefs = Core_bMenu_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_bMenu *Core_bMenu_new(void)

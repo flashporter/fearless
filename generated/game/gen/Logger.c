@@ -58,9 +58,9 @@ void Logger_log(uint32_t param1, As3List *param2)
 	_loc3_ = 0;
 	if (param1 >= Logger__messageLevel) {
 		_loc3_ = 0;
-		while (_loc3_ < AS3_NN(As3List *, param2)->length) {
-			As3_traceOn ? as3_trace(AS3_CAT(as3_str_add_any(Logger_HEADER, List_get(param2, (int32_t)(_loc3_))))) : (void)0;
-			V_EventDispatcher_dispatchEvent(Logger__eventDispatcher, (Event *)APIEvent_new(APIEvent_LOG, List_get(param2, (int32_t)(_loc3_)), NULL));
+		while (_loc3_ < List_length(AS3_NN(As3List *, param2))) {
+			As3_traceOn ? as3_trace(AS3_CAT(as3_str_add_any(Logger_HEADER, List_getU(param2, _loc3_)))) : (void)0;
+			V_EventDispatcher_dispatchEvent(Logger__eventDispatcher, (Event *)APIEvent_new(APIEvent_LOG, List_getU(param2, _loc3_), NULL));
 			_loc3_++;
 		}
 	}

@@ -52,9 +52,9 @@ void TimerManager_update(TimerManager *self)
 	Number _t2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_timers)->length) - 1));
+	_loc1_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_timers))) - 1));
 	while (_loc1_ >= 0) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = self->_timers, _t2 = _loc1_--, List_get(_t1, AS3_INT(_t2)))), FlxTimer);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = self->_timers, _t2 = _loc1_--, List_getN(_t1, _t2))), FlxTimer);
 		if ((((_loc2_ != NULL) && !(AS3_NN(FlxTimer *, _loc2_)->paused)) && !(AS3_NN(FlxTimer *, _loc2_)->finished)) && (AS3_NN(FlxTimer *, _loc2_)->time_ > 0)) {
 			FlxTimer_update((FlxTimer *)_loc2_);
 		}
@@ -85,9 +85,9 @@ void TimerManager_clear(TimerManager *self)
 	Number _t2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	_loc1_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->_timers)->length) - 1));
+	_loc1_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_timers))) - 1));
 	while (_loc1_ >= 0) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = self->_timers, _t2 = _loc1_--, List_get(_t1, AS3_INT(_t2)))), FlxTimer);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = self->_timers, _t2 = _loc1_--, List_getN(_t1, _t2))), FlxTimer);
 		if (_loc2_ != NULL) {
 			FlxTimer_destroy((FlxTimer *)_loc2_);
 		}

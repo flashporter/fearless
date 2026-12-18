@@ -57,7 +57,7 @@ void FlxGroup_destroy(FlxGroup *self)
 	if (self->members != NULL) {
 		_loc2_ = 0;
 		while (_loc2_ < self->length) {
-			_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+			_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxBasic);
 			if (_loc1_ != NULL) {
 				V_FlxBasic_destroy(_loc1_);
 			}
@@ -83,7 +83,7 @@ void FlxGroup_update(FlxGroup *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	while (_loc2_ < self->length) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxBasic);
 		if (((_loc1_ != NULL) && AS3_NN(FlxBasic *, _loc1_)->exists) && AS3_NN(FlxBasic *, _loc1_)->active) {
 			V_FlxBasic_preUpdate(_loc1_);
 			V_FlxBasic_update(_loc1_);
@@ -102,7 +102,7 @@ void FlxGroup_draw(FlxGroup *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	while (_loc2_ < self->length) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxBasic);
 		if (((_loc1_ != NULL) && AS3_NN(FlxBasic *, _loc1_)->exists) && AS3_NN(FlxBasic *, _loc1_)->visible) {
 			V_FlxBasic_draw(_loc1_);
 		}
@@ -130,13 +130,13 @@ void FlxGroup_set_maxSize(FlxGroup *self, uint32_t param1)
 	if (self->_marker >= self->_maxSize) {
 		self->_marker = 0;
 	}
-	if ((((int64_t)self->_maxSize == (int64_t)0) || (self->members == NULL)) || (self->_maxSize >= AS3_NN(As3List *, self->members)->length)) {
+	if ((((int64_t)self->_maxSize == (int64_t)0) || (self->members == NULL)) || (self->_maxSize >= List_length(AS3_NN(As3List *, self->members)))) {
 		return;
 	}
 	_loc3_ = self->_maxSize;
-	_loc4_ = AS3_NN(As3List *, self->members)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, self->members));
 	while (_loc3_ < _loc4_) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic);
 		if (_loc2_ != NULL) {
 			V_FlxBasic_destroy(_loc2_);
 		}
@@ -153,10 +153,10 @@ FlxBasic *FlxGroup_add(FlxGroup *self, FlxBasic *param1)
 		return param1;
 	}
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, self->members)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, self->members));
 	while (_loc2_ < _loc3_) {
-		if (any_is_null(List_get(self->members, (int32_t)(_loc2_)))) {
-			List_set(self->members, (int32_t)(_loc2_), any_obj(param1));
+		if (any_is_null(List_getU(self->members, _loc2_))) {
+			List_setU(self->members, _loc2_, any_obj(param1));
 			if (_loc2_ >= self->length) {
 				self->length = (Number)(((int64_t)_loc2_ + 1));
 			}
@@ -165,18 +165,18 @@ FlxBasic *FlxGroup_add(FlxGroup *self, FlxBasic *param1)
 		_loc2_++;
 	}
 	if ((int64_t)self->_maxSize > (int64_t)0) {
-		if (AS3_NN(As3List *, self->members)->length >= self->_maxSize) {
+		if (List_length(AS3_NN(As3List *, self->members)) >= self->_maxSize) {
 			return param1;
 		}
-		if (((Number)(AS3_NN(As3List *, self->members)->length) * 2) <= self->_maxSize) {
-			List_setLength(self->members, AS3_UINT(((Number)(AS3_NN(As3List *, self->members)->length) * 2)), ANY_UNDEF);
+		if (((Number)(List_length(AS3_NN(As3List *, self->members))) * 2) <= self->_maxSize) {
+			List_setLength(self->members, AS3_UINT(((Number)(List_length(AS3_NN(As3List *, self->members))) * 2)), ANY_UNDEF);
 		} else {
 			List_setLength(self->members, self->_maxSize, ANY_UNDEF);
 		}
 	} else {
-		List_setLength(self->members, AS3_UINT(((Number)(AS3_NN(As3List *, self->members)->length) * 2)), ANY_UNDEF);
+		List_setLength(self->members, AS3_UINT(((Number)(List_length(AS3_NN(As3List *, self->members))) * 2)), ANY_UNDEF);
 	}
-	List_set(self->members, (int32_t)(_loc2_), any_obj(param1));
+	List_setU(self->members, _loc2_, any_obj(param1));
 	self->length = (Number)(((int64_t)_loc2_ + 1));
 	return param1;
 	return NULL;
@@ -196,7 +196,7 @@ FlxBasic *FlxGroup_recycle(FlxGroup *self, const void *param1)
 			}
 			return FlxGroup_add((FlxGroup *)self, AS3_AS(any_to_inst(as3_newv(param1, 0, NULL)), FlxBasic));
 		}
-		_loc2_ = AS3_ITEM_TO(FlxBasic *, (_t1 = self->members, _t2 = self->_marker++, List_get(_t1, (int32_t)(_t2))), (_t1 = self->members, _t2 = self->_marker++, List_getObj(_t1, (int32_t)(_t2))), &FlxBasic_class);
+		_loc2_ = AS3_ANY_TO(FlxBasic *, (_t1 = self->members, _t2 = self->_marker++, List_getU(_t1, _t2)), &FlxBasic_class);
 		if (self->_marker >= self->_maxSize) {
 			self->_marker = 0;
 		}
@@ -218,7 +218,7 @@ FlxBasic *FlxGroup_remove(FlxGroup *self, FlxBasic *param1, bool param2)
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc3_ = List_indexOf(AS3_NN(As3List *, self->members), any_obj(param1));
-	if ((_loc3_ < 0) || ((int64_t)_loc3_ >= (int64_t)(AS3_NN(As3List *, self->members)->length))) {
+	if ((_loc3_ < 0) || ((int64_t)_loc3_ >= (int64_t)(List_length(AS3_NN(As3List *, self->members))))) {
 		return NULL;
 	}
 	if (param2) {
@@ -236,7 +236,7 @@ FlxBasic *FlxGroup_replace(FlxGroup *self, FlxBasic *param1, FlxBasic *param2)
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc3_ = List_indexOf(AS3_NN(As3List *, self->members), any_obj(param1));
-	if ((_loc3_ < 0) || ((int64_t)_loc3_ >= (int64_t)(AS3_NN(As3List *, self->members)->length))) {
+	if ((_loc3_ < 0) || ((int64_t)_loc3_ >= (int64_t)(List_length(AS3_NN(As3List *, self->members))))) {
 		return NULL;
 	}
 	List_set(self->members, _loc3_, any_obj(param2));
@@ -262,7 +262,7 @@ void FlxGroup_setAll(FlxGroup *self, const char *param1, Any param2, bool param3
 	_loc4_ = NULL;
 	_loc5_ = 0;
 	while (_loc5_ < self->length) {
-		_loc4_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc5_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc4_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc5_++, List_getU(_t1, _t2))), FlxBasic);
 		if (_loc4_ != NULL) {
 			if (param3 && as3_is((void *)_loc4_, &FlxGroup_class)) {
 				FlxGroup_setAll((FlxGroup *)(AS3_AS((void *)_loc4_, FlxGroup)), param1, param2, param3);
@@ -283,7 +283,7 @@ void FlxGroup_callAll(FlxGroup *self, const char *param1, bool param2)
 	_loc3_ = NULL;
 	_loc4_ = 0;
 	while (_loc4_ < self->length) {
-		_loc3_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc4_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc3_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc4_++, List_getU(_t1, _t2))), FlxBasic);
 		if (_loc3_ != NULL) {
 			if (param2 && as3_is((void *)_loc3_, &FlxGroup_class)) {
 				FlxGroup_callAll((FlxGroup *)(AS3_AS((void *)_loc3_, FlxGroup)), param1, param2);
@@ -304,7 +304,7 @@ FlxBasic *FlxGroup_getFirstAvailable(FlxGroup *self, const void *param1)
 	_loc2_ = NULL;
 	_loc3_ = 0;
 	while (_loc3_ < self->length) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic);
 		if (((_loc2_ != NULL) && !(AS3_NN(FlxBasic *, _loc2_)->exists)) && (((param1 == NULL) || as3_is_value(any_obj(_loc2_), any_classref(param1))))) {
 			return _loc2_;
 		}
@@ -321,9 +321,9 @@ int32_t FlxGroup_getFirstNull(FlxGroup *self)
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = 0;
-	_loc3_ = AS3_NN(As3List *, self->members)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, self->members));
 	while (_loc2_ < _loc3_) {
-		if (any_is_null(List_get(self->members, (int32_t)(_loc2_)))) {
+		if (any_is_null(List_getU(self->members, _loc2_))) {
 			return (int32_t)(_loc2_);
 		}
 		_loc2_++;
@@ -342,7 +342,7 @@ FlxBasic *FlxGroup_getFirstExtant(FlxGroup *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	while (_loc2_ < self->length) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxBasic);
 		if ((_loc1_ != NULL) && AS3_NN(FlxBasic *, _loc1_)->exists) {
 			return _loc1_;
 		}
@@ -361,7 +361,7 @@ FlxBasic *FlxGroup_getFirstAlive(FlxGroup *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	while (_loc2_ < self->length) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxBasic);
 		if (((_loc1_ != NULL) && AS3_NN(FlxBasic *, _loc1_)->exists) && AS3_NN(FlxBasic *, _loc1_)->alive) {
 			return _loc1_;
 		}
@@ -380,7 +380,7 @@ FlxBasic *FlxGroup_getFirstDead(FlxGroup *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	while (_loc2_ < self->length) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxBasic);
 		if ((_loc1_ != NULL) && !(AS3_NN(FlxBasic *, _loc1_)->alive)) {
 			return _loc1_;
 		}
@@ -401,7 +401,7 @@ int32_t FlxGroup_countLiving(FlxGroup *self)
 	_loc1_ = (-1);
 	_loc3_ = 0;
 	while (_loc3_ < self->length) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic);
 		if (_loc2_ != NULL) {
 			if (_loc1_ < 0) {
 				_loc1_ = 0;
@@ -427,7 +427,7 @@ int32_t FlxGroup_countDead(FlxGroup *self)
 	_loc1_ = (-1);
 	_loc3_ = 0;
 	while (_loc3_ < self->length) {
-		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc2_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc3_++, List_getU(_t1, _t2))), FlxBasic);
 		if (_loc2_ != NULL) {
 			if (_loc1_ < 0) {
 				_loc1_ = 0;
@@ -468,7 +468,7 @@ void FlxGroup_kill(FlxGroup *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	while (_loc2_ < self->length) {
-		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_get(_t1, (int32_t)(_t2)))), FlxBasic);
+		_loc1_ = AS3_AS(any_to_inst((_t1 = self->members, _t2 = _loc2_++, List_getU(_t1, _t2))), FlxBasic);
 		if ((_loc1_ != NULL) && AS3_NN(FlxBasic *, _loc1_)->exists) {
 			V_FlxBasic_kill(_loc1_);
 		}

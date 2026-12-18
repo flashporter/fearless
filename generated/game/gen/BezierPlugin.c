@@ -103,11 +103,11 @@ Any BezierPlugin_parseBeziers(Any param1, bool param2)
 			_loc6_ = any_coerce_str(List_get(_l1, _i1));
 			_loc4_ = ((As3List *)any_to_obj(dyn_index_in(NULL, param1, any_str(_loc6_))));
 			_t2 = _loc7_, _t3 = _loc6_, _t4 = _loc5_ = any_obj(List_new()), dyn_index_set_in(NULL, _t2, any_str(_t3), _t4);
-			if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) > (int64_t)2) {
+			if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) > (int64_t)2) {
 				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx1, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), any_num((any_to_num(List_get(_loc4_, 1)) - ((Number)((any_to_num(List_get(_loc4_, 2)) - any_to_num(List_get(_loc4_, 0)))) / 4))), List_get(_loc4_, 1))));
 				_loc3_ = 1;
-				while (_loc3_ < ((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1)) {
-					dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx2, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, _loc3_), any_add(List_get(_loc4_, _loc3_), any_num(((any_to_num(List_get(_loc4_, _loc3_)) - any_to_num(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num(((int64_t)_loc3_ - 1))), any_num(1))))))), List_get(_loc4_, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1))))));
+				while (_loc3_ < ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1)) {
+					dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx2, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, _loc3_), any_add(List_get(_loc4_, _loc3_), any_num(((any_to_num(List_get(_loc4_, _loc3_)) - any_to_num(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num(((int64_t)_loc3_ - 1))), any_num(1))))))), List_getN(_loc4_, (Number)(((int64_t)_loc3_ + 1))))));
 					_loc3_ += 1;
 				}
 			} else {
@@ -119,17 +119,17 @@ Any BezierPlugin_parseBeziers(Any param1, bool param2)
 			_loc6_ = any_coerce_str(List_get(_l5, _i5));
 			_loc4_ = ((As3List *)any_to_obj(dyn_index_in(NULL, param1, any_str(_loc6_))));
 			_t6 = _loc7_, _t7 = _loc6_, _t8 = _loc5_ = any_obj(List_new()), dyn_index_set_in(NULL, _t6, any_str(_t7), _t8);
-			if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) > (int64_t)3) {
+			if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) > (int64_t)3) {
 				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx4, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), List_get(_loc4_, 1), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 1), List_get(_loc4_, 2))))) / 2)))));
 				_loc3_ = 2;
-				while (_loc3_ < ((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 2)) {
-					dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx5, NULL, _loc5_, "length"), any_obj(LIST(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num(((int64_t)_loc3_ - 2))), any_num(2)), List_get(_loc4_, _loc3_), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, _loc3_), List_get(_loc4_, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1))))))) / 2)))));
+				while (_loc3_ < ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 2)) {
+					dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx5, NULL, _loc5_, "length"), any_obj(LIST(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num(((int64_t)_loc3_ - 2))), any_num(2)), List_get(_loc4_, _loc3_), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, _loc3_), List_getN(_loc4_, (Number)(((int64_t)_loc3_ + 1))))))) / 2)))));
 					_loc3_ += 1;
 				}
-				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx7, NULL, _loc5_, "length"), any_obj(LIST(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num((any_to_num(dyn_get_site(&_dx6, NULL, _loc5_, "length")) - 1))), any_num(2)), List_get(_loc4_, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 2))), List_get(_loc4_, (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, _loc4_)->length) - 1))))));
-			} else if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) == (int64_t)3) {
+				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx7, NULL, _loc5_, "length"), any_obj(LIST(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num((any_to_num(dyn_get_site(&_dx6, NULL, _loc5_, "length")) - 1))), any_num(2)), List_getN(_loc4_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 2))), List_getN(_loc4_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1))))));
+			} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) == (int64_t)3) {
 				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx8, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), List_get(_loc4_, 1), List_get(_loc4_, 2))));
-			} else if ((int64_t)(AS3_NN(As3List *, _loc4_)->length) == (int64_t)2) {
+			} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) == (int64_t)2) {
 				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx9, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 0), List_get(_loc4_, 1))))) / 2)), List_get(_loc4_, 1))));
 			}
 		}
@@ -176,7 +176,7 @@ void BezierPlugin_init(BezierPlugin *self, TweenLite *param1, As3List *param2, b
 	}
 	_loc5_ = any_obj(Dict_new());
 	_loc6_ = 0;
-	while ((int64_t)_loc6_ < (int64_t)(AS3_NN(As3List *, param2)->length)) {
+	while ((int64_t)_loc6_ < (int64_t)(List_length(AS3_NN(As3List *, param2)))) {
 		for (_l1 = any_keys(List_get(param2, _loc6_)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 			_loc7_ = any_coerce_str(List_get(_l1, _i1));
 			if (any_eq(dyn_index_in(NULL, _loc5_, any_str(_loc7_)), ANY_UNDEF)) {
@@ -192,7 +192,7 @@ void BezierPlugin_init(BezierPlugin *self, TweenLite *param1, As3List *param2, b
 	}
 	for (_l2 = any_keys(_loc5_), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		_loc7_ = any_coerce_str(List_get(_l2, _i2));
-		List_set(self->overwriteProps, (int32_t)(AS3_NN(As3List *, self->overwriteProps)->length), any_str(_loc7_));
+		List_setU(self->overwriteProps, List_length(AS3_NN(As3List *, self->overwriteProps)), any_str(_loc7_));
 		if (!any_eq(dyn_index_in(NULL, _loc4_, any_str(_loc7_)), ANY_UNDEF)) {
 			if (as3_streq(any_typeof(dyn_index_in(NULL, _loc4_, any_str(_loc7_))), "number")) {
 				dyn_callv_site(&_dx17, NULL, dyn_index_in(NULL, _loc5_, any_str(_loc7_)), "push", 1, (Any[]){dyn_index_in(NULL, _loc4_, any_str(_loc7_))});
@@ -295,10 +295,10 @@ void BezierPlugin_set_changeFactor(BezierPlugin *self, Number param1)
 		}
 	}
 	if (self->_orient) {
-		_loc2_ = (int32_t)(AS3_NN(As3List *, self->_orientData)->length);
+		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_orientData)));
 		_loc8_ = any_obj(Dict_new());
 		while (as3_truthy(_loc2_--)) {
-			_loc11_ = ((As3List *)List_getObj(self->_orientData, AS3_INT(_loc2_)));
+			_loc11_ = ((As3List *)any_to_obj(List_getN(self->_orientData, _loc2_)));
 			dyn_index_set_in(NULL, _loc8_, List_get(_loc11_, 0), dyn_index_in(NULL, self->_target, List_get(_loc11_, 0)));
 			dyn_index_set_in(NULL, _loc8_, List_get(_loc11_, 1), dyn_index_in(NULL, self->_target, List_get(_loc11_, 1)));
 		}
@@ -307,9 +307,9 @@ void BezierPlugin_set_changeFactor(BezierPlugin *self, Number param1)
 		AS3_STORE_WB_ANY(self->_target, self->_future);
 		self->round_ = false;
 		self->_orient = false;
-		_loc2_ = (int32_t)(AS3_NN(As3List *, self->_orientData)->length);
+		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_orientData)));
 		while (as3_truthy(_loc2_--)) {
-			_loc11_ = ((As3List *)List_getObj(self->_orientData, AS3_INT(_loc2_)));
+			_loc11_ = ((As3List *)any_to_obj(List_getN(self->_orientData, _loc2_)));
 			V_TweenPlugin_set_changeFactor(self, any_to_num(any_add(any_num(param1), (((_t3 = List_get(_loc11_, 4)), any_to_bool(_t3) ? _t3 : any_num(0.01))))));
 			_loc12_ = ((_t4 = any_to_num(List_get(_loc11_, 3))), as3_truthy(_t4) ? _t4 : 0);
 			_loc9_ = (any_to_num(dyn_index_in(NULL, self->_future, List_get(_loc11_, 0))) - any_to_num(dyn_index_in(NULL, _loc8_, List_get(_loc11_, 0))));

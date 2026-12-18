@@ -84,7 +84,7 @@ void ShortRotationPlugin_initRotation(ShortRotationPlugin *self, Any param1, con
 		_loc7_ = ((_loc7_ < 0) ? (_loc7_ + _loc6_) : (_loc7_ - _loc6_));
 	}
 	TweenPlugin_addTween((TweenPlugin *)self, param1, param2, param3, any_num((param3 + _loc7_)), param2);
-	List_set(self->overwriteProps, (int32_t)(AS3_NN(As3List *, self->overwriteProps)->length), any_str(param2));
+	List_setU(self->overwriteProps, List_length(AS3_NN(As3List *, self->overwriteProps)), any_str(param2));
 }
 
 void ShortRotationPlugin_static_init(void)

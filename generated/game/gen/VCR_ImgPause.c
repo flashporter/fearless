@@ -135,6 +135,7 @@ static const As3GcRef VCR_ImgPause_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgPause, accessibilityProperties), 1},
 	{(uint16_t)offsetof(VCR_ImgPause, scale9Grid), 0},
 	{(uint16_t)offsetof(VCR_ImgPause, _clipBd), 0},
+	{(uint16_t)offsetof(VCR_ImgPause, _filterBd), 0},
 	{(uint16_t)offsetof(VCR_ImgPause, _cacheBd), 0},
 	{(uint16_t)offsetof(VCR_ImgPause, _ct), 0},
 	{(uint16_t)offsetof(VCR_ImgPause, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class VCR_ImgPause_class = {
 	"VCR_ImgPause", &BitmapAsset_class, (void *(*)(void))VCR_ImgPause_new,
 	.gvt = &VCR_ImgPause_gvt,
 	.gcRefs = VCR_ImgPause_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 VCR_ImgPause *VCR_ImgPause_new(void)

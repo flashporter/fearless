@@ -184,11 +184,11 @@ As3List *ColorMatrixFilterPlugin_applyMatrix(As3List *param1, As3List *param2)
 		_loc7_ = 0;
 		while (_loc7_ < 5) {
 			if (_loc7_ == 4) {
-				_loc5_ = AS3_INT(any_to_num(List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc4_ + 4)))));
+				_loc5_ = AS3_INT(any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 4)))));
 			} else {
 				_loc5_ = 0;
 			}
-			List_set(_loc3_, (int32_t)(uint32_t)(((int64_t)_loc4_ + _loc7_)), any_num((((((any_to_num(List_get(param1, _loc4_)) * any_to_num(List_get(param2, _loc7_))) + (any_to_num(List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc4_ + 1)))) * any_to_num(List_get(param2, (int32_t)(uint32_t)(((int64_t)_loc7_ + 5)))))) + (any_to_num(List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc4_ + 2)))) * any_to_num(List_get(param2, (int32_t)(uint32_t)(((int64_t)_loc7_ + 10)))))) + (any_to_num(List_get(param1, (int32_t)(uint32_t)(((int64_t)_loc4_ + 3)))) * any_to_num(List_get(param2, (int32_t)(uint32_t)(((int64_t)_loc7_ + 15)))))) + _loc5_)));
+			List_setN(_loc3_, (Number)(((int64_t)_loc4_ + _loc7_)), any_num((((((any_to_num(List_get(param1, _loc4_)) * any_to_num(List_get(param2, _loc7_))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 1)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 5)))))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 2)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 10)))))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 3)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 15)))))) + _loc5_)));
 			_loc7_ += 1;
 		}
 		_loc4_ += 5;

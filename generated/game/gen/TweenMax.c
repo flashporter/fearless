@@ -267,7 +267,7 @@ As3List *TweenMax_allTo(As3List *param1, Number param2, Any param3, Number param
 	stagger = param4;
 	AS3_STORE_WB_ANY(_env->onCompleteAll, param5);
 	AS3_STORE_WB(As3List *, _env->onCompleteAllParams, param6);
-	l = (int32_t)(AS3_NN(As3List *, targets)->length);
+	l = (int32_t)(List_length(AS3_NN(As3List *, targets)));
 	a = List_new();
 	if (dyn_bool_site(&_dx24, &TweenMax_class, vars, "isGSVars")) {
 		vars = dyn_get_site(&_dx25, &TweenMax_class, vars, "vars");
@@ -345,11 +345,11 @@ As3List *TweenMax_getTweensOf(Any param1)
 	_loc2_ = ((As3List *)any_to_obj(Dict_get((*((TweenLite_inited ? (void)0 : TweenLite_static_init()), &TweenLite_masterList)), param1)));
 	_loc3_ = List_new();
 	if (_loc2_ != NULL) {
-		_loc4_ = (int32_t)(AS3_NN(As3List *, _loc2_)->length);
+		_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, _loc2_)));
 		_loc5_ = 0;
 		while (--_loc4_ > (-1)) {
 			if (!(AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc2_, _loc4_), &TweenLite_class)))->gc)) {
-				_t1 = _loc3_, _t2 = _loc6_ = _loc5_++, _t3 = List_get(_loc2_, _loc4_), List_set(_t1, AS3_INT(_t2), _t3);
+				_t1 = _loc3_, _t2 = _loc6_ = _loc5_++, _t3 = List_get(_loc2_, _loc4_), List_setN(_t1, _t2, _t3);
 			}
 		}
 	}
@@ -364,7 +364,7 @@ bool TweenMax_isTweening(Any param1)
 	int32_t _loc3_ = 0;
 	_loc4_ = NULL;
 	_loc2_ = TweenMax_getTweensOf(param1);
-	_loc3_ = (int32_t)(AS3_NN(As3List *, _loc2_)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, _loc2_)));
 	while (--_loc3_ > (-1)) {
 		_loc4_ = AS3_ITEM_TO(TweenLite *, List_get(_loc2_, _loc3_), List_getObj(_loc2_, _loc3_), &TweenLite_class);
 		if (AS3_NN(TweenLite *, _loc4_)->active || ((AS3_NN(TweenLite *, _loc4_)->cachedStartTime == AS3_NN(SimpleTimeline *, AS3_NN(TweenLite *, _loc4_)->timeline)->cachedTime) && AS3_NN(SimpleTimeline *, AS3_NN(TweenLite *, _loc4_)->timeline)->active)) {
@@ -397,10 +397,10 @@ As3List *TweenMax_getAllTweens(void)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc4_ = ((As3List *)List_getObj(_l1, _i1));
-		_loc5_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+		_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		while (--_loc5_ > (-1)) {
 			if (!(AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc5_), &TweenLite_class)))->gc)) {
-				_t2 = _loc3_, _t3 = _loc8_ = _loc2_++, _t4 = List_get(_loc4_, _loc5_), List_set(_t2, AS3_INT(_t3), _t4);
+				_t2 = _loc3_, _t3 = _loc8_ = _loc2_++, _t4 = List_get(_loc4_, _loc5_), List_setN(_t2, _t3, _t4);
 			}
 		}
 	}
@@ -415,7 +415,7 @@ void TweenMax_killAll(bool param1, bool param2, bool param3)
 	int32_t _loc6_ = 0;
 	_loc5_ = false;
 	_loc4_ = TweenMax_getAllTweens();
-	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	while (--_loc6_ > (-1)) {
 		_loc5_ = any_eq(dyn_get_site(&_dx44, &TweenMax_class, List_get(_loc4_, _loc6_), "target"), dyn_get_site(&_dx46, &TweenMax_class, dyn_get_site(&_dx45, &TweenMax_class, List_get(_loc4_, _loc6_), "vars"), "onComplete"));
 		if ((_loc5_ == param3) || (_loc5_ != param2)) {
@@ -437,7 +437,7 @@ void TweenMax_killChildTweensOf(DisplayObjectContainer *param1, bool param2)
 	_loc4_ = any_obj(NULL);
 	_loc5_ = NULL;
 	_loc3_ = TweenMax_getAllTweens();
-	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc3_)->length);
+	_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc3_)));
 	while (--_loc6_ > (-1)) {
 		_loc4_ = dyn_get_site(&_dx49, &TweenMax_class, List_get(_loc3_, _loc6_), "target");
 		if (as3_is(any_to_inst(_loc4_), &DisplayObject_class)) {
@@ -473,7 +473,7 @@ void TweenMax_changePause(bool param1, bool param2, bool param3)
 	int32_t _loc6_ = 0;
 	_loc5_ = false;
 	_loc4_ = TweenMax_getAllTweens();
-	_loc6_ = (int32_t)(AS3_NN(As3List *, _loc4_)->length);
+	_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	while (--_loc6_ > (-1)) {
 		_loc5_ = any_eq(AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc6_), &TweenLite_class)))->target, dyn_get_site(&_dx53, &TweenMax_class, AS3_NN(TweenLite *, ((TweenLite *)any_cast(List_get(_loc4_, _loc6_), &TweenLite_class)))->vars, "onComplete"));
 		if ((_loc5_ == param3) || (_loc5_ != param2)) {
@@ -618,7 +618,7 @@ void TweenMax_killProperties(TweenMax *self, As3List *param1)
 	int32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc2_ = any_obj(Dict_new());
-	_loc3_ = (int32_t)(AS3_NN(As3List *, param1)->length);
+	_loc3_ = (int32_t)(List_length(AS3_NN(As3List *, param1)));
 	while (--_loc3_ > (-1)) {
 		dyn_index_set_in(&TweenMax_class, _loc2_, List_get(param1, _loc3_), any_bool(true));
 	}

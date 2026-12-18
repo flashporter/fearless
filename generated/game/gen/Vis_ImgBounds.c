@@ -135,6 +135,7 @@ static const As3GcRef Vis_ImgBounds_gcRefs[] = {
 	{(uint16_t)offsetof(Vis_ImgBounds, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Vis_ImgBounds, scale9Grid), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _clipBd), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, _filterBd), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _cacheBd), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _ct), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Vis_ImgBounds_class = {
 	"Vis_ImgBounds", &BitmapAsset_class, (void *(*)(void))Vis_ImgBounds_new,
 	.gvt = &Vis_ImgBounds_gvt,
 	.gcRefs = Vis_ImgBounds_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Vis_ImgBounds *Vis_ImgBounds_new(void)

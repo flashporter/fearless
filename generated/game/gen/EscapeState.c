@@ -376,7 +376,7 @@ void EscapeState_CreateMenu(EscapeState *self)
 	_t21 = self, AS3_STORE_FIELD(FlxGroup *, AS3_NN(EscapeState *, _t21), AS3_NN(EscapeState *, _t21)->gmedals, FlxGroup_new(0));
 	AS3_NN(FlxGroup *, self->gmedals)->visible = false;
 	_loc1_ = 0;
-	while (_loc1_ < AS3_NN(As3List *, Core_Medals)->length) {
+	while (_loc1_ < List_length(AS3_NN(As3List *, Core_Medals))) {
 		FlxGroup_add((FlxGroup *)self->gmedals, (FlxBasic *)TooltipBtn_hasState((TooltipBtn *)(TooltipBtn_new(1, _loc1_, self->mstripe, any_obj(NULL))), 1));
 		_loc1_++;
 	}
@@ -733,8 +733,8 @@ void EscapeState_ResetGame(EscapeState *self)
 	Girl_Reset((Girl *)self->girl);
 	self->dead = false;
 	_loc1_ = 0;
-	while (_loc1_ < AS3_NN(As3List *, self->para)->length) {
-		dyn_callv_site(&_dx1, &EscapeState_class, List_get(self->para, (int32_t)(_loc1_)), "Reset", 0, NULL);
+	while (_loc1_ < List_length(AS3_NN(As3List *, self->para))) {
+		dyn_callv_site(&_dx1, &EscapeState_class, List_getU(self->para, _loc1_), "Reset", 0, NULL);
 		_loc1_++;
 	}
 	Gen_Reset((Gen *)Core_gen);
@@ -765,17 +765,17 @@ void EscapeState_Spend(EscapeState *self, uint32_t param1, uint32_t param2)
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc3_ = 0;
-	Core_Coins = AS3_UINT((Core_Coins - any_to_num(dyn_index_in(&EscapeState_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), (int32_t)(param1)), any_num(param2)))));
+	Core_Coins = AS3_UINT((Core_Coins - any_to_num(dyn_index_in(&EscapeState_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), param1), any_num(param2)))));
 	EscapeState__updateubank((EscapeState *)self);
-	List_set(Core_Upgrades, (int32_t)(param1), any_num(((+(any_to_num(List_get(Core_Upgrades, (int32_t)(param1))))) + 1)));
+	List_setU(Core_Upgrades, param1, any_num(((+(any_to_num(List_getU(Core_Upgrades, param1)))) + 1)));
 	if (!(any_to_bool(List_get(Core_Medals, 4))) && ((int64_t)param1 == (int64_t)4)) {
 		(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(4);
 	}
 	if (!(any_to_bool(List_get(Core_Medals, 5)))) {
 		_loc3_ = 0;
 		param1 = 0;
-		while (param1 < AS3_NN(As3List *, Core_Upgrades)->length) {
-			_loc3_ = AS3_UINT(any_to_num(any_add(any_num(_loc3_), List_get(Core_Upgrades, (int32_t)(param1)))));
+		while (param1 < List_length(AS3_NN(As3List *, Core_Upgrades))) {
+			_loc3_ = AS3_UINT(any_to_num(any_add(any_num(_loc3_), List_getU(Core_Upgrades, param1))));
 			param1++;
 		}
 		if (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 5)) <= _loc3_) {
@@ -873,8 +873,8 @@ void EscapeState_update(EscapeState *self)
 		AS3_NN(FlxSprite *, self->mstart)->x = (AS3_NN(FlxSprite *, self->mml)->x + 8);
 		AS3_NN(FlxSprite *, self->mmr)->x = (AS3_NN(FlxSprite *, self->mml)->x + 69);
 		AS3_NN(FlxSprite *, self->mmr)->y = (165 - AS3_NN(FlxSprite *, self->mml)->y);
-		if (!(dyn_bool_site(&_dx10, &EscapeState_class, List_get(self->garr, (int32_t)(uint32_t)(((int64_t)Core_GameState - 1))), "visible"))) {
-			dyn_set_site(&_dx11, &EscapeState_class, List_get(self->garr, (int32_t)(uint32_t)(((int64_t)Core_GameState - 1))), "visible", any_bool(true));
+		if (!(dyn_bool_site(&_dx10, &EscapeState_class, List_getN(self->garr, (Number)(((int64_t)Core_GameState - 1))), "visible"))) {
+			dyn_set_site(&_dx11, &EscapeState_class, List_getN(self->garr, (Number)(((int64_t)Core_GameState - 1))), "visible", any_bool(true));
 		}
 		if ((int64_t)Core_GameState == (int64_t)3) {
 			_loc3_ = (as3_streq(AS3_NN(Stage *, FlxG_get_stage())->quality, "LOW") ? 1 : ((as3_streq(AS3_NN(Stage *, FlxG_get_stage())->quality, "MEDIUM") ? 2 : 3)));
@@ -905,10 +905,10 @@ void EscapeState_update(EscapeState *self)
 				FlxSprite_set_alpha((FlxSprite *)self->tutmsg2, 1);
 				FlxText_set_text(self->tutmsg2, FlxText_get_text(self->tutmsg1));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg2), 0.5, any_obj(Dict_of(3, "y", any_num((AS3_NN(FlxText *, self->tutmsg2)->y - 20)), "autoAlpha", any_num(0), "ease", any_fn(NULL, (void *)Linear_easeNone))));
-				if (self->tix < any_to_num(dyn_get_site(&_dx12, &EscapeState_class, List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), (int32_t)(self->tstep)), "length"))) {
+				if (self->tix < any_to_num(dyn_get_site(&_dx12, &EscapeState_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), "length"))) {
 					AS3_NN(FlxText *, self->tutmsg1)->y = 138;
 					FlxSprite_set_alpha((FlxSprite *)self->tutmsg1, 0);
-					_t8 = self->tutmsg1, FlxText_set_text(_t8, any_coerce_str((_t11 = (_t9 = List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), (int32_t)(self->tstep)), _t10 = self->tix++, dyn_index_in(&EscapeState_class, _t9, any_num(_t10))))));
+					_t8 = self->tutmsg1, FlxText_set_text(_t8, any_coerce_str((_t11 = (_t9 = List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), _t10 = self->tix++, dyn_index_in(&EscapeState_class, _t9, any_num(_t10))))));
 					(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 0.5, any_obj(Dict_of(3, "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 20)), "alpha", any_num(1), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 					(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 3, any_obj(Dict_of(3, "delay", any_num(0.5), "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 25)), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 				} else {
@@ -917,7 +917,7 @@ void EscapeState_update(EscapeState *self)
 					FlxSprite_set_alpha((FlxSprite *)self->tutmsg1, 0);
 				}
 			}
-		} else if (self->tstep >= AS3_NN(As3List *, (*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)))->length) {
+		} else if (self->tstep >= List_length(AS3_NN(As3List *, (*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt))))) {
 			_t15 = self->gtut, AS3_NN(FlxGroup *, _t15)->visible = (Core_TutorialON = false);
 		} else {
 			_loc4_ = false;
@@ -949,7 +949,7 @@ void EscapeState_update(EscapeState *self)
 			if (_loc4_) {
 				AS3_NN(FlxText *, self->tutmsg1)->y = 138;
 				FlxSprite_set_alpha((FlxSprite *)self->tutmsg1, 0);
-				_t20 = self->tutmsg1, FlxText_set_text(_t20, any_coerce_str((_t23 = (_t21 = List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), (int32_t)(self->tstep)), _t22 = self->tix++, dyn_index_in(&EscapeState_class, _t21, any_num(_t22))))));
+				_t20 = self->tutmsg1, FlxText_set_text(_t20, any_coerce_str((_t23 = (_t21 = List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), _t22 = self->tix++, dyn_index_in(&EscapeState_class, _t21, any_num(_t22))))));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 0.5, any_obj(Dict_of(3, "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 20)), "alpha", any_num(1), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 3, any_obj(Dict_of(3, "delay", any_num(0.5), "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 25)), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_allTo(LIST(any_obj(self->tutbub), any_obj(self->tutctrl)), 0.5, any_obj(Dict_of(1, "alpha", any_num(0))), 0, any_obj(NULL), NULL);
@@ -971,8 +971,8 @@ void EscapeState_update(EscapeState *self)
 				if (!Core_WonGame) {
 					_loc5_ = 0;
 					_loc1_ = 0;
-					while (_loc1_ < AS3_NN(As3List *, Core_Medals)->length) {
-						if (any_to_bool(List_get(Core_Medals, (int32_t)(_loc1_)))) {
+					while (_loc1_ < List_length(AS3_NN(As3List *, Core_Medals))) {
+						if (any_to_bool(List_getU(Core_Medals, _loc1_))) {
 							_loc5_++;
 						}
 						_loc1_++;
@@ -1087,8 +1087,8 @@ void EscapeState_update(EscapeState *self)
 				--AS3_NN(FlxSprite *, self->epcloud)->x;
 			}
 			if ((int64_t)self->edelay < (int64_t)40) {
-				if (((int64_t)self->edelay >= (int64_t)20) && ((int64_t)self->edelay < (int64_t)((int64_t)20 + (AS3_NN(As3List *, self->_eytxt)->length)))) {
-					AS3_NN(FlxSprite *, self->etext)->y = any_to_num(List_get(self->_eytxt, (int32_t)(uint32_t)(((int64_t)self->edelay - 20))));
+				if (((int64_t)self->edelay >= (int64_t)20) && ((int64_t)self->edelay < (int64_t)((int64_t)20 + (List_length(AS3_NN(As3List *, self->_eytxt)))))) {
+					AS3_NN(FlxSprite *, self->etext)->y = any_to_num(List_getN(self->_eytxt, (Number)(((int64_t)self->edelay - 20))));
 				}
 				if ((int64_t)self->edelay == (int64_t)11) {
 					dyn_set_site(&_dx13, &EscapeState_class, List_get(self->ef, 0), "x", any_num(250));
@@ -1180,9 +1180,9 @@ void EscapeState_ChangeQuality(EscapeState *self, uint32_t param1, bool param2)
 	MenuBtn_Set((MenuBtn *)self->oq1, ((int64_t)param1 >= (int64_t)1));
 	MenuBtn_Set((MenuBtn *)self->oq2, ((int64_t)param1 >= (int64_t)2));
 	MenuBtn_Set((MenuBtn *)self->oq3, ((int64_t)param1 >= (int64_t)3));
-	AS3_STORE_WB(const char *, AS3_NN(Stage *, FlxG_get_stage())->quality, any_coerce_str(List_get(self->_qual, (int32_t)(uint32_t)(((int64_t)param1 - 1)))));
+	AS3_STORE_WB(const char *, AS3_NN(Stage *, FlxG_get_stage())->quality, any_coerce_str(List_getN(self->_qual, (Number)(((int64_t)param1 - 1)))));
 	Core_Quality = param1;
-	FlxText_set_text((FlxText *)self->otq, any_coerce_str(List_get(self->_qword, (int32_t)(uint32_t)(((int64_t)param1 - 1)))));
+	FlxText_set_text((FlxText *)self->otq, any_coerce_str(List_getN(self->_qword, (Number)(((int64_t)param1 - 1)))));
 	self->modified = true;
 }
 

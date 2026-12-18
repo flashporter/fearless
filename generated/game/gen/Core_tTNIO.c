@@ -135,6 +135,7 @@ static const As3GcRef Core_tTNIO_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tTNIO, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_tTNIO, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_tTNIO, _clipBd), 0},
+	{(uint16_t)offsetof(Core_tTNIO, _filterBd), 0},
 	{(uint16_t)offsetof(Core_tTNIO, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tTNIO, _ct), 0},
 	{(uint16_t)offsetof(Core_tTNIO, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_tTNIO_class = {
 	"Core_tTNIO", &BitmapAsset_class, (void *(*)(void))Core_tTNIO_new,
 	.gvt = &Core_tTNIO_gvt,
 	.gcRefs = Core_tTNIO_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_tTNIO *Core_tTNIO_new(void)

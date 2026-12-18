@@ -135,6 +135,7 @@ static const As3GcRef Core_eField_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eField, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_eField, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_eField, _clipBd), 0},
+	{(uint16_t)offsetof(Core_eField, _filterBd), 0},
 	{(uint16_t)offsetof(Core_eField, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eField, _ct), 0},
 	{(uint16_t)offsetof(Core_eField, bitmapData), 0},
@@ -147,7 +148,7 @@ const As3Class Core_eField_class = {
 	"Core_eField", &BitmapAsset_class, (void *(*)(void))Core_eField_new,
 	.gvt = &Core_eField_gvt,
 	.gcRefs = Core_eField_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 Core_eField *Core_eField_new(void)
