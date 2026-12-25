@@ -1,0 +1,268 @@
+# a long play past the menu, for tools/azahar/azahar_farm.py: fearless
+random 1
+560 touch 158 48
+566 touch up
+800 btn A down
+815 btn A up
+854 touch 140 189
+858 touch up
+874 touch 142 190
+878 touch up
+904 touch 140 189
+910 touch up
+1004 btn B down
+1015 btn B up
+1024 btn A down
+1039 btn A up
+1075 btn B down
+1096 btn B up
+1108 btn A down
+1118 btn A up
+1150 btn B down
+1159 btn B up
+1169 btn B down
+1177 btn B up
+1191 touch 140 189
+1195 touch up
+1211 touch 142 190
+1215 touch up
+1241 touch 140 189
+1247 touch up
+1341 btn A down
+1351 btn A up
+1370 btn A down
+1379 btn A up
+1403 btn A down
+1424 btn A up
+1443 btn A down
+1459 btn A up
+1484 touch 140 189
+1488 touch up
+1504 touch 142 190
+1508 touch up
+1534 touch 140 189
+1540 touch up
+1634 btn B down
+1643 btn B up
+1658 btn A down
+1671 btn A up
+1677 btn A down
+1683 btn A up
+1708 btn A down
+1727 btn A up
+1753 btn B down
+1762 btn B up
+1771 btn A down
+1786 btn A up
+1817 touch 140 189
+1821 touch up
+1837 touch 142 190
+1841 touch up
+1867 touch 140 189
+1873 touch up
+1967 btn B down
+1982 btn B up
+2012 btn A down
+2030 btn A up
+2038 btn A down
+2045 btn A up
+2066 btn B down
+2081 btn B up
+2119 btn A down
+2137 btn A up
+2149 btn A down
+2162 btn A up
+2170 btn A down
+2180 btn A up
+2207 btn A down
+2215 btn A up
+2242 btn A down
+2255 btn A up
+2281 btn A down
+2305 btn A up
+2320 btn A down
+2339 btn A up
+2355 btn A down
+2378 btn A up
+2418 btn A down
+2429 btn A up
+2457 btn B down
+2481 btn B up
+2513 btn A down
+2532 btn A up
+2559 btn A down
+2581 btn A up
+2595 btn B down
+2602 btn B up
+2618 btn A down
+2623 btn A up
+2655 btn B down
+2678 btn B up
+2694 btn B down
+2713 btn B up
+2739 btn A down
+2758 btn A up
+2789 btn A down
+2805 btn A up
+2845 btn B down
+2859 btn B up
+2876 touch 140 189
+2880 touch up
+2896 touch 142 190
+2900 touch up
+2926 touch 140 189
+2932 touch up
+3026 btn A down
+3046 btn A up
+3084 btn A down
+3106 btn A up
+3114 btn A down
+3135 btn A up
+3158 btn A down
+3171 btn A up
+3198 btn A down
+3217 btn A up
+3239 btn A down
+3257 btn A up
+3281 btn A down
+3296 btn A up
+3319 btn B down
+3334 btn B up
+3351 btn B down
+3366 btn B up
+3393 btn A down
+3403 btn A up
+3432 btn B down
+3445 btn B up
+3456 btn B down
+3465 btn B up
+3504 btn B down
+3517 btn B up
+3540 btn A down
+3550 btn A up
+3566 btn A down
+3577 btn A up
+3594 btn A down
+3613 btn A up
+3633 btn A down
+3640 btn A up
+3666 btn B down
+3676 btn B up
+3684 btn A down
+3700 btn A up
+3710 btn A down
+3725 btn A up
+3731 btn A down
+3748 btn A up
+3761 btn A down
+3766 btn A up
+3791 touch 140 189
+3795 touch up
+3811 touch 142 190
+3815 touch up
+3841 touch 140 189
+3847 touch up
+3941 btn A down
+3963 btn A up
+3987 btn A down
+4004 btn A up
+4036 btn A down
+4054 btn A up
+4069 btn B down
+4091 btn B up
+4127 btn A down
+4150 btn A up
+4161 btn A down
+4177 btn A up
+4189 btn A down
+4203 btn A up
+4233 btn A down
+4252 btn A up
+4276 btn B down
+4292 btn B up
+4308 btn A down
+4321 btn A up
+4358 btn A down
+4372 btn A up
+4397 btn A down
+4405 btn A up
+4441 touch 140 189
+4445 touch up
+4461 touch 142 190
+4465 touch up
+4491 touch 140 189
+4497 touch up
+4591 btn B down
+4602 btn B up
+4626 touch 140 189
+4630 touch up
+4646 touch 142 190
+4650 touch up
+4676 touch 140 189
+4682 touch up
+4776 btn A down
+4792 btn A up
+4798 btn A down
+4809 btn A up
+4845 btn A down
+4864 btn A up
+4887 btn A down
+4900 btn A up
+4937 btn B down
+4957 btn B up
+4970 touch 140 189
+4974 touch up
+4990 touch 142 190
+4994 touch up
+5020 touch 140 189
+5026 touch up
+5120 btn A down
+5133 btn A up
+5157 btn A down
+5180 btn A up
+5204 btn A down
+5222 btn A up
+5250 btn A down
+5255 btn A up
+5261 btn B down
+5268 btn B up
+5308 btn B down
+5325 btn B up
+5361 btn B down
+5380 btn B up
+5411 btn A down
+5424 btn A up
+5459 btn A down
+5472 btn A up
+5478 btn B down
+5500 btn B up
+5524 btn B down
+5537 btn B up
+5552 btn B down
+5566 btn B up
+5606 btn A down
+5612 btn A up
+5632 btn A down
+5638 btn A up
+5645 btn B down
+5651 btn B up
+5682 btn A down
+5689 btn A up
+5702 btn A down
+5710 btn A up
+5734 btn B down
+5742 btn B up
+5759 btn B down
+5768 btn B up
+5778 btn A down
+5799 btn A up
+5811 btn A down
+5823 btn A up
+5832 btn A down
+5848 btn A up
+5862 touch 140 189
+5866 touch up
+5882 touch 142 190
+5886 touch up
+5912 touch 140 189
+5918 touch up
