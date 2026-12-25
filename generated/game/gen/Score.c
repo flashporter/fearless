@@ -10,6 +10,7 @@ const As3Class Score_class = {
 	"Score", NULL, NULL,
 	.gcRefs = Score_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.newgrounds::Score",
 };
 
 Score *Score_new(uint32_t param1, const char *param2, const char *param3, Number param4, const char *param5)

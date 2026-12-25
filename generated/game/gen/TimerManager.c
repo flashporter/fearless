@@ -19,6 +19,7 @@ const As3Class TimerManager_class = {
 	.gvt = &TimerManager_gvt,
 	.gcRefs = TimerManager_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "org.flixel.plugin::TimerManager",
 };
 
 TimerManager *TimerManager_new(void)

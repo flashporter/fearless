@@ -58,6 +58,7 @@ const As3Class FlxG_class = {
 	"FlxG", NULL, (void *(*)(void))FlxG_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel::FlxG",
 };
 
 FlxG *FlxG_new(void)
@@ -532,16 +533,16 @@ FlxCamera *FlxG_addCamera(FlxCamera *param1)
 
 void FlxG_removeCamera(FlxCamera *volatile param1, bool volatile param2)
 {
-	FlxCamera *volatile Camera = NULL;
+	FlxCamera *volatile Camera_ = NULL;
 	bool volatile Destroy = false;
-	Camera = param1;
+	Camera_ = param1;
 	Destroy = param2;
 	{
 		As3Try _try1;
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			DisplayObjectContainer_removeChild((DisplayObjectContainer *)FlxG__game, (DisplayObject *)AS3_NN(FlxCamera *, Camera)->_flashSprite);
+			DisplayObjectContainer_removeChild((DisplayObjectContainer *)FlxG__game, (DisplayObject *)AS3_NN(FlxCamera *, Camera_)->_flashSprite);
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
@@ -555,7 +556,7 @@ void FlxG_removeCamera(FlxCamera *volatile param1, bool volatile param2)
 			as3_throw(_try1.error);
 	}
 	if (Destroy) {
-		V_FlxBasic_destroy(Camera);
+		V_FlxBasic_destroy(Camera_);
 	}
 }
 
@@ -887,9 +888,9 @@ void FlxG_updateCameras(void)
 			if (AS3_NN(FlxCamera *, _loc1_)->active) {
 				V_FlxBasic_update(_loc1_);
 			}
-			AS3_NN(Sprite *, AS3_NN(FlxCamera *, _loc1_)->_flashSprite)->x = (AS3_NN(FlxCamera *, _loc1_)->x + AS3_NN(FlxCamera *, _loc1_)->_flashOffsetX);
-			AS3_NN(Sprite *, AS3_NN(FlxCamera *, _loc1_)->_flashSprite)->y = (AS3_NN(FlxCamera *, _loc1_)->y + AS3_NN(FlxCamera *, _loc1_)->_flashOffsetY);
-			AS3_NN(Sprite *, AS3_NN(FlxCamera *, _loc1_)->_flashSprite)->visible = AS3_NN(FlxCamera *, _loc1_)->visible;
+			as3_shown_num(&AS3_NN(Sprite *, AS3_NN(FlxCamera *, _loc1_)->_flashSprite)->x, offsetof(Sprite, x), (AS3_NN(FlxCamera *, _loc1_)->x + AS3_NN(FlxCamera *, _loc1_)->_flashOffsetX));
+			as3_shown_num(&AS3_NN(Sprite *, AS3_NN(FlxCamera *, _loc1_)->_flashSprite)->y, offsetof(Sprite, y), (AS3_NN(FlxCamera *, _loc1_)->y + AS3_NN(FlxCamera *, _loc1_)->_flashOffsetY));
+			as3_shown_bool(&AS3_NN(Sprite *, AS3_NN(FlxCamera *, _loc1_)->_flashSprite)->visible, offsetof(Sprite, visible), AS3_NN(FlxCamera *, _loc1_)->visible);
 		}
 	}
 }

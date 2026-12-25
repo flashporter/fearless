@@ -116,7 +116,7 @@ void TooltipBtn_ctor(TooltipBtn *self, uint32_t param1, uint32_t param2, FlxSpri
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (Number)(_loc5_), (Number)(_loc6_), NULL));
 	if ((int64_t)self->t == (int64_t)0) {
 		_t1 = (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), _t3 = AS3_UINT((_t2 = 23, self->w = AS3_UINT(_t2), _t2)), FlxSprite_loadGraphic((FlxSprite *)self, _t1, true, false, _t3, AS3_UINT((_t4 = 21, self->h = AS3_UINT(_t4), _t4)), false);
-		FlxSprite_addAnimation((FlxSprite *)self, "spin", LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(4)), 15, false);
+		FlxSprite_addAnimation((FlxSprite *)self, "spin", LIST_NUMS(4, 5, 6, 7, 4), 15, false);
 		FlxSprite_set_frame((FlxSprite *)self, AS3_UINT(((any_to_num(List_getU(Core_Upgrades, self->gy)) > self->gx) ? 4 : 0)));
 	} else {
 		FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gMedals_)), true, false, 40, 40, false);

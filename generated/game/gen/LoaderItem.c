@@ -61,6 +61,7 @@ const As3Class LoaderItem_class = {
 	.gvt = &LoaderItem_gvt,
 	.gcRefs = LoaderItem_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.greensock.loading.core::LoaderItem",
 };
 
 LoaderItem *LoaderItem_new(Any param1, Any param2)
@@ -302,5 +303,5 @@ void LoaderItem_static_init(void)
 		return;
 	LoaderItem_inited = true;
 	LoaderCore_static_init();
-	LoaderItem__cacheID = Date_getTime((Date *)(Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0)));
+	LoaderItem__cacheID = Date_getTime((Date *)(Date_new(ANY_UNDEF, ANY_UNDEF, 1, 0, 0, 0, 0)));
 }

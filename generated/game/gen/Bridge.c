@@ -25,6 +25,7 @@ const As3Class Bridge_class = {
 	.gvt = &Bridge_gvt,
 	.gcRefs = Bridge_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.newgrounds::Bridge",
 };
 
 Bridge *Bridge_new(const char *param1)
@@ -46,7 +47,7 @@ void Bridge_ctor(Bridge *self, const char *param1)
 	AS3_STORE_FIELD(const char *, self, self->_widgetId, param1);
 	_t1 = self, AS3_STORE_FIELD(LocalConnection *, AS3_NN(Bridge *, _t1), AS3_NN(Bridge *, _t1)->_inConnection, LocalConnection_new());
 	_t2 = self, AS3_STORE_FIELD(LocalConnection *, AS3_NN(Bridge *, _t2), AS3_NN(Bridge *, _t2)->_outConnection, LocalConnection_new());
-	AS3_STORE_WB_ANY(AS3_NN(LocalConnection *, self->_inConnection)->client, any_obj(self));
+	LocalConnection_set_client(self->_inConnection, any_obj(self));
 	LocalConnection_allowDomain((LocalConnection *)self->_inConnection, LIST(any_str("www.newgrounds.com")));
 	LocalConnection_allowInsecureDomain((LocalConnection *)self->_inConnection, LIST(any_str("www.newgrounds.com")));
 	LocalConnection_connect((LocalConnection *)self->_inConnection, AS3_CAT("_rec_", self->_widgetId));

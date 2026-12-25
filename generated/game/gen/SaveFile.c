@@ -63,7 +63,6 @@ static As3DynSite _dx59; /* a dynamic access's site */
 static As3DynSite _dx60; /* a dynamic access's site */
 static As3DynSite _dx61; /* a dynamic access's site */
 static As3DynSite _dx62; /* a dynamic access's site */
-static As3DynSite _dx63; /* a dynamic access's site */
 
 SaveFile *SaveFile__currentFile;
 uint32_t SaveFile_ICON_WIDTH = 90;
@@ -114,6 +113,7 @@ const As3Class SaveFile_class = {
 	.gvt = &SaveFile_gvt,
 	.gcRefs = SaveFile_gcRefs,
 	.gcRefCount = 19,
+	.qualified = "com.newgrounds::SaveFile",
 };
 
 SaveFile *SaveFile_new(SaveGroup *param1)
@@ -398,6 +398,9 @@ void SaveFile_createIcon(SaveFile *self, Any param1)
 	Number _loc5_ = NAN;
 	Number _loc6_ = NAN;
 	Matrix *_loc7_ = NULL;
+	BitmapData *_t1;
+	Any _t2;
+	Matrix *_t3;
 	AS3_SELF(self);
 	_loc3_ = NAN;
 	_loc4_ = NAN;
@@ -421,7 +424,7 @@ void SaveFile_createIcon(SaveFile *self, Any param1)
 	Matrix_translate((Matrix *)_loc7_, (-_loc5_), (-_loc6_));
 	Matrix_scale((Matrix *)_loc7_, _loc8_, _loc8_);
 	Matrix_translate((Matrix *)_loc7_, ((Number)((SaveFile_ICON_WIDTH - (_loc3_ * _loc8_))) / 2), ((Number)((SaveFile_ICON_HEIGHT - (_loc4_ * _loc8_))) / 2));
-	BitmapData_draw((BitmapData *)_loc2_, ((const BitmapData *)any_to_obj(param1)), (const Matrix *)_loc7_, NULL, NULL, NULL, false);
+	_t1 = _loc2_, _t2 = param1, _t3 = _loc7_, ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_drawSource(_t1, _t2, true, _t3, false, as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform)), NULL, NULL, false));
 	BitmapLoader_set_bitmapData(self->_iconLoader, _loc2_);
 }
 
@@ -481,9 +484,13 @@ void SaveFile_doSave(SaveFile *self)
 	As3List *_loc2_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	Any _t2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	Any _t4;
 	As3Bytes *_t5;
 	AS3_SELF(self);
@@ -506,7 +513,10 @@ void SaveFile_doSave(SaveFile *self)
 		dyn_set_site(&_dx31, &SaveFile_class, APICommand_get_secureParameters(_loc1_), "save_id", any_num(self->_id));
 	}
 	_loc2_ = List_new();
-	for (_l1 = any_keys(self->_keys), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = self->_keys, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		_loc6_ = SaveGroup_getKey((SaveGroup *)self->_group, _loc3_);
 		if (_loc6_ != NULL) {
@@ -517,7 +527,10 @@ void SaveFile_doSave(SaveFile *self)
 	}
 	dyn_set_site(&_dx32, &SaveFile_class, APICommand_get_secureParameters(_loc1_), "keys", any_obj(_loc2_));
 	_loc4_ = List_new();
-	for (_l3 = any_keys(self->_ratings), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_o3 = self->_ratings, _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		if (any_key_gone(_o3, _l3, _i3, _d3)) {
+			continue;
+		}
 		_loc5_ = any_coerce_str(List_get(_l3, _i3));
 		_loc7_ = SaveGroup_getRating((SaveGroup *)self->_group, _loc5_);
 		if (_loc7_ != NULL) {
@@ -561,8 +574,12 @@ void SaveFile_preEncodeObject(SaveFile *self, Any volatile param1, const char *v
 	Any volatile _loc5_ = ANY_NULL;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	AS3_SELF(self);
 	_loc4_ = false;
 	_loc6_ = false;
@@ -600,13 +617,19 @@ void SaveFile_preEncodeObject(SaveFile *self, Any volatile param1, const char *v
 			} else {
 				_loc5_ = any_obj(Dict_new());
 			}
-			for (_l2 = any_keys(_loc3_), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			for (_o2 = _loc3_, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				if (any_key_gone(_o2, _l2, _i2, _d2)) {
+					continue;
+				}
 				_loc7_ = any_coerce_str(List_get(_l2, _i2));
 				dyn_index_set_in(&SaveFile_class, _loc5_, any_str(_loc7_), dyn_index_in(&SaveFile_class, _loc3_, any_str(_loc7_)));
 			}
 			dyn_index_set_in(&SaveFile_class, param1, any_str(param2), _loc5_);
 		}
-		for (_l3 = any_keys(_loc5_), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		for (_o3 = _loc5_, _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			if (any_key_gone(_o3, _l3, _i3, _d3)) {
+				continue;
+			}
 			_loc7_ = any_coerce_str(List_get(_l3, _i3));
 			SaveFile_preEncodeObject((SaveFile *)self, _loc5_, _loc7_);
 		}
@@ -786,10 +809,16 @@ SaveFile *SaveFile_clone(SaveFile *self)
 	SaveFile *_loc1_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc1_ = SaveFile_new(self->_group);
@@ -798,15 +827,24 @@ SaveFile *SaveFile_clone(SaveFile *self)
 	AS3_NN(SaveFile *, _loc1_)->_draft = self->_draft;
 	AS3_NN(SaveFile *, _loc1_)->_fileSize = self->_fileSize;
 	BitmapLoader_set_bitmapData(AS3_NN(SaveFile *, _loc1_)->_iconLoader, BitmapLoader_get_bitmapData(self->_iconLoader));
-	for (_l1 = any_keys(self->_keys), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = self->_keys, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&SaveFile_class, AS3_NN(SaveFile *, _loc1_)->_keys, any_str(_loc2_), dyn_index_in(&SaveFile_class, self->_keys, any_str(_loc2_)));
 	}
-	for (_l2 = any_keys(self->_ratings), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_o2 = self->_ratings, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		if (any_key_gone(_o2, _l2, _i2, _d2)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l2, _i2));
 		dyn_index_set_in(&SaveFile_class, AS3_NN(SaveFile *, _loc1_)->_ratings, any_str(_loc2_), dyn_index_in(&SaveFile_class, self->_ratings, any_str(_loc2_)));
 	}
-	for (_l3 = any_keys(self->_numVotes), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_o3 = self->_numVotes, _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		if (any_key_gone(_o3, _l3, _i3, _d3)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l3, _i3));
 		dyn_index_set_in(&SaveFile_class, AS3_NN(SaveFile *, _loc1_)->_numVotes, any_str(_loc2_), dyn_index_in(&SaveFile_class, self->_numVotes, any_str(_loc2_)));
 	}
@@ -843,7 +881,7 @@ void SaveFile_as3DataLoaded(SaveFile *self, Event *param1)
 void SaveFile_as3DataError(SaveFile *self, Event *param1)
 {
 	AS3_SELF(self);
-	SaveFile_onDataError((SaveFile *)self, Event_toString((Event *)param1));
+	SaveFile_onDataError((SaveFile *)self, V_Event_toString(param1));
 }
 
 Any SaveFile_decodeObject(SaveFile *self, Any param1)
@@ -852,19 +890,24 @@ Any SaveFile_decodeObject(SaveFile *self, Any param1)
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	Any _t2;
 	const char *_t3;
 	Any _t4;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NULL;
-	if (as3_streq(any_className(param1), "Object")) {
+	if (as3_streq(any_qualifiedClassName(param1), "Object")) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx58, &SaveFile_class, param1, "type")), "__bitmap")) {
 			_loc2_ = BitmapData_new(AS3_INT(any_to_num(dyn_get_site(&_dx59, &SaveFile_class, param1, "width"))), AS3_INT(any_to_num(dyn_get_site(&_dx60, &SaveFile_class, param1, "height"))), dyn_bool_site(&_dx61, &SaveFile_class, param1, "transparent"), 4294967295);
-			dyn_callv_site(&_dx62, &SaveFile_class, any_obj(_loc2_), "setPixels", 2, (Any[]){any_rect(as3_copy((Rectangle[]){BitmapData_get_rect(_loc2_)}, sizeof(Rectangle))), dyn_get_site(&_dx63, &SaveFile_class, param1, "data")});
+			BitmapData_setPixels((BitmapData *)_loc2_, BitmapData_get_rect(_loc2_), ((As3Bytes *)any_to_obj(dyn_get_site(&_dx62, &SaveFile_class, param1, "data"))));
 			param1 = any_obj(_loc2_);
 		} else {
-			for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+				if (any_key_gone(_o1, _l1, _i1, _d1)) {
+					continue;
+				}
 				_loc3_ = any_coerce_str(List_get(_l1, _i1));
 				_t2 = param1, _t3 = _loc3_, _t4 = SaveFile_decodeObject((SaveFile *)self, dyn_index_in(&SaveFile_class, param1, any_str(_loc3_))), dyn_index_set_in(&SaveFile_class, _t2, any_str(_t3), _t4);
 			}

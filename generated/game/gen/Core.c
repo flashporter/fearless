@@ -185,29 +185,39 @@ uint32_t Core_ngInit = 0;
 
 static const GameVT Core_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
-	.FlxGame_create = (void *)Core_create,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.FlxGame_create = (void *)Core_create,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
 	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -234,21 +244,29 @@ static const As3GcRef Core_gcRefs[] = {
 	{(uint16_t)offsetof(Core, _parent), 0},
 	{(uint16_t)offsetof(Core, loadedBy), 0},
 	{(uint16_t)offsetof(Core, blendMode), 0},
-	{(uint16_t)offsetof(Core, filters), 0},
+	{(uint16_t)offsetof(Core, ownFilters), 0},
 	{(uint16_t)offsetof(Core, scrollRect), 0},
 	{(uint16_t)offsetof(Core, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core, scale9Grid), 0},
 	{(uint16_t)offsetof(Core, _clipBd), 0},
 	{(uint16_t)offsetof(Core, _filterBd), 0},
+	{(uint16_t)offsetof(Core, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Core, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core, _cacheBd), 0},
 	{(uint16_t)offsetof(Core, _ct), 0},
+	{(uint16_t)offsetof(Core, _hitBox), 0},
+	{(uint16_t)offsetof(Core, holder), 0},
 	{(uint16_t)offsetof(Core, focusRect), 1},
 	{(uint16_t)offsetof(Core, contextMenu), 1},
+	{(uint16_t)offsetof(Core, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Core, _children), 0},
+	{(uint16_t)offsetof(Core, _outline), 0},
+	{(uint16_t)offsetof(Core, _still), 0},
 	{(uint16_t)offsetof(Core, hitArea), 0},
-	{(uint16_t)offsetof(Core, soundTransform), 1},
+	{(uint16_t)offsetof(Core, _soundTransform), 0},
 	{(uint16_t)offsetof(Core, _graphics), 0},
+	{(uint16_t)offsetof(Core, _dropTarget), 0},
 	{(uint16_t)offsetof(Core, junk), 0},
 	{(uint16_t)offsetof(Core, SndBeep), 0},
 	{(uint16_t)offsetof(Core, ImgLogo), 0},
@@ -269,7 +287,7 @@ const As3Class Core_class = {
 	"Core", &FlxGame_class, (void *(*)(void))Core_new,
 	.gvt = &Core_gvt,
 	.gcRefs = Core_gcRefs,
-	.gcRefCount = 38,
+	.gcRefCount = 46,
 };
 
 Core *Core_new(void)
@@ -379,7 +397,7 @@ void Core_AwardMedal(uint32_t param1)
 		Core_AwardMedal(3);
 	}
 	if ((int64_t)param1 == (int64_t)3) {
-		(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_delayedCall(0.5, any_fn(NULL, (void *)Core_Play), LIST(any_num(0)), false);
+		(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_delayedCall(0.5, any_fn(NULL, (void *)Core_Play), LIST_NUMS(0), false);
 	} else {
 		Core_Play(0, true);
 	}
@@ -396,7 +414,7 @@ void Core_LoadDefaults(void)
 	Number _t7;
 	Number _t8;
 	Core_Coins = 0;
-	Core_Upgrades = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+	Core_Upgrades = LIST_NUMS(0, 0, 0, 0, 0);
 	Core_Medals = LIST(any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false), any_bool(false));
 	Core_vDist = AS3_UINT((_t1 = 0, Core_vTime = AS3_UINT(_t1), _t1));
 	Core_TutorialON = true;
@@ -558,7 +576,7 @@ void Core_evNGConnected(APIEvent *param1)
 
 void Core_closeScores(void)
 {
-	AS3_NN(ScoreBrowser *, Core_MCscore)->visible = false;
+	as3_shown_bool(&AS3_NN(ScoreBrowser *, Core_MCscore)->visible, offsetof(ScoreBrowser, visible), false);
 }
 
 void Core_ScoreShowDist(void)
@@ -566,7 +584,7 @@ void Core_ScoreShowDist(void)
 	Core_closeScores();
 	AS3_STORE_FIELD(const char *, AS3_NN(ScoreBrowser *, Core_MCscore), AS3_NN(ScoreBrowser *, Core_MCscore)->scoreBoardName, "Distance");
 	ScoreBrowser_loadScores((ScoreBrowser *)Core_MCscore);
-	AS3_NN(ScoreBrowser *, Core_MCscore)->visible = true;
+	as3_shown_bool(&AS3_NN(ScoreBrowser *, Core_MCscore)->visible, offsetof(ScoreBrowser, visible), true);
 }
 
 void Core_ScoreShowTime(void)
@@ -574,7 +592,7 @@ void Core_ScoreShowTime(void)
 	Core_closeScores();
 	AS3_STORE_FIELD(const char *, AS3_NN(ScoreBrowser *, Core_MCscore), AS3_NN(ScoreBrowser *, Core_MCscore)->scoreBoardName, "Flawless");
 	ScoreBrowser_loadScores((ScoreBrowser *)Core_MCscore);
-	AS3_NN(ScoreBrowser *, Core_MCscore)->visible = true;
+	as3_shown_bool(&AS3_NN(ScoreBrowser *, Core_MCscore)->visible, offsetof(ScoreBrowser, visible), true);
 }
 
 uint32_t Core_totalms(void)
@@ -590,9 +608,9 @@ void Core_create(Core *self, Event *param1)
 	Core_NGAPIInit();
 	Core_MCscore = ScoreBrowser_new();
 	AS3_STORE_FIELD(const char *, AS3_NN(ScoreBrowser *, Core_MCscore), AS3_NN(ScoreBrowser *, Core_MCscore)->period, ScoreBoard_ALL_TIME);
-	AS3_NN(ScoreBrowser *, Core_MCscore)->x = 51;
-	AS3_NN(ScoreBrowser *, Core_MCscore)->y = 6;
-	AS3_NN(ScoreBrowser *, Core_MCscore)->visible = false;
+	as3_shown_num(&AS3_NN(ScoreBrowser *, Core_MCscore)->x, offsetof(ScoreBrowser, x), 51);
+	as3_shown_num(&AS3_NN(ScoreBrowser *, Core_MCscore)->y, offsetof(ScoreBrowser, y), 6);
+	as3_shown_bool(&AS3_NN(ScoreBrowser *, Core_MCscore)->visible, offsetof(ScoreBrowser, visible), false);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)(FlxG_get_stage()), (DisplayObject *)Core_MCscore);
 }
 
@@ -673,12 +691,12 @@ void Core_static_init(void)
 	Core_TutTxt = LIST(any_obj(LIST(any_str("Every night the same dream."), any_str("I am running in a forest."), any_str("Chased by death."))), any_obj(LIST(any_str("The forest is unsettling."), any_str("It fights back against me."), any_str("Why is it so angry?"))), any_obj(LIST(any_str("I must outrun death."), any_str("To break the cycle."), any_str("This is only a dream."), any_str("So I can get stronger."))));
 	Core_MedNames = LIST(any_str("Death Dodger"), any_str("Recurring Nightmares"), any_str("The Grass is Greener"), any_str("The Hardest One"), any_str("If You Can't Beat Em..."), any_str("All of the Things"), any_str("Traumatized"), any_str("Fighting Back"), any_str("Master of Suspense"), any_str("Trouble with Truffles"), any_str("Like a Badger Badger"), any_str("Mushroom Cloud"), any_str("Out Fox"), any_str("Over the Moon"), any_str("With her Bear Hands"), any_str("How Could You?"), any_str("You're NOT on Fire!"), any_str("Sunshine"), any_str("Collector"), any_str("Hoarder"), any_str("All of the Money"), any_str("Pacifist"), any_str("Friend to Nature"), any_str("Squat Thrusts"), any_str("Rhythm"), any_str("Flow Ninja"), any_str("Inception"));
 	Core_MedTips = LIST(any_str("run 100m far"), any_str("run 666m total"), any_str("run 500m far"), any_str("win a medal"), any_str("buy the fox ears"), any_str("buy all upgrades"), any_str("die 10 times"), any_str("travel twice as far as your first run"), any_str("recover from near death to full health"), any_str("only take damage from mushrooms"), any_str("jump over 100 mushrooms total"), any_str("jump over 500 obstacles total"), any_str("pop 20 foxes"), any_str("pop 15 wolves"), any_str("pop 10 bears"), any_str("hurt an innocent bunny"), any_str("safely run past 100 fires"), any_str("beat the nightmare"), any_str("get 15 dream coins in one run"), any_str("get 300 dream coins in your bank"), any_str("get 150 coins in one run"), any_str("jump over an enemy"), any_str("jump over every kind of animal"), any_str("jump off the screen"), any_str("run 20s flawlessly"), any_str("run 60s flawlessly"), any_str("run 120s flawlessly"));
-	Core__m = LIST(any_num(100), any_num(666), any_num(500), any_num(0), any_num(0), any_num(21), any_num(10), any_num(0), any_num(0.5), any_num(0), any_num(100), any_num(500), any_num(20), any_num(15), any_num(10), any_num(0), any_num(100), any_num(26), any_num(15), any_num(300), any_num(150), any_num(0), any_num(0), any_num((-14)), any_num(20), any_num(60), any_num(120));
+	Core__m = LIST_NUMS(100, 666, 500, 0, 0, 21, 10, 0, 0.5, 0, 100, 500, 20, 15, 10, 0, 100, 26, 15, 300, 150, 0, 0, (-14), 20, 60, 120);
 	Core_UpDesc = LIST(any_obj(LIST(any_str("recover health slowly"), any_str("recover health faster"), any_str("recover health faster"), any_str("recover health faster"), any_str("recover health faster"))), any_obj(LIST(any_str("gain half a heart"), any_str("gain half a heart"), any_str("gain half a heart"), any_str("gain half a heart"), any_str("gain half a heart"))), any_obj(LIST(any_str("jump higher"), any_str("jump higher"), any_str("double jump"), any_str("jump higher"), any_str("triple jump!"))), any_obj(LIST(any_str("better sword aim"), any_str("better sword aim"), any_str("better sword aim"), any_str("better sword aim"), any_str("better sword aim"))), any_obj(LIST(any_str("foxes won't attack you!"))));
-	Core_Costs = LIST(any_obj(LIST(any_num(5), any_num(10), any_num(20), any_num(50), any_num(100))), any_obj(LIST(any_num(5), any_num(10), any_num(20), any_num(50), any_num(100))), any_obj(LIST(any_num(5), any_num(10), any_num(20), any_num(50), any_num(100))), any_obj(LIST(any_num(5), any_num(10), any_num(20), any_num(50), any_num(100))), any_obj(LIST(any_num(200))));
-	Core_jct = LIST(any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(3));
-	Core_jht = LIST(any_num((-140)), any_num((-160)), any_num((-180)), any_num((-180)), any_num((-200)), any_num((-200)));
-	Core_jrt = LIST(any_num(((Number)((Number)16 / 30) / 11)), any_num(((Number)((Number)18 / 30) / 11)), any_num(((Number)((Number)21 / 30) / 11)), any_num(((Number)((Number)21 / 30) / 11)), any_num(((Number)((Number)24 / 30) / 11)), any_num(((Number)((Number)24 / 30) / 11)));
+	Core_Costs = LIST(any_obj(LIST_NUMS(5, 10, 20, 50, 100)), any_obj(LIST_NUMS(5, 10, 20, 50, 100)), any_obj(LIST_NUMS(5, 10, 20, 50, 100)), any_obj(LIST_NUMS(5, 10, 20, 50, 100)), any_obj(LIST_NUMS(200)));
+	Core_jct = LIST_NUMS(1, 1, 1, 2, 2, 3);
+	Core_jht = LIST_NUMS((-140), (-160), (-180), (-180), (-200), (-200));
+	Core_jrt = LIST_NUMS(((Number)((Number)16 / 30) / 11), ((Number)((Number)18 / 30) / 11), ((Number)((Number)21 / 30) / 11), ((Number)((Number)21 / 30) / 11), ((Number)((Number)24 / 30) / 11), ((Number)((Number)24 / 30) / 11));
 	Core_musicMenu_ = &Core_musicMenu_class;
 	Core_musicMain_ = &Core_musicMain_class;
 	Core_sfxMedal_ = &Core_sfxMedal_class;

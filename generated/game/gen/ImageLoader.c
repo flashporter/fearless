@@ -55,6 +55,7 @@ const As3Class ImageLoader_class = {
 	.gvt = &ImageLoader_gvt,
 	.gcRefs = ImageLoader_gcRefs,
 	.gcRefCount = 14,
+	.qualified = "com.greensock.loading::ImageLoader",
 };
 
 ImageLoader *ImageLoader_new(Any param1, Any param2)

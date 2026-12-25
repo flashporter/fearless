@@ -22,6 +22,7 @@ const As3Class Timer_class = {
 	.gvt = &Timer_gvt,
 	.gcRefs = Timer_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "flash.utils::Timer",
 };
 
 Timer *Timer_new(Number delay, int32_t repeatCount)

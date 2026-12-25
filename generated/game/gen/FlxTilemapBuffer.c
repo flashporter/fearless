@@ -9,6 +9,7 @@ const As3Class FlxTilemapBuffer_class = {
 	"FlxTilemapBuffer", NULL, NULL,
 	.gcRefs = FlxTilemapBuffer_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "org.flixel.system::FlxTilemapBuffer",
 };
 
 FlxTilemapBuffer *FlxTilemapBuffer_new(Number param1, Number param2, uint32_t param3, uint32_t param4, FlxCamera *param5)

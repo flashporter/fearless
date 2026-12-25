@@ -12,6 +12,7 @@ const As3Class Mouse_class = {
 	"Mouse", &FlxPoint_class, NULL,
 	.gcRefs = Mouse_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "org.flixel.system.input::Mouse",
 };
 
 Mouse *Mouse_new(Sprite *param1)
@@ -56,7 +57,7 @@ void Mouse_destroy(Mouse *self)
 void Mouse_show(Mouse *self, const void *param1, Number param2, int32_t param3, int32_t param4)
 {
 	AS3_SELF(self);
-	AS3_NN(Sprite *, self->_cursorContainer)->visible = true;
+	as3_shown_bool(&AS3_NN(Sprite *, self->_cursorContainer)->visible, offsetof(Sprite, visible), true);
 	if (param1 != NULL) {
 		Mouse_load((Mouse *)self, param1, param2, param3, param4);
 	} else if (self->_cursor == NULL) {
@@ -67,7 +68,7 @@ void Mouse_show(Mouse *self, const void *param1, Number param2, int32_t param3, 
 void Mouse_hide(Mouse *self)
 {
 	AS3_SELF(self);
-	AS3_NN(Sprite *, self->_cursorContainer)->visible = false;
+	as3_shown_bool(&AS3_NN(Sprite *, self->_cursorContainer)->visible, offsetof(Sprite, visible), false);
 }
 
 bool Mouse_get_visible(Mouse *self)
@@ -88,10 +89,10 @@ void Mouse_load(Mouse *self, const void *param1, Number param2, int32_t param3, 
 		param1 = self->ImgDefaultCursor;
 	}
 	_t1 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(Mouse *, _t1), AS3_NN(Mouse *, _t1)->_cursor, AS3_ANY_TO(Bitmap *, as3_newv(param1, 0, NULL), &Bitmap_class));
-	AS3_NN(Bitmap *, self->_cursor)->x = param3;
-	AS3_NN(Bitmap *, self->_cursor)->y = param4;
-	AS3_NN(Bitmap *, self->_cursor)->scaleX = param2;
-	AS3_NN(Bitmap *, self->_cursor)->scaleY = param2;
+	as3_shown_num(&AS3_NN(Bitmap *, self->_cursor)->x, offsetof(Bitmap, x), param3);
+	as3_shown_num(&AS3_NN(Bitmap *, self->_cursor)->y, offsetof(Bitmap, y), param4);
+	as3_shown_num(&AS3_NN(Bitmap *, self->_cursor)->scaleX, offsetof(Bitmap, scaleX), param2);
+	as3_shown_num(&AS3_NN(Bitmap *, self->_cursor)->scaleY, offsetof(Bitmap, scaleY), param2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_cursorContainer, (DisplayObject *)self->_cursor);
 }
 
@@ -126,8 +127,8 @@ void Mouse_updateCursor(Mouse *self)
 {
 	FlxCamera *_loc1_ = NULL;
 	AS3_SELF(self);
-	AS3_NN(Sprite *, self->_cursorContainer)->x = AS3_NN(FlxPoint *, self->_globalScreenPosition)->x;
-	AS3_NN(Sprite *, self->_cursorContainer)->y = AS3_NN(FlxPoint *, self->_globalScreenPosition)->y;
+	as3_shown_num(&AS3_NN(Sprite *, self->_cursorContainer)->x, offsetof(Sprite, x), AS3_NN(FlxPoint *, self->_globalScreenPosition)->x);
+	as3_shown_num(&AS3_NN(Sprite *, self->_cursorContainer)->y, offsetof(Sprite, y), AS3_NN(FlxPoint *, self->_globalScreenPosition)->y);
 	_loc1_ = FlxG_camera;
 	self->screenX = AS3_INT(((Number)((AS3_NN(FlxPoint *, self->_globalScreenPosition)->x - AS3_NN(FlxCamera *, _loc1_)->x)) / (FlxCamera_get_zoom(_loc1_))));
 	self->screenY = AS3_INT(((Number)((AS3_NN(FlxPoint *, self->_globalScreenPosition)->y - AS3_NN(FlxCamera *, _loc1_)->y)) / (FlxCamera_get_zoom(_loc1_))));

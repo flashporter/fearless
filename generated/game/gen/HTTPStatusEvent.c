@@ -8,6 +8,7 @@ const char *HTTPStatusEvent_HTTP_RESPONSE_STATUS = "httpResponseStatus";
 
 static const GameVT HTTPStatusEvent_gvt = {
 	.Event_clone = (void *)HTTPStatusEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)HTTPStatusEvent__Event_get_target,
 };
 static const As3GcRef HTTPStatusEvent_gcRefs[] = {
@@ -22,6 +23,7 @@ const As3Class HTTPStatusEvent_class = {
 	.gvt = &HTTPStatusEvent_gvt,
 	.gcRefs = HTTPStatusEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "flash.events::HTTPStatusEvent",
 };
 
 HTTPStatusEvent *HTTPStatusEvent_new(const char *type, bool bubbles, bool cancelable, int32_t status, bool redirected)

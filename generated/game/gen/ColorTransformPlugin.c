@@ -32,6 +32,7 @@ const As3Class ColorTransformPlugin_class = {
 	.gvt = &ColorTransformPlugin_gvt,
 	.gcRefs = ColorTransformPlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::ColorTransformPlugin",
 };
 
 ColorTransformPlugin *ColorTransformPlugin_new(void)
@@ -64,6 +65,8 @@ bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, An
 	ColorTransform *_loc5_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	ColorTransform *_t2;
 	ColorTransform *_t3;
 	ColorTransform *_t4;
@@ -86,20 +89,23 @@ bool ColorTransformPlugin_onInitTween(ColorTransformPlugin *self, Any param1, An
 		AS3_STORE_FIELD(Transform *, self, self->_transform, DisplayObject_get_transform(((DisplayObject *)any_cast(param1, &DisplayObject_class))));
 		_loc4_ = Transform_get_colorTransform(self->_transform);
 	} else {
-		if (!((((void *)any_to_obj(param1)) != NULL))) {
+		if (!((((ColorTransform *)any_as_ColorTransform(param1)) != NULL))) {
 			return false;
 		}
-		_loc4_ = ((ColorTransform *)((void *)any_to_obj(param1)));
+		_loc4_ = ((ColorTransform *)any_as_ColorTransform(param1));
 	}
 	ColorTransform_concat((ColorTransform *)_loc5_, (const ColorTransform *)_loc4_);
-	for (_l1 = any_keys(param2), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param2, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc6_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(_loc6_, "tint") || as3_streq(_loc6_, "color")) {
 			if (!any_is_null(dyn_index_in(NULL, param2, any_str(_loc6_)))) {
 				_t2 = _loc5_, ColorTransform_set_color(_t2, AS3_UINT(AS3_INT(any_to_num(dyn_index_in(NULL, param2, any_str(_loc6_))))));
 			}
 		} else if (!(((as3_streq(_loc6_, "tintAmount") || as3_streq(_loc6_, "exposure")) || as3_streq(_loc6_, "brightness")))) {
-			dyn_index_set_in(NULL, any_raw(_loc5_), any_str(_loc6_), dyn_index_in(NULL, param2, any_str(_loc6_)));
+			dyn_index_set_in(NULL, any_colorTransform(_loc5_), any_str(_loc6_), dyn_index_in(NULL, param2, any_str(_loc6_)));
 		}
 	}
 	if (!(isnan((Number)(any_to_num(dyn_get_site(&_dx1, NULL, param2, "tintAmount")))))) {

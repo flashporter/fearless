@@ -13,28 +13,38 @@ static Number FlxDebugger__DisplayObject_get_scaleZ(void *self);
 
 static const GameVT FlxDebugger_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
 	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -61,21 +71,29 @@ static const As3GcRef FlxDebugger_gcRefs[] = {
 	{(uint16_t)offsetof(FlxDebugger, _parent), 0},
 	{(uint16_t)offsetof(FlxDebugger, loadedBy), 0},
 	{(uint16_t)offsetof(FlxDebugger, blendMode), 0},
-	{(uint16_t)offsetof(FlxDebugger, filters), 0},
+	{(uint16_t)offsetof(FlxDebugger, ownFilters), 0},
 	{(uint16_t)offsetof(FlxDebugger, scrollRect), 0},
 	{(uint16_t)offsetof(FlxDebugger, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxDebugger, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxDebugger, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxDebugger, _clipBd), 0},
 	{(uint16_t)offsetof(FlxDebugger, _filterBd), 0},
+	{(uint16_t)offsetof(FlxDebugger, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlxDebugger, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxDebugger, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxDebugger, _ct), 0},
+	{(uint16_t)offsetof(FlxDebugger, _hitBox), 0},
+	{(uint16_t)offsetof(FlxDebugger, holder), 0},
 	{(uint16_t)offsetof(FlxDebugger, focusRect), 1},
 	{(uint16_t)offsetof(FlxDebugger, contextMenu), 1},
+	{(uint16_t)offsetof(FlxDebugger, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(FlxDebugger, _children), 0},
+	{(uint16_t)offsetof(FlxDebugger, _outline), 0},
+	{(uint16_t)offsetof(FlxDebugger, _still), 0},
 	{(uint16_t)offsetof(FlxDebugger, hitArea), 0},
-	{(uint16_t)offsetof(FlxDebugger, soundTransform), 1},
+	{(uint16_t)offsetof(FlxDebugger, _soundTransform), 0},
 	{(uint16_t)offsetof(FlxDebugger, _graphics), 0},
+	{(uint16_t)offsetof(FlxDebugger, _dropTarget), 0},
 	{(uint16_t)offsetof(FlxDebugger, perf), 0},
 	{(uint16_t)offsetof(FlxDebugger, log_), 0},
 	{(uint16_t)offsetof(FlxDebugger, watch), 0},
@@ -87,7 +105,8 @@ const As3Class FlxDebugger_class = {
 	"FlxDebugger", &Sprite_class, NULL,
 	.gvt = &FlxDebugger_gvt,
 	.gcRefs = FlxDebugger_gcRefs,
-	.gcRefCount = 29,
+	.gcRefCount = 37,
+	.qualified = "org.flixel.system::FlxDebugger",
 };
 
 FlxDebugger *FlxDebugger_new(Number param1, Number param2)
@@ -119,12 +138,12 @@ void FlxDebugger_ctor(FlxDebugger *self, Number param1, Number param2)
 	FlxDebugger *_t7;
 	FlxDebugger *_t8;
 	SUPER(Sprite_ctor((Sprite *)self));
-	self->visible = false;
+	as3_shown_bool(&self->visible, offsetof(FlxDebugger, visible), false);
 	self->hasMouse = false;
 	_t1 = self, AS3_STORE_FIELD(Point *, AS3_NN(FlxDebugger *, _t1), AS3_NN(FlxDebugger *, _t1)->_screen, Point_alloc(param1, param2));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)Bitmap_new(BitmapData_new(AS3_INT(param1), 15, true, 2130706432), "auto", false));
 	_loc3_ = TextField_new();
-	AS3_NN(TextField *, _loc3_)->x = 2;
+	as3_shown_num(&AS3_NN(TextField *, _loc3_)->x, offsetof(TextField, x), 2);
 	V_DisplayObject_set_width(_loc3_, 160);
 	V_DisplayObject_set_height(_loc3_, 16);
 	AS3_NN(TextField *, _loc3_)->selectable = false;
@@ -147,12 +166,12 @@ void FlxDebugger_ctor(FlxDebugger *self, Number param1, Number param2)
 	_t6 = self, AS3_STORE_FIELD(Perf *, AS3_NN(FlxDebugger *, _t6), AS3_NN(FlxDebugger *, _t6)->perf, Perf_new("stats", 0, 0, false, _loc5_, 2139062143, 2130706432));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->perf);
 	_t7 = self, AS3_STORE_FIELD(VCR *, AS3_NN(FlxDebugger *, _t7), AS3_NN(FlxDebugger *, _t7)->vcr, VCR_new());
-	AS3_NN(VCR *, self->vcr)->x = ((Number)((param1 - ((Number)(V_DisplayObject_get_width(self->vcr)) / 2))) / 2);
-	AS3_NN(VCR *, self->vcr)->y = 2;
+	as3_shown_num(&AS3_NN(VCR *, self->vcr)->x, offsetof(VCR, x), ((Number)((param1 - ((Number)(V_DisplayObject_get_width(self->vcr)) / 2))) / 2));
+	as3_shown_num(&AS3_NN(VCR *, self->vcr)->y, offsetof(VCR, y), 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->vcr);
 	_t8 = self, AS3_STORE_FIELD(Vis *, AS3_NN(FlxDebugger *, _t8), AS3_NN(FlxDebugger *, _t8)->vis, Vis_new());
-	AS3_NN(Vis *, self->vis)->x = ((param1 - V_DisplayObject_get_width(self->vis)) - 4);
-	AS3_NN(Vis *, self->vis)->y = 2;
+	as3_shown_num(&AS3_NN(Vis *, self->vis)->x, offsetof(Vis, x), ((param1 - V_DisplayObject_get_width(self->vis)) - 4));
+	as3_shown_num(&AS3_NN(Vis *, self->vis)->y, offsetof(Vis, y), 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->vis);
 	FlxDebugger_setLayout((FlxDebugger *)self, FlxG_DEBUGGER_STANDARD);
 	V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_OVER, any_fn(self, (void *)FlxDebugger_onMouseOver), false, 0, false);

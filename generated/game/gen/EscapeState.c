@@ -179,7 +179,7 @@ EscapeState *EscapeState_new(void)
 void EscapeState_ctor(EscapeState *self)
 {
 	EscapeState *_t1;
-	AS3_STORE_FIELD(As3List *, self, self->_eytxt, LIST(any_num(116), any_num(112), any_num(109), any_num(105), any_num(102), any_num(98), any_num(90), any_num(82), any_num(75), any_num(67), any_num(69), any_num(74), any_num(75), any_num(76), any_num(75), any_num(74)));
+	AS3_STORE_FIELD(As3List *, self, self->_eytxt, LIST_NUMS(116, 112, 109, 105, 102, 98, 90, 82, 75, 67, 69, 74, 75, 76, 75, 74));
 	AS3_STORE_FIELD(As3List *, self, self->_qual, LIST(any_str("LOW"), any_str("MEDIUM"), any_str("HIGH")));
 	AS3_STORE_FIELD(As3List *, self, self->_qword, LIST(any_str("Quality Low"), any_str("Quality Medium"), any_str("Quality High")));
 	SUPER(FlxState_ctor((FlxState *)self));
@@ -303,16 +303,16 @@ void EscapeState_CreateMenu(EscapeState *self)
 	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t1), AS3_NN(EscapeState *, _t1)->mbkg, FlxSprite_new(0, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_mBkg_))));
 	_t2 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t2), AS3_NN(EscapeState *, _t2)->mfrg, FlxSprite_new(0, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_mFrg_))));
 	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t3), AS3_NN(EscapeState *, _t3)->mhouse, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_mHouse_)), true, false, 224, 180, false));
-	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "main", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "results", LIST(any_num(16), any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22), any_num(23)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "upgrade", LIST(any_num(24), any_num(25), any_num(26), any_num(27), any_num(28), any_num(29), any_num(30), any_num(31), any_num(32), any_num(33)), 10, true);
-	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "dream", LIST(any_num(34), any_num(35), any_num(36), any_num(37), any_num(38), any_num(39), any_num(40), any_num(41), any_num(42), any_num(43), any_num(44), any_num(45), any_num(46), any_num(47), any_num(48), any_num(49)), 10, true);
+	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "main", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "results", LIST_NUMS(16, 17, 18, 19, 20, 21, 22, 23), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "upgrade", LIST_NUMS(24, 25, 26, 27, 28, 29, 30, 31, 32, 33), 10, true);
+	FlxSprite_addAnimation((FlxSprite *)self->mhouse, "dream", LIST_NUMS(34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49), 10, true);
 	FlxSprite_play((FlxSprite *)self->mhouse, (AS3_STORE_FIELD(const char *, self, self->hanim, (Core_WonGame ? "dream" : "main"))), false, 0);
 	_t4 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t4), AS3_NN(EscapeState *, _t4)->mlfog, FlxSprite_new(0, 134, (*((Core_inited ? (void)0 : Core_static_init()), &Core_mFogL_))));
 	_t5 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t5), AS3_NN(EscapeState *, _t5)->mrfog, FlxSprite_new(165, 90, (*((Core_inited ? (void)0 : Core_static_init()), &Core_mFogR_))));
 	_t6 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t6), AS3_NN(EscapeState *, _t6)->mtitle, FlxSprite_new(189, 6, (*((Core_inited ? (void)0 : Core_static_init()), &Core_mTitle_))));
 	_t7 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t7), AS3_NN(EscapeState *, _t7)->mstart, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(239, 79, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_tStart_)), true, false, 60, 15, false));
-	FlxSprite_addAnimation((FlxSprite *)self->mstart, "shine", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(0)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->mstart, "shine", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0), 15, false);
 	_t8 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(EscapeState *, _t8), AS3_NN(EscapeState *, _t8)->msrect, FlxRect_new(AS3_NN(FlxSprite *, self->mstart)->x, AS3_NN(FlxSprite *, self->mstart)->y, AS3_NN(FlxSprite *, self->mstart)->width, AS3_NN(FlxSprite *, self->mstart)->height));
 	_t9 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t9), AS3_NN(EscapeState *, _t9)->mml, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(231, 89, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_tMark_)), true, false, 7, 8, false));
 	_t10 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t10), AS3_NN(EscapeState *, _t10)->mmr, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(300, 76, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_tMark_)), true, false, 7, 8, false));
@@ -357,7 +357,7 @@ void EscapeState_CreateMenu(EscapeState *self)
 	FlxGroup_add((FlxGroup *)self->gupgrades, (FlxBasic *)_loc3_);
 	_loc4_ = FlxSpriteAuto_hasState((FlxSpriteAuto *)(FlxSpriteAuto_new(1, 159, self->mstripe)), 2);
 	FlxSprite_loadGraphic((FlxSprite *)_loc4_, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), true, false, 23, 21, false);
-	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST_NUMS(12, 13, 14, 15, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12), 15, true);
 	FlxSprite_play((FlxSprite *)_loc4_, "spin", false, 0);
 	FlxGroup_add((FlxGroup *)self->gupgrades, (FlxBasic *)_loc4_);
 	_loc3_ = FlxTextAuto_hasState((FlxTextAuto *)(_t19 = as3_num_toString(Core_Coins, 10), FlxTextAuto_new(21, 158, 80, _t19, self->mstripe)), 2);
@@ -365,7 +365,7 @@ void EscapeState_CreateMenu(EscapeState *self)
 	FlxGroup_add((FlxGroup *)self->gupgrades, (FlxBasic *)_loc3_);
 	_loc4_ = FlxSpriteAuto_hasState((FlxSpriteAuto *)(FlxSpriteAuto_new((15 + AS3_NN(FlxTextAuto *, _loc3_)->width), 159, self->mstripe)), 2);
 	FlxSprite_loadGraphic((FlxSprite *)_loc4_, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), true, false, 23, 21, false);
-	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST_NUMS(12, 13, 14, 15, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12), 15, true);
 	FlxSprite_play((FlxSprite *)_loc4_, "spin", false, 0);
 	FlxGroup_add((FlxGroup *)self->gupgrades, (FlxBasic *)_loc4_);
 	AS3_STORE_FIELD(FlxTextAuto *, self, self->ubank, _loc3_);
@@ -551,14 +551,14 @@ void EscapeState_CreateMenu(EscapeState *self)
 	FlxText_setFormat((FlxText *)_loc3_, NULL, 8, 16052955, "center", 0, 0, false);
 	FlxGroup_add((FlxGroup *)self->gresults, (FlxBasic *)_loc3_);
 	FlxSprite_loadGraphic((FlxSprite *)((_t63 = self, AS3_STORE_FIELD(FlxSpriteAuto *, AS3_NN(EscapeState *, _t63), AS3_NN(EscapeState *, _t63)->rlcoin, (_loc4_ = FlxSpriteAuto_hasState((FlxSpriteAuto *)(FlxSpriteAuto_new(40, 110, self->mstripe)), 5))))), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), true, false, 23, 21, false);
-	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST_NUMS(12, 13, 14, 15, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12), 15, true);
 	FlxSprite_play((FlxSprite *)_loc4_, "spin", false, 0);
 	FlxGroup_add((FlxGroup *)self->gresults, (FlxBasic *)_loc4_);
 	_t64 = self, AS3_STORE_FIELD(FlxTextAuto *, AS3_NN(EscapeState *, _t64), AS3_NN(EscapeState *, _t64)->rbank, (_loc3_ = FlxTextAuto_hasState((FlxTextAuto *)(_t65 = as3_num_toString(Core_Coins, 10), FlxTextAuto_new(0, 109, 138, _t65, self->mstripe)), 5)));
 	FlxText_setFormat((FlxText *)_loc3_, NULL, 16, 16052955, "center", 0, 0, false);
 	FlxGroup_add((FlxGroup *)self->gresults, (FlxBasic *)_loc3_);
 	FlxSprite_loadGraphic((FlxSprite *)((_t66 = self, AS3_STORE_FIELD(FlxSpriteAuto *, AS3_NN(EscapeState *, _t66), AS3_NN(EscapeState *, _t66)->rcoin, (_loc4_ = FlxSpriteAuto_hasState((FlxSpriteAuto *)(FlxSpriteAuto_new(100, 110, self->mstripe)), 5))))), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), true, false, 23, 21, false);
-	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12), any_num(12)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)_loc4_, "spin", LIST_NUMS(12, 13, 14, 15, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12), 15, true);
 	FlxSprite_play((FlxSprite *)_loc4_, "spin", false, 0);
 	FlxGroup_add((FlxGroup *)self->gresults, (FlxBasic *)_loc4_);
 	FlxGroup_add((FlxGroup *)self->gresults, (FlxBasic *)MenuBtn_Auto((MenuBtn *)(MenuBtn_hasState((MenuBtn *)(MenuBtn_new(27, 137, (*((Core_inited ? (void)0 : Core_static_init()), &Core_tTryAgain_)), 60, 10, any_fn(self, (void *)EscapeState_FastStart))), 5)), self->mstripe));
@@ -624,8 +624,8 @@ void EscapeState_CreateGame(EscapeState *self)
 	_t7 = &Core_class, AS3_STORE_WB(Gen *, Core_gen, Gen_new());
 	_t8 = self, AS3_STORE_FIELD(FlxGroup *, AS3_NN(EscapeState *, _t8), AS3_NN(EscapeState *, _t8)->ggood, FlxGroup_new(0));
 	_t9 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t9), AS3_NN(EscapeState *, _t9)->eanim, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_eAnim_)), true, false, 350, 180, false));
-	FlxSprite_addAnimation((FlxSprite *)self->eanim, "part1", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 10, false);
-	FlxSprite_addAnimation((FlxSprite *)self->eanim, "part2", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22), any_num(23), any_num(24), any_num(25), any_num(26), any_num(27), any_num(28), any_num(29), any_num(30), any_num(31), any_num(32)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->eanim, "part1", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 10, false);
+	FlxSprite_addAnimation((FlxSprite *)self->eanim, "part2", LIST_NUMS(12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self->eanim, any_fn(self, (void *)EscapeState_eAnimFix));
 	_t10 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t10), AS3_NN(EscapeState *, _t10)->etop, FlxSprite_new(0, (-30), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gDot_))));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->etop);
@@ -641,7 +641,7 @@ void EscapeState_CreateGame(EscapeState *self)
 	AS3_NN(FlxSprite *, self->epcloud)->visible = false;
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)self->epcloud);
 	_t13 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t13), AS3_NN(EscapeState *, _t13)->erainbow, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(69, 27, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_eRainbow_)), true, false, 208, 101, false));
-	FlxSprite_addAnimation((FlxSprite *)self->erainbow, "go", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->erainbow, "go", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 15, false);
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)self->erainbow);
 	_t14 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t14), AS3_NN(EscapeState *, _t14)->ewcloud, FlxSprite_new((-15), 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_ecWhite_))));
 	AS3_NN(FlxSprite *, self->ewcloud)->visible = false;
@@ -650,25 +650,25 @@ void EscapeState_CreateGame(EscapeState *self)
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)self->etext);
 	_t16 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t16), AS3_NN(EscapeState *, _t16)->elstar, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(33, 56, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_eStar_)), true, false, 21, 64, false));
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)self->elstar);
-	FlxSprite_addAnimation((FlxSprite *)self->elstar, "go", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(4)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self->elstar, "loop", LIST(any_num(4), any_num(6), any_num(5)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->elstar, "go", LIST_NUMS(1, 2, 3, 4, 5, 6, 4), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->elstar, "loop", LIST_NUMS(4, 6, 5), 15, true);
 	_t17 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t17), AS3_NN(EscapeState *, _t17)->erstar, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(294, 56, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_eStar_)), true, false, 21, 64, false));
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)self->erstar);
-	FlxSprite_addAnimation((FlxSprite *)self->erstar, "go", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(4)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self->erstar, "loop", LIST(any_num(4), any_num(6), any_num(5)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->erstar, "go", LIST_NUMS(1, 2, 3, 4, 5, 6, 4), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->erstar, "loop", LIST_NUMS(4, 6, 5), 15, true);
 	_t18 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(EscapeState *, _t18), AS3_NN(EscapeState *, _t18)->efield, FlxSprite_new(0, 94, (*((Core_inited ? (void)0 : Core_static_init()), &Core_eField_))));
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)self->efield);
 	AS3_STORE_FIELD(As3List *, self, self->ef, List_new());
 	_loc1_ = FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_eSpark_)), true, false, 22, 21, false);
-	FlxSprite_addAnimation((FlxSprite *)_loc1_, "go", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(0)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)_loc1_, "go", LIST_NUMS(1, 2, 3, 4, 5, 0), 15, false);
 	List_push(AS3_NN(As3List *, self->ef), any_obj(_loc1_));
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)_loc1_);
 	_loc1_ = FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_eSpark_)), true, false, 22, 21, false);
-	FlxSprite_addAnimation((FlxSprite *)_loc1_, "go", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(0)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)_loc1_, "go", LIST_NUMS(1, 2, 3, 4, 5, 0), 15, false);
 	List_push(AS3_NN(As3List *, self->ef), any_obj(_loc1_));
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)_loc1_);
 	_loc1_ = FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_eSpark_)), true, false, 22, 21, false);
-	FlxSprite_addAnimation((FlxSprite *)_loc1_, "go", LIST(any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(0)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)_loc1_, "go", LIST_NUMS(1, 2, 3, 4, 5, 0), 15, false);
 	List_push(AS3_NN(As3List *, self->ef), any_obj(_loc1_));
 	FlxGroup_add((FlxGroup *)self->ggood, (FlxBasic *)_loc1_);
 	_t19 = self, AS3_STORE_FIELD(FlxGroup *, AS3_NN(EscapeState *, _t19), AS3_NN(EscapeState *, _t19)->gtut, FlxGroup_new(0));
@@ -778,7 +778,7 @@ void EscapeState_Spend(EscapeState *self, uint32_t param1, uint32_t param2)
 			_loc3_ = AS3_UINT(any_to_num(any_add(any_num(_loc3_), List_getU(Core_Upgrades, param1))));
 			param1++;
 		}
-		if (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 5)) <= _loc3_) {
+		if (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 5) <= _loc3_) {
 			(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(5);
 		}
 	}
@@ -962,7 +962,7 @@ void EscapeState_update(EscapeState *self)
 		if (AS3_NN(FlxSprite *, AS3_NN(Girl *, self->girl)->girl)->x <= 60) {
 			if (!self->dead) {
 				_t24 = AS3_NN(Girl *, self->girl)->girl, AS3_NN(FlxSprite *, _t24)->visible = ((_t25 = AS3_NN(Girl *, self->girl)->ears, AS3_NN(FlxSprite *, _t25)->visible = (AS3_NN(FlxSprite *, AS3_NN(Girl *, self->girl)->sword)->visible = false)));
-				if (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 6)) <= ++Core_totalDeaths) {
+				if (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 6) <= ++Core_totalDeaths) {
 					(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(6);
 				}
 				if (!(any_to_bool(List_get(Core_Medals, 9))) && AS3_NN(Girl *, self->girl)->mushonly) {
@@ -977,7 +977,7 @@ void EscapeState_update(EscapeState *self)
 						}
 						_loc1_++;
 					}
-					Core_WonGame = (_loc5_ >= any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 17)));
+					Core_WonGame = (_loc5_ >= List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 17));
 				}
 				if (Core_WonGame) {
 					FlxSprite_play((FlxSprite *)(AS3_NN(Girl *, self->girl)->death), "raise", false, 0);
@@ -998,46 +998,46 @@ void EscapeState_update(EscapeState *self)
 			self->dead = true;
 		} else {
 			self->vdist = AS3_UINT((self->vdist + Core_Speed));
-			if (!(any_to_bool(List_get(Core_Medals, 0))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 0)) <= ((Number)self->vdist / 60))) {
+			if (!(any_to_bool(List_get(Core_Medals, 0))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 0) <= ((Number)self->vdist / 60))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(0);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 1))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 1)) <= (((Number)self->vdist / 60) + Core_totalDist))) {
+			if (!(any_to_bool(List_get(Core_Medals, 1))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 1) <= (((Number)self->vdist / 60) + Core_totalDist))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(1);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 2))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 2)) <= ((Number)self->vdist / 60))) {
+			if (!(any_to_bool(List_get(Core_Medals, 2))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 2) <= ((Number)self->vdist / 60))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(2);
 			}
 			if ((!(any_to_bool(List_get(Core_Medals, 7))) && ((int64_t)Core_firstDist > (int64_t)0)) && (((Number)2 * Core_firstDist) <= ((Number)self->vdist / 60))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(7);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 12))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 12)) <= ((int64_t)(AS3_NN(Girl *, self->girl)->vfox) + Core_totalFox))) {
+			if (!(any_to_bool(List_get(Core_Medals, 12))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 12) <= ((int64_t)(AS3_NN(Girl *, self->girl)->vfox) + Core_totalFox))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(12);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 13))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 13)) <= ((int64_t)(AS3_NN(Girl *, self->girl)->vwolf) + Core_totalWolf))) {
+			if (!(any_to_bool(List_get(Core_Medals, 13))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 13) <= ((int64_t)(AS3_NN(Girl *, self->girl)->vwolf) + Core_totalWolf))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(13);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 14))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 14)) <= ((int64_t)(AS3_NN(Girl *, self->girl)->vbear) + Core_totalBear))) {
+			if (!(any_to_bool(List_get(Core_Medals, 14))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 14) <= ((int64_t)(AS3_NN(Girl *, self->girl)->vbear) + Core_totalBear))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(14);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 18))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 18)) <= AS3_NN(Girl *, self->girl)->Coins)) {
+			if (!(any_to_bool(List_get(Core_Medals, 18))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 18) <= AS3_NN(Girl *, self->girl)->Coins)) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(18);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 19))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 19)) <= ((int64_t)(AS3_NN(Girl *, self->girl)->Coins) + Core_Coins))) {
+			if (!(any_to_bool(List_get(Core_Medals, 19))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 19) <= ((int64_t)(AS3_NN(Girl *, self->girl)->Coins) + Core_Coins))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(19);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 20))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 20)) <= AS3_NN(Girl *, self->girl)->Coins)) {
+			if (!(any_to_bool(List_get(Core_Medals, 20))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 20) <= AS3_NN(Girl *, self->girl)->Coins)) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(20);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 23))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 23)) >= AS3_NN(FlxSprite *, AS3_NN(Girl *, self->girl)->girl)->y)) {
+			if (!(any_to_bool(List_get(Core_Medals, 23))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 23) >= AS3_NN(FlxSprite *, AS3_NN(Girl *, self->girl)->girl)->y)) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(23);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 24))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 24)) <= ((Number)(AS3_NN(Girl *, self->girl)->ctime) / 30))) {
+			if (!(any_to_bool(List_get(Core_Medals, 24))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 24) <= ((Number)(AS3_NN(Girl *, self->girl)->ctime) / 30))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(24);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 25))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 25)) <= ((Number)(AS3_NN(Girl *, self->girl)->ctime) / 30))) {
+			if (!(any_to_bool(List_get(Core_Medals, 25))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 25) <= ((Number)(AS3_NN(Girl *, self->girl)->ctime) / 30))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(25);
 			}
-			if (!(any_to_bool(List_get(Core_Medals, 26))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 26)) <= ((Number)(AS3_NN(Girl *, self->girl)->ctime) / 30))) {
+			if (!(any_to_bool(List_get(Core_Medals, 26))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 26) <= ((Number)(AS3_NN(Girl *, self->girl)->ctime) / 30))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(26);
 			}
 		}
@@ -1056,7 +1056,7 @@ void EscapeState_update(EscapeState *self)
 		} else if (Parallax_RevertFrames > 0) {
 			if (0 == --Parallax_RevertFrames) {
 				FlxSprite_play((FlxSprite *)(AS3_NN(Girl *, self->girl)->death), "win", false, 0);
-				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_delayedCall(1, any_fn(NULL, (void *)Core_Play), LIST(any_num(5)), false);
+				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_delayedCall(1, any_fn(NULL, (void *)Core_Play), LIST_NUMS(5), false);
 				AS3_NN(Gen *, Core_gen)->visible = false;
 				AS3_NN(FlxSprite *, self->eanim)->visible = true;
 				FlxSprite_play((FlxSprite *)self->eanim, "part1", false, 0);

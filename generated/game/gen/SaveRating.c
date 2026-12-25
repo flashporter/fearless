@@ -8,6 +8,7 @@ const As3Class SaveRating_class = {
 	"SaveRating", NULL, NULL,
 	.gcRefs = SaveRating_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "com.newgrounds::SaveRating",
 };
 
 SaveRating *SaveRating_new(const char *param1, uint32_t param2, bool param3, Number param4, Number param5)

@@ -70,6 +70,7 @@ const As3Class SaveQuery_class = {
 	.gvt = &SaveQuery_gvt,
 	.gcRefs = SaveQuery_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "com.newgrounds::SaveQuery",
 };
 
 SaveQuery *SaveQuery_new(SaveGroup *param1)
@@ -212,13 +213,13 @@ void SaveQuery_includeAllFields(SaveQuery *self)
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
-	for (_l1 = SaveGroup_get_keys(self->_group), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(SaveGroup_get_keys(self->_group)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc1_ = AS3_ITEM_TO(SaveKey *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SaveKey_class);
 		List_push(AS3_NN(As3List *, self->_lookupKeys), any_num(SaveKey_get_id(_loc1_)));
 	}
-	for (_l2 = SaveGroup_get_ratings(self->_group), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(SaveGroup_get_ratings(self->_group)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
 		_loc2_ = AS3_ITEM_TO(SaveRating *, List_get(_l2, _i2), List_getObj(_l2, _i2), &SaveRating_class);

@@ -13,6 +13,7 @@ const char *TweenEvent_INIT = "init";
 
 static const GameVT TweenEvent_gvt = {
 	.Event_clone = (void *)TweenEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)TweenEvent__Event_get_target,
 };
 static const As3GcRef TweenEvent_gcRefs[] = {
@@ -25,6 +26,7 @@ const As3Class TweenEvent_class = {
 	.gvt = &TweenEvent_gvt,
 	.gcRefs = TweenEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "com.greensock.events::TweenEvent",
 };
 
 TweenEvent *TweenEvent_new(const char *param1, bool param2, bool param3)

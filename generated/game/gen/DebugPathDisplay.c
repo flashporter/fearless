@@ -19,6 +19,7 @@ const As3Class DebugPathDisplay_class = {
 	.gvt = &DebugPathDisplay_gvt,
 	.gcRefs = DebugPathDisplay_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "org.flixel.plugin::DebugPathDisplay",
 };
 
 DebugPathDisplay *DebugPathDisplay_new(void)

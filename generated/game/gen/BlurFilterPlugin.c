@@ -28,6 +28,7 @@ const As3Class BlurFilterPlugin_class = {
 	.gvt = &BlurFilterPlugin_gvt,
 	.gcRefs = BlurFilterPlugin_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.greensock.plugins::BlurFilterPlugin",
 };
 
 BlurFilterPlugin *BlurFilterPlugin_new(void)

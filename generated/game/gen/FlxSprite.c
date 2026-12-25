@@ -52,6 +52,7 @@ const As3Class FlxSprite_class = {
 	.gvt = &FlxSprite_gvt,
 	.gcRefs = FlxSprite_gcRefs,
 	.gcRefCount = 26,
+	.qualified = "org.flixel::FlxSprite",
 };
 
 FlxSprite *FlxSprite_new(Number param1, Number param2, const void *param3)
@@ -199,7 +200,7 @@ FlxSprite *FlxSprite_loadBitmap(FlxSprite *self, Bitmap *param1, bool param2, ui
 {
 	AS3_SELF(self);
 	self->_bakedRotation = 0;
-	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, AS3_NN(Bitmap *, param1)->bitmapData);
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, Bitmap_get_bitmapData(param1));
 	self->_flipped = 0;
 	if ((int64_t)param3 == (int64_t)0) {
 		if (param2) {
@@ -808,7 +809,7 @@ bool FlxSprite_pixelsOverlapPoint(FlxSprite *self, FlxPoint *param1, uint32_t pa
 	AS3_NN(FlxPoint *, self->_point)->y -= AS3_NN(FlxPoint *, self->offset)->y;
 	self->_flashPoint->x = ((AS3_NN(FlxPoint *, param1)->x - AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, param3)->scroll)->x) - AS3_NN(FlxPoint *, self->_point)->x);
 	self->_flashPoint->y = ((AS3_NN(FlxPoint *, param1)->y - AS3_NN(FlxPoint *, AS3_NN(FlxCamera *, param3)->scroll)->y) - AS3_NN(FlxPoint *, self->_point)->y);
-	return BitmapData_hitTest((BitmapData *)self->framePixels, (*self->_flashPointZero), param2, (*self->_flashPoint));
+	return BitmapData_hitTest((BitmapData *)self->framePixels, (*self->_flashPointZero), param2, any_point(self->_flashPoint), (Point){0}, 0);
 	return false;
 }
 

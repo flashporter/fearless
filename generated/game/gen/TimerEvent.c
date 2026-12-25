@@ -8,6 +8,7 @@ const char *TimerEvent_TIMER_COMPLETE = "timerComplete";
 
 static const GameVT TimerEvent_gvt = {
 	.Event_clone = (void *)TimerEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)TimerEvent__Event_get_target,
 };
 static const As3GcRef TimerEvent_gcRefs[] = {
@@ -20,6 +21,7 @@ const As3Class TimerEvent_class = {
 	.gvt = &TimerEvent_gvt,
 	.gcRefs = TimerEvent_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.events::TimerEvent",
 };
 
 TimerEvent *TimerEvent_new(const char *type, bool bubbles, bool cancelable)

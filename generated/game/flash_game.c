@@ -10,4 +10,4 @@ static const FlashKey keys[] = {
 	{0, 0, NULL, NULL}};
 static const char *const clickOnRelease[] = {"EscapeState", NULL};
 static const char *const languages[] = {"en", "English", NULL};
-const FlashGame Flash_game = {"Fear Less!", "Preloader", 700, 360, 0x000000, 30.0, keys, {NULL, NULL, 0}, clickOnRelease, false, false, languages};
+const FlashGame Flash_game = {"Fear Less!", "Preloader", 700, 360, 0x000000, 30.0, keys, {NULL, NULL, 0}, clickOnRelease, false, false, languages, NULL, false, false, false};

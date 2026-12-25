@@ -15,6 +15,7 @@ const As3Class Logger_class = {
 	"Logger", NULL, (void *(*)(void))Logger_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds::Logger",
 };
 
 Logger *Logger_new(void)

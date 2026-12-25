@@ -5,6 +5,7 @@ const As3Class MouseRecord_class = {
 	"MouseRecord", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "org.flixel.system.replay::MouseRecord",
 };
 
 MouseRecord *MouseRecord_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4)

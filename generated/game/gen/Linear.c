@@ -7,6 +7,7 @@ const As3Class Linear_class = {
 	"Linear", NULL, (void *(*)(void))Linear_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.greensock.easing::Linear",
 };
 
 Linear *Linear_new(void)

@@ -47,6 +47,7 @@ const As3Class ScoreBoard_class = {
 	.gvt = &ScoreBoard_gvt,
 	.gcRefs = ScoreBoard_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "com.newgrounds::ScoreBoard",
 };
 
 ScoreBoard *ScoreBoard_new(APIConnection *param1, const char *param2, uint32_t param3)

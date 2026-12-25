@@ -13,6 +13,7 @@ const As3Class SaveKey_class = {
 	"SaveKey", NULL, NULL,
 	.gcRefs = SaveKey_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "com.newgrounds::SaveKey",
 };
 
 SaveKey *SaveKey_new(const char *param1, uint32_t param2, uint32_t param3)

@@ -5,16 +5,10 @@ static const char *FlxTilemap_ImgAuto__IFlexDisplayObject_get_name(void *self);
 static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool FlxTilemap_ImgAuto__IFlexDisplayObject_get_visible(void *self);
 static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_visible(void *self, bool v);
-static Number FlxTilemap_ImgAuto__IFlexDisplayObject_get_alpha(void *self);
-static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool FlxTilemap_ImgAuto__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any FlxTilemap_ImgAuto__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *FlxTilemap_ImgAuto__IFlexDisplayObject_get_scrollRect(void *self);
 static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *FlxTilemap_ImgAuto__IFlexDisplayObject_get_filters(void *self);
-static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *FlxTilemap_ImgAuto__IFlexDisplayObject_get_blendMode(void *self);
 static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *FlxTilemap_ImgAuto__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -25,14 +19,18 @@ static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_accessibilityProperties(v
 static const GameVT FlxTilemap_ImgAuto_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.DisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
@@ -40,12 +38,17 @@ static const GameVT FlxTilemap_ImgAuto_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -83,20 +86,20 @@ static const GameVT FlxTilemap_ImgAuto_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.IFlexDisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.IFlexDisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.IFlexDisplayObject_set_height = (void *)BitmapAsset_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)FlxTilemap_ImgAuto__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -129,16 +132,20 @@ static const As3GcRef FlxTilemap_ImgAuto_gcRefs[] = {
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _parent), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, loadedBy), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, blendMode), 0},
-	{(uint16_t)offsetof(FlxTilemap_ImgAuto, filters), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAuto, ownFilters), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, scrollRect), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _clipBd), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _filterBd), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _ct), 0},
-	{(uint16_t)offsetof(FlxTilemap_ImgAuto, bitmapData), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _hitBox), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAuto, holder), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAuto, _bitmapData), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, pixelSnapping), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, layoutFeaturesClass), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAuto, layoutFeatures), 0},
@@ -148,7 +155,8 @@ const As3Class FlxTilemap_ImgAuto_class = {
 	"FlxTilemap_ImgAuto", &BitmapAsset_class, (void *(*)(void))FlxTilemap_ImgAuto_new,
 	.gvt = &FlxTilemap_ImgAuto_gvt,
 	.gcRefs = FlxTilemap_ImgAuto_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 26,
+	.qualified = "org.flixel::FlxTilemap_ImgAuto",
 };
 
 FlxTilemap_ImgAuto *FlxTilemap_ImgAuto_new(void)
@@ -169,7 +177,7 @@ FlxTilemap_ImgAuto *FlxTilemap_ImgAuto_new(void)
 void FlxTilemap_ImgAuto_ctor(FlxTilemap_ImgAuto *self)
 {
 	SUPER(BitmapAsset_ctor((BitmapAsset *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/17_org.flixel.FlxTilemap_ImgAuto.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/17_org.flixel.FlxTilemap_ImgAuto.png"));
 }
 
 bool FlxTilemap_ImgAuto_inited;
@@ -197,22 +205,6 @@ static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_visible(void *self, bool 
 {
 	((DisplayObject *)self)->visible = v;
 }
-static Number FlxTilemap_ImgAuto__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool FlxTilemap_ImgAuto__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any FlxTilemap_ImgAuto__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -228,14 +220,6 @@ static Rectangle *FlxTilemap_ImgAuto__IFlexDisplayObject_get_scrollRect(void *se
 static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *FlxTilemap_ImgAuto__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void FlxTilemap_ImgAuto__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *FlxTilemap_ImgAuto__IFlexDisplayObject_get_blendMode(void *self)
 {

@@ -28,6 +28,7 @@ const As3Class BitmapLoader_class = {
 	.gvt = &BitmapLoader_gvt,
 	.gcRefs = BitmapLoader_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.newgrounds::BitmapLoader",
 };
 
 BitmapLoader *BitmapLoader_new(BitmapData *param1, const char *param2)
@@ -173,7 +174,7 @@ void BitmapLoader_onLoadComplete(BitmapLoader *self, Event *volatile param1)
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
 			if ((((event != NULL) && as3_streq(AS3_NN(Event *, event)->type, Event_COMPLETE)) && (self->_loader != NULL)) && as3_is((void *)Loader_get_content(self->_loader), &Bitmap_class)) {
-				bitmapData = AS3_NN(Bitmap *, ((Bitmap *)as3_cast((void *)(Loader_get_content(self->_loader)), &Bitmap_class)))->bitmapData;
+				bitmapData = Bitmap_get_bitmapData(((Bitmap *)as3_cast((void *)(Loader_get_content(self->_loader)), &Bitmap_class)));
 				AS3_STORE_FIELD(BitmapData *, self, self->_bitmapData, bitmapData);
 				self->_loaded = true;
 			}
@@ -202,5 +203,5 @@ void BitmapLoader_static_init(void)
 		return;
 	BitmapLoader_inited = true;
 	APIEventDispatcher_static_init();
-	BitmapLoader_LOADER_CONTEXT = LoaderContext_new(true, NULL, any_obj(NULL));
+	BitmapLoader_LOADER_CONTEXT = LoaderContext_new(true, NULL, NULL);
 }

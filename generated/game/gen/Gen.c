@@ -342,17 +342,17 @@ void Gen_PrepareGen(Gen *self)
 	AS3_SELF(self);
 	AS3_STORE_FIELD(As3List *, self, self->go, List_new());
 	AS3_STORE_WB_ANY(self->po, any_obj(Dict_new()));
-	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "mushroom", LIST(any_num(5), any_num(500), any_num(30), any_num(100))));
-	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "tombstone", LIST(any_num(0), any_num(10), any_num(30), any_num(100), any_num(60), any_num(10), any_num(180), any_num(200))));
-	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "bunny", LIST(any_num(20), any_num(10), any_num(30), any_num(200), any_num(60), any_num(20), any_num(120), any_num(100))));
-	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "skull", LIST(any_num(60), any_num(0), any_num(90), any_num(200), any_num(120), any_num(50), any_num(180), any_num(10))));
-	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "pit", LIST(any_num(90), any_num(0), any_num(120), any_num(200), any_num(180), any_num(50), any_num(240), any_num(100))));
-	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "grave", LIST(any_num(60), any_num(0), any_num(70), any_num(10))));
+	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "mushroom", LIST_NUMS(5, 500, 30, 100)));
+	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "tombstone", LIST_NUMS(0, 10, 30, 100, 60, 10, 180, 200)));
+	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "bunny", LIST_NUMS(20, 10, 30, 200, 60, 20, 120, 100)));
+	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "skull", LIST_NUMS(60, 0, 90, 200, 120, 50, 180, 10)));
+	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "pit", LIST_NUMS(90, 0, 120, 200, 180, 50, 240, 100)));
+	List_push(AS3_NN(As3List *, self->go), Gen_AddProb((Gen *)self, "grave", LIST_NUMS(60, 0, 70, 10)));
 	AS3_STORE_FIELD(As3List *, self, self->ge, List_new());
 	AS3_STORE_WB_ANY(self->pe, any_obj(Dict_new()));
-	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "fox", LIST(any_num(60), any_num(500), any_num(120), any_num(250), any_num(180), any_num(100))));
-	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "wolf", LIST(any_num(0), any_num(20), any_num(60), any_num(250), any_num(100), any_num(500), any_num(140), any_num(500), any_num(180), any_num(250))));
-	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "bear", LIST(any_num(0), any_num(0), any_num(60), any_num(10), any_num(120), any_num(250), any_num(180), any_num(500))));
+	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "fox", LIST_NUMS(60, 500, 120, 250, 180, 100)));
+	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "wolf", LIST_NUMS(0, 20, 60, 250, 100, 500, 140, 500, 180, 250)));
+	List_push(AS3_NN(As3List *, self->ge), Gen_AddProb((Gen *)self, "bear", LIST_NUMS(0, 0, 60, 10, 120, 250, 180, 500)));
 }
 
 Number Gen_lerp(Gen *self, Number param1, Number param2, Number param3)

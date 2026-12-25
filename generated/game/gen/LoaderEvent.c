@@ -22,6 +22,7 @@ const char *LoaderEvent_UNLOAD = "unload";
 
 static const GameVT LoaderEvent_gvt = {
 	.Event_clone = (void *)LoaderEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)LoaderEvent_get_target,
 };
 static const As3GcRef LoaderEvent_gcRefs[] = {
@@ -37,6 +38,7 @@ const As3Class LoaderEvent_class = {
 	.gvt = &LoaderEvent_gvt,
 	.gcRefs = LoaderEvent_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "com.greensock.events::LoaderEvent",
 };
 
 LoaderEvent *LoaderEvent_new(const char *param1, Any param2, const char *param3, Any param4)

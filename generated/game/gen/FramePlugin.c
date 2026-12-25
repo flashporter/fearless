@@ -23,6 +23,7 @@ const As3Class FramePlugin_class = {
 	.gvt = &FramePlugin_gvt,
 	.gcRefs = FramePlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::FramePlugin",
 };
 
 FramePlugin *FramePlugin_new(void)

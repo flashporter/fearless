@@ -26,6 +26,7 @@ const As3Class TintPlugin_class = {
 	.gvt = &TintPlugin_gvt,
 	.gcRefs = TintPlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::TintPlugin",
 };
 
 TintPlugin *TintPlugin_new(void)
@@ -89,8 +90,8 @@ void TintPlugin_init(TintPlugin *self, ColorTransform *param1, ColorTransform *p
 	_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, self->_tweens)));
 	while (as3_truthy(_loc3_--)) {
 		_loc4_ = any_coerce_str(List_getN(TintPlugin__props, _loc3_));
-		if (!any_eq(dyn_index_in(NULL, any_raw(param1), any_str(_loc4_)), dyn_index_in(NULL, any_raw(param2), any_str(_loc4_)))) {
-			_t1 = self->_tweens, _t2 = _loc6_ = _loc5_++, _t3 = PropTween_new(any_raw(param1), _loc4_, any_to_num(dyn_index_in(NULL, any_raw(param1), any_str(_loc4_))), (any_to_num(dyn_index_in(NULL, any_raw(param2), any_str(_loc4_))) - any_to_num(dyn_index_in(NULL, any_raw(param1), any_str(_loc4_)))), "tint", false, NULL, 0), List_setN(_t1, _t2, any_obj(_t3));
+		if (!any_eq(dyn_index_in(NULL, any_colorTransform(param1), any_str(_loc4_)), dyn_index_in(NULL, any_colorTransform(param2), any_str(_loc4_)))) {
+			_t1 = self->_tweens, _t2 = _loc6_ = _loc5_++, _t3 = PropTween_new(any_colorTransform(param1), _loc4_, any_to_num(dyn_index_in(NULL, any_colorTransform(param1), any_str(_loc4_))), (any_to_num(dyn_index_in(NULL, any_colorTransform(param2), any_str(_loc4_))) - any_to_num(dyn_index_in(NULL, any_colorTransform(param1), any_str(_loc4_)))), "tint", false, NULL, 0), List_setN(_t1, _t2, any_obj(_t3));
 		}
 	}
 }
@@ -109,7 +110,7 @@ void TintPlugin_set_changeFactor(TintPlugin *self, Number param1)
 		_loc4_ = (int32_t)(List_length(AS3_NN(As3List *, self->_tweens)));
 		while (--_loc4_ > (-1)) {
 			_loc3_ = AS3_ITEM_TO(PropTween *, List_get(self->_tweens, _loc4_), List_getObj(self->_tweens, _loc4_), &PropTween_class);
-			dyn_index_set_in(NULL, any_raw(_loc2_), any_str(AS3_NN(PropTween *, _loc3_)->property), any_num((AS3_NN(PropTween *, _loc3_)->start + (AS3_NN(PropTween *, _loc3_)->change * param1))));
+			dyn_index_set_in(NULL, any_colorTransform(_loc2_), any_str(AS3_NN(PropTween *, _loc3_)->property), any_num((AS3_NN(PropTween *, _loc3_)->start + (AS3_NN(PropTween *, _loc3_)->change * param1))));
 		}
 		Transform_set_colorTransform(self->_transform, _loc2_);
 	}

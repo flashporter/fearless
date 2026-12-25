@@ -3,7 +3,6 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 static As3DynSite _dx2; /* a dynamic access's site */
-static As3DynSite _dx3; /* a dynamic access's site */
 
 Number FrameLabelPlugin_API = 1;
 
@@ -27,6 +26,7 @@ const As3Class FrameLabelPlugin_class = {
 	.gvt = &FrameLabelPlugin_gvt,
 	.gcRefs = FrameLabelPlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::FrameLabelPlugin",
 };
 
 FrameLabelPlugin *FrameLabelPlugin_new(void)
@@ -61,13 +61,13 @@ bool FrameLabelPlugin_onInitTween(FrameLabelPlugin *self, Any param1, Any param2
 	}
 	AS3_STORE_FIELD(MovieClip *, self, self->_target, AS3_AS(any_to_inst(param1), MovieClip));
 	self->frame = MovieClip_get_currentFrame(self->_target);
-	_loc4_ = ((As3List *)any_to_obj(dyn_get_site(&_dx1, NULL, any_obj(self->_target), "currentLabels")));
+	_loc4_ = MovieClip_get_currentLabels(self->_target);
 	_loc5_ = any_coerce_str(param2);
 	_loc6_ = MovieClip_get_currentFrame(self->_target);
 	_loc7_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 	while (as3_truthy(_loc7_--)) {
-		if (as3_streq(any_to_str(dyn_get_site(&_dx2, NULL, List_getN(_loc4_, _loc7_), "name")), _loc5_)) {
-			_loc6_ = AS3_INT(any_to_num(dyn_get_site(&_dx3, NULL, List_getN(_loc4_, _loc7_), "frame")));
+		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_getN(_loc4_, _loc7_), "name")), _loc5_)) {
+			_loc6_ = AS3_INT(any_to_num(dyn_get_site(&_dx2, NULL, List_getN(_loc4_, _loc7_), "frame")));
 			break;
 		}
 	}

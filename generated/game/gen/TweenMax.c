@@ -141,6 +141,7 @@ const As3Class TweenMax_class = {
 	.gvt = &TweenMax_gvt,
 	.gcRefs = TweenMax_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "com.greensock::TweenMax",
 };
 
 TweenMax *TweenMax_new(Any param1, Number param2, Any param3)
@@ -247,6 +248,8 @@ As3List *TweenMax_allTo(As3List *param1, Number param2, Any param3, Number param
 	As3List *a = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	As3List *_t2;
 	int32_t _t3;
 	TweenMax *_t4;
@@ -279,7 +282,10 @@ As3List *TweenMax_allTo(As3List *param1, Number param2, Any param3, Number param
 	i = 0;
 	while (i < l) {
 		varsDup = any_obj(Dict_new());
-		for (_l1 = any_keys(vars), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = vars, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			p = any_coerce_str(List_get(_l1, _i1));
 			dyn_index_set_in(&TweenMax_class, varsDup, any_str(p), dyn_index_in(&TweenMax_class, vars, any_str(p)));
 		}
@@ -555,6 +561,8 @@ void TweenMax_updateTo(TweenMax *self, Any param1, bool param2)
 	Number _loc3_ = NAN;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc4_ = NULL;
 	_loc5_ = NAN;
@@ -571,7 +579,10 @@ void TweenMax_updateTo(TweenMax *self, Any param1, bool param2)
 			SimpleTimeline_insert((SimpleTimeline *)self->timeline, (TweenCore *)self, any_num((self->cachedStartTime - self->_delay)));
 		}
 	}
-	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc4_ = any_coerce_str(List_get(_l1, _i1));
 		dyn_index_set_in(&TweenMax_class, self->vars, any_str(_loc4_), dyn_index_in(&TweenMax_class, param1, any_str(_loc4_)));
 	}

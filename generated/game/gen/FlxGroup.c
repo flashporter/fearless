@@ -23,6 +23,7 @@ const As3Class FlxGroup_class = {
 	.gvt = &FlxGroup_gvt,
 	.gcRefs = FlxGroup_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "org.flixel::FlxGroup",
 };
 
 FlxGroup *FlxGroup_new(uint32_t param1)

@@ -5,16 +5,10 @@ static const char *Core_gJumpObj__IFlexDisplayObject_get_name(void *self);
 static void Core_gJumpObj__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool Core_gJumpObj__IFlexDisplayObject_get_visible(void *self);
 static void Core_gJumpObj__IFlexDisplayObject_set_visible(void *self, bool v);
-static Number Core_gJumpObj__IFlexDisplayObject_get_alpha(void *self);
-static void Core_gJumpObj__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool Core_gJumpObj__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void Core_gJumpObj__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any Core_gJumpObj__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void Core_gJumpObj__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *Core_gJumpObj__IFlexDisplayObject_get_scrollRect(void *self);
 static void Core_gJumpObj__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *Core_gJumpObj__IFlexDisplayObject_get_filters(void *self);
-static void Core_gJumpObj__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *Core_gJumpObj__IFlexDisplayObject_get_blendMode(void *self);
 static void Core_gJumpObj__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *Core_gJumpObj__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -25,14 +19,18 @@ static void Core_gJumpObj__IFlexDisplayObject_set_accessibilityProperties(void *
 static const GameVT Core_gJumpObj_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.DisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
@@ -40,12 +38,17 @@ static const GameVT Core_gJumpObj_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -83,20 +86,20 @@ static const GameVT Core_gJumpObj_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)Core_gJumpObj__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)Core_gJumpObj__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.IFlexDisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.IFlexDisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.IFlexDisplayObject_set_height = (void *)BitmapAsset_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)Core_gJumpObj__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)Core_gJumpObj__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)Core_gJumpObj__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)Core_gJumpObj__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)Core_gJumpObj__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)Core_gJumpObj__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)Core_gJumpObj__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)Core_gJumpObj__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)Core_gJumpObj__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)Core_gJumpObj__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -129,16 +132,20 @@ static const As3GcRef Core_gJumpObj_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gJumpObj, _parent), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, loadedBy), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, blendMode), 0},
-	{(uint16_t)offsetof(Core_gJumpObj, filters), 0},
+	{(uint16_t)offsetof(Core_gJumpObj, ownFilters), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, scrollRect), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, opaqueBackground), 1},
 	{(uint16_t)offsetof(Core_gJumpObj, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Core_gJumpObj, scale9Grid), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _clipBd), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _filterBd), 0},
+	{(uint16_t)offsetof(Core_gJumpObj, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Core_gJumpObj, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, _ct), 0},
-	{(uint16_t)offsetof(Core_gJumpObj, bitmapData), 0},
+	{(uint16_t)offsetof(Core_gJumpObj, _hitBox), 0},
+	{(uint16_t)offsetof(Core_gJumpObj, holder), 0},
+	{(uint16_t)offsetof(Core_gJumpObj, _bitmapData), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, pixelSnapping), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, layoutFeaturesClass), 0},
 	{(uint16_t)offsetof(Core_gJumpObj, layoutFeatures), 0},
@@ -148,7 +155,7 @@ const As3Class Core_gJumpObj_class = {
 	"Core_gJumpObj", &BitmapAsset_class, (void *(*)(void))Core_gJumpObj_new,
 	.gvt = &Core_gJumpObj_gvt,
 	.gcRefs = Core_gJumpObj_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 26,
 };
 
 Core_gJumpObj *Core_gJumpObj_new(void)
@@ -169,7 +176,7 @@ Core_gJumpObj *Core_gJumpObj_new(void)
 void Core_gJumpObj_ctor(Core_gJumpObj *self)
 {
 	SUPER(BitmapAsset_ctor((BitmapAsset *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/143_Core_gJumpObj.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/143_Core_gJumpObj.png"));
 }
 
 bool Core_gJumpObj_inited;
@@ -197,22 +204,6 @@ static void Core_gJumpObj__IFlexDisplayObject_set_visible(void *self, bool v)
 {
 	((DisplayObject *)self)->visible = v;
 }
-static Number Core_gJumpObj__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void Core_gJumpObj__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool Core_gJumpObj__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void Core_gJumpObj__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any Core_gJumpObj__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -228,14 +219,6 @@ static Rectangle *Core_gJumpObj__IFlexDisplayObject_get_scrollRect(void *self)
 static void Core_gJumpObj__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *Core_gJumpObj__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void Core_gJumpObj__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *Core_gJumpObj__IFlexDisplayObject_get_blendMode(void *self)
 {

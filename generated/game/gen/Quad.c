@@ -7,6 +7,7 @@ const As3Class Quad_class = {
 	"Quad", NULL, (void *(*)(void))Quad_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.greensock.easing::Quad",
 };
 
 Quad *Quad_new(void)
@@ -25,25 +26,28 @@ void Quad_ctor(Quad *self)
 Number Quad_easeIn(Number param1, Number param2, Number param3, Number param4)
 {
 	Number _t1;
-	return (((_t1 = param3, (_t1 * (param1 = ((Number)param1 / param4)))) * param1) + param2);
+	Number _t2;
+	return ((_t2 = (_t1 = param3, (_t1 * (param1 = ((Number)param1 / param4)))), (_t2 * param1)) + param2);
 	return NAN;
 }
 
 Number Quad_easeOut(Number param1, Number param2, Number param3, Number param4)
 {
 	Number _t1;
-	return (((_t1 = (-param3), (_t1 * (param1 = ((Number)param1 / param4)))) * ((param1 - 2))) + param2);
+	Number _t2;
+	return ((_t2 = (_t1 = (-param3), (_t1 * (param1 = ((Number)param1 / param4)))), (_t2 * ((param1 - 2)))) + param2);
 	return NAN;
 }
 
 Number Quad_easeInOut(Number param1, Number param2, Number param3, Number param4)
 {
 	Number _t1;
+	Number _t2;
 	param1 = ((Number)param1 / ((param4 * 0.5)));
 	if (param1 < 1) {
 		return ((((param3 * 0.5) * param1) * param1) + param2);
 	}
-	return ((_t1 = ((-param3) * 0.5), (_t1 * (((--param1 * ((param1 - 2))) - 1)))) + param2);
+	return ((_t1 = ((-param3) * 0.5), (_t1 * (((_t2 = --param1, (_t2 * ((param1 - 2)))) - 1)))) + param2);
 	return NAN;
 }
 

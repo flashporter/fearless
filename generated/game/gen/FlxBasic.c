@@ -21,6 +21,7 @@ const As3Class FlxBasic_class = {
 	.gvt = &FlxBasic_gvt,
 	.gcRefs = FlxBasic_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "org.flixel::FlxBasic",
 };
 
 FlxBasic *FlxBasic_new(void)

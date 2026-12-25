@@ -7,6 +7,7 @@ const char *NetStatusEvent_NET_STATUS = "netStatus";
 
 static const GameVT NetStatusEvent_gvt = {
 	.Event_clone = (void *)NetStatusEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)NetStatusEvent__Event_get_target,
 };
 static const As3GcRef NetStatusEvent_gcRefs[] = {
@@ -20,6 +21,7 @@ const As3Class NetStatusEvent_class = {
 	.gvt = &NetStatusEvent_gvt,
 	.gcRefs = NetStatusEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.events::NetStatusEvent",
 };
 
 NetStatusEvent *NetStatusEvent_new(const char *type, bool bubbles, bool cancelable, Any info)

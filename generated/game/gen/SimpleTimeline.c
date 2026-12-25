@@ -24,6 +24,7 @@ const As3Class SimpleTimeline_class = {
 	.gvt = &SimpleTimeline_gvt,
 	.gcRefs = SimpleTimeline_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "com.greensock.core::SimpleTimeline",
 };
 
 SimpleTimeline *SimpleTimeline_new(Any param1)

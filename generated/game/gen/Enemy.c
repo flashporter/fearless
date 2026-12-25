@@ -92,15 +92,15 @@ void Enemy_ctor(Enemy *self)
 	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("fox"), any_str("foxatk"), any_str("foxdead"), any_str("wolf"), any_str("wolfatk"), any_str("wolfdead"), any_str("bear"), any_str("bearatk"), any_str("beardead")));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gEnemies_)), true, false, 40, 65, false);
 	FlxSprite_setOriginToCorner((FlxSprite *)self);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 1)), LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 2)), LIST(any_num(14), any_num(15), any_num(16), any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22), any_num(23), any_num(24), any_num(25), any_num(26), any_num(27)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 3)), LIST(any_num(28), any_num(29), any_num(30), any_num(31), any_num(32), any_num(33), any_num(34)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 4)), LIST(any_num(35), any_num(36), any_num(37), any_num(38), any_num(39), any_num(40), any_num(41)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 5)), LIST(any_num(42), any_num(43), any_num(44), any_num(45), any_num(46), any_num(47), any_num(48), any_num(49), any_num(50), any_num(51), any_num(52), any_num(53), any_num(54), any_num(55)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 6)), LIST(any_num(56), any_num(57), any_num(58), any_num(59), any_num(60), any_num(61), any_num(62)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 7)), LIST(any_num(63), any_num(64), any_num(65), any_num(66), any_num(67), any_num(68), any_num(69)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 8)), LIST(any_num(70), any_num(71), any_num(72), any_num(73), any_num(74), any_num(75), any_num(76), any_num(77), any_num(78), any_num(79), any_num(80), any_num(81), any_num(82), any_num(83)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 1)), LIST_NUMS(8, 9, 10, 11, 12, 13), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 2)), LIST_NUMS(14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 3)), LIST_NUMS(28, 29, 30, 31, 32, 33, 34), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 4)), LIST_NUMS(35, 36, 37, 38, 39, 40, 41), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 5)), LIST_NUMS(42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 6)), LIST_NUMS(56, 57, 58, 59, 60, 61, 62), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 7)), LIST_NUMS(63, 64, 65, 66, 67, 68, 69), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 8)), LIST_NUMS(70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Enemy_AnimFix));
 	_t1 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(Enemy *, _t1), AS3_NN(Enemy *, _t1)->rect, FlxRect_new(1, 12, 31, 52));
 	self->exists = (self->alive = false);
@@ -132,7 +132,7 @@ bool Enemy_Hit(Enemy *self, FlxRect *param1)
 	if (!self->alive) {
 		return false;
 	}
-	if ((!(AS3_NN(Girl *, Core_girl)->slice) && (any_to_num(List_get(Core_Upgrades, 4)) > 0)) && ((int64_t)self->type == (int64_t)0)) {
+	if ((!(AS3_NN(Girl *, Core_girl)->slice) && (List_getNum(Core_Upgrades, 4) > 0)) && ((int64_t)self->type == (int64_t)0)) {
 		return false;
 	}
 	AS3_NN(FlxRect *, self->rect)->x = (self->x + 1);

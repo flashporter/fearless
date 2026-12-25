@@ -18,6 +18,7 @@ const As3Class SaveGroup_class = {
 	"SaveGroup", NULL, NULL,
 	.gcRefs = SaveGroup_gcRefs,
 	.gcRefCount = 6,
+	.qualified = "com.newgrounds::SaveGroup",
 };
 
 SaveGroup *SaveGroup_new(APIConnection *param1, const char *param2, uint32_t param3, uint32_t param4, As3List *param5, As3List *param6)
@@ -53,13 +54,13 @@ void SaveGroup_ctor(SaveGroup *self, APIConnection *param1, const char *param2, 
 	AS3_STORE_FIELD(As3List *, self, self->_ratingsArray, param6);
 	_t1 = self, AS3_STORE_WB_ANY(AS3_NN(SaveGroup *, _t1)->_keys, any_obj(Dict_new()));
 	_t2 = self, AS3_STORE_WB_ANY(AS3_NN(SaveGroup *, _t2)->_ratings, any_obj(Dict_new()));
-	for (_l3 = param5, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_l3 = list_values(param5), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
 		_loc8_ = AS3_ITEM_TO(SaveKey *, List_get(_l3, _i3), List_getObj(_l3, _i3), &SaveKey_class);
 		dyn_index_set_in(&SaveGroup_class, self->_keys, any_str(SaveKey_get_name(_loc8_)), any_obj(_loc8_));
 	}
-	for (_l4 = param6, _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
+	for (_l4 = list_values(param6), _i4 = 0; _l4 != NULL && _i4 < _l4->length; _i4++) {
 		if (!list_has_item(_l4, _i4))
 			continue;
 		_loc9_ = AS3_ITEM_TO(SaveRating *, List_get(_l4, _i4), List_getObj(_l4, _i4), &SaveRating_class);

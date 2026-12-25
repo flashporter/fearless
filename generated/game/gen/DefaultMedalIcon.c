@@ -3,6 +3,7 @@
 
 const As3Class DefaultMedalIcon_class = {
 	"DefaultMedalIcon", &BitmapData_class, NULL,
+	.qualified = "com.newgrounds.assets::DefaultMedalIcon",
 };
 
 DefaultMedalIcon *DefaultMedalIcon_new(Number param1, Number param2)

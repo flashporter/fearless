@@ -48,6 +48,7 @@ const As3Class ColorMatrixFilterPlugin_class = {
 	.gvt = &ColorMatrixFilterPlugin_gvt,
 	.gcRefs = ColorMatrixFilterPlugin_gcRefs,
 	.gcRefCount = 12,
+	.qualified = "com.greensock.plugins::ColorMatrixFilterPlugin",
 };
 
 ColorMatrixFilterPlugin *ColorMatrixFilterPlugin_new(void)
@@ -91,7 +92,7 @@ As3List *ColorMatrixFilterPlugin_colorize(As3List *param1, Number param2, Number
 	_loc5_ = ((Number)((AS3_SAR(AS3_INT(param2), 8) & 0xFF)) / 255);
 	_loc6_ = ((Number)((AS3_INT(param2) & 0xFF)) / 255);
 	_loc7_ = (1 - param3);
-	_loc8_ = LIST(any_num((_loc7_ + ((param3 * _loc4_) * ColorMatrixFilterPlugin__lumR))), any_num(((param3 * _loc4_) * ColorMatrixFilterPlugin__lumG)), any_num(((param3 * _loc4_) * ColorMatrixFilterPlugin__lumB)), any_num(0), any_num(0), any_num(((param3 * _loc5_) * ColorMatrixFilterPlugin__lumR)), any_num((_loc7_ + ((param3 * _loc5_) * ColorMatrixFilterPlugin__lumG))), any_num(((param3 * _loc5_) * ColorMatrixFilterPlugin__lumB)), any_num(0), any_num(0), any_num(((param3 * _loc6_) * ColorMatrixFilterPlugin__lumR)), any_num(((param3 * _loc6_) * ColorMatrixFilterPlugin__lumG)), any_num((_loc7_ + ((param3 * _loc6_) * ColorMatrixFilterPlugin__lumB))), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0));
+	_loc8_ = LIST_NUMS((_loc7_ + ((param3 * _loc4_) * ColorMatrixFilterPlugin__lumR)), ((param3 * _loc4_) * ColorMatrixFilterPlugin__lumG), ((param3 * _loc4_) * ColorMatrixFilterPlugin__lumB), 0, 0, ((param3 * _loc5_) * ColorMatrixFilterPlugin__lumR), (_loc7_ + ((param3 * _loc5_) * ColorMatrixFilterPlugin__lumG)), ((param3 * _loc5_) * ColorMatrixFilterPlugin__lumB), 0, 0, ((param3 * _loc6_) * ColorMatrixFilterPlugin__lumR), ((param3 * _loc6_) * ColorMatrixFilterPlugin__lumG), (_loc7_ + ((param3 * _loc6_) * ColorMatrixFilterPlugin__lumB)), 0, 0, 0, 0, 0, 1, 0);
 	return ColorMatrixFilterPlugin_applyMatrix(_loc8_, param1);
 	return NULL;
 }
@@ -102,7 +103,7 @@ As3List *ColorMatrixFilterPlugin_setThreshold(As3List *param1, Number param2)
 	if (isnan((Number)param2)) {
 		return param1;
 	}
-	_loc3_ = LIST(any_num((ColorMatrixFilterPlugin__lumR * 256)), any_num((ColorMatrixFilterPlugin__lumG * 256)), any_num((ColorMatrixFilterPlugin__lumB * 256)), any_num(0), any_num(((-256) * param2)), any_num((ColorMatrixFilterPlugin__lumR * 256)), any_num((ColorMatrixFilterPlugin__lumG * 256)), any_num((ColorMatrixFilterPlugin__lumB * 256)), any_num(0), any_num(((-256) * param2)), any_num((ColorMatrixFilterPlugin__lumR * 256)), any_num((ColorMatrixFilterPlugin__lumG * 256)), any_num((ColorMatrixFilterPlugin__lumB * 256)), any_num(0), any_num(((-256) * param2)), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0));
+	_loc3_ = LIST_NUMS((ColorMatrixFilterPlugin__lumR * 256), (ColorMatrixFilterPlugin__lumG * 256), (ColorMatrixFilterPlugin__lumB * 256), 0, ((-256) * param2), (ColorMatrixFilterPlugin__lumR * 256), (ColorMatrixFilterPlugin__lumG * 256), (ColorMatrixFilterPlugin__lumB * 256), 0, ((-256) * param2), (ColorMatrixFilterPlugin__lumR * 256), (ColorMatrixFilterPlugin__lumG * 256), (ColorMatrixFilterPlugin__lumB * 256), 0, ((-256) * param2), 0, 0, 0, 1, 0);
 	return ColorMatrixFilterPlugin_applyMatrix(_loc3_, param1);
 	return NULL;
 }
@@ -118,7 +119,7 @@ As3List *ColorMatrixFilterPlugin_setHue(As3List *param1, Number param2)
 	param2 *= ((Number)Math_PI / 180);
 	_loc3_ = cos(param2);
 	_loc4_ = sin(param2);
-	_loc5_ = LIST(any_num(((ColorMatrixFilterPlugin__lumR + (_loc3_ * ((1 - ColorMatrixFilterPlugin__lumR)))) + (_loc4_ * (-ColorMatrixFilterPlugin__lumR)))), any_num(((ColorMatrixFilterPlugin__lumG + (_loc3_ * (-ColorMatrixFilterPlugin__lumG))) + (_loc4_ * (-ColorMatrixFilterPlugin__lumG)))), any_num(((ColorMatrixFilterPlugin__lumB + (_loc3_ * (-ColorMatrixFilterPlugin__lumB))) + (_loc4_ * ((1 - ColorMatrixFilterPlugin__lumB))))), any_num(0), any_num(0), any_num(((ColorMatrixFilterPlugin__lumR + (_loc3_ * (-ColorMatrixFilterPlugin__lumR))) + (_loc4_ * 0.143))), any_num(((ColorMatrixFilterPlugin__lumG + (_loc3_ * ((1 - ColorMatrixFilterPlugin__lumG)))) + (_loc4_ * 0.14))), any_num(((ColorMatrixFilterPlugin__lumB + (_loc3_ * (-ColorMatrixFilterPlugin__lumB))) + (_loc4_ * (-0.283)))), any_num(0), any_num(0), any_num(((ColorMatrixFilterPlugin__lumR + (_loc3_ * (-ColorMatrixFilterPlugin__lumR))) + (_loc4_ * (-((1 - ColorMatrixFilterPlugin__lumR)))))), any_num(((ColorMatrixFilterPlugin__lumG + (_loc3_ * (-ColorMatrixFilterPlugin__lumG))) + (_loc4_ * ColorMatrixFilterPlugin__lumG))), any_num(((ColorMatrixFilterPlugin__lumB + (_loc3_ * ((1 - ColorMatrixFilterPlugin__lumB)))) + (_loc4_ * ColorMatrixFilterPlugin__lumB))), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1));
+	_loc5_ = LIST_NUMS(((ColorMatrixFilterPlugin__lumR + (_loc3_ * ((1 - ColorMatrixFilterPlugin__lumR)))) + (_loc4_ * (-ColorMatrixFilterPlugin__lumR))), ((ColorMatrixFilterPlugin__lumG + (_loc3_ * (-ColorMatrixFilterPlugin__lumG))) + (_loc4_ * (-ColorMatrixFilterPlugin__lumG))), ((ColorMatrixFilterPlugin__lumB + (_loc3_ * (-ColorMatrixFilterPlugin__lumB))) + (_loc4_ * ((1 - ColorMatrixFilterPlugin__lumB)))), 0, 0, ((ColorMatrixFilterPlugin__lumR + (_loc3_ * (-ColorMatrixFilterPlugin__lumR))) + (_loc4_ * 0.143)), ((ColorMatrixFilterPlugin__lumG + (_loc3_ * ((1 - ColorMatrixFilterPlugin__lumG)))) + (_loc4_ * 0.14)), ((ColorMatrixFilterPlugin__lumB + (_loc3_ * (-ColorMatrixFilterPlugin__lumB))) + (_loc4_ * (-0.283))), 0, 0, ((ColorMatrixFilterPlugin__lumR + (_loc3_ * (-ColorMatrixFilterPlugin__lumR))) + (_loc4_ * (-((1 - ColorMatrixFilterPlugin__lumR))))), ((ColorMatrixFilterPlugin__lumG + (_loc3_ * (-ColorMatrixFilterPlugin__lumG))) + (_loc4_ * ColorMatrixFilterPlugin__lumG)), ((ColorMatrixFilterPlugin__lumB + (_loc3_ * ((1 - ColorMatrixFilterPlugin__lumB)))) + (_loc4_ * ColorMatrixFilterPlugin__lumB)), 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);
 	return ColorMatrixFilterPlugin_applyMatrix(_loc5_, param1);
 	return NULL;
 }
@@ -129,7 +130,7 @@ As3List *ColorMatrixFilterPlugin_setBrightness(As3List *param1, Number param2)
 		return param1;
 	}
 	param2 = ((param2 * 100) - 100);
-	return ColorMatrixFilterPlugin_applyMatrix(LIST(any_num(1), any_num(0), any_num(0), any_num(0), any_num(param2), any_num(0), any_num(1), any_num(0), any_num(0), any_num(param2), any_num(0), any_num(0), any_num(1), any_num(0), any_num(param2), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1)), param1);
+	return ColorMatrixFilterPlugin_applyMatrix(LIST_NUMS(1, 0, 0, 0, param2, 0, 1, 0, 0, param2, 0, 0, 1, 0, param2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1), param1);
 	return NULL;
 }
 
@@ -147,7 +148,7 @@ As3List *ColorMatrixFilterPlugin_setSaturation(As3List *param1, Number param2)
 	_loc4_ = (_loc3_ * ColorMatrixFilterPlugin__lumR);
 	_loc5_ = (_loc3_ * ColorMatrixFilterPlugin__lumG);
 	_loc6_ = (_loc3_ * ColorMatrixFilterPlugin__lumB);
-	_loc7_ = LIST(any_num((_loc4_ + param2)), any_num(_loc5_), any_num(_loc6_), any_num(0), any_num(0), any_num(_loc4_), any_num((_loc5_ + param2)), any_num(_loc6_), any_num(0), any_num(0), any_num(_loc4_), any_num(_loc5_), any_num((_loc6_ + param2)), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0));
+	_loc7_ = LIST_NUMS((_loc4_ + param2), _loc5_, _loc6_, 0, 0, _loc4_, (_loc5_ + param2), _loc6_, 0, 0, _loc4_, _loc5_, (_loc6_ + param2), 0, 0, 0, 0, 0, 1, 0);
 	return ColorMatrixFilterPlugin_applyMatrix(_loc7_, param1);
 	return NULL;
 }
@@ -159,7 +160,7 @@ As3List *ColorMatrixFilterPlugin_setContrast(As3List *param1, Number param2)
 		return param1;
 	}
 	param2 += 0.01;
-	_loc3_ = LIST(any_num(param2), any_num(0), any_num(0), any_num(0), any_num((128 * ((1 - param2)))), any_num(0), any_num(param2), any_num(0), any_num(0), any_num((128 * ((1 - param2)))), any_num(0), any_num(0), any_num(param2), any_num(0), any_num((128 * ((1 - param2)))), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0));
+	_loc3_ = LIST_NUMS(param2, 0, 0, 0, (128 * ((1 - param2))), 0, param2, 0, 0, (128 * ((1 - param2))), 0, 0, param2, 0, (128 * ((1 - param2))), 0, 0, 0, 1, 0);
 	return ColorMatrixFilterPlugin_applyMatrix(_loc3_, param1);
 	return NULL;
 }
@@ -188,7 +189,7 @@ As3List *ColorMatrixFilterPlugin_applyMatrix(As3List *param1, As3List *param2)
 			} else {
 				_loc5_ = 0;
 			}
-			List_setN(_loc3_, (Number)(((int64_t)_loc4_ + _loc7_)), any_num((((((any_to_num(List_get(param1, _loc4_)) * any_to_num(List_get(param2, _loc7_))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 1)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 5)))))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 2)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 10)))))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 3)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 15)))))) + _loc5_)));
+			List_setN(_loc3_, (Number)(((int64_t)_loc4_ + _loc7_)), any_num((((((List_getNum(param1, _loc4_) * List_getNum(param2, _loc7_)) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 1)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 5)))))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 2)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 10)))))) + (any_to_num(List_getN(param1, (Number)(((int64_t)_loc4_ + 3)))) * any_to_num(List_getN(param2, (Number)(((int64_t)_loc7_ + 15)))))) + _loc5_)));
 			_loc7_ += 1;
 		}
 		_loc4_ += 5;
@@ -251,5 +252,5 @@ void ColorMatrixFilterPlugin_static_init(void)
 		return;
 	ColorMatrixFilterPlugin_inited = true;
 	ColorMatrixFilterPlugin__propNames = List_new();
-	ColorMatrixFilterPlugin__idMatrix = LIST(any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(0));
+	ColorMatrixFilterPlugin__idMatrix = LIST_NUMS(1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0);
 }

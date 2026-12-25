@@ -16,6 +16,7 @@ const char *MouseEvent_ROLL_OVER = "rollOver";
 
 static const GameVT MouseEvent_gvt = {
 	.Event_clone = (void *)MouseEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)MouseEvent__Event_get_target,
 };
 static const As3GcRef MouseEvent_gcRefs[] = {
@@ -29,6 +30,7 @@ const As3Class MouseEvent_class = {
 	.gvt = &MouseEvent_gvt,
 	.gcRefs = MouseEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.events::MouseEvent",
 };
 
 MouseEvent *MouseEvent_new(const char *type, bool bubbles, bool cancelable, Number localX, Number localY, Any relatedObject, bool ctrlKey, bool altKey, bool shiftKey, bool buttonDown, int32_t delta)

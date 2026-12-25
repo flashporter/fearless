@@ -54,6 +54,7 @@ const As3Class FlxTilemap_class = {
 	.gvt = &FlxTilemap_gvt,
 	.gcRefs = FlxTilemap_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "org.flixel::FlxTilemap",
 };
 
 FlxTilemap *FlxTilemap_new(void)
@@ -412,7 +413,7 @@ void FlxTilemap_drawTilemap(FlxTilemap *self, FlxTilemapBuffer *param1, FlxCamer
 		_loc9_ = 0;
 		self->_flashPoint->x = 0;
 		while (_loc9_ < _loc6_) {
-			AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, ((Rectangle *)((void *)any_to_obj(List_getU(self->_rects, _loc10_)))));
+			AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, ((Rectangle *)any_as_Rectangle(List_getU(self->_rects, _loc10_))));
 			if (self->_flashRect != NULL) {
 				BitmapData_copyPixels((BitmapData *)(FlxTilemapBuffer_get_pixels(param1)), (const BitmapData *)self->_tiles, (*self->_flashRect), (*self->_flashPoint), true);
 				if (FlxG_visualDebug && !self->ignoreDrawDebug) {
@@ -680,7 +681,7 @@ As3List *FlxTilemap_computePathDistance(FlxTilemap *self, uint32_t param1, uint3
 	}
 	List_setU(_loc4_, param1, any_num(0));
 	_loc6_ = 1;
-	_loc7_ = LIST(any_num(param1));
+	_loc7_ = LIST_NUMS((Number)(param1));
 	_loc15_ = false;
 	while ((int64_t)(List_length(AS3_NN(As3List *, _loc7_))) > (int64_t)0) {
 		_loc8_ = _loc7_;

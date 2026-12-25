@@ -39,6 +39,7 @@ const As3Class FilterPlugin_class = {
 	.gvt = &FilterPlugin_gvt,
 	.gcRefs = FilterPlugin_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.greensock.plugins::FilterPlugin",
 };
 
 FilterPlugin *FilterPlugin_new(void)

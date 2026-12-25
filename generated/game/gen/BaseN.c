@@ -11,6 +11,7 @@ const As3Class BaseN_class = {
 	"BaseN", NULL, NULL,
 	.gcRefs = BaseN_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.newgrounds.encoders::BaseN",
 };
 
 BaseN *BaseN_new(const char *param1)

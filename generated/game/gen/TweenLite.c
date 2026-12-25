@@ -93,6 +93,7 @@ const As3Class TweenLite_class = {
 	.gvt = &TweenLite_gvt,
 	.gcRefs = TweenLite_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.greensock::TweenLite",
 };
 
 TweenLite *TweenLite_new(Any param1, Number param2, Any param3)
@@ -143,7 +144,7 @@ void TweenLite_ctor(TweenLite *self, Any param1, Number param2, Any param3)
 	if (!(_loc4_ != NULL)) {
 		Dict_set(TweenLite_masterList, param1, any_obj(LIST(any_obj(self))));
 	} else if (self->_overwrite == 1) {
-		for (_l2 = _loc4_, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_l2 = list_values(_loc4_), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 			if (!list_has_item(_l2, _i2))
 				continue;
 			_loc5_ = AS3_ITEM_TO(TweenLite *, List_get(_l2, _i2), List_getObj(_l2, _i2), &TweenLite_class);
@@ -210,6 +211,8 @@ void TweenLite_updateAll(Event *param1)
 	Number _t1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	_loc2_ = NULL;
 	_loc3_ = any_obj(NULL);
 	_loc4_ = NULL;
@@ -219,7 +222,10 @@ void TweenLite_updateAll(Event *param1)
 	V_TweenCore_renderTime(TweenLite_rootFramesTimeline, (((TweenLite_rootFrame - AS3_NN(SimpleTimeline *, TweenLite_rootFramesTimeline)->cachedStartTime)) * AS3_NN(SimpleTimeline *, TweenLite_rootFramesTimeline)->cachedTimeScale), false, false);
 	if (!(as3_truthy((as3_mod(TweenLite_rootFrame, 60))))) {
 		_loc2_ = TweenLite_masterList;
-		for (_l2 = any_keys(any_obj(_loc2_)), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_o2 = any_obj(_loc2_), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (any_key_gone(_o2, _l2, _i2, _d2)) {
+				continue;
+			}
 			_loc3_ = List_get(_l2, _i2);
 			_loc4_ = ((As3List *)any_to_obj(Dict_get(_loc2_, _loc3_)));
 			_loc5_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
@@ -268,7 +274,8 @@ void TweenLite_killTweensOf(Any param1, bool param2, Any param3)
 
 Number TweenLite_easeOut(Number param1, Number param2, Number param3, Number param4)
 {
-	return (1 - ((param1 = (1 - ((Number)param1 / param4))) * param1));
+	Number _t1;
+	return (1 - (_t1 = (param1 = (1 - ((Number)param1 / param4))), (_t1 * param1)));
 	return NAN;
 }
 
@@ -282,6 +289,8 @@ void TweenLite_init(TweenLite *self)
 	PropTween *_loc6_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	Any _t2;
 	TweenLite *_t3;
 	TweenLite *_t4;
@@ -308,7 +317,10 @@ void TweenLite_init(TweenLite *self)
 	}
 	AS3_STORE_FIELD(PropTween *, self, self->cachedPT1, NULL);
 	AS3_STORE_WB_ANY(self->propTweenLookup, any_obj(Dict_new()));
-	for (_l1 = any_keys(self->vars), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = self->vars, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		if (!((dyn_has_in(AS3_SCOPE_PUBLIC, TweenLite__reservedProps, any_str(_loc1_)) && !((as3_streq(_loc1_, "timeScale") && as3_is(any_to_inst(self->target), &TweenCore_class)))))) {
 			if (dyn_has_in(AS3_SCOPE_PUBLIC, TweenLite_plugins, any_str(_loc1_)) && any_to_bool(dyn_callv_site(&_dx20, &TweenLite_class, ((_loc3_ = as3_newv((((_t2 = dyn_index_in(&TweenLite_class, TweenLite_plugins, any_str(_loc1_))), _t2.tag == ANY_T_CLASS ? any_to_classref(_t2) : NULL)), 0, NULL))), "onInitTween", 3, (Any[]){self->target, dyn_index_in(&TweenLite_class, self->vars, any_str(_loc1_)), any_obj(self)}))) {
@@ -442,6 +454,8 @@ bool TweenLite_killVars(TweenLite *self, Any param1, bool param2)
 	bool _loc5_ = false;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	_loc4_ = NULL;
@@ -449,7 +463,10 @@ bool TweenLite_killVars(TweenLite *self, Any param1, bool param2)
 	if (any_is_null(self->_overwrittenProps)) {
 		AS3_STORE_WB_ANY(self->_overwrittenProps, any_obj(Dict_new()));
 	}
-	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, self->propTweenLookup, any_str(_loc3_))) {
 			_loc4_ = AS3_ANY_TO(PropTween *, dyn_index_in(&TweenLite_class, self->propTweenLookup, any_str(_loc3_)), &PropTween_class);

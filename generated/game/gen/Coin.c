@@ -94,13 +94,13 @@ Coin *Coin_new(void)
 void Coin_ctor(Coin *self)
 {
 	Coin *_t1;
-	AS3_STORE_FIELD(As3List *, self, self->val, LIST(any_num(1), any_num(5), any_num(10)));
+	AS3_STORE_FIELD(As3List *, self, self->val, LIST_NUMS(1, 5, 10));
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	AS3_STORE_FIELD(As3List *, self, self->anim, LIST(any_str("spin1"), any_str("spin5")));
 	FlxSprite_loadGraphic((FlxSprite *)self, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gCoins_)), true, false, 23, 21, false);
 	FlxSprite_setOriginToCorner((FlxSprite *)self);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST(any_num(4), any_num(5), any_num(6), any_num(7), any_num(4)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 1)), LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(8)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 0)), LIST_NUMS(4, 5, 6, 7, 4), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self, any_coerce_str(List_get(self->anim, 1)), LIST_NUMS(8, 9, 10, 11, 8), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self, any_fn(self, (void *)Coin_AnimFix));
 	_t1 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(Coin *, _t1), AS3_NN(Coin *, _t1)->rect, FlxRect_new(0, 0, 0, 0));
 	self->exists = (self->alive = false);

@@ -20,6 +20,7 @@ const As3Class APIConnection_class = {
 	"APIConnection", NULL, (void *(*)(void))APIConnection_new,
 	.gcRefs = APIConnection_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.newgrounds::APIConnection",
 };
 
 APIConnection *APIConnection_new(void)
@@ -67,7 +68,7 @@ void APIConnection_set_hostURL(APIConnection *self, const char *param1)
 const char *APIConnection_get_sandboxType(APIConnection *self)
 {
 	AS3_SELF(self);
-	return Security_sandboxType;
+	return Security_get_sandboxType();
 	return NULL;
 }
 

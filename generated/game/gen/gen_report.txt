@@ -1,113 +1,211 @@
 as2c report
-classes written: 379
+classes written: 421
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 96
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 194
   Accessibility
-  AsyncErrorEvent
   AudioPlaybackMode
+  Avm1Flash
   BitmapDataChannel
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
+  BreakOpportunity
+  CFFHinting
+  CSMSettings
   CapsStyle
-  Context3DCompareMode
-  Context3DTextureFormat
+  Clipboard
+  ClipboardFormats
+  Collator
+  CollatorMode
+  ContentElement
+  Context3DBufferUsage
+  Context3DClearMask
+  Context3DFillMode
+  Context3DRenderMode
   ContextMenu
   ContextMenuBuiltInItems
+  ContextMenuClipboardItems
   ContextMenuEvent
   ContextMenuItem
-  ConvolutionFilter
+  CurrencyFormatter
+  CurrencyParseResult
+  DataEvent
   DatagramSocket
+  DateTimeFormatter
+  DateTimeNameContext
+  DateTimeNameStyle
+  DateTimeStyle
   DefinitionError
+  DeleteObjectSample
+  DigitCase
+  DigitWidth
   DisplacementMapFilter
+  EastAsianJustifier
   ElementFormat
   EvalError
   ExtensionContext
   ExternalInterface
   FileMode
+  FileReferenceList
   FileStream
-  FocusEvent
   FontDescription
   FontLookup
+  FontMetrics
   FontPosture
   FontStyle
   FontType
   FontWeight
+  FullScreenEvent
   GameInput
-  GradientBevelFilter
-  GradientGlowFilter
-  GradientType
-  IllegalOperationError
-  InterpolationMethod
+  GraphicElement
+  GroupElement
+  ISearchableText
+  ISimpleTextSelection
   InvalidSWFError
+  JPEGLoaderContext
   JointStyle
+  JustificationStyle
+  Kerning
+  KeyboardType
+  LastOperationStatus
+  LigatureLevel
+  LineJustification
   LineScaleMode
+  LocaleData
+  LocaleID
   MemoryError
-  MorphShape
+  Microphone
+  MicrophoneEnhancedMode
   MouseCursor
   MouseCursorData
   Multitouch
   MultitouchInputMode
+  NationalDigitsType
   NativeApplication
   NativeProcess
   NativeProcessExitEvent
   NativeProcessStartupInfo
+  NetConnection
+  NetStream
+  NewObjectSample
+  NumberFormatter
+  NumberParseResult
   ObjectEncoding
-  Orientation3D
   PixelSnapping
+  PrintJob
+  PrintJobOptions
+  PrintJobOrientation
   Proxy
   QName
+  RenderingMode
+  Responder
+  Sample
   ScriptTimeoutError
+  SecureSocket
+  SecurityPanel
   ShaderFilter
-  ShaderInput
   ShaderJob
-  ShaderParameter
-  SpreadMethod
+  ShaderPrecision
+  Socket
+  SoundCodec
+  SpaceJustifier
+  StackFrame
   StackOverflowError
   StageDisplayState
   StageOrientation
   StageOrientationEvent
   StageQuality
-  StaticText
-  SwfCharacter
-  SwfChunk
-  SwfClip
-  SwfLive
-  SwfPlace
-  SwfShape
-  SwfTimeline
+  StageVideoEvent
+  StringTools
+  SyncEvent
   SystemIdleMode
+  TabAlignment
+  TabStop
+  TextBaseline
   TextBlock
+  TextColorType
+  TextDisplayMode
   TextElement
   TextFieldAutoSize
   TextFormatAlign
+  TextJustifier
   TextLine
+  TextLineCreationResult
+  TextLineLetters
+  TextLineMirrorRegion
+  TextLineValidity
+  TextRenderer
+  TextRotation
   Timeline_27
   Timeline_28
   Timeline_32
   TouchEvent
   TransformGestureEvent
   TriangleCulling
+  TypographicCase
   URLRequestHeader
   Utils3D
   VerifyError
+  VideoEvent
+  VideoStatus
+  XMLDocument
   XMLNode
+  XMLNodeType
+  XMLSocket
+  pkgfn_casi32
   pkgfn_clearInterval
+  pkgfn_clearSamples
   pkgfn_clearTimeout
+  pkgfn_enterDebugger
+  pkgfn_fscommand
+  pkgfn_getClassByAlias
+  pkgfn_getGetterInvocationCount
+  pkgfn_getInvocationCount
+  pkgfn_getLexicalScopes
+  pkgfn_getMasterString
+  pkgfn_getMemberNames
+  pkgfn_getSampleCount
+  pkgfn_getSamples
+  pkgfn_getSavedThis
+  pkgfn_getSetterInvocationCount
+  pkgfn_getSize
+  pkgfn_isGetterSetter
+  pkgfn_lf32
+  pkgfn_lf64
+  pkgfn_li16
+  pkgfn_li32
+  pkgfn_li8
+  pkgfn_mfence
+  pkgfn_nameAt
+  pkgfn_nextIndex
+  pkgfn_pauseSampling
   pkgfn_registerClassAlias
+  pkgfn_sampleInternalAllocs
   pkgfn_sendToURL
   pkgfn_setInterval
-  pkgfn_setTimeout
+  pkgfn_setSamplerCallback
+  pkgfn_sf32
+  pkgfn_sf64
+  pkgfn_si16
+  pkgfn_si32
+  pkgfn_si8
+  pkgfn_startSampling
+  pkgfn_stopSampling
+  pkgfn_sxi1
+  pkgfn_sxi16
+  pkgfn_sxi8
+  pkgfn_valueAt
+  pkgvar__lists
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 7
   FlxG.as:293: _game._requestedState = new (FlxU.getClass(FlxU.getClassName(_game._state,false)))();
   FlxU.as:345: public static function getClass(param1:String) : Class
   FlxU.as:347: return getDefinitionByName(param1) as Class;
   FlxPreloader.as:203: _loc3_ = Class(getDefinitionByName(this.className));
-  Loader.as:130: return getDefinitionByName(name) as Class;
-  ApplicationDomain.as:25: return getDefinitionByName(name);
-  ApplicationDomain.as:31: return getDefinitionByName(name) != null;
+  Loader.as:145: return getDefinitionByName(name) as Class;
+  ApplicationDomain.as:26: return getDefinitionByName(name);
+  ApplicationDomain.as:32: return getDefinitionByName(name) != null;
 
 classes that crashed the tool: 0
 
@@ -119,5 +217,37 @@ texts by id (port/lang): 7 of 7 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 457
-  A ALT ANY API B BACKSLASH BACKSPACE CAPSLOCK COMMA CONTROL Coins D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR GET HEAD HOME Hit INSERT L LBRACKET LEFT MINUS Medals NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat OFF ONE OPTIONS Options P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT Reset SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB THREE TWO UP UTC Upgrades WonGame X Z ZERO __isRoot _data _encodedData a activate activeDisable actualDispatchEvent ad_status ad_url addEventListener addFilter align allowMalformedURL alpha already_voted alternateURL amount angle apply artist as_version auditSize auditedSize authorId authorName auto autoDispose autoForceGC autoLoad bear bgAlpha bgColor bitmapData blurX blurY bottom brightness bunny c call cancel change changeFactor clear close code color colorTransform colorize command command_id complete connect connected connection container contentType context contrast created current currentLabels data dataField debug delay deny_host description dispatcher dispose distance draft e ease easeParams enabled endian enterFrame error estimatedBytes event exposedVars exposure f fail file fileName file_conditions file_size file_url filename files filters firstDist first_result fitHeight fitWidth float font fox frame g getChildren getClass getLoader getPixels get_contents go grave group group_id group_name group_type h height hidden hideList hideObject highlightAlpha highlightColor httpStatus hue i iconLoaded id id3 image_file_path immediateRender indent index init inner input isGSVars isTV j join keyDown key_conditions keys kill killProps knockout last last_update leading left length loadCustomLink loadMySite loadNewgrounds loadOfficialVersion loadSaveFile loadScores loader loaderInfo loaders log logCustomEvent lookup_keys lookup_ratings m manageOverwrites matrix max maxConnections medal_description medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals message min mode mouseDown mouseMove mouseUp movieName movie_name movie_url movie_version mushroom mute name noCache num_results number numeric_value object onComplete onCompleteListener onCompleteParams onDisable onEnable onInit onInitAllProps onInitListener onInitParams onInitTween onRepeat onRepeatListener onRepeatParams onReverseComplete onReverseCompleteListener onReverseCompleteParams onStart onStartListener onStartParams onUpdate onUpdateListener onUpdateParams open orientToBezier overwrite overwriteProps p page parent paused pit play position postScore prioritize priority progress propName property proxiedEase publisher_id push quality randomize rankText rating_conditions rating_id ratings rawContent readUTFBytes rect relative remove removeEventListener removeTint render repeat repeatDelay request_portal_url requireWithRoot resize reversed right root rotation round roundProps run runBackwards s saturation save save_file_path save_groups save_id score score0 scoreBoard scoreText score_boards scores scriptAccessDenied scroll secret secure seed send sendEvent session_id setContentDisplay setEnabled setListItems setPixels setSelectedItem shadowAlpha shadowColor size skipFailed skipPaused skull slice smoothing solid songName sort_conditions sound soundTransform split start startAt stats status strength string success t tag target text textField textWidth threshold thumb time timeScale timeline tint tintAmount toJSON toXMLString tombstone top totalBear totalDeaths totalDist totalFires totalFox totalMush totalObs totalWolf tracker_id transparent type uncaughtErrorEvents unload unloadAndStop unlockMedal url useFrames useRadians user user_email user_id user_name username usernameText vDist vTime value vars views visible volume votes w watch width wolf writeByte writeBytes writeShort writeUTFBytes writeUnsignedInt x y yoyo z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 508
+  A ALPHANUMERIC_FULL ALPHANUMERIC_HALF ALT ANY API B BACKSLASH BACKSPACE CAPSLOCK CHINESE COMMA CONTROL Coins D DELETE DOWN E EIGHT END ENTER ESCAPE F FIVE FOUR GET HEAD HOME Hit INSERT JAPANESE_HIRAGANA JAPANESE_KATAKANA_FULL JAPANESE_KATAKANA_HALF KOREAN L LBRACKET LEFT M MINUS Medals NINE NUMPADEIGHT NUMPADFIVE NUMPADFOUR NUMPADMINUS NUMPADNINE NUMPADONE NUMPADPERIOD NUMPADPLUS NUMPADSEVEN NUMPADSIX NUMPADSLASH NUMPADTHREE NUMPADTWO NUMPADZERO NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat OFF ONE OPTIONS Options P PAGEDOWN PAGEUP PERIOD PLUS POST PUT QUOTE R RBRACKET RIGHT Reset SEMICOLON SEVEN SHIFT SIX SLASH SPACE T TAB THREE TWO UNKNOWN UP UTC Upgrades V WonGame X Z ZERO __isRoot _data _encodedData a activate activeDisable actualDispatchEvent ad_status ad_url add addEventListener addFilter align allowMalformedURL alpha already_voted alternateURL amount angle apply artist as_version auditSize auditedSize authorId authorName auto autoDispose autoForceGC autoLoad b bear bgAlpha bgColor bitmapData blurX blurY bold bottom brightness bubbles bunny c call cancel cancelable change changeFactor clamp clear close code color colorTransform colorize command command_id complete connect connected connection constructor container contentType context contrast copy created current cut d data dataField debug delay deny_host description dispatcher display dispose distance draft e ease easeParams enabled end endian enterFrame erase error estimatedBytes event eventPhase exposedVars exposure f face fail file fileName file_conditions file_size file_url filename files filter filters firstDist first_result fitHeight fitWidth float font fontFamily fontSize fontStyle fontWeight fox frame full g getChildren getClass getLoader getPixels get_contents go grave group group_id group_name group_type h height hidden hideList hideObject highlightAlpha highlightColor httpStatus hue i iconLoaded id id3 image_file_path immediateRender indent index init inner input interpolationMethod invert isGSVars isTV italic j join keep kerning keyDown key_conditions keys kill killProps knockout last last_update leading left length letterSpacing loadCustomLink loadMySite loadNewgrounds loadOfficialVersion loadSaveFile loadScores loader loaderInfo loaders log logCustomEvent lookup_keys lookup_ratings m manageOverwrites marginLeft marginRight matrix max maxConnections medal_description medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals message min mode mouseDown mouseMove mouseUp movieName movie_name movie_url movie_version mushroom mute name nativePath nearest noCache num_results number numeric_value object onComplete onCompleteListener onCompleteParams onDisable onEnable onInit onInitAllProps onInitListener onInitParams onInitTween onRepeat onRepeatListener onRepeatParams onReverseComplete onReverseCompleteListener onReverseCompleteParams onStart onStartListener onStartParams onUpdate onUpdateListener onUpdateParams one open orientToBezier overwrite overwriteProps p page parent paused picture pit play position postScore prioritize priority progress propName property proxiedEase publisher_id push quality randomize rankText rating_conditions rating_id ratings rawContent readUTFBytes rect relative remove removeEventListener removeTint removed render repeat repeatDelay request_portal_url requireWithRoot resize reversed right root rotation round roundProps run runBackwards s saturation save save_file_path save_groups save_id score score0 scoreBoard scoreText score_boards scores screen scriptAccessDenied scroll secret secure seed send sendEvent session_id setContentDisplay setEnabled setListItems setPixels setSelectedItem shadowAlpha shadowColor size skipFailed skipPaused skull slice smoothing solid songName sort_conditions sound soundTransform space split spreadMethod start startAt stats status strength string subtract success t tag target text textAlign textDecoration textField textIndent textWidth threshold thumb time timeScale timeline tint tintAmount toJSON toXMLString tombstone top totalBear totalDeaths totalDist totalFires totalFox totalMush totalObs totalWolf tracker_id transparent type uncaughtErrorEvents underline unload unloadAndStop unlockMedal url useFrames useRadians user user_email user_id user_name username usernameText vDist vTime value vars views visible volume votes w watch width wolf writeByte writeBytes writeShort writeUTFBytes writeUnsignedInt x y yoyo z
+
+faults on the 3DS (faults.py): 1 will be wrong or slow, 17 to look at
+  SPEED
+    !! script: about 152 thousand steps of the game's own code a frame
+     * new picture: org/flixel/FlxText.as:195  BitmapData, loops 1, ifs 4: a new picture each time: memory, an upload (and 1 more there)
+          ENTER_FRAME > FlxGame.draw > FlxGroup.draw > FlxSprite.draw > FlxText.calcFrame
+     * drawn again: org/flixel/FlxText.as:227  draw, loops 1, ifs 4: an object with all its children drawn into a picture (TextField) (and 1 more there)
+          ENTER_FRAME > FlxGame.draw > FlxGroup.draw > FlxSprite.draw > FlxText.calcFrame
+     * text layout: org/flixel/FlxText.as:101  text, loops 2, ifs 5: texts laid out in a loop
+          ENTER_FRAME > FlxGame.update > FlxG.updatePlugins > MedalHUD.update > FlxText.text
+     * script of: HPBar.as:54  8% of them; looked up by name 56%
+          ENTER_FRAME > FlxGame.step > FlxGame.update > FlxG.updatePlugins > HPBar.update
+     * script of: com/greensock/TweenMax.as:102  7% of them; looked up by name 43%; objects made 33%
+          ENTER_FRAME > Girl.postUpdate > AttackHUD.Hide > TweenMax.allFromTo > TweenMax.allTo
+     * script of: org/flixel/FlxTilemap.as:328  6% of them
+          ENTER_FRAME > FlxGame.draw > FlxGroup.draw > FlxTilemap.draw > FlxTilemap.drawTilemap
+     * script of: Gen.as:93  5% of them; looked up by name 60%
+          ENTER_FRAME > FlxGame.step > FlxGame.update > FlxG.updatePlugins > Gen.update
+     * script of: Girl.as:314  5% of them; looked up by name 43%
+          ENTER_FRAME > FlxGame.update > FlxState.update > FlxGroup.update > Girl.postUpdate
+  WAITING
+     * looks at its own address: com/greensock/loading/core/LoaderCore.as:108  domain: a site lock? port.json "url" is NOT set
+          ENTER_FRAME > LoaderCore.bytesTotal > LoaderMax._calculateProgress > LoaderMax.status > LoaderCore.LoaderCore
+     * looks at its own address: com/greensock/loading/core/LoaderCore.as:114  url: a site lock? port.json "url" is NOT set (and 2 more there)
+          ENTER_FRAME > LoaderCore.bytesTotal > LoaderMax._calculateProgress > LoaderMax.status > LoaderCore.LoaderCore
+  INPUT
+     * keys: no button gives ESCAPE (WatchEntry.as:117), P (EscapeState.as:724), TAB (FlxState.as:17)
+     * mouse: org/flixel/FlxGame.as:564  1 listeners for the wheel: it needs a button
+          ENTER_FRAME > Core.create > FlxGame.create
+  TEXT
+     * small text: org/flixel/FlxGame.as:600  size 8 is 4.6 pixels on the upper screen (3 places)
+          ENTER_FRAME > Core.create > FlxGame.create > FlxGame.createSoundTray

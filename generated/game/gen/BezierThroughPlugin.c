@@ -26,6 +26,7 @@ const As3Class BezierThroughPlugin_class = {
 	.gvt = &BezierThroughPlugin_gvt,
 	.gcRefs = BezierThroughPlugin_gcRefs,
 	.gcRefCount = 11,
+	.qualified = "com.greensock.plugins::BezierThroughPlugin",
 };
 
 BezierThroughPlugin *BezierThroughPlugin_new(void)

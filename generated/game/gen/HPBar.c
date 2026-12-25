@@ -46,7 +46,7 @@ void HPBar_ctor(HPBar *self, Number param1, Number param2, Number param3)
 {
 	uint32_t _loc4_ = 0;
 	FlxSprite *_loc5_ = NULL;
-	AS3_STORE_FIELD(As3List *, self, self->recoverrate, LIST(any_num(0), any_num(((Number)((Number)1 / 30) / 90)), any_num(((Number)((Number)1 / 30) / 60)), any_num(((Number)((Number)1 / 30) / 45)), any_num(((Number)((Number)1 / 30) / 30)), any_num(((Number)((Number)1 / 30) / 15))));
+	AS3_STORE_FIELD(As3List *, self, self->recoverrate, LIST_NUMS(0, ((Number)((Number)1 / 30) / 90), ((Number)((Number)1 / 30) / 60), ((Number)((Number)1 / 30) / 45), ((Number)((Number)1 / 30) / 30), ((Number)((Number)1 / 30) / 15)));
 	_loc4_ = 0;
 	_loc5_ = NULL;
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 4));
@@ -100,7 +100,7 @@ void HPBar_update(HPBar *self)
 		_t1 = self, AS3_NN(HPBar *, _t1)->minhp = FlxU_min(self->minhp, self->hp);
 	}
 	_t2 = self, AS3_NN(HPBar *, _t2)->hp = FlxU_min(self->maxhp, any_to_num(any_add(any_num(self->hp), List_index_in(&HPBar_class, self->recoverrate, List_get(Core_Upgrades, 0)))));
-	if ((!(any_to_bool(List_get(Core_Medals, 8))) && (self->hp == self->maxhp)) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 8)) > self->minhp)) {
+	if ((!(any_to_bool(List_get(Core_Medals, 8))) && (self->hp == self->maxhp)) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 8) > self->minhp)) {
 		(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(8);
 	}
 	_loc1_ = 0;

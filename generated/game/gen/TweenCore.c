@@ -47,6 +47,7 @@ const As3Class TweenCore_class = {
 	.gvt = &TweenCore_gvt,
 	.gcRefs = TweenCore_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.greensock.core::TweenCore",
 };
 
 TweenCore *TweenCore_new(Number param1, Any param2)

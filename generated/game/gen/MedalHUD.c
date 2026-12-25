@@ -92,7 +92,7 @@ void MedalHUD_update(MedalHUD *self)
 		_t1 = self->bkgm, AS3_NN(FlxSprite *, _t1)->x = ((_t2 = self->bkgt, AS3_NN(FlxSprite *, _t2)->x = (AS3_NN(FlxSprite *, self->bkgpre)->x = 350)));
 		self->time_ = 0;
 		self->visible = true;
-		FlxSprite_set_frame((FlxSprite *)self->medal, AS3_UINT(any_to_num(List_get(self->queue, 0))));
+		FlxSprite_set_frame((FlxSprite *)self->medal, AS3_UINT(List_getNum(self->queue, 0)));
 		FlxText_set_text((FlxText *)self->text, any_coerce_str(List_index_in(&MedalHUD_class, (*((Core_inited ? (void)0 : Core_static_init()), &Core_MedNames)), List_get(self->queue, 0))));
 		(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->bkgm), 0.5, any_obj(Dict_of(2, "x", any_num(300), "ease", any_fn(NULL, (void *)Back_easeOut))));
 		(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->bkgt), 0.5, any_obj(Dict_of(3, "delay", any_num(0.3), "x", any_num((293 - FlxText_get_textwidth((FlxText *)self->text))), "ease", any_fn(NULL, (void *)Back_easeOut))));

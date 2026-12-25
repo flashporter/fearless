@@ -72,6 +72,7 @@ const As3Class LoaderCore_class = {
 	.gvt = &LoaderCore_gvt,
 	.gcRefs = LoaderCore_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "com.greensock.loading.core::LoaderCore",
 };
 
 LoaderCore *LoaderCore_new(Any param1)
@@ -100,6 +101,8 @@ void LoaderCore_ctor(LoaderCore *self, Any param1)
 	LoaderMax *_t9;
 	uint32_t _i10;
 	As3List *_l10;
+	Any _o10;
+	uint32_t _d10;
 	_loc2_ = NULL;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
 	AS3_STORE_WB_ANY(self->vars, (!any_is_null(param1) ? param1 : any_obj(Dict_new())));
@@ -125,7 +128,10 @@ void LoaderCore_ctor(LoaderCore *self, Any param1)
 		_t9 = self->_rootLoader, AS3_STORE_FIELD(const char *, AS3_NN(LoaderMax *, _t9), AS3_NN(LoaderMax *, _t9)->name, AS3_CAT("subloaded_swf_", any_to_str(((!any_is_null(dyn_get_site(&_dx17, NULL, dyn_get_site(&_dx16, NULL, self->vars, "requireWithRoot"), "loaderInfo")) ? dyn_get_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, dyn_get_site(&_dx18, NULL, self->vars, "requireWithRoot"), "loaderInfo"), "url") : any_str(as3_num_str(LoaderCore__loaderCount)))))));
 		AS3_NN(LoaderMax *, self->_rootLoader)->skipFailed = false;
 	}
-	for (_l10 = any_keys(LoaderCore__listenerTypes), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+	for (_o10 = LoaderCore__listenerTypes, _d10 = as3_dictDeletes, _l10 = any_keys(_o10), _i10 = 0; _l10 != NULL && _i10 < _l10->length; _i10++) {
+		if (any_key_gone(_o10, _l10, _i10, _d10)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l10, _i10));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str(_loc2_)) && as3_is(any_to_inst(dyn_index_in(NULL, self->vars, any_str(_loc2_))), &As3Closure_class)) {
 			V_EventDispatcher_addEventListener(self, any_coerce_str(dyn_index_in(NULL, LoaderCore__listenerTypes, any_str(_loc2_))), dyn_index_in(NULL, self->vars, any_str(_loc2_)), false, 0, true);
@@ -213,6 +219,8 @@ void LoaderCore__dump(LoaderCore *self, int32_t param1, int32_t param2, bool par
 	Number _t2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	AS3_SELF(self);
 	_loc5_ = NULL;
 	AS3_STORE_WB_ANY(self->_content, any_obj(NULL));
@@ -246,7 +254,10 @@ void LoaderCore__dump(LoaderCore *self, int32_t param1, int32_t param2, bool par
 		if (!param3) {
 			V_EventDispatcher_dispatchEvent(self, Event_new("dispose", false, false));
 		}
-		for (_l3 = any_keys(LoaderCore__listenerTypes), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		for (_o3 = LoaderCore__listenerTypes, _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+			if (any_key_gone(_o3, _l3, _i3, _d3)) {
+				continue;
+			}
 			_loc5_ = any_coerce_str(List_get(_l3, _i3));
 			if (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str(_loc5_)) && as3_is(any_to_inst(dyn_index_in(NULL, self->vars, any_str(_loc5_))), &As3Closure_class)) {
 				V_EventDispatcher_removeEventListener(self, any_coerce_str(dyn_index_in(NULL, LoaderCore__listenerTypes, any_str(_loc5_))), dyn_index_in(NULL, self->vars, any_str(_loc5_)), false);

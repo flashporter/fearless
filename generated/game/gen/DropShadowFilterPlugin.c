@@ -31,6 +31,7 @@ const As3Class DropShadowFilterPlugin_class = {
 	.gvt = &DropShadowFilterPlugin_gvt,
 	.gcRefs = DropShadowFilterPlugin_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.greensock.plugins::DropShadowFilterPlugin",
 };
 
 DropShadowFilterPlugin *DropShadowFilterPlugin_new(void)

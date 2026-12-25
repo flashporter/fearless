@@ -5,16 +5,10 @@ static const char *FlxGame_PauseTxt__IFlexDisplayObject_get_name(void *self);
 static void FlxGame_PauseTxt__IFlexDisplayObject_set_name(void *self, const char *v);
 static bool FlxGame_PauseTxt__IFlexDisplayObject_get_visible(void *self);
 static void FlxGame_PauseTxt__IFlexDisplayObject_set_visible(void *self, bool v);
-static Number FlxGame_PauseTxt__IFlexDisplayObject_get_alpha(void *self);
-static void FlxGame_PauseTxt__IFlexDisplayObject_set_alpha(void *self, Number v);
-static bool FlxGame_PauseTxt__IFlexDisplayObject_get_cacheAsBitmap(void *self);
-static void FlxGame_PauseTxt__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v);
 static Any FlxGame_PauseTxt__IFlexDisplayObject_get_opaqueBackground(void *self);
 static void FlxGame_PauseTxt__IFlexDisplayObject_set_opaqueBackground(void *self, Any v);
 static Rectangle *FlxGame_PauseTxt__IFlexDisplayObject_get_scrollRect(void *self);
 static void FlxGame_PauseTxt__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v);
-static As3List *FlxGame_PauseTxt__IFlexDisplayObject_get_filters(void *self);
-static void FlxGame_PauseTxt__IFlexDisplayObject_set_filters(void *self, As3List *v);
 static const char *FlxGame_PauseTxt__IFlexDisplayObject_get_blendMode(void *self);
 static void FlxGame_PauseTxt__IFlexDisplayObject_set_blendMode(void *self, const char *v);
 static Rectangle *FlxGame_PauseTxt__IFlexDisplayObject_get_scale9Grid(void *self);
@@ -25,14 +19,18 @@ static void FlxGame_PauseTxt__IFlexDisplayObject_set_accessibilityProperties(voi
 static const GameVT FlxGame_PauseTxt_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.DisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.DisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.DisplayObject_get_height = (void *)BitmapAsset_get_height,
@@ -40,12 +38,17 @@ static const GameVT FlxGame_PauseTxt_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -83,20 +86,20 @@ static const GameVT FlxGame_PauseTxt_gvt = {
 	.IFlexDisplayObject_get_mouseY = (void *)DisplayObject_get_mouseY,
 	.IFlexDisplayObject_get_rotation = (void *)BitmapAsset_get_rotation,
 	.IFlexDisplayObject_set_rotation = (void *)BitmapAsset_set_rotation,
-	.IFlexDisplayObject_get_alpha = (void *)FlxGame_PauseTxt__IFlexDisplayObject_get_alpha,
-	.IFlexDisplayObject_set_alpha = (void *)FlxGame_PauseTxt__IFlexDisplayObject_set_alpha,
+	.IFlexDisplayObject_get_alpha = (void *)DisplayObject_get_alpha,
+	.IFlexDisplayObject_set_alpha = (void *)DisplayObject_set_alpha,
 	.IFlexDisplayObject_get_width = (void *)BitmapAsset_get_width,
 	.IFlexDisplayObject_set_width = (void *)BitmapAsset_set_width,
 	.IFlexDisplayObject_get_height = (void *)BitmapAsset_get_height,
 	.IFlexDisplayObject_set_height = (void *)BitmapAsset_set_height,
-	.IFlexDisplayObject_get_cacheAsBitmap = (void *)FlxGame_PauseTxt__IFlexDisplayObject_get_cacheAsBitmap,
-	.IFlexDisplayObject_set_cacheAsBitmap = (void *)FlxGame_PauseTxt__IFlexDisplayObject_set_cacheAsBitmap,
+	.IFlexDisplayObject_get_cacheAsBitmap = (void *)DisplayObject_get_cacheAsBitmap,
+	.IFlexDisplayObject_set_cacheAsBitmap = (void *)DisplayObject_set_cacheAsBitmap,
 	.IFlexDisplayObject_get_opaqueBackground = (void *)FlxGame_PauseTxt__IFlexDisplayObject_get_opaqueBackground,
 	.IFlexDisplayObject_set_opaqueBackground = (void *)FlxGame_PauseTxt__IFlexDisplayObject_set_opaqueBackground,
 	.IFlexDisplayObject_get_scrollRect = (void *)FlxGame_PauseTxt__IFlexDisplayObject_get_scrollRect,
 	.IFlexDisplayObject_set_scrollRect = (void *)FlxGame_PauseTxt__IFlexDisplayObject_set_scrollRect,
-	.IFlexDisplayObject_get_filters = (void *)FlxGame_PauseTxt__IFlexDisplayObject_get_filters,
-	.IFlexDisplayObject_set_filters = (void *)FlxGame_PauseTxt__IFlexDisplayObject_set_filters,
+	.IFlexDisplayObject_get_filters = (void *)DisplayObject_get_filters,
+	.IFlexDisplayObject_set_filters = (void *)DisplayObject_set_filters,
 	.IFlexDisplayObject_get_blendMode = (void *)FlxGame_PauseTxt__IFlexDisplayObject_get_blendMode,
 	.IFlexDisplayObject_set_blendMode = (void *)FlxGame_PauseTxt__IFlexDisplayObject_set_blendMode,
 	.IFlexDisplayObject_get_transform = (void *)DisplayObject_get_transform,
@@ -129,16 +132,20 @@ static const As3GcRef FlxGame_PauseTxt_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _parent), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, loadedBy), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, blendMode), 0},
-	{(uint16_t)offsetof(FlxGame_PauseTxt, filters), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, ownFilters), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, scrollRect), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _clipBd), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _filterBd), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _ct), 0},
-	{(uint16_t)offsetof(FlxGame_PauseTxt, bitmapData), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, _hitBox), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, holder), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, _bitmapData), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, pixelSnapping), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, layoutFeaturesClass), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, layoutFeatures), 0},
@@ -148,7 +155,8 @@ const As3Class FlxGame_PauseTxt_class = {
 	"FlxGame_PauseTxt", &BitmapAsset_class, (void *(*)(void))FlxGame_PauseTxt_new,
 	.gvt = &FlxGame_PauseTxt_gvt,
 	.gcRefs = FlxGame_PauseTxt_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 26,
+	.qualified = "org.flixel::FlxGame_PauseTxt",
 };
 
 FlxGame_PauseTxt *FlxGame_PauseTxt_new(void)
@@ -169,7 +177,7 @@ FlxGame_PauseTxt *FlxGame_PauseTxt_new(void)
 void FlxGame_PauseTxt_ctor(FlxGame_PauseTxt *self)
 {
 	SUPER(BitmapAsset_ctor((BitmapAsset *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/15.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/15.png"));
 }
 
 bool FlxGame_PauseTxt_inited;
@@ -197,22 +205,6 @@ static void FlxGame_PauseTxt__IFlexDisplayObject_set_visible(void *self, bool v)
 {
 	((DisplayObject *)self)->visible = v;
 }
-static Number FlxGame_PauseTxt__IFlexDisplayObject_get_alpha(void *self)
-{
-	return ((DisplayObject *)self)->alpha;
-}
-static void FlxGame_PauseTxt__IFlexDisplayObject_set_alpha(void *self, Number v)
-{
-	((DisplayObject *)self)->alpha = v;
-}
-static bool FlxGame_PauseTxt__IFlexDisplayObject_get_cacheAsBitmap(void *self)
-{
-	return ((DisplayObject *)self)->cacheAsBitmap;
-}
-static void FlxGame_PauseTxt__IFlexDisplayObject_set_cacheAsBitmap(void *self, bool v)
-{
-	((DisplayObject *)self)->cacheAsBitmap = v;
-}
 static Any FlxGame_PauseTxt__IFlexDisplayObject_get_opaqueBackground(void *self)
 {
 	return ((DisplayObject *)self)->opaqueBackground;
@@ -228,14 +220,6 @@ static Rectangle *FlxGame_PauseTxt__IFlexDisplayObject_get_scrollRect(void *self
 static void FlxGame_PauseTxt__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
 	AS3_STORE_WB(Rectangle *, ((DisplayObject *)self)->scrollRect, v);
-}
-static As3List *FlxGame_PauseTxt__IFlexDisplayObject_get_filters(void *self)
-{
-	return ((DisplayObject *)self)->filters;
-}
-static void FlxGame_PauseTxt__IFlexDisplayObject_set_filters(void *self, As3List *v)
-{
-	AS3_STORE_WB(As3List *, ((DisplayObject *)self)->filters, v);
 }
 static const char *FlxGame_PauseTxt__IFlexDisplayObject_get_blendMode(void *self)
 {

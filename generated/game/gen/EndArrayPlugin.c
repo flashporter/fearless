@@ -24,6 +24,7 @@ const As3Class EndArrayPlugin_class = {
 	.gvt = &EndArrayPlugin_gvt,
 	.gcRefs = EndArrayPlugin_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.greensock.plugins::EndArrayPlugin",
 };
 
 EndArrayPlugin *EndArrayPlugin_new(void)

@@ -32,28 +32,38 @@ Any ContentDisplay__transformProps = {.tag = ANY_T_NULL};
 
 static const GameVT ContentDisplay_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
 	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -80,21 +90,29 @@ static const As3GcRef ContentDisplay_gcRefs[] = {
 	{(uint16_t)offsetof(ContentDisplay, _parent), 0},
 	{(uint16_t)offsetof(ContentDisplay, loadedBy), 0},
 	{(uint16_t)offsetof(ContentDisplay, blendMode), 0},
-	{(uint16_t)offsetof(ContentDisplay, filters), 0},
+	{(uint16_t)offsetof(ContentDisplay, ownFilters), 0},
 	{(uint16_t)offsetof(ContentDisplay, scrollRect), 0},
 	{(uint16_t)offsetof(ContentDisplay, opaqueBackground), 1},
 	{(uint16_t)offsetof(ContentDisplay, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ContentDisplay, scale9Grid), 0},
 	{(uint16_t)offsetof(ContentDisplay, _clipBd), 0},
 	{(uint16_t)offsetof(ContentDisplay, _filterBd), 0},
+	{(uint16_t)offsetof(ContentDisplay, _filterSrcBd), 0},
+	{(uint16_t)offsetof(ContentDisplay, _filterLocBd), 0},
 	{(uint16_t)offsetof(ContentDisplay, _cacheBd), 0},
 	{(uint16_t)offsetof(ContentDisplay, _ct), 0},
+	{(uint16_t)offsetof(ContentDisplay, _hitBox), 0},
+	{(uint16_t)offsetof(ContentDisplay, holder), 0},
 	{(uint16_t)offsetof(ContentDisplay, focusRect), 1},
 	{(uint16_t)offsetof(ContentDisplay, contextMenu), 1},
+	{(uint16_t)offsetof(ContentDisplay, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(ContentDisplay, _children), 0},
+	{(uint16_t)offsetof(ContentDisplay, _outline), 0},
+	{(uint16_t)offsetof(ContentDisplay, _still), 0},
 	{(uint16_t)offsetof(ContentDisplay, hitArea), 0},
-	{(uint16_t)offsetof(ContentDisplay, soundTransform), 1},
+	{(uint16_t)offsetof(ContentDisplay, _soundTransform), 0},
 	{(uint16_t)offsetof(ContentDisplay, _graphics), 0},
+	{(uint16_t)offsetof(ContentDisplay, _dropTarget), 0},
 	{(uint16_t)offsetof(ContentDisplay, _loader), 0},
 	{(uint16_t)offsetof(ContentDisplay, _rawContent), 0},
 	{(uint16_t)offsetof(ContentDisplay, _scaleMode), 0},
@@ -109,7 +127,8 @@ const As3Class ContentDisplay_class = {
 	"ContentDisplay", &Sprite_class, NULL,
 	.gvt = &ContentDisplay_gvt,
 	.gcRefs = ContentDisplay_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 40,
+	.qualified = "com.greensock.loading.display::ContentDisplay",
 };
 
 ContentDisplay *ContentDisplay_new(LoaderItem *param1)
@@ -256,22 +275,22 @@ void ContentDisplay__update(ContentDisplay *self)
 				_t4 = (DisplayObject *)self->_cropContainer, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t4, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, _loc3_));
 				DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_cropContainer, _loc3_);
 			}
-			AS3_NN(Sprite *, self->_cropContainer)->x = _loc1_;
-			AS3_NN(Sprite *, self->_cropContainer)->y = _loc2_;
+			as3_shown_num(&AS3_NN(Sprite *, self->_cropContainer)->x, offsetof(Sprite, x), _loc1_);
+			as3_shown_num(&AS3_NN(Sprite *, self->_cropContainer)->y, offsetof(Sprite, y), _loc2_);
 			_t5 = self->_cropContainer, AS3_STORE_FIELD(Rectangle *, AS3_NN(Sprite *, _t5), AS3_NN(Sprite *, _t5)->scrollRect, Rectangle_alloc(0, 0, self->_fitWidth, self->_fitHeight));
-			AS3_NN(DisplayObject *, _loc3_)->x = _loc10_;
-			AS3_NN(DisplayObject *, _loc3_)->y = _loc11_;
+			as3_shown_num(&AS3_NN(DisplayObject *, _loc3_)->x, offsetof(DisplayObject, x), _loc10_);
+			as3_shown_num(&AS3_NN(DisplayObject *, _loc3_)->y, offsetof(DisplayObject, y), _loc11_);
 		} else {
 			if (self->_cropContainer != NULL) {
 				_t6 = _loc3_, DisplayObjectContainer_addChildAt((DisplayObjectContainer *)self, _t6, DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self, (DisplayObject *)self->_cropContainer));
 				AS3_STORE_FIELD(Sprite *, self, self->_cropContainer, NULL);
 			}
-			AS3_NN(DisplayObject *, _loc3_)->x = (_loc1_ + _loc10_);
-			AS3_NN(DisplayObject *, _loc3_)->y = (_loc2_ + _loc11_);
+			as3_shown_num(&AS3_NN(DisplayObject *, _loc3_)->x, offsetof(DisplayObject, x), (_loc1_ + _loc10_));
+			as3_shown_num(&AS3_NN(DisplayObject *, _loc3_)->y, offsetof(DisplayObject, y), (_loc2_ + _loc11_));
 		}
 	} else {
-		AS3_NN(DisplayObject *, _loc3_)->x = (self->_centerRegistration ? ((Number)_loc6_ / (-2)) : 0);
-		AS3_NN(DisplayObject *, _loc3_)->y = (self->_centerRegistration ? ((Number)_loc7_ / (-2)) : 0);
+		as3_shown_num(&AS3_NN(DisplayObject *, _loc3_)->x, offsetof(DisplayObject, x), (self->_centerRegistration ? ((Number)_loc6_ / (-2)) : 0));
+		as3_shown_num(&AS3_NN(DisplayObject *, _loc3_)->y, offsetof(DisplayObject, y), (self->_centerRegistration ? ((Number)_loc7_ / (-2)) : 0));
 	}
 }
 
@@ -315,7 +334,7 @@ void ContentDisplay_set_scaleMode(ContentDisplay *self, const char *param1)
 	DisplayObject *_t1;
 	AS3_SELF(self);
 	if (self->_rawContent != NULL) {
-		_t1 = self->_rawContent, AS3_NN(DisplayObject *, _t1)->scaleX = (AS3_NN(DisplayObject *, self->_rawContent)->scaleY = 1);
+		_t1 = self->_rawContent, as3_shown_num(&AS3_NN(DisplayObject *, _t1)->scaleX, offsetof(DisplayObject, scaleX), (as3_shown_num(&AS3_NN(DisplayObject *, self->_rawContent)->scaleY, offsetof(DisplayObject, scaleY), 1)));
 	}
 	AS3_STORE_FIELD(const char *, self, self->_scaleMode, param1);
 	ContentDisplay__update((ContentDisplay *)self);
@@ -449,6 +468,8 @@ void ContentDisplay_set_loader(ContentDisplay *self, LoaderItem *param1)
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	const char *_t2;
 	Any _t3;
 	ContentDisplay *_t4;
@@ -468,7 +489,10 @@ void ContentDisplay_set_loader(ContentDisplay *self, LoaderItem *param1)
 		as3_throw(any_obj(Error_new("Incompatible loader used for a ContentDisplay", 0)));
 	}
 	AS3_STORE_FIELD(const char *, self, self->name, AS3_NN(LoaderItem *, self->_loader)->name);
-	for (_l1 = any_keys(ContentDisplay__transformProps), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = ContentDisplay__transformProps, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		if (dyn_has_in(AS3_SCOPE_PUBLIC, AS3_NN(LoaderItem *, self->_loader)->vars, any_str(_loc3_))) {
 			_loc2_ = any_typeof(dyn_index_in(NULL, ContentDisplay__transformProps, any_str(_loc3_)));

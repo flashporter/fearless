@@ -5,6 +5,7 @@ const As3Class ArrayTweenInfo_class = {
 	"ArrayTweenInfo", NULL, NULL,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.greensock.plugins::ArrayTweenInfo",
 };
 
 ArrayTweenInfo *ArrayTweenInfo_new(uint32_t param1, Number param2, Number param3)

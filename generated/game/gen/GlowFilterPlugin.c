@@ -31,6 +31,7 @@ const As3Class GlowFilterPlugin_class = {
 	.gvt = &GlowFilterPlugin_gvt,
 	.gcRefs = GlowFilterPlugin_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.greensock.plugins::GlowFilterPlugin",
 };
 
 GlowFilterPlugin *GlowFilterPlugin_new(void)

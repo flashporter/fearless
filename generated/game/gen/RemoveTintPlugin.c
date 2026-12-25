@@ -23,6 +23,7 @@ const As3Class RemoveTintPlugin_class = {
 	.gvt = &RemoveTintPlugin_gvt,
 	.gcRefs = RemoveTintPlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::RemoveTintPlugin",
 };
 
 RemoveTintPlugin *RemoveTintPlugin_new(void)

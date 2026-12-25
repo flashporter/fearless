@@ -25,6 +25,7 @@ const As3Class FlxGame_SndBeep_class = {
 	.gvt = &FlxGame_SndBeep_gvt,
 	.gcRefs = FlxGame_SndBeep_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "org.flixel::FlxGame_SndBeep",
 };
 
 FlxGame_SndBeep *FlxGame_SndBeep_new(void)

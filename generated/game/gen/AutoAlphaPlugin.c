@@ -27,6 +27,7 @@ const As3Class AutoAlphaPlugin_class = {
 	.gvt = &AutoAlphaPlugin_gvt,
 	.gcRefs = AutoAlphaPlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::AutoAlphaPlugin",
 };
 
 AutoAlphaPlugin *AutoAlphaPlugin_new(void)

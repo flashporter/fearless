@@ -8,6 +8,7 @@ const char *TextEvent_TEXT_INPUT = "textInput";
 
 static const GameVT TextEvent_gvt = {
 	.Event_clone = (void *)TextEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)TextEvent__Event_get_target,
 };
 static const As3GcRef TextEvent_gcRefs[] = {
@@ -21,6 +22,7 @@ const As3Class TextEvent_class = {
 	.gvt = &TextEvent_gvt,
 	.gcRefs = TextEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.events::TextEvent",
 };
 
 TextEvent *TextEvent_new(const char *type, bool bubbles, bool cancelable, const char *text)

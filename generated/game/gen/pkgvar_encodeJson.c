@@ -7,6 +7,7 @@ const As3Class pkgvar_encodeJson_class = {
 	"pkgvar_encodeJson", NULL, (void *(*)(void))pkgvar_encodeJson_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds.encoders.json::pkgvar_encodeJson",
 };
 
 pkgvar_encodeJson *pkgvar_encodeJson_new(void)

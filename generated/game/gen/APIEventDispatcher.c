@@ -30,6 +30,7 @@ const As3Class APIEventDispatcher_class = {
 	.gvt = &APIEventDispatcher_gvt,
 	.gcRefs = APIEventDispatcher_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.newgrounds::APIEventDispatcher",
 };
 
 APIEventDispatcher *APIEventDispatcher_new(void)

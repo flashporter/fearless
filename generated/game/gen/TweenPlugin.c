@@ -26,6 +26,7 @@ const As3Class TweenPlugin_class = {
 	.gvt = &TweenPlugin_gvt,
 	.gcRefs = TweenPlugin_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "com.greensock.plugins::TweenPlugin",
 };
 
 TweenPlugin *TweenPlugin_new(void)

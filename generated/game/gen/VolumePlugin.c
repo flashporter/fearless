@@ -27,6 +27,7 @@ const As3Class VolumePlugin_class = {
 	.gvt = &VolumePlugin_gvt,
 	.gcRefs = VolumePlugin_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.greensock.plugins::VolumePlugin",
 };
 
 VolumePlugin *VolumePlugin_new(void)

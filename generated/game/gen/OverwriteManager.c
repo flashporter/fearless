@@ -15,6 +15,7 @@ const As3Class OverwriteManager_class = {
 	"OverwriteManager", NULL, (void *(*)(void))OverwriteManager_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.greensock::OverwriteManager",
 };
 
 OverwriteManager *OverwriteManager_new(void)

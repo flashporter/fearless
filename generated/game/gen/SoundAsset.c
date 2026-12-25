@@ -27,6 +27,7 @@ const As3Class SoundAsset_class = {
 	.gvt = &SoundAsset_gvt,
 	.gcRefs = SoundAsset_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "mx.core::SoundAsset",
 };
 
 SoundAsset *SoundAsset_new(void)

@@ -10,6 +10,7 @@ const As3Class FlxPath_class = {
 	"FlxPath", NULL, NULL,
 	.gcRefs = FlxPath_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "org.flixel::FlxPath",
 };
 
 FlxPath *FlxPath_new(As3List *param1)

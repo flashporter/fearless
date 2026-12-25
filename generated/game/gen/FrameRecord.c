@@ -14,6 +14,7 @@ const As3Class FrameRecord_class = {
 	"FrameRecord", NULL, (void *(*)(void))FrameRecord_new,
 	.gcRefs = FrameRecord_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "org.flixel.system.replay::FrameRecord",
 };
 
 FrameRecord *FrameRecord_new(void)

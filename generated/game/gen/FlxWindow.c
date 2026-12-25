@@ -13,30 +13,40 @@ static Number FlxWindow__DisplayObject_get_scaleZ(void *self);
 
 static const GameVT FlxWindow_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
 	.FlxWindow_destroy = (void *)FlxWindow_destroy,
 	.FlxWindow_updateSize = (void *)FlxWindow_updateSize,
-	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
 	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -63,21 +73,29 @@ static const As3GcRef FlxWindow_gcRefs[] = {
 	{(uint16_t)offsetof(FlxWindow, _parent), 0},
 	{(uint16_t)offsetof(FlxWindow, loadedBy), 0},
 	{(uint16_t)offsetof(FlxWindow, blendMode), 0},
-	{(uint16_t)offsetof(FlxWindow, filters), 0},
+	{(uint16_t)offsetof(FlxWindow, ownFilters), 0},
 	{(uint16_t)offsetof(FlxWindow, scrollRect), 0},
 	{(uint16_t)offsetof(FlxWindow, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxWindow, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxWindow, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxWindow, _clipBd), 0},
 	{(uint16_t)offsetof(FlxWindow, _filterBd), 0},
+	{(uint16_t)offsetof(FlxWindow, _filterSrcBd), 0},
+	{(uint16_t)offsetof(FlxWindow, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxWindow, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxWindow, _ct), 0},
+	{(uint16_t)offsetof(FlxWindow, _hitBox), 0},
+	{(uint16_t)offsetof(FlxWindow, holder), 0},
 	{(uint16_t)offsetof(FlxWindow, focusRect), 1},
 	{(uint16_t)offsetof(FlxWindow, contextMenu), 1},
+	{(uint16_t)offsetof(FlxWindow, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(FlxWindow, _children), 0},
+	{(uint16_t)offsetof(FlxWindow, _outline), 0},
+	{(uint16_t)offsetof(FlxWindow, _still), 0},
 	{(uint16_t)offsetof(FlxWindow, hitArea), 0},
-	{(uint16_t)offsetof(FlxWindow, soundTransform), 1},
+	{(uint16_t)offsetof(FlxWindow, _soundTransform), 0},
 	{(uint16_t)offsetof(FlxWindow, _graphics), 0},
+	{(uint16_t)offsetof(FlxWindow, _dropTarget), 0},
 	{(uint16_t)offsetof(FlxWindow, ImgHandle), 0},
 	{(uint16_t)offsetof(FlxWindow, minSize), 0},
 	{(uint16_t)offsetof(FlxWindow, maxSize), 0},
@@ -93,7 +111,8 @@ const As3Class FlxWindow_class = {
 	"FlxWindow", &Sprite_class, NULL,
 	.gvt = &FlxWindow_gvt,
 	.gcRefs = FlxWindow_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 41,
+	.qualified = "org.flixel.system::FlxWindow",
 };
 
 FlxWindow *FlxWindow_new(const char *param1, Number param2, Number param3, bool param4, Rectangle *param5, uint32_t param6, uint32_t param7)
@@ -140,12 +159,12 @@ void FlxWindow_ctor(FlxWindow *self, const char *param1, Number param2, Number p
 	_t5 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxWindow *, _t5), AS3_NN(FlxWindow *, _t5)->_shadow, Bitmap_new(BitmapData_new(1, 2, true, 4278190080u), "auto", false));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_shadow);
 	_t6 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxWindow *, _t6), AS3_NN(FlxWindow *, _t6)->_background, Bitmap_new(BitmapData_new(1, 1, true, param6), "auto", false));
-	AS3_NN(Bitmap *, self->_background)->y = 15;
+	as3_shown_num(&AS3_NN(Bitmap *, self->_background)->y, offsetof(Bitmap, y), 15);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_background);
 	_t7 = self, AS3_STORE_FIELD(Bitmap *, AS3_NN(FlxWindow *, _t7), AS3_NN(FlxWindow *, _t7)->_header, Bitmap_new(BitmapData_new(1, 15, true, param7), "auto", false));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_header);
 	_t8 = self, AS3_STORE_FIELD(TextField *, AS3_NN(FlxWindow *, _t8), AS3_NN(FlxWindow *, _t8)->_title, TextField_new());
-	AS3_NN(TextField *, self->_title)->x = 2;
+	as3_shown_num(&AS3_NN(TextField *, self->_title)->x, offsetof(TextField, x), 2);
 	V_DisplayObject_set_height(self->_title, 16);
 	AS3_NN(TextField *, self->_title)->selectable = false;
 	TextField_set_multiline(self->_title, false);
@@ -195,8 +214,8 @@ void FlxWindow_resize(FlxWindow *self, Number param1, Number param2)
 void FlxWindow_reposition(FlxWindow *self, Number param1, Number param2)
 {
 	AS3_SELF(self);
-	self->x = param1;
-	self->y = param2;
+	as3_shown_num(&self->x, offsetof(FlxWindow, x), param1);
+	as3_shown_num(&self->y, offsetof(FlxWindow, y), param2);
 	FlxWindow_bound((FlxWindow *)self);
 }
 
@@ -258,8 +277,8 @@ void FlxWindow_bound(FlxWindow *self)
 {
 	AS3_SELF(self);
 	if (self->_bounds != NULL) {
-		self->x = FlxU_bound(self->x, Rectangle_get_left(self->_bounds), (Rectangle_get_right(self->_bounds) - self->_width));
-		self->y = FlxU_bound(self->y, Rectangle_get_top(self->_bounds), (Rectangle_get_bottom(self->_bounds) - self->_height));
+		as3_shown_num(&self->x, offsetof(FlxWindow, x), FlxU_bound(self->x, Rectangle_get_left(self->_bounds), (Rectangle_get_right(self->_bounds) - self->_width)));
+		as3_shown_num(&self->y, offsetof(FlxWindow, y), FlxU_bound(self->y, Rectangle_get_top(self->_bounds), (Rectangle_get_bottom(self->_bounds) - self->_height)));
 	}
 }
 
@@ -272,15 +291,15 @@ void FlxWindow_updateSize(FlxWindow *self)
 	AS3_SELF(self);
 	_t1 = self, (_t2 = FlxU_bound((Number)(self->_width), self->minSize->x, self->maxSize->x), AS3_NN(FlxWindow *, _t1)->_width = AS3_UINT(_t2), _t2);
 	_t3 = self, (_t4 = FlxU_bound((Number)(self->_height), self->minSize->y, self->maxSize->y), AS3_NN(FlxWindow *, _t3)->_height = AS3_UINT(_t4), _t4);
-	AS3_NN(Bitmap *, self->_header)->scaleX = (Number)(self->_width);
-	AS3_NN(Bitmap *, self->_background)->scaleX = (Number)(self->_width);
-	AS3_NN(Bitmap *, self->_background)->scaleY = (Number)(((int64_t)self->_height - 15));
-	AS3_NN(Bitmap *, self->_shadow)->scaleX = (Number)(self->_width);
-	AS3_NN(Bitmap *, self->_shadow)->y = (Number)(self->_height);
+	as3_shown_num(&AS3_NN(Bitmap *, self->_header)->scaleX, offsetof(Bitmap, scaleX), (Number)(self->_width));
+	as3_shown_num(&AS3_NN(Bitmap *, self->_background)->scaleX, offsetof(Bitmap, scaleX), (Number)(self->_width));
+	as3_shown_num(&AS3_NN(Bitmap *, self->_background)->scaleY, offsetof(Bitmap, scaleY), (Number)(((int64_t)self->_height - 15)));
+	as3_shown_num(&AS3_NN(Bitmap *, self->_shadow)->scaleX, offsetof(Bitmap, scaleX), (Number)(self->_width));
+	as3_shown_num(&AS3_NN(Bitmap *, self->_shadow)->y, offsetof(Bitmap, y), (Number)(self->_height));
 	V_DisplayObject_set_width(self->_title, (Number)(((int64_t)self->_width - 4)));
 	if (self->_resizable) {
-		AS3_NN(Bitmap *, self->_handle)->x = (self->_width - V_DisplayObject_get_width(self->_handle));
-		AS3_NN(Bitmap *, self->_handle)->y = (self->_height - V_DisplayObject_get_height(self->_handle));
+		as3_shown_num(&AS3_NN(Bitmap *, self->_handle)->x, offsetof(Bitmap, x), (self->_width - V_DisplayObject_get_width(self->_handle)));
+		as3_shown_num(&AS3_NN(Bitmap *, self->_handle)->y, offsetof(Bitmap, y), (self->_height - V_DisplayObject_get_height(self->_handle)));
 	}
 }
 
@@ -288,11 +307,11 @@ void FlxWindow_updateGUI(FlxWindow *self)
 {
 	AS3_SELF(self);
 	if (self->_overHeader || self->_overHandle) {
-		if (AS3_NN(TextField *, self->_title)->alpha != 1) {
-			AS3_NN(TextField *, self->_title)->alpha = 1;
+		if (DisplayObject_get_alpha((DisplayObject *)self->_title) != 1) {
+			DisplayObject_set_alpha((DisplayObject *)self->_title, 1);
 		}
-	} else if (AS3_NN(TextField *, self->_title)->alpha != 0.65) {
-		AS3_NN(TextField *, self->_title)->alpha = 0.65;
+	} else if (DisplayObject_get_alpha((DisplayObject *)self->_title) != 0.65) {
+		DisplayObject_set_alpha((DisplayObject *)self->_title, 0.65);
 	}
 }
 

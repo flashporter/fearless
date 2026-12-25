@@ -69,18 +69,18 @@ void Girl_ctor(Girl *self)
 	Girl *_t6;
 	Girl *_t7;
 	Girl *_t8;
-	AS3_STORE_FIELD(As3List *, self, self->hurtspd, LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(1), any_num(2), any_num(2), any_num(2), any_num(2), any_num(3), any_num(3), any_num(4)));
+	AS3_STORE_FIELD(As3List *, self, self->hurtspd, LIST_NUMS(0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 5));
 	Core_girl = self;
 	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Girl *, _t1), AS3_NN(Girl *, _t1)->girl, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirl_)), true, false, 54, 72, false));
 	FlxSprite_setOriginToCorner((FlxSprite *)self->girl);
-	FlxSprite_addAnimation((FlxSprite *)self->girl, "run", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self->girl, "jump", LIST(any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17), any_num(18), any_num(19), any_num(20), any_num(21), any_num(22)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self->girl, "land", LIST(any_num(23)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self->girl, "trip", LIST(any_num(24), any_num(25)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self->girl, "tripair", LIST(any_num(30), any_num(31)), 15, false);
-	FlxSprite_addAnimation((FlxSprite *)self->girl, "dizzy", LIST(any_num(26), any_num(27), any_num(28), any_num(29)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self->girl, "attack", LIST(any_num(36), any_num(37), any_num(38), any_num(39), any_num(40), any_num(41), any_num(42)), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "run", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "jump", LIST_NUMS(12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "land", LIST_NUMS(23), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "trip", LIST_NUMS(24, 25), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "tripair", LIST_NUMS(30, 31), 15, false);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "dizzy", LIST_NUMS(26, 27, 28, 29), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->girl, "attack", LIST_NUMS(36, 37, 38, 39, 40, 41, 42), 15, false);
 	FlxSprite_addAnimationCallback((FlxSprite *)self->girl, any_fn(self, (void *)Girl_AnimFix));
 	_t2 = self, AS3_STORE_FIELD(FlxRect *, AS3_NN(Girl *, _t2), AS3_NN(Girl *, _t2)->rect, FlxRect_new(0, 0, 10, 37));
 	_t3 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Girl *, _t3), AS3_NN(Girl *, _t3)->ears, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gGirlEars_)), true, false, 54, 72, false));
@@ -91,11 +91,11 @@ void Girl_ctor(Girl *self)
 	FlxSprite_setOriginToCorner((FlxSprite *)self->fight);
 	AS3_NN(FlxSprite *, self->fight)->visible = false;
 	_t6 = self, AS3_STORE_FIELD(AttackHUD *, AS3_NN(Girl *, _t6), AS3_NN(Girl *, _t6)->atkhud, AttackHUD_new());
-	_t7 = self, AS3_STORE_FIELD(HPBar *, AS3_NN(Girl *, _t7), AS3_NN(Girl *, _t7)->hpbar, HPBar_new(20, 10, (1.5 + (0.5 * any_to_num(List_get(Core_Upgrades, 1))))));
+	_t7 = self, AS3_STORE_FIELD(HPBar *, AS3_NN(Girl *, _t7), AS3_NN(Girl *, _t7)->hpbar, HPBar_new(20, 10, (1.5 + (0.5 * List_getNum(Core_Upgrades, 1)))));
 	_t8 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(Girl *, _t8), AS3_NN(Girl *, _t8)->death, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gDeath_)), true, false, 101, 110, false));
-	FlxSprite_addAnimation((FlxSprite *)self->death, "run", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7)), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self->death, "run", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7), 15, true);
 	FlxSprite_addAnimation((FlxSprite *)self->death, "kill", List_ofNums(_table2, 54), 30, false);
-	FlxSprite_addAnimation((FlxSprite *)self->death, "raise", LIST(any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15), any_num(16), any_num(17)), 5, false);
+	FlxSprite_addAnimation((FlxSprite *)self->death, "raise", LIST_NUMS(8, 9, 10, 11, 12, 13, 14, 15, 16, 17), 5, false);
 	FlxSprite_addAnimation((FlxSprite *)self->death, "win", List_ofNums(_table3, 33), 15, false);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->girl);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->fight);
@@ -136,7 +136,7 @@ void Girl_Reset(Girl *self)
 	_t1 = self->girl, AS3_NN(FlxSprite *, _t1)->x = ((_t2 = self->ears, AS3_NN(FlxSprite *, _t2)->x = (AS3_NN(FlxSprite *, self->sword)->x = self->sx)));
 	_t3 = self->girl, AS3_NN(FlxSprite *, _t3)->y = ((_t4 = self->ears, AS3_NN(FlxSprite *, _t4)->y = (AS3_NN(FlxSprite *, self->sword)->y = self->sy)));
 	AS3_NN(FlxSprite *, self->girl)->visible = true;
-	AS3_NN(FlxSprite *, self->ears)->visible = (any_to_num(List_get(Core_Upgrades, 4)) >= 1);
+	AS3_NN(FlxSprite *, self->ears)->visible = (List_getNum(Core_Upgrades, 4) >= 1);
 	AS3_NN(FlxSprite *, self->sword)->visible = true;
 	FlxSprite_set_tint(self->sword, 0);
 	FlxSprite_play((FlxSprite *)self->girl, "run", false, 0);
@@ -145,7 +145,7 @@ void Girl_Reset(Girl *self)
 	_t6 = self, (_t7 = ((Core_inited ? (void)0 : Core_static_init()), Core_Jumps()), AS3_NN(Girl *, _t6)->jumpct = AS3_UINT(_t7), _t7);
 	self->hurtix = 0;
 	AttackHUD_Reset((AttackHUD *)self->atkhud);
-	HPBar_Reset((HPBar *)self->hpbar, (1.5 + (0.5 * any_to_num(List_get(Core_Upgrades, 1)))));
+	HPBar_Reset((HPBar *)self->hpbar, (1.5 + (0.5 * List_getNum(Core_Upgrades, 1))));
 	AS3_NN(FlxSprite *, self->death)->x = 5;
 	AS3_NN(FlxSprite *, self->death)->y = 63;
 	FlxSprite_play((FlxSprite *)self->death, "run", false, 0);
@@ -288,14 +288,14 @@ void Girl_CountJump(Girl *self, bool param1, uint32_t param2)
 		switch (param2) {
 		case 0:
 			++self->jMushroom;
-			if (!(any_to_bool(List_get(Core_Medals, 10))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 10)) <= ((int64_t)self->jMushroom + Core_totalMush))) {
+			if (!(any_to_bool(List_get(Core_Medals, 10))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 10) <= ((int64_t)self->jMushroom + Core_totalMush))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(10);
 			}
 			break;
 		case 2:
 		case 4:
 			++self->jFire;
-			if (!(any_to_bool(List_get(Core_Medals, 16))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 16)) <= ((int64_t)self->jFire + Core_totalFires))) {
+			if (!(any_to_bool(List_get(Core_Medals, 16))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 16) <= ((int64_t)self->jFire + Core_totalFires))) {
 				(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(16);
 			}
 			;
@@ -306,7 +306,7 @@ void Girl_CountJump(Girl *self, bool param1, uint32_t param2)
 			self->jAnimal = AS3_UINT(((int32_t)(self->jAnimal) | 8));
 		}
 		++self->jObstacle;
-		if (!(any_to_bool(List_get(Core_Medals, 11))) && (any_to_num(List_get((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 11)) <= ((int64_t)self->jObstacle + Core_totalObs))) {
+		if (!(any_to_bool(List_get(Core_Medals, 11))) && (List_getNum((*((Core_inited ? (void)0 : Core_static_init()), &Core__m)), 11) <= ((int64_t)self->jObstacle + Core_totalObs))) {
 			(Core_inited ? (void)0 : Core_static_init()), Core_AwardMedal(11);
 		}
 	}

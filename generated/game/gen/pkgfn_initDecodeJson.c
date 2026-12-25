@@ -71,6 +71,7 @@ const As3Class pkgfn_initDecodeJson_class = {
 	"pkgfn_initDecodeJson", NULL, (void *(*)(void))pkgfn_initDecodeJson_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds.encoders.json::pkgfn_initDecodeJson",
 };
 
 pkgfn_initDecodeJson *pkgfn_initDecodeJson_new(void)
@@ -132,7 +133,7 @@ Any pkgfn_initDecodeJson_call(void)
 		_env->j++;
 	}
 	while (_env->j < 256) {
-		List_set(_env->charConvert, _env->j, any_num(_env->j));
+		List_setNum(_env->charConvert, _env->j, _env->j);
 		_env->j++;
 	}
 	List_set(_env->charConvert, 10, any_num(23662));
@@ -196,7 +197,7 @@ static void pkgfn_initDecodeJson_fn2(pkgfn_initDecodeJson_call_env *_penv, const
 	_penv->j = 0;
 	_penv->strLen = (int32_t)(AS3_NN(As3Bytes *, _penv->tempBytes)->length);
 	while (_penv->j < _penv->strLen) {
-		_penv->char_ = AS3_INT(any_to_num((_t1 = _penv->charConvert, _t4 = (_t2 = _penv->tempBytes, _t3 = _penv->j++, As3Bytes_get(_t2, _t3)), List_get(_t1, _t4))));
+		_penv->char_ = AS3_INT((_t1 = _penv->charConvert, _t4 = (_t2 = _penv->tempBytes, _t3 = _penv->j++, As3Bytes_get(_t2, _t3)), List_getNum(_t1, _t4)));
 		if (_penv->char_ > 256) {
 			if (((int64_t)_penv->j - 1) > _penv->i) {
 				dyn_callv_site(&_dx5, NULL, _penv->result, "writeBytes", 3, (Any[]){any_obj(_penv->tempBytes), any_num(_penv->i), any_num(((int64_t)((int64_t)_penv->j - 1) - _penv->i))});
@@ -229,6 +230,8 @@ static void pkgfn_initDecodeJson_fn3(pkgfn_initDecodeJson_call_env *_penv, Any p
 	Any _loc2_ = ANY_UNDEF;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc2_ = ANY_UNDEF;
 	if (any_to_bool(param1)) {
 		if (as3_is(any_to_inst(param1), &As3List_class)) {
@@ -236,7 +239,10 @@ static void pkgfn_initDecodeJson_fn3(pkgfn_initDecodeJson_call_env *_penv, Any p
 		} else {
 			dyn_callv_site(&_dx11, NULL, _penv->result, "writeByte", 1, (Any[]){any_num(123)});
 			_loc2_ = any_bool(true);
-			for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+				if (any_key_gone(_o1, _l1, _i1, _d1)) {
+					continue;
+				}
 				AS3_STORE_WB(const char *, _penv->str, any_coerce_str(List_get(_l1, _i1)));
 				if (any_to_bool(_loc2_)) {
 					_loc2_ = any_bool(false);

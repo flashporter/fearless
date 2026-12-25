@@ -24,6 +24,7 @@ const As3Class ShortRotationPlugin_class = {
 	.gvt = &ShortRotationPlugin_gvt,
 	.gcRefs = ShortRotationPlugin_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "com.greensock.plugins::ShortRotationPlugin",
 };
 
 ShortRotationPlugin *ShortRotationPlugin_new(void)
@@ -53,6 +54,8 @@ bool ShortRotationPlugin_onInitTween(ShortRotationPlugin *self, Any param1, Any 
 	bool _loc4_ = false;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	Any _t2;
 	const char *_t3;
 	Number _t4;
@@ -63,7 +66,10 @@ bool ShortRotationPlugin_onInitTween(ShortRotationPlugin *self, Any param1, Any 
 		return false;
 	}
 	_loc4_ = any_eq(dyn_get_site(&_dx1, NULL, param2, "useRadians"), any_bool(true));
-	for (_l1 = any_keys(param2), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param2, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc5_ = any_coerce_str(List_get(_l1, _i1));
 		if (!as3_streq(_loc5_, "useRadians")) {
 			_t2 = param1, _t3 = _loc5_, _t4 = any_to_num(dyn_index_in(NULL, param1, any_str(_loc5_))), _t5 = any_to_num((as3_streq(any_typeof(dyn_index_in(NULL, param2, any_str(_loc5_))), "number") ? any_num(any_to_num(dyn_index_in(NULL, param2, any_str(_loc5_)))) : any_add(dyn_index_in(NULL, param1, any_str(_loc5_)), any_num(any_to_num(dyn_index_in(NULL, param2, any_str(_loc5_))))))), ShortRotationPlugin_initRotation((ShortRotationPlugin *)self, _t2, _t3, _t4, _t5, _loc4_);

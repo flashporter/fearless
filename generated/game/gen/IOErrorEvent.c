@@ -10,6 +10,7 @@ const char *IOErrorEvent_STANDARD_INPUT_IO_ERROR = "standardInputIoError";
 
 static const GameVT IOErrorEvent_gvt = {
 	.Event_clone = (void *)IOErrorEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)IOErrorEvent__Event_get_target,
 };
 static const As3GcRef IOErrorEvent_gcRefs[] = {
@@ -23,6 +24,7 @@ const As3Class IOErrorEvent_class = {
 	.gvt = &IOErrorEvent_gvt,
 	.gcRefs = IOErrorEvent_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "flash.events::IOErrorEvent",
 };
 
 IOErrorEvent *IOErrorEvent_new(const char *type, bool bubbles, bool cancelable, const char *text, int32_t id)

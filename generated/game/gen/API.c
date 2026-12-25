@@ -128,6 +128,7 @@ const As3Class API_class = {
 	"API", NULL, (void *(*)(void))API_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "com.newgrounds::API",
 };
 
 API *API_new(void)
@@ -426,7 +427,7 @@ void API_onConnect(APIEvent *param1)
 	} else {
 		API__newVersion = false;
 	}
-	API__serverTime = Date_new(any_num(((Number)(AS3_INT(any_to_num(dyn_get_site(&_dx29, &API_class, _loc2_, "time")))) * 1000)), NAN, 1, 0, 0, 0, 0);
+	API__serverTime = Date_new(any_num(((Number)(AS3_INT(any_to_num(dyn_get_site(&_dx29, &API_class, _loc2_, "time")))) * 1000)), ANY_UNDEF, 1, 0, 0, 0, 0);
 	if (dyn_bool_site(&_dx30, &API_class, _loc2_, "request_portal_url")) {
 		APIConnection_sendSimpleCommand((APIConnection *)API__connection, "setPortalID", any_obj(NULL), any_obj(Dict_of(1, "portal_url", any_str(APIConnection_get_hostURL(API__connection)))), any_obj(NULL));
 	}
@@ -977,7 +978,7 @@ bool API_saveLocal(const char *volatile param1, Any volatile param2)
 			if (!(any_to_bool(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId))))) {
 				_t2 = API__sharedObjects, _t3 = saveId, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(sharedObjectName, NULL, false)), dyn_index_set_in(&API_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObject = AS3_ANY_TO(SharedObject *, dyn_index_in(&API_class, API__sharedObjects, any_str(saveId)), &SharedObject_class);
+			sharedObject = ((SharedObject *)any_cast(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId)), &SharedObject_class));
 			_t5 = AS3_NN(SharedObject *, sharedObject)->data, dyn_set_site(&_dx88, &API_class, _t5, "data", any_str(API_encodeData(saveData)));
 			as3_try_leave();
 		}
@@ -1016,7 +1017,7 @@ Any API_loadLocal(const char *volatile param1)
 			if (!(any_to_bool(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId))))) {
 				_t2 = API__sharedObjects, _t3 = saveId, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(sharedObjectName, NULL, false)), dyn_index_set_in(&API_class, _t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObject = AS3_ANY_TO(SharedObject *, dyn_index_in(&API_class, API__sharedObjects, any_str(saveId)), &SharedObject_class);
+			sharedObject = ((SharedObject *)any_cast(dyn_index_in(&API_class, API__sharedObjects, any_str(saveId)), &SharedObject_class));
 			if (((sharedObject != NULL) && any_to_bool(AS3_NN(SharedObject *, sharedObject)->data)) && dyn_bool_site(&_dx89, &API_class, AS3_NN(SharedObject *, sharedObject)->data, "data")) {
 				{ Any _ret = API_decodeData(any_coerce_str(dyn_get_site(&_dx90, &API_class, AS3_NN(SharedObject *, sharedObject)->data, "data")));
 				as3_try_leave();
@@ -1126,7 +1127,7 @@ void API_checkRootLoaderInfo(Event *volatile param1)
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
 				while (any_to_bool(AS3_NN(LoaderInfo *, loaderInfo)->loader)) {
-					loaderInfo = AS3_ANY_TO(LoaderInfo *, dyn_get_site(&_dx91, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo"), &LoaderInfo_class);
+					loaderInfo = ((LoaderInfo *)any_cast(dyn_get_site(&_dx91, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo"), &LoaderInfo_class));
 				}
 				as3_try_leave();
 			}

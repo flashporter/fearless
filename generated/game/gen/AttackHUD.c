@@ -47,9 +47,9 @@ void AttackHUD_ctor(AttackHUD *self)
 	AttackHUD *_t3;
 	AttackHUD *_t4;
 	AttackHUD *_t5;
-	AS3_STORE_FIELD(As3List *, self, self->sfrm, LIST(any_num(41), any_num(36), any_num(31)));
-	AS3_STORE_FIELD(As3List *, self, self->upfrm, LIST(any_num(27), any_num(23), any_num(19), any_num(15), any_num(11), any_num(7)));
-	AS3_STORE_FIELD(As3List *, self, self->_fc, LIST(any_obj(LIST(any_num(128), any_num(0), any_num(0))), any_obj(LIST(any_num(128), any_num(128), any_num(0))), any_obj(LIST(any_num(0), any_num(128), any_num(0))), any_obj(LIST(any_num(0), any_num(128), any_num(128))), any_obj(LIST(any_num(0), any_num(0), any_num(128))), any_obj(LIST(any_num(128), any_num(0), any_num(128)))));
+	AS3_STORE_FIELD(As3List *, self, self->sfrm, LIST_NUMS(41, 36, 31));
+	AS3_STORE_FIELD(As3List *, self, self->upfrm, LIST_NUMS(27, 23, 19, 15, 11, 7));
+	AS3_STORE_FIELD(As3List *, self, self->_fc, LIST(any_obj(LIST_NUMS(128, 0, 0)), any_obj(LIST_NUMS(128, 128, 0)), any_obj(LIST_NUMS(0, 128, 0)), any_obj(LIST_NUMS(0, 128, 128)), any_obj(LIST_NUMS(0, 0, 128)), any_obj(LIST_NUMS(128, 0, 128))));
 	SUPER(FlxGroup_ctor((FlxGroup *)self, 4));
 	_t1 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(AttackHUD *, _t1), AS3_NN(AttackHUD *, _t1)->sword, FlxSprite_new(0, 0, (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigSword_))));
 	_t2 = self, AS3_STORE_FIELD(FlxSprite *, AS3_NN(AttackHUD *, _t2), AS3_NN(AttackHUD *, _t2)->range, FlxSprite_loadGraphic((FlxSprite *)(FlxSprite_new(33, 10, NULL)), (*((Core_inited ? (void)0 : Core_static_init()), &Core_gBigRange_)), true, false, 90, 7, false));

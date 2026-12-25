@@ -40,28 +40,38 @@ static Number ScoreBrowser__DisplayObject_get_scaleZ(void *self);
 
 static const GameVT ScoreBrowser_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_get_rotation = (void *)DisplayObject_get_rotation,
 	.DisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -89,28 +99,40 @@ static const As3GcRef ScoreBrowser_gcRefs[] = {
 	{(uint16_t)offsetof(ScoreBrowser, _parent), 0},
 	{(uint16_t)offsetof(ScoreBrowser, loadedBy), 0},
 	{(uint16_t)offsetof(ScoreBrowser, blendMode), 0},
-	{(uint16_t)offsetof(ScoreBrowser, filters), 0},
+	{(uint16_t)offsetof(ScoreBrowser, ownFilters), 0},
 	{(uint16_t)offsetof(ScoreBrowser, scrollRect), 0},
 	{(uint16_t)offsetof(ScoreBrowser, opaqueBackground), 1},
 	{(uint16_t)offsetof(ScoreBrowser, accessibilityProperties), 1},
 	{(uint16_t)offsetof(ScoreBrowser, scale9Grid), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _clipBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _filterBd), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _filterSrcBd), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _filterLocBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _cacheBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _ct), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _hitBox), 0},
+	{(uint16_t)offsetof(ScoreBrowser, holder), 0},
 	{(uint16_t)offsetof(ScoreBrowser, focusRect), 1},
 	{(uint16_t)offsetof(ScoreBrowser, contextMenu), 1},
+	{(uint16_t)offsetof(ScoreBrowser, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _children), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _outline), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _still), 0},
 	{(uint16_t)offsetof(ScoreBrowser, hitArea), 0},
-	{(uint16_t)offsetof(ScoreBrowser, soundTransform), 1},
+	{(uint16_t)offsetof(ScoreBrowser, _soundTransform), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _graphics), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _dropTarget), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _swfShow), 1},
 	{(uint16_t)offsetof(ScoreBrowser, _swfDraw), 1},
 	{(uint16_t)offsetof(ScoreBrowser, _labelNames), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _labelFrames), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _labelNow), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _scripts), 1},
-	{(uint16_t)offsetof(ScoreBrowser, currentScene), 1},
-	{(uint16_t)offsetof(ScoreBrowser, scenes), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _sceneNames), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _swfDrop), 1},
+	{(uint16_t)offsetof(ScoreBrowser, _swfStream), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _scenes), 0},
+	{(uint16_t)offsetof(ScoreBrowser, _sceneFrom), 0},
 	{(uint16_t)offsetof(ScoreBrowser, period), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _listItems), 0},
 	{(uint16_t)offsetof(ScoreBrowser, nextButton), 0},
@@ -130,7 +152,8 @@ const As3Class ScoreBrowser_class = {
 	"ScoreBrowser", &MovieClip_class, (void *(*)(void))ScoreBrowser_new,
 	.gvt = &ScoreBrowser_gvt,
 	.gcRefs = ScoreBrowser_gcRefs,
-	.gcRefCount = 45,
+	.gcRefCount = 57,
+	.qualified = "com.newgrounds.components::ScoreBrowser",
 };
 
 ScoreBrowser *ScoreBrowser_new(void)
@@ -188,7 +211,7 @@ Any ScoreBrowser_frame11(ScoreBrowser *self)
 			AS3_NN(MovieClip *, self->scoreClip)->mouseEnabled = false;
 		}
 		++self->i;
-		AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, AS3_ANY_TO(MovieClip *, dyn_index_in(NULL, any_obj(self->scoreContainer), any_str(AS3_CAT("score", as3_num_str(self->i)))), &MovieClip_class));
+		AS3_STORE_FIELD(MovieClip *, self, self->scoreClip, AS3_ANY_TO(MovieClip *, dyn_index_joined(NULL, any_obj(self->scoreContainer), "score", self->i), &MovieClip_class));
 	}
 	return ANY_UNDEF;
 }
@@ -315,8 +338,8 @@ Any ScoreBrowser_frame1(ScoreBrowser *self)
 	}
 	self->_numScores = 10;
 	AS3_STORE_FIELD(As3List *, self, self->_listItems, LIST(any_str(ScoreBoard_TODAY), any_str(ScoreBoard_THIS_WEEK), any_str(ScoreBoard_THIS_MONTH), any_str(ScoreBoard_THIS_YEAR), any_str(ScoreBoard_ALL_TIME)));
-	self->x = AS3_INT(self->x);
-	self->y = AS3_INT(self->y);
+	as3_shown_num(&self->x, offsetof(ScoreBrowser, x), AS3_INT(self->x));
+	as3_shown_num(&self->y, offsetof(ScoreBrowser, y), AS3_INT(self->y));
 	if (self->titleText != NULL) {
 		TextField_set_text(self->titleText, self->title);
 	}

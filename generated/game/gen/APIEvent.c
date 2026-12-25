@@ -36,6 +36,7 @@ const char *APIEvent_ERROR_SIGN_IN_FAILED = "signInFailed";
 
 static const GameVT APIEvent_gvt = {
 	.Event_clone = (void *)APIEvent_clone,
+	.Event_toString = (void *)Event_toString,
 	.Event_get_target = (void *)APIEvent__Event_get_target,
 };
 static const As3GcRef APIEvent_gcRefs[] = {
@@ -50,6 +51,7 @@ const As3Class APIEvent_class = {
 	.gvt = &APIEvent_gvt,
 	.gcRefs = APIEvent_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.newgrounds::APIEvent",
 };
 
 APIEvent *APIEvent_new(const char *param1, Any param2, const char *param3)

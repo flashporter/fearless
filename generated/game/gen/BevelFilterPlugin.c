@@ -28,6 +28,7 @@ const As3Class BevelFilterPlugin_class = {
 	.gvt = &BevelFilterPlugin_gvt,
 	.gcRefs = BevelFilterPlugin_gcRefs,
 	.gcRefCount = 10,
+	.qualified = "com.greensock.plugins::BevelFilterPlugin",
 };
 
 BevelFilterPlugin *BevelFilterPlugin_new(void)

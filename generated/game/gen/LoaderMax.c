@@ -65,6 +65,7 @@ const As3Class LoaderMax_class = {
 	.gvt = &LoaderMax_gvt,
 	.gcRefs = LoaderMax_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.greensock.loading::LoaderMax",
 };
 
 LoaderMax *LoaderMax_new(Any param1)
@@ -185,6 +186,8 @@ LoaderCore *LoaderMax_insert(LoaderMax *self, LoaderCore *param1, uint32_t param
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	if (((param1 == NULL) || ((void *)param1 == (void *)self)) || (self->_status == LoaderStatus_DISPOSED)) {
@@ -201,7 +204,10 @@ LoaderCore *LoaderMax_insert(LoaderMax *self, LoaderCore *param1, uint32_t param
 	}
 	List_spliceDrop(AS3_NN(As3List *, self->_loaders), (int32_t)(param2), 0, LIST(any_obj(param1)));
 	if (self != LoaderCore__globalRootLoader) {
-		for (_l1 = any_keys((*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__listenerTypes))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = (*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__listenerTypes)), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc3_ = any_coerce_str(List_get(_l1, _i1));
 			if (!as3_streq(_loc3_, "onProgress") && !as3_streq(_loc3_, "onInit")) {
 				V_EventDispatcher_addEventListener(param1, any_coerce_str(dyn_index_in(NULL, (*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__listenerTypes)), any_str(_loc3_))), any_fn(self, (void *)LoaderCore__passThroughEvent), false, (-100), true);
@@ -344,6 +350,8 @@ void LoaderMax__removeLoaderListeners(LoaderMax *self, LoaderCore *param1, bool 
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = NULL;
 	V_EventDispatcher_removeEventListener(param1, LoaderEvent_COMPLETE, any_fn(self, (void *)LoaderMax__loadNext), false);
@@ -352,7 +360,10 @@ void LoaderMax__removeLoaderListeners(LoaderMax *self, LoaderCore *param1, bool 
 		V_EventDispatcher_removeEventListener(param1, LoaderEvent_PROGRESS, any_fn(self, (void *)VF_LoaderCore__progressHandler(self)), false);
 		V_EventDispatcher_removeEventListener(param1, "prioritize", any_fn(self, (void *)LoaderMax__prioritizeHandler), false);
 		V_EventDispatcher_removeEventListener(param1, "dispose", any_fn(self, (void *)LoaderMax__disposeHandler), false);
-		for (_l1 = any_keys((*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__listenerTypes))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		for (_o1 = (*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__listenerTypes)), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+			if (any_key_gone(_o1, _l1, _i1, _d1)) {
+				continue;
+			}
 			_loc3_ = any_coerce_str(List_get(_l1, _i1));
 			if (!as3_streq(_loc3_, "onProgress") && !as3_streq(_loc3_, "onInit")) {
 				V_EventDispatcher_removeEventListener(param1, any_coerce_str(dyn_index_in(NULL, (*((LoaderCore_inited ? (void)0 : LoaderCore_static_init()), &LoaderCore__listenerTypes)), any_str(_loc3_))), any_fn(self, (void *)LoaderCore__passThroughEvent), false);
@@ -700,10 +711,10 @@ int32_t LoaderMax_get_status(LoaderMax *self)
 	_loc1_ = NULL;
 	_loc2_ = 0;
 	if (self->_status == LoaderStatus_COMPLETED) {
-		_loc1_ = LIST(any_num(0), any_num(0), any_num(0), any_num(0), any_num(0), any_num(0));
+		_loc1_ = LIST_NUMS(0, 0, 0, 0, 0, 0);
 		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 		while (--_loc2_ > (-1)) {
-			_t1 = _loc1_, _t2 = V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class))), List_set(_t1, _t2, any_num(((+(any_to_num(List_get(_t1, _t2)))) + 1)));
+			_t1 = _loc1_, _t2 = V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class))), List_set(_t1, _t2, any_num(((+(List_getNum(_t1, _t2))) + 1)));
 		}
 		if ((!self->skipFailed && !any_eq(List_get(_loc1_, 4), any_num(0))) || (!self->skipPaused && !any_eq(List_get(_loc1_, 3), any_num(0)))) {
 			self->_status = LoaderStatus_FAILED;

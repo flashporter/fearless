@@ -33,6 +33,7 @@ const As3Class RoundPropsPlugin_class = {
 	.gvt = &RoundPropsPlugin_gvt,
 	.gcRefs = RoundPropsPlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::RoundPropsPlugin",
 };
 
 RoundPropsPlugin *RoundPropsPlugin_new(void)

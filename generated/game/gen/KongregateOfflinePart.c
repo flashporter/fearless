@@ -23,6 +23,7 @@ const As3Class KongregateOfflinePart_class = {
 	.gvt = &KongregateOfflinePart_gvt,
 	.gcRefs = KongregateOfflinePart_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.display::KongregateOfflinePart",
 };
 
 KongregateOfflinePart *KongregateOfflinePart_new(void)

@@ -15,6 +15,7 @@ const As3Class WatchEntry_class = {
 	"WatchEntry", NULL, NULL,
 	.gcRefs = WatchEntry_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "org.flixel.system.debug::WatchEntry",
 };
 
 WatchEntry *WatchEntry_new(Number param1, Number param2, Number param3, Any param4, const char *param5, const char *param6)
@@ -41,12 +42,12 @@ void WatchEntry_ctor(WatchEntry *self, Number param1, Number param2, Number para
 	_t1 = self, AS3_STORE_FIELD(TextFormat *, AS3_NN(WatchEntry *, _t1), AS3_NN(WatchEntry *, _t1)->_whiteText, TextFormat_new("Courier", any_num(12), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	_t2 = self, AS3_STORE_FIELD(TextFormat *, AS3_NN(WatchEntry *, _t2), AS3_NN(WatchEntry *, _t2)->_blackText, TextFormat_new("Courier", any_num(12), any_num(0), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	_t3 = self, AS3_STORE_FIELD(TextField *, AS3_NN(WatchEntry *, _t3), AS3_NN(WatchEntry *, _t3)->nameDisplay, TextField_new());
-	AS3_NN(TextField *, self->nameDisplay)->y = param1;
+	as3_shown_num(&AS3_NN(TextField *, self->nameDisplay)->y, offsetof(TextField, y), param1);
 	TextField_set_multiline(self->nameDisplay, false);
 	AS3_NN(TextField *, self->nameDisplay)->selectable = true;
 	TextField_set_defaultTextFormat(self->nameDisplay, self->_whiteText);
 	_t4 = self, AS3_STORE_FIELD(TextField *, AS3_NN(WatchEntry *, _t4), AS3_NN(WatchEntry *, _t4)->valueDisplay, TextField_new());
-	AS3_NN(TextField *, self->valueDisplay)->y = param1;
+	as3_shown_num(&AS3_NN(TextField *, self->valueDisplay)->y, offsetof(TextField, y), param1);
 	V_DisplayObject_set_height(self->valueDisplay, 15);
 	TextField_set_multiline(self->valueDisplay, false);
 	AS3_NN(TextField *, self->valueDisplay)->selectable = true;
@@ -75,8 +76,8 @@ void WatchEntry_destroy(WatchEntry *self)
 void WatchEntry_setY(WatchEntry *self, Number param1)
 {
 	AS3_SELF(self);
-	AS3_NN(TextField *, self->nameDisplay)->y = param1;
-	AS3_NN(TextField *, self->valueDisplay)->y = param1;
+	as3_shown_num(&AS3_NN(TextField *, self->nameDisplay)->y, offsetof(TextField, y), param1);
+	as3_shown_num(&AS3_NN(TextField *, self->valueDisplay)->y, offsetof(TextField, y), param1);
 }
 
 void WatchEntry_updateWidth(WatchEntry *self, Number param1, Number param2)

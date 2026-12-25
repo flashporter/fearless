@@ -37,6 +37,7 @@ const As3Class Medal_class = {
 	.gvt = &Medal_gvt,
 	.gcRefs = Medal_gcRefs,
 	.gcRefCount = 7,
+	.qualified = "com.newgrounds::Medal",
 };
 
 Medal *Medal_new(APIConnection *param1, uint32_t param2, const char *param3, const char *param4, bool param5, bool param6, uint32_t param7, uint32_t param8, const char *param9)

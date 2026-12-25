@@ -23,6 +23,7 @@ const As3Class HexColorsPlugin_class = {
 	.gvt = &HexColorsPlugin_gvt,
 	.gcRefs = HexColorsPlugin_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.greensock.plugins::HexColorsPlugin",
 };
 
 HexColorsPlugin *HexColorsPlugin_new(void)
@@ -52,12 +53,17 @@ bool HexColorsPlugin_onInitTween(HexColorsPlugin *self, Any param1, Any param2, 
 	const char *_loc4_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	Any _t2;
 	const char *_t3;
 	uint32_t _t4;
 	AS3_SELF(self);
 	_loc4_ = NULL;
-	for (_l1 = any_keys(param2), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param2, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc4_ = any_coerce_str(List_get(_l1, _i1));
 		_t2 = param1, _t3 = _loc4_, _t4 = AS3_UINT(any_to_num(dyn_index_in(NULL, param1, any_str(_loc4_)))), HexColorsPlugin_initColor((HexColorsPlugin *)self, _t2, _t3, _t4, AS3_UINT(any_to_num(dyn_index_in(NULL, param2, any_str(_loc4_)))));
 	}
@@ -106,7 +112,7 @@ void HexColorsPlugin_set_changeFactor(HexColorsPlugin *self, Number param1)
 	_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_colors)));
 	while (--_loc2_ > (-1)) {
 		_loc3_ = ((As3List *)List_getObj(self->_colors, _loc2_));
-		dyn_index_set_in(NULL, List_get(_loc3_, 0), List_get(_loc3_, 1), any_num(((((int32_t)((uint32_t)(AS3_INT(any_to_num(any_add(List_get(_loc3_, 2), any_num((param1 * any_to_num(List_get(_loc3_, 3)))))))) << (16 & 31))) | ((int32_t)((uint32_t)(AS3_INT(any_to_num(any_add(List_get(_loc3_, 4), any_num((param1 * any_to_num(List_get(_loc3_, 5)))))))) << (8 & 31)))) | AS3_INT(any_to_num(any_add(List_get(_loc3_, 6), any_num((param1 * any_to_num(List_get(_loc3_, 7))))))))));
+		dyn_index_set_in(NULL, List_get(_loc3_, 0), List_get(_loc3_, 1), any_num(((((int32_t)((uint32_t)(AS3_INT(any_to_num(any_add(List_get(_loc3_, 2), any_num((param1 * List_getNum(_loc3_, 3))))))) << (16 & 31))) | ((int32_t)((uint32_t)(AS3_INT(any_to_num(any_add(List_get(_loc3_, 4), any_num((param1 * List_getNum(_loc3_, 5))))))) << (8 & 31)))) | AS3_INT(any_to_num(any_add(List_get(_loc3_, 6), any_num((param1 * List_getNum(_loc3_, 7)))))))));
 	}
 }
 

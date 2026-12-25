@@ -12,6 +12,7 @@ const As3Class PropTween_class = {
 	"PropTween", NULL, NULL,
 	.gcRefs = PropTween_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.greensock.core::PropTween",
 };
 
 PropTween *PropTween_new(Any param1, const char *param2, Number param3, Number param4, const char *param5, bool param6, PropTween *param7, int32_t param8)

@@ -28,6 +28,7 @@ const As3Class VisiblePlugin_class = {
 	.gvt = &VisiblePlugin_gvt,
 	.gcRefs = VisiblePlugin_gcRefs,
 	.gcRefCount = 9,
+	.qualified = "com.greensock.plugins::VisiblePlugin",
 };
 
 VisiblePlugin *VisiblePlugin_new(void)

@@ -25,6 +25,7 @@ const As3Class SoundChannel_class = {
 	.gvt = &SoundChannel_gvt,
 	.gcRefs = SoundChannel_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.media::SoundChannel",
 };
 
 SoundChannel *SoundChannel_new(void)
