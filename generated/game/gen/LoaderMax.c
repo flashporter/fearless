@@ -714,7 +714,7 @@ int32_t LoaderMax_get_status(LoaderMax *self)
 		_loc1_ = LIST_NUMS(0, 0, 0, 0, 0, 0);
 		_loc2_ = (int32_t)(List_length(AS3_NN(As3List *, self->_loaders)));
 		while (--_loc2_ > (-1)) {
-			_t1 = _loc1_, _t2 = V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class))), List_set(_t1, _t2, any_num(((+(List_getNum(_t1, _t2))) + 1)));
+			_t1 = _loc1_, _t2 = V_LoaderCore_get_status(((LoaderCore *)any_cast(List_get(self->_loaders, _loc2_), &LoaderCore_class))), List_setNum(_t1, _t2, ((+(List_getNum(_t1, _t2))) + 1));
 		}
 		if ((!self->skipFailed && !any_eq(List_get(_loc1_, 4), any_num(0))) || (!self->skipPaused && !any_eq(List_get(_loc1_, 3), any_num(0)))) {
 			self->_status = LoaderStatus_FAILED;

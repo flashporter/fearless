@@ -117,34 +117,34 @@ Any pkgfn_initDecodeJson_call(void)
 	AS3_STORE_WB(As3List *, _env->charConvert, List_newLength(256));
 	_env->j = 0;
 	while (_env->j < 10) {
-		List_set(_env->charConvert, _env->j, any_num(((int32_t)(uint32_t)(((int64_t)_env->j + 48)) | 0x30303000)));
+		List_setNum(_env->charConvert, _env->j, ((int32_t)(uint32_t)(((int64_t)_env->j + 48)) | 0x30303000));
 		_env->j++;
 	}
 	while (_env->j < 16) {
-		List_set(_env->charConvert, _env->j, any_num(((int32_t)(uint32_t)(((int64_t)_env->j + 55)) | 0x30303000)));
+		List_setNum(_env->charConvert, _env->j, ((int32_t)(uint32_t)(((int64_t)_env->j + 55)) | 0x30303000));
 		_env->j++;
 	}
 	while (_env->j < 26) {
-		List_set(_env->charConvert, _env->j, any_num(((int32_t)(uint32_t)(((int64_t)_env->j + 32)) | 0x30303100)));
+		List_setNum(_env->charConvert, _env->j, ((int32_t)(uint32_t)(((int64_t)_env->j + 32)) | 0x30303100));
 		_env->j++;
 	}
 	while (_env->j < 32) {
-		List_set(_env->charConvert, _env->j, any_num(((int32_t)(uint32_t)(((int64_t)_env->j + 39)) | 0x30303100)));
+		List_setNum(_env->charConvert, _env->j, ((int32_t)(uint32_t)(((int64_t)_env->j + 39)) | 0x30303100));
 		_env->j++;
 	}
 	while (_env->j < 256) {
 		List_setNum(_env->charConvert, _env->j, _env->j);
 		_env->j++;
 	}
-	List_set(_env->charConvert, 10, any_num(23662));
-	List_set(_env->charConvert, 13, any_num(23666));
-	List_set(_env->charConvert, 9, any_num(23668));
-	List_set(_env->charConvert, 8, any_num(23650));
-	List_set(_env->charConvert, 12, any_num(23654));
-	List_set(_env->charConvert, 8, any_num(23650));
-	List_set(_env->charConvert, 34, any_num(23586));
-	List_set(_env->charConvert, 92, any_num(23644));
-	List_set(_env->charConvert, 127, any_num(808466246));
+	List_setNum(_env->charConvert, 10, 23662);
+	List_setNum(_env->charConvert, 13, 23666);
+	List_setNum(_env->charConvert, 9, 23668);
+	List_setNum(_env->charConvert, 8, 23650);
+	List_setNum(_env->charConvert, 12, 23654);
+	List_setNum(_env->charConvert, 8, 23650);
+	List_setNum(_env->charConvert, 34, 23586);
+	List_setNum(_env->charConvert, 92, 23644);
+	List_setNum(_env->charConvert, 127, 808466246);
 	AS3_STORE_WB_ANY(_env->parseArray, any_fn4(_env, (void *)pkgfn_initDecodeJson_fn1, pkgfn_initDecodeJson_fn1_thunk, 1));
 	AS3_STORE_WB_ANY(_env->parseString, any_fn4(_env, (void *)pkgfn_initDecodeJson_fn2, pkgfn_initDecodeJson_fn2_thunk, 1));
 	AS3_STORE_WB_ANY(_env->parse, any_obj(Dict_of(6, "object", any_fn4(_env, (void *)pkgfn_initDecodeJson_fn3, pkgfn_initDecodeJson_fn3_thunk, 1), "string", _env->parseString, "number", any_fn4(_env, (void *)pkgfn_initDecodeJson_fn4, pkgfn_initDecodeJson_fn4_thunk, 1), "boolean", any_fn4(_env, (void *)pkgfn_initDecodeJson_fn5, pkgfn_initDecodeJson_fn5_thunk, 1), "xml", any_fn4(_env, (void *)pkgfn_initDecodeJson_fn6, pkgfn_initDecodeJson_fn6_thunk, 1), "undefined", any_fn4(_env, (void *)pkgfn_initDecodeJson_fn7, pkgfn_initDecodeJson_fn7_thunk, 1))));
