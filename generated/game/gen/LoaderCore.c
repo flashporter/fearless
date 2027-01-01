@@ -112,10 +112,10 @@ void LoaderCore_ctor(LoaderCore *self, Any param1)
 	}
 	_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(LoaderCore *, _t1), AS3_NN(LoaderCore *, _t1)->name, any_coerce_str(((!any_eq(dyn_get_site(&_dx3, NULL, self->vars, "name"), ANY_UNDEF) && !as3_streq(any_String(dyn_get_site(&_dx4, NULL, self->vars, "name")), "")) ? dyn_get_site(&_dx5, NULL, self->vars, "name") : any_str(AS3_CAT("loader", as3_num_str(LoaderCore__loaderCount++))))));
 	self->_cachedBytesLoaded = 0;
-	_t2 = self, AS3_NN(LoaderCore *, _t2)->_cachedBytesTotal = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx6, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) ? AS3_UINT(any_to_num(dyn_get_site(&_dx7, NULL, self->vars, "estimatedBytes"))) : LoaderMax_defaultEstimatedBytes);
+	_t2 = self, AS3_NN(LoaderCore *, _t2)->_cachedBytesTotal = (((int64_t)(AS3_UINT(dyn_num_site(&_dx6, NULL, self->vars, "estimatedBytes"))) != (int64_t)0) ? AS3_UINT(dyn_num_site(&_dx7, NULL, self->vars, "estimatedBytes")) : LoaderMax_defaultEstimatedBytes);
 	_t3 = self, AS3_NN(LoaderCore *, _t3)->autoDispose = any_eq(dyn_get_site(&_dx8, NULL, self->vars, "autoDispose"), any_bool(true));
 	self->_status = (any_eq(dyn_get_site(&_dx9, NULL, self->vars, "paused"), any_bool(true)) ? LoaderStatus_PAUSED : LoaderStatus_READY);
-	_t4 = self, AS3_NN(LoaderCore *, _t4)->_auditedSize = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx10, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) && !any_eq(dyn_get_site(&_dx11, NULL, self->vars, "auditSize"), any_bool(true)));
+	_t4 = self, AS3_NN(LoaderCore *, _t4)->_auditedSize = (((int64_t)(AS3_UINT(dyn_num_site(&_dx10, NULL, self->vars, "estimatedBytes"))) != (int64_t)0) && !any_eq(dyn_get_site(&_dx11, NULL, self->vars, "auditSize"), any_bool(true)));
 	if (LoaderCore__globalRootLoader == NULL) {
 		if (any_eq(dyn_get_site(&_dx12, NULL, self->vars, "__isRoot"), any_bool(true))) {
 			return;

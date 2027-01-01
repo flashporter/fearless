@@ -82,8 +82,8 @@ void TweenCore_ctor(TweenCore *self, Number param1, Any param2)
 		AS3_STORE_WB_ANY(self->vars, dyn_get_site(&_dx2, NULL, self->vars, "vars"));
 	}
 	_t1 = self, AS3_NN(TweenCore *, _t1)->cachedDuration = (self->cachedTotalDuration = param1);
-	_t2 = self, AS3_NN(TweenCore *, _t2)->_delay = (dyn_bool_site(&_dx3, NULL, self->vars, "delay") ? any_to_num(dyn_get_site(&_dx4, NULL, self->vars, "delay")) : 0);
-	_t3 = self, AS3_NN(TweenCore *, _t3)->cachedTimeScale = (dyn_bool_site(&_dx5, NULL, self->vars, "timeScale") ? any_to_num(dyn_get_site(&_dx6, NULL, self->vars, "timeScale")) : 1);
+	_t2 = self, AS3_NN(TweenCore *, _t2)->_delay = (dyn_bool_site(&_dx3, NULL, self->vars, "delay") ? dyn_num_site(&_dx4, NULL, self->vars, "delay") : 0);
+	_t3 = self, AS3_NN(TweenCore *, _t3)->cachedTimeScale = (dyn_bool_site(&_dx5, NULL, self->vars, "timeScale") ? dyn_num_site(&_dx6, NULL, self->vars, "timeScale") : 1);
 	_t4 = self, AS3_NN(TweenCore *, _t4)->active = (((param1 == 0) && (self->_delay == 0)) && !any_eq(dyn_get_site(&_dx7, NULL, self->vars, "immediateRender"), any_bool(false)));
 	_t5 = self, AS3_NN(TweenCore *, _t5)->cachedTotalTime = (self->cachedTime = 0);
 	AS3_STORE_WB_ANY(self->data, dyn_get_site(&_dx8, NULL, self->vars, "data"));

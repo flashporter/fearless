@@ -427,26 +427,26 @@ void Core_LoadDefaults(void)
 
 void Core_Load(void)
 {
-	Core_Coins = AS3_UINT(any_to_num(dyn_get_site(&_dx1, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Coins")));
+	Core_Coins = AS3_UINT(dyn_num_site(&_dx1, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Coins"));
 	Core_Upgrades = ((As3List *)any_to_obj(dyn_callv_site(&_dx3, &Core_class, dyn_get_site(&_dx2, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Upgrades"), "slice", 0, NULL)));
 	Core_Medals = ((As3List *)any_to_obj(dyn_callv_site(&_dx5, &Core_class, dyn_get_site(&_dx4, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Medals"), "slice", 0, NULL)));
-	Core_vDist = AS3_UINT(any_to_num(dyn_get_site(&_dx6, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vDist")));
-	Core_vTime = AS3_UINT(any_to_num(dyn_get_site(&_dx7, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vTime")));
-	Core_totalDist = AS3_UINT(any_to_num(dyn_get_site(&_dx8, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDist")));
-	Core_firstDist = AS3_UINT(any_to_num(dyn_get_site(&_dx9, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "firstDist")));
-	Core_totalDeaths = AS3_UINT(any_to_num(dyn_get_site(&_dx10, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDeaths")));
-	Core_totalFox = AS3_UINT(any_to_num(dyn_get_site(&_dx11, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFox")));
-	Core_totalWolf = AS3_UINT(any_to_num(dyn_get_site(&_dx12, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalWolf")));
-	Core_totalBear = AS3_UINT(any_to_num(dyn_get_site(&_dx13, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalBear")));
-	Core_totalFires = AS3_UINT(any_to_num(dyn_get_site(&_dx14, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFires")));
-	Core_totalMush = AS3_UINT(any_to_num(dyn_get_site(&_dx15, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalMush")));
-	Core_totalObs = AS3_UINT(any_to_num(dyn_get_site(&_dx16, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalObs")));
+	Core_vDist = AS3_UINT(dyn_num_site(&_dx6, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vDist"));
+	Core_vTime = AS3_UINT(dyn_num_site(&_dx7, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "vTime"));
+	Core_totalDist = AS3_UINT(dyn_num_site(&_dx8, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDist"));
+	Core_firstDist = AS3_UINT(dyn_num_site(&_dx9, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "firstDist"));
+	Core_totalDeaths = AS3_UINT(dyn_num_site(&_dx10, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalDeaths"));
+	Core_totalFox = AS3_UINT(dyn_num_site(&_dx11, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFox"));
+	Core_totalWolf = AS3_UINT(dyn_num_site(&_dx12, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalWolf"));
+	Core_totalBear = AS3_UINT(dyn_num_site(&_dx13, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalBear"));
+	Core_totalFires = AS3_UINT(dyn_num_site(&_dx14, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalFires"));
+	Core_totalMush = AS3_UINT(dyn_num_site(&_dx15, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalMush"));
+	Core_totalObs = AS3_UINT(dyn_num_site(&_dx16, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "totalObs"));
 	Core_WonGame = dyn_bool_site(&_dx17, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "WonGame");
-	Core_Quality = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_dx18, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(0))));
-	Core_RetroON = any_to_bool(dyn_index_in(&Core_class, dyn_get_site(&_dx19, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(1)));
-	Core_iJump = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_dx20, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(2))));
-	Core_iAtk = AS3_UINT(any_to_num(dyn_index_in(&Core_class, dyn_get_site(&_dx21, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(3))));
-	Core_TutorialON = any_to_bool(dyn_index_in(&Core_class, dyn_get_site(&_dx22, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), any_num(4)));
+	Core_Quality = AS3_UINT(dyn_index_num(&Core_class, dyn_get_site(&_dx18, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), 0));
+	Core_RetroON = any_to_bool(dyn_index_n(&Core_class, dyn_get_site(&_dx19, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), 1));
+	Core_iJump = AS3_UINT(dyn_index_num(&Core_class, dyn_get_site(&_dx20, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), 2));
+	Core_iAtk = AS3_UINT(dyn_index_num(&Core_class, dyn_get_site(&_dx21, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), 3));
+	Core_TutorialON = any_to_bool(dyn_index_n(&Core_class, dyn_get_site(&_dx22, &Core_class, AS3_NN(FlxSave *, Core_file)->data, "Options"), 4));
 }
 
 void Core_Save(void)

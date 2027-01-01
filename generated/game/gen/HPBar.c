@@ -105,7 +105,7 @@ void HPBar_update(HPBar *self)
 	}
 	_loc1_ = 0;
 	while (_loc1_ < self->length) {
-		if (any_to_num(dyn_get_site(&_dx1, &HPBar_class, List_getU(self->members, _loc1_), "frame")) <= 11) {
+		if (dyn_num_site(&_dx1, &HPBar_class, List_getU(self->members, _loc1_), "frame") <= 11) {
 			_t3 = List_getU(self->members, _loc1_), dyn_set_site(&_dx2, &HPBar_class, _t3, "frame", any_num(FlxU_min(11, FlxU_max(0, (((self->hp - _loc1_)) * 11)))));
 		} else {
 			_t4 = List_getU(self->members, _loc1_), dyn_set_site(&_dx3, &HPBar_class, _t4, "frame", any_num((12 + FlxU_max(0, (((self->hp - _loc1_)) * 10)))));
@@ -115,10 +115,10 @@ void HPBar_update(HPBar *self)
 	if (any_eq(dyn_get_site(&_dx4, &HPBar_class, List_get(self->members, 0), "frame"), any_num(0))) {
 		self->alive = false;
 	}
-	if (((int64_t)Core_GameState == (int64_t)11) && (any_to_num(dyn_get_site(&_dx5, &HPBar_class, List_get(self->members, 0), "alpha")) > 0)) {
+	if (((int64_t)Core_GameState == (int64_t)11) && (dyn_num_site(&_dx5, &HPBar_class, List_get(self->members, 0), "alpha") > 0)) {
 		_loc1_ = 0;
 		while ((int64_t)_loc1_ < (int64_t)4) {
-			dyn_set_site(&_dx6, &HPBar_class, List_getU(self->members, _loc1_), "alpha", any_num((any_to_num(dyn_get_site(&_dx6, &HPBar_class, List_getU(self->members, _loc1_), "alpha")) - 0.05)));
+			dyn_set_site(&_dx6, &HPBar_class, List_getU(self->members, _loc1_), "alpha", any_num((dyn_num_site(&_dx6, &HPBar_class, List_getU(self->members, _loc1_), "alpha") - 0.05)));
 			_loc1_++;
 		}
 	}

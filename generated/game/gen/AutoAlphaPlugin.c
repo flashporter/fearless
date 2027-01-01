@@ -56,7 +56,7 @@ bool AutoAlphaPlugin_onInitTween(AutoAlphaPlugin *self, Any param1, Any param2, 
 {
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->_target, param1);
-	TweenPlugin_addTween((TweenPlugin *)self, param1, "alpha", any_to_num(dyn_get_site(&_dx1, NULL, param1, "alpha")), param2, "alpha");
+	TweenPlugin_addTween((TweenPlugin *)self, param1, "alpha", dyn_num_site(&_dx1, NULL, param1, "alpha"), param2, "alpha");
 	return true;
 	return false;
 }

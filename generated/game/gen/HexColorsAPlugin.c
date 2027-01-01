@@ -98,7 +98,7 @@ void HexColorsAPlugin_killProps(HexColorsAPlugin *self, Any param1)
 	AS3_SELF(self);
 	_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->_colors))) - 1));
 	while (_loc2_ > (-1)) {
-		if (!any_eq(dyn_index_in(NULL, param1, dyn_index_in(NULL, List_getN(self->_colors, _loc2_), any_num(1))), ANY_UNDEF)) {
+		if (!any_eq(dyn_index_in(NULL, param1, dyn_index_n(NULL, List_getN(self->_colors, _loc2_), 1)), ANY_UNDEF)) {
 			List_spliceDrop(AS3_NN(As3List *, self->_colors), AS3_INT(_loc2_), 1, NULL);
 		}
 		_loc2_--;

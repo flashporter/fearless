@@ -98,11 +98,11 @@ void LoaderMax_ctor(LoaderMax *self, Any param1)
 	_t2 = self, AS3_NN(LoaderMax *, _t2)->skipFailed = !any_eq(dyn_get_site(&_dx1, NULL, self->vars, "skipFailed"), any_bool(false));
 	_t3 = self, AS3_NN(LoaderMax *, _t3)->skipPaused = !any_eq(dyn_get_site(&_dx2, NULL, self->vars, "skipPaused"), any_bool(false));
 	_t4 = self, AS3_NN(LoaderMax *, _t4)->autoLoad = any_eq(dyn_get_site(&_dx3, NULL, self->vars, "autoLoad"), any_bool(true));
-	_t5 = self, (_t6 = (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("maxConnections")) ? (Number)(AS3_UINT(any_to_num(dyn_get_site(&_dx4, NULL, self->vars, "maxConnections")))) : 2), AS3_NN(LoaderMax *, _t5)->maxConnections = AS3_UINT(_t6), _t6);
+	_t5 = self, (_t6 = (dyn_has_in(AS3_SCOPE_PUBLIC, self->vars, any_str("maxConnections")) ? (Number)(AS3_UINT(dyn_num_site(&_dx4, NULL, self->vars, "maxConnections"))) : 2), AS3_NN(LoaderMax *, _t5)->maxConnections = AS3_UINT(_t6), _t6);
 	if (as3_is(any_to_inst(dyn_get_site(&_dx5, NULL, self->vars, "loaders")), &As3List_class)) {
 		_loc2_ = 0;
-		while (_loc2_ < any_to_num(dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, self->vars, "loaders"), "length"))) {
-			LoaderMax_insert((LoaderMax *)self, AS3_ANY_TO(LoaderCore *, dyn_index_in(NULL, dyn_get_site(&_dx8, NULL, self->vars, "loaders"), any_num(_loc2_)), &LoaderCore_class), AS3_UINT(_loc2_));
+		while (_loc2_ < dyn_length_num(&_dx7, NULL, dyn_get_site(&_dx6, NULL, self->vars, "loaders"))) {
+			LoaderMax_insert((LoaderMax *)self, AS3_ANY_TO(LoaderCore *, dyn_index_n(NULL, dyn_get_site(&_dx8, NULL, self->vars, "loaders"), _loc2_), &LoaderCore_class), AS3_UINT(_loc2_));
 			_loc2_++;
 		}
 	}
@@ -120,10 +120,10 @@ Any LoaderMax_parse(Any param1, Any param2, Any param3)
 	_loc7_ = NULL;
 	if (as3_is(any_to_inst(param1), &As3List_class)) {
 		_loc4_ = LoaderMax_new(param2);
-		_loc5_ = AS3_INT(any_to_num(dyn_get_site(&_dx9, NULL, param1, "length")));
+		_loc5_ = AS3_INT(dyn_length_num(&_dx9, NULL, param1));
 		_loc6_ = 0;
 		while (_loc6_ < _loc5_) {
-			LoaderMax_append((LoaderMax *)_loc4_, AS3_ANY_TO(LoaderCore *, LoaderMax_parse(dyn_index_in(NULL, param1, any_num(_loc6_)), param3, any_obj(NULL)), &LoaderCore_class));
+			LoaderMax_append((LoaderMax *)_loc4_, AS3_ANY_TO(LoaderCore *, LoaderMax_parse(dyn_index_n(NULL, param1, _loc6_), param3, any_obj(NULL)), &LoaderCore_class));
 			_loc6_++;
 		}
 		return any_obj(_loc4_);

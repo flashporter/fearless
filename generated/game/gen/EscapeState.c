@@ -765,7 +765,7 @@ void EscapeState_Spend(EscapeState *self, uint32_t param1, uint32_t param2)
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc3_ = 0;
-	Core_Coins = AS3_UINT((Core_Coins - any_to_num(dyn_index_in(&EscapeState_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), param1), any_num(param2)))));
+	Core_Coins = AS3_UINT((Core_Coins - dyn_index_num(&EscapeState_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), param1), param2)));
 	EscapeState__updateubank((EscapeState *)self);
 	List_setU(Core_Upgrades, param1, any_num(((+(any_to_num(List_getU(Core_Upgrades, param1)))) + 1)));
 	if (!(any_to_bool(List_get(Core_Medals, 4))) && ((int64_t)param1 == (int64_t)4)) {
@@ -905,10 +905,10 @@ void EscapeState_update(EscapeState *self)
 				FlxSprite_set_alpha((FlxSprite *)self->tutmsg2, 1);
 				FlxText_set_text(self->tutmsg2, FlxText_get_text(self->tutmsg1));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg2), 0.5, any_obj(Dict_of(3, "y", any_num((AS3_NN(FlxText *, self->tutmsg2)->y - 20)), "autoAlpha", any_num(0), "ease", any_fn(NULL, (void *)Linear_easeNone))));
-				if (self->tix < any_to_num(dyn_get_site(&_dx12, &EscapeState_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), "length"))) {
+				if (self->tix < dyn_length_num(&_dx12, &EscapeState_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep))) {
 					AS3_NN(FlxText *, self->tutmsg1)->y = 138;
 					FlxSprite_set_alpha((FlxSprite *)self->tutmsg1, 0);
-					_t8 = self->tutmsg1, FlxText_set_text(_t8, any_coerce_str((_t11 = (_t9 = List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), _t10 = self->tix++, dyn_index_in(&EscapeState_class, _t9, any_num(_t10))))));
+					_t8 = self->tutmsg1, FlxText_set_text(_t8, any_coerce_str((_t11 = (_t9 = List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), _t10 = self->tix++, dyn_index_n(&EscapeState_class, _t9, _t10)))));
 					(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 0.5, any_obj(Dict_of(3, "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 20)), "alpha", any_num(1), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 					(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 3, any_obj(Dict_of(3, "delay", any_num(0.5), "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 25)), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 				} else {
@@ -949,7 +949,7 @@ void EscapeState_update(EscapeState *self)
 			if (_loc4_) {
 				AS3_NN(FlxText *, self->tutmsg1)->y = 138;
 				FlxSprite_set_alpha((FlxSprite *)self->tutmsg1, 0);
-				_t20 = self->tutmsg1, FlxText_set_text(_t20, any_coerce_str((_t23 = (_t21 = List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), _t22 = self->tix++, dyn_index_in(&EscapeState_class, _t21, any_num(_t22))))));
+				_t20 = self->tutmsg1, FlxText_set_text(_t20, any_coerce_str((_t23 = (_t21 = List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_TutTxt)), self->tstep), _t22 = self->tix++, dyn_index_n(&EscapeState_class, _t21, _t22)))));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 0.5, any_obj(Dict_of(3, "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 20)), "alpha", any_num(1), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_to(any_obj(self->tutmsg1), 3, any_obj(Dict_of(3, "delay", any_num(0.5), "y", any_num((AS3_NN(FlxText *, self->tutmsg1)->y - 25)), "ease", any_fn(NULL, (void *)Linear_easeNone))));
 				(TweenMax_inited ? (void)0 : TweenMax_static_init()), TweenMax_allTo(LIST(any_obj(self->tutbub), any_obj(self->tutctrl)), 0.5, any_obj(Dict_of(1, "alpha", any_num(0))), 0, any_obj(NULL), NULL);
@@ -1665,9 +1665,12 @@ void EscapeState_Results(EscapeState *self)
 	_loc8_ = 0;
 	_loc3_ = as3_num_toString(Core_Coins, 10);
 	_loc7_ = 0;
-	while ((int64_t)_loc7_ < (int64_t)(as3_strlen(AS3_NN(const char *, _loc3_)))) {
-		_loc8_ = (uint32_t)((_t20 = _loc8_, ((int64_t)_t20 + (!as3_streq(as3_str_charAt(AS3_NN(const char *, _loc3_), (Number)(_loc7_)), "1") ? 6 : 4))));
-		_loc7_++;
+	{
+		As3Text _tx1 = {_loc3_, -1, false, 0, 0, 0};
+		while ((int64_t)_loc7_ < (int64_t)(Text_lengthNN(&_tx1))) {
+			_loc8_ = (uint32_t)((_t20 = _loc8_, ((int64_t)_t20 + (!as3_streq(Text_atNN(&_tx1, (Number)(_loc7_)), "1") ? 6 : 4))));
+			_loc7_++;
+		}
 	}
 	FlxText_set_text((FlxText *)self->rbank, _loc3_);
 	AS3_NN(FlxSpriteAuto *, self->rlcoin)->ox = (Number)(((int64_t)((int64_t)71 - 23) - _loc8_));

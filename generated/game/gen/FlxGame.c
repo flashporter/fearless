@@ -669,7 +669,7 @@ void FlxGame_createSoundTray(FlxGame *self)
 	_loc6_ = FlxSave_new();
 	if (FlxSave_bind((FlxSave *)_loc6_, "flixel") && !any_is_null(dyn_get_site(&_dx9, NULL, AS3_NN(FlxSave *, _loc6_)->data, "sound"))) {
 		if (!any_is_null(dyn_get_site(&_dx11, NULL, dyn_get_site(&_dx10, NULL, AS3_NN(FlxSave *, _loc6_)->data, "sound"), "volume"))) {
-			FlxG_set_volume(any_to_num(dyn_get_site(&_dx13, NULL, dyn_get_site(&_dx12, NULL, AS3_NN(FlxSave *, _loc6_)->data, "sound"), "volume")));
+			FlxG_set_volume(dyn_num_site(&_dx13, NULL, dyn_get_site(&_dx12, NULL, AS3_NN(FlxSave *, _loc6_)->data, "sound"), "volume"));
 		}
 		if (!any_is_null(dyn_get_site(&_dx15, NULL, dyn_get_site(&_dx14, NULL, AS3_NN(FlxSave *, _loc6_)->data, "sound"), "mute"))) {
 			FlxG_mute = dyn_bool_site(&_dx17, NULL, dyn_get_site(&_dx16, NULL, AS3_NN(FlxSave *, _loc6_)->data, "sound"), "mute");

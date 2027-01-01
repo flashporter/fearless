@@ -144,9 +144,12 @@ const char *APICommand_encryptHex(const char *param1)
 	_loc2_ = AS3_UINT(as3_mod(as3_strlen(AS3_NN(const char *, param1)), 6));
 	_loc3_ = "";
 	_loc4_ = 0;
-	while ((int64_t)_loc4_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1)))) {
-		_loc3_ = AS3_CAT(_loc3_, (_t1 = AS3_UINT(as3_str_num(AS3_CAT("0x", as3_str_substr(AS3_NN(const char *, param1), (Number)(_loc4_), 6)))), BaseN_encodeUint((BaseN *)APICommand__encryptor, _t1, 4)));
-		_loc4_ = (uint32_t)(((int64_t)_loc4_ + 6));
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while ((int64_t)_loc4_ < (int64_t)(Text_lengthNN(&_tx1))) {
+			_loc3_ = AS3_CAT(_loc3_, (_t1 = AS3_UINT(as3_str_num(AS3_CAT("0x", as3_str_substr(AS3_NN(const char *, param1), (Number)(_loc4_), 6)))), BaseN_encodeUint((BaseN *)APICommand__encryptor, _t1, 4)));
+			_loc4_ = (uint32_t)(((int64_t)_loc4_ + 6));
+		}
 	}
 	return AS3_CAT(as3_num_toString(_loc2_, 10), _loc3_);
 	return NULL;
@@ -467,9 +470,12 @@ void APICommand_sendInternal(APICommand *self, APIConnection *param1)
 		}
 		_loc8_ = "";
 		_loc5_ = 0;
-		while ((int64_t)_loc5_ < (int64_t)16) {
-			_loc8_ = AS3_CAT(_loc8_, as3_str_charAt(AS3_NN(const char *, APICommand_ENCRYPTOR_RADIX), (Number)(AS3_UINT((Math_random() * as3_strlen(AS3_NN(const char *, APICommand_ENCRYPTOR_RADIX)))))));
-			_loc5_++;
+		{
+			As3Text _tx1 = {APICommand_ENCRYPTOR_RADIX, -1, false, 0, 0, 0};
+			while ((int64_t)_loc5_ < (int64_t)16) {
+				_loc8_ = AS3_CAT(_loc8_, Text_atNN(&_tx1, (Number)(AS3_UINT((Math_random() * Text_lengthNN(&_tx1))))));
+				_loc5_++;
+			}
 		}
 		dyn_set_site(&_dx13, &APICommand_class, _loc2_, "command_id", any_str("securePacket"));
 		dyn_set_site(&_dx14, &APICommand_class, _loc7_, "command_id", any_str(self->_command));

@@ -337,8 +337,8 @@ void SaveQuery_onQueryComplete(SaveQuery *self, APIEvent *param1)
 		AS3_STORE_FIELD(As3List *, self, self->_files, List_new());
 		if (dyn_bool_site(&_dx10, &SaveQuery_class, _loc2_, "files")) {
 			_loc3_ = 0;
-			while (_loc3_ < any_to_num(dyn_get_site(&_dx12, &SaveQuery_class, dyn_get_site(&_dx11, &SaveQuery_class, _loc2_, "files"), "length"))) {
-				_loc4_ = ((SaveFile_inited ? (void)0 : SaveFile_static_init()), SaveFile_fromObject(self->_group, dyn_index_in(&SaveQuery_class, dyn_get_site(&_dx13, &SaveQuery_class, _loc2_, "files"), any_num(_loc3_))));
+			while (_loc3_ < dyn_length_num(&_dx12, &SaveQuery_class, dyn_get_site(&_dx11, &SaveQuery_class, _loc2_, "files"))) {
+				_loc4_ = ((SaveFile_inited ? (void)0 : SaveFile_static_init()), SaveFile_fromObject(self->_group, dyn_index_n(&SaveQuery_class, dyn_get_site(&_dx13, &SaveQuery_class, _loc2_, "files"), _loc3_)));
 				if (_loc4_ != NULL) {
 					List_push(AS3_NN(As3List *, self->_files), any_obj(_loc4_));
 				}

@@ -117,9 +117,12 @@ void LoaderItem__setRequestURL(LoaderItem *self, URLRequest *param1, const char 
 	_loc5_ = any_coerce_str(List_get(_loc4_, 0));
 	_loc6_ = "";
 	_loc7_ = 0;
-	while (_loc7_ < as3_strlen(AS3_NN(const char *, _loc5_))) {
-		_loc6_ = AS3_CAT(_loc6_, as3_str_charAt(AS3_NN(const char *, _loc5_), _loc7_));
-		_loc7_++;
+	{
+		As3Text _tx1 = {_loc5_, -1, false, 0, 0, 0};
+		while (_loc7_ < Text_lengthNN(&_tx1)) {
+			_loc6_ = AS3_CAT(_loc6_, Text_atNN(&_tx1, _loc7_));
+			_loc7_++;
+		}
 	}
 	AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, param1), AS3_NN(URLRequest *, param1)->url, _loc6_);
 	if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) >= (int64_t)2) {
@@ -204,8 +207,8 @@ void LoaderItem__auditStreamHandler(LoaderItem *self, Event *param1)
 	_loc2_ = NULL;
 	if (as3_is((void *)param1, &ProgressEvent_class)) {
 		self->_cachedBytesTotal = AS3_UINT(AS3_NN(ProgressEvent *, (AS3_AS((void *)param1, ProgressEvent)))->bytesTotal);
-		if (self->_preferEstimatedBytesInAudit && (AS3_UINT(any_to_num(dyn_get_site(&_dx4, NULL, self->vars, "estimatedBytes"))) > self->_cachedBytesTotal)) {
-			self->_cachedBytesTotal = AS3_UINT(any_to_num(dyn_get_site(&_dx5, NULL, self->vars, "estimatedBytes")));
+		if (self->_preferEstimatedBytesInAudit && (AS3_UINT(dyn_num_site(&_dx4, NULL, self->vars, "estimatedBytes")) > self->_cachedBytesTotal)) {
+			self->_cachedBytesTotal = AS3_UINT(dyn_num_site(&_dx5, NULL, self->vars, "estimatedBytes"));
 		}
 	} else if (as3_streq(AS3_NN(Event *, param1)->type, "ioError") || as3_streq(AS3_NN(Event *, param1)->type, "securityError")) {
 		if ((!any_eq(dyn_get_site(&_dx6, NULL, self->vars, "alternateURL"), ANY_UNDEF) && !as3_streq(any_to_str(dyn_get_site(&_dx7, NULL, self->vars, "alternateURL")), "")) && !as3_streq(any_to_str(dyn_get_site(&_dx8, NULL, self->vars, "alternateURL")), self->_url)) {
@@ -246,7 +249,7 @@ void LoaderItem__httpStatusHandler(LoaderItem *self, Event *param1)
 {
 	Any _t1;
 	AS3_SELF(self);
-	self->_httpStatus = AS3_INT(any_to_num(dyn_get_site(&_dx13, NULL, (((_t1 = any_obj(param1)), any_is_null(_t1) ? ANY_NULL : _t1)), "status")));
+	self->_httpStatus = AS3_INT(dyn_num_site(&_dx13, NULL, (((_t1 = any_obj(param1)), any_is_null(_t1) ? ANY_NULL : _t1)), "status"));
 	V_EventDispatcher_dispatchEvent(self, (Event *)LoaderEvent_new(LoaderEvent_HTTP_STATUS, any_obj(self), "", any_obj(NULL)));
 }
 
@@ -267,8 +270,8 @@ void LoaderItem_set_url(LoaderItem *self, const char *param1)
 		LoaderItem__setRequestURL((LoaderItem *)self, self->_request, self->_url, "");
 		_loc2_ = (self->_status == LoaderStatus_LOADING);
 		V_LoaderCore__dump(self, 1, LoaderStatus_READY, true);
-		self->_auditedSize = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx14, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) && !any_eq(dyn_get_site(&_dx15, NULL, self->vars, "auditSize"), any_bool(true)));
-		self->_cachedBytesTotal = (((int64_t)(AS3_UINT(any_to_num(dyn_get_site(&_dx16, NULL, self->vars, "estimatedBytes")))) != (int64_t)0) ? AS3_UINT(any_to_num(dyn_get_site(&_dx17, NULL, self->vars, "estimatedBytes"))) : LoaderMax_defaultEstimatedBytes);
+		self->_auditedSize = (((int64_t)(AS3_UINT(dyn_num_site(&_dx14, NULL, self->vars, "estimatedBytes"))) != (int64_t)0) && !any_eq(dyn_get_site(&_dx15, NULL, self->vars, "auditSize"), any_bool(true)));
+		self->_cachedBytesTotal = (((int64_t)(AS3_UINT(dyn_num_site(&_dx16, NULL, self->vars, "estimatedBytes"))) != (int64_t)0) ? AS3_UINT(dyn_num_site(&_dx17, NULL, self->vars, "estimatedBytes")) : LoaderMax_defaultEstimatedBytes);
 		self->_cacheIsDirty = true;
 		if (_loc2_) {
 			V_LoaderCore__load(self);

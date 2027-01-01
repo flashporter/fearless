@@ -312,16 +312,16 @@ void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 	_loc4_ = 0;
 	while (_loc4_ < List_length(AS3_NN(As3List *, param2))) {
 		_t1 = param3, _t2 = dyn_get_site(&_dx4, &Gen_class, ((_loc5_ = List_getU(param2, _loc4_))), "name"), dyn_index_set_in(&Gen_class, _t1, _t2, any_bool(false));
-		if (param1 <= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx5, &Gen_class, _loc5_, "a"), any_num(0)))) {
-			_t3 = _loc5_, dyn_set_site(&_dx7, &Gen_class, _t3, "p", any_num((_loc7_ = AS3_UINT(any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx6, &Gen_class, _loc5_, "a"), any_num(1)))))));
-		} else if (param1 >= any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx8, &Gen_class, _loc5_, "a"), any_num((any_to_num(dyn_get_site(&_dx10, &Gen_class, dyn_get_site(&_dx9, &Gen_class, _loc5_, "a"), "length")) - 2))))) {
-			_t4 = _loc5_, dyn_set_site(&_dx14, &Gen_class, _t4, "p", any_num((_loc7_ = AS3_UINT(any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx11, &Gen_class, _loc5_, "a"), any_num((any_to_num(dyn_get_site(&_dx13, &Gen_class, dyn_get_site(&_dx12, &Gen_class, _loc5_, "a"), "length")) - 1))))))));
+		if (param1 <= dyn_index_num(&Gen_class, dyn_get_site(&_dx5, &Gen_class, _loc5_, "a"), 0)) {
+			_t3 = _loc5_, dyn_set_site(&_dx7, &Gen_class, _t3, "p", any_num((_loc7_ = AS3_UINT(dyn_index_num(&Gen_class, dyn_get_site(&_dx6, &Gen_class, _loc5_, "a"), 1)))));
+		} else if (param1 >= dyn_index_num(&Gen_class, dyn_get_site(&_dx8, &Gen_class, _loc5_, "a"), (dyn_length_num(&_dx10, &Gen_class, dyn_get_site(&_dx9, &Gen_class, _loc5_, "a")) - 2))) {
+			_t4 = _loc5_, dyn_set_site(&_dx14, &Gen_class, _t4, "p", any_num((_loc7_ = AS3_UINT(dyn_index_num(&Gen_class, dyn_get_site(&_dx11, &Gen_class, _loc5_, "a"), (dyn_length_num(&_dx13, &Gen_class, dyn_get_site(&_dx12, &Gen_class, _loc5_, "a")) - 1))))));
 		} else {
-			_loc6_ = AS3_UINT((any_to_num(dyn_get_site(&_dx16, &Gen_class, dyn_get_site(&_dx15, &Gen_class, _loc5_, "a"), "length")) - 4));
-			while (((int64_t)_loc6_ > (int64_t)0) && (param1 < any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx17, &Gen_class, _loc5_, "a"), any_num(_loc6_))))) {
+			_loc6_ = AS3_UINT((dyn_length_num(&_dx16, &Gen_class, dyn_get_site(&_dx15, &Gen_class, _loc5_, "a")) - 4));
+			while (((int64_t)_loc6_ > (int64_t)0) && (param1 < dyn_index_num(&Gen_class, dyn_get_site(&_dx17, &Gen_class, _loc5_, "a"), _loc6_))) {
 				_loc6_ = (uint32_t)(((int64_t)_loc6_ - 2));
 			}
-			_t5 = _loc5_, dyn_set_site(&_dx23, &Gen_class, _t5, "p", any_num((_t9 = (_t6 = any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx18, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 1)))), _t7 = any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx19, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 3)))), Gen_lerp((Gen *)self, _t6, _t7, (_t8 = ((param1 - any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx20, &Gen_class, _loc5_, "a"), any_num(_loc6_))))), ((Number)_t8 / (any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx21, &Gen_class, _loc5_, "a"), any_num(((int64_t)_loc6_ + 2)))) - any_to_num(dyn_index_in(&Gen_class, dyn_get_site(&_dx22, &Gen_class, _loc5_, "a"), any_num(_loc6_)))))))), _loc7_ = AS3_UINT(_t9), _t9)));
+			_t5 = _loc5_, dyn_set_site(&_dx23, &Gen_class, _t5, "p", any_num((_t9 = (_t6 = dyn_index_num(&Gen_class, dyn_get_site(&_dx18, &Gen_class, _loc5_, "a"), ((int64_t)_loc6_ + 1)), _t7 = dyn_index_num(&Gen_class, dyn_get_site(&_dx19, &Gen_class, _loc5_, "a"), ((int64_t)_loc6_ + 3)), Gen_lerp((Gen *)self, _t6, _t7, (_t8 = ((param1 - dyn_index_num(&Gen_class, dyn_get_site(&_dx20, &Gen_class, _loc5_, "a"), _loc6_))), ((Number)_t8 / (dyn_index_num(&Gen_class, dyn_get_site(&_dx21, &Gen_class, _loc5_, "a"), ((int64_t)_loc6_ + 2)) - dyn_index_num(&Gen_class, dyn_get_site(&_dx22, &Gen_class, _loc5_, "a"), _loc6_)))))), _loc7_ = AS3_UINT(_t9), _t9)));
 		}
 		_loc8_ = (uint32_t)(((int64_t)_loc8_ + _loc7_));
 		_loc4_++;
@@ -329,7 +329,7 @@ void Gen_Determine(Gen *self, Number param1, As3List *param2, Any param3)
 	_loc7_ = AS3_UINT((_t10 = _loc8_, (_t10 * FlxG_random())));
 	_loc4_ = 0;
 	while (_loc4_ < List_length(AS3_NN(As3List *, param2))) {
-		if (0 >= ((_t11 = (_loc7_ - any_to_num(dyn_get_site(&_dx24, &Gen_class, List_getU(param2, _loc4_), "p"))), _loc7_ = AS3_UINT(_t11), _t11))) {
+		if (0 >= ((_t11 = (_loc7_ - dyn_num_site(&_dx24, &Gen_class, List_getU(param2, _loc4_), "p")), _loc7_ = AS3_UINT(_t11), _t11))) {
 			dyn_index_set_in(&Gen_class, param3, dyn_get_site(&_dx25, &Gen_class, List_getU(param2, _loc4_), "name"), any_bool(true));
 			return;
 		}

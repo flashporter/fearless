@@ -112,14 +112,14 @@ Any BezierPlugin_parseBeziers(Any param1, bool param2)
 			_loc4_ = ((As3List *)any_to_obj(dyn_index_in(NULL, param1, any_str(_loc6_))));
 			_t2 = _loc7_, _t3 = _loc6_, _t4 = _loc5_ = any_obj(List_new()), dyn_index_set_in(NULL, _t2, any_str(_t3), _t4);
 			if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) > (int64_t)2) {
-				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx1, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), any_num((List_getNum(_loc4_, 1) - ((Number)((List_getNum(_loc4_, 2) - List_getNum(_loc4_, 0))) / 4))), List_get(_loc4_, 1))));
+				dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx1, NULL, _loc5_), any_obj(LIST(List_get(_loc4_, 0), any_num((List_getNum(_loc4_, 1) - ((Number)((List_getNum(_loc4_, 2) - List_getNum(_loc4_, 0))) / 4))), List_get(_loc4_, 1))));
 				_loc3_ = 1;
 				while (_loc3_ < ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1)) {
-					dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx2, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, _loc3_), any_add(List_get(_loc4_, _loc3_), any_num(((List_getNum(_loc4_, _loc3_) - any_to_num(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num(((int64_t)_loc3_ - 1))), any_num(1))))))), List_getN(_loc4_, (Number)(((int64_t)_loc3_ + 1))))));
+					dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx2, NULL, _loc5_), any_obj(LIST(List_get(_loc4_, _loc3_), any_add(List_get(_loc4_, _loc3_), any_num(((List_getNum(_loc4_, _loc3_) - dyn_index_num(NULL, dyn_index_n(NULL, _loc5_, ((int64_t)_loc3_ - 1)), 1))))), List_getN(_loc4_, (Number)(((int64_t)_loc3_ + 1))))));
 					_loc3_ += 1;
 				}
 			} else {
-				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx3, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 0), List_get(_loc4_, 1))))) / 2)), List_get(_loc4_, 1))));
+				dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx3, NULL, _loc5_), any_obj(LIST(List_get(_loc4_, 0), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 0), List_get(_loc4_, 1))))) / 2)), List_get(_loc4_, 1))));
 			}
 		}
 	} else {
@@ -131,17 +131,17 @@ Any BezierPlugin_parseBeziers(Any param1, bool param2)
 			_loc4_ = ((As3List *)any_to_obj(dyn_index_in(NULL, param1, any_str(_loc6_))));
 			_t6 = _loc7_, _t7 = _loc6_, _t8 = _loc5_ = any_obj(List_new()), dyn_index_set_in(NULL, _t6, any_str(_t7), _t8);
 			if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) > (int64_t)3) {
-				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx4, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), List_get(_loc4_, 1), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 1), List_get(_loc4_, 2))))) / 2)))));
+				dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx4, NULL, _loc5_), any_obj(LIST(List_get(_loc4_, 0), List_get(_loc4_, 1), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 1), List_get(_loc4_, 2))))) / 2)))));
 				_loc3_ = 2;
 				while (_loc3_ < ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 2)) {
-					dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx5, NULL, _loc5_, "length"), any_obj(LIST(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num(((int64_t)_loc3_ - 2))), any_num(2)), List_get(_loc4_, _loc3_), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, _loc3_), List_getN(_loc4_, (Number)(((int64_t)_loc3_ + 1))))))) / 2)))));
+					dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx5, NULL, _loc5_), any_obj(LIST(dyn_index_n(NULL, dyn_index_n(NULL, _loc5_, ((int64_t)_loc3_ - 2)), 2), List_get(_loc4_, _loc3_), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, _loc3_), List_getN(_loc4_, (Number)(((int64_t)_loc3_ + 1))))))) / 2)))));
 					_loc3_ += 1;
 				}
-				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx7, NULL, _loc5_, "length"), any_obj(LIST(dyn_index_in(NULL, dyn_index_in(NULL, _loc5_, any_num((any_to_num(dyn_get_site(&_dx6, NULL, _loc5_, "length")) - 1))), any_num(2)), List_getN(_loc4_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 2))), List_getN(_loc4_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1))))));
+				dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx7, NULL, _loc5_), any_obj(LIST(dyn_index_n(NULL, dyn_index_n(NULL, _loc5_, (dyn_length_num(&_dx6, NULL, _loc5_) - 1)), 2), List_getN(_loc4_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 2))), List_getN(_loc4_, (Number)(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) - 1))))));
 			} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) == (int64_t)3) {
-				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx8, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), List_get(_loc4_, 1), List_get(_loc4_, 2))));
+				dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx8, NULL, _loc5_), any_obj(LIST(List_get(_loc4_, 0), List_get(_loc4_, 1), List_get(_loc4_, 2))));
 			} else if ((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) == (int64_t)2) {
-				dyn_index_set_in(NULL, _loc5_, dyn_get_site(&_dx9, NULL, _loc5_, "length"), any_obj(LIST(List_get(_loc4_, 0), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 0), List_get(_loc4_, 1))))) / 2)), List_get(_loc4_, 1))));
+				dyn_index_set_in(NULL, _loc5_, dyn_length(&_dx9, NULL, _loc5_), any_obj(LIST(List_get(_loc4_, 0), any_num(((Number)(any_to_num((any_add(List_get(_loc4_, 0), List_get(_loc4_, 1))))) / 2)), List_get(_loc4_, 1))));
 			}
 		}
 	}
@@ -299,8 +299,8 @@ void BezierPlugin_set_changeFactor(BezierPlugin *self, Number param1)
 				continue;
 			}
 			_loc3_ = any_coerce_str(List_get(_l1, _i1));
-			_loc2_ = AS3_INT((any_to_num(dyn_get_site(&_dx19, NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_)), "length")) - 1));
-			dyn_index_set_in(NULL, self->_target, any_str(_loc3_), dyn_index_in(NULL, dyn_index_in(NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_)), any_num(_loc2_)), any_num(2)));
+			_loc2_ = AS3_INT((dyn_length_num(&_dx19, NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_))) - 1));
+			dyn_index_set_in(NULL, self->_target, any_str(_loc3_), dyn_index_n(NULL, dyn_index_n(NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_)), _loc2_), 2));
 		}
 	} else {
 		for (_o2 = self->_beziers, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
@@ -308,7 +308,7 @@ void BezierPlugin_set_changeFactor(BezierPlugin *self, Number param1)
 				continue;
 			}
 			_loc3_ = any_coerce_str(List_get(_l2, _i2));
-			_loc6_ = AS3_INT(any_to_num(dyn_get_site(&_dx20, NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_)), "length")));
+			_loc6_ = AS3_INT(dyn_length_num(&_dx20, NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_))));
 			if (param1 < 0) {
 				_loc2_ = 0;
 			} else if (param1 >= 1) {
@@ -317,16 +317,16 @@ void BezierPlugin_set_changeFactor(BezierPlugin *self, Number param1)
 				_loc2_ = AS3_SAR(AS3_INT((_loc6_ * param1)), 0);
 			}
 			_loc5_ = (((param1 - (_loc2_ * (((Number)1 / _loc6_))))) * _loc6_);
-			_loc4_ = dyn_index_in(NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_)), any_num(_loc2_));
+			_loc4_ = dyn_index_n(NULL, dyn_index_in(NULL, self->_beziers, any_str(_loc3_)), _loc2_);
 			if (self->round_) {
-				_loc7_ = any_to_num(any_add(dyn_index_in(NULL, _loc4_, any_num(0)), any_num((_loc5_ * ((((2 * ((1 - _loc5_))) * ((any_to_num(dyn_index_in(NULL, _loc4_, any_num(1))) - any_to_num(dyn_index_in(NULL, _loc4_, any_num(0)))))) + (_loc5_ * ((any_to_num(dyn_index_in(NULL, _loc4_, any_num(2))) - any_to_num(dyn_index_in(NULL, _loc4_, any_num(0))))))))))));
+				_loc7_ = any_to_num(any_add(dyn_index_n(NULL, _loc4_, 0), any_num((_loc5_ * ((((2 * ((1 - _loc5_))) * ((dyn_index_num(NULL, _loc4_, 1) - dyn_index_num(NULL, _loc4_, 0)))) + (_loc5_ * ((dyn_index_num(NULL, _loc4_, 2) - dyn_index_num(NULL, _loc4_, 0))))))))));
 				if (_loc7_ > 0) {
 					dyn_index_set_in(NULL, self->_target, any_str(_loc3_), any_num(AS3_SAR(AS3_INT((_loc7_ + 0.5)), 0)));
 				} else {
 					dyn_index_set_in(NULL, self->_target, any_str(_loc3_), any_num(AS3_SAR(AS3_INT((_loc7_ - 0.5)), 0)));
 				}
 			} else {
-				dyn_index_set_in(NULL, self->_target, any_str(_loc3_), any_add(dyn_index_in(NULL, _loc4_, any_num(0)), any_num((_loc5_ * ((((2 * ((1 - _loc5_))) * ((any_to_num(dyn_index_in(NULL, _loc4_, any_num(1))) - any_to_num(dyn_index_in(NULL, _loc4_, any_num(0)))))) + (_loc5_ * ((any_to_num(dyn_index_in(NULL, _loc4_, any_num(2))) - any_to_num(dyn_index_in(NULL, _loc4_, any_num(0))))))))))));
+				dyn_index_set_in(NULL, self->_target, any_str(_loc3_), any_add(dyn_index_n(NULL, _loc4_, 0), any_num((_loc5_ * ((((2 * ((1 - _loc5_))) * ((dyn_index_num(NULL, _loc4_, 1) - dyn_index_num(NULL, _loc4_, 0)))) + (_loc5_ * ((dyn_index_num(NULL, _loc4_, 2) - dyn_index_num(NULL, _loc4_, 0))))))))));
 			}
 		}
 	}

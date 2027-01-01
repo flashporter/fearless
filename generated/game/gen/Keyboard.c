@@ -139,7 +139,7 @@ void Keyboard_handleKeyDown(Keyboard *self, KeyboardEvent *param1)
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_dx2, NULL, _loc2_, "current")) > 0) {
+	if (dyn_num_site(&_dx2, NULL, _loc2_, "current") > 0) {
 		dyn_set_site(&_dx3, NULL, _loc2_, "current", any_num(1));
 	} else {
 		dyn_set_site(&_dx4, NULL, _loc2_, "current", any_num(2));
@@ -155,7 +155,7 @@ void Keyboard_handleKeyUp(Keyboard *self, KeyboardEvent *param1)
 	if (any_is_null(_loc2_)) {
 		return;
 	}
-	if (any_to_num(dyn_get_site(&_dx6, NULL, _loc2_, "current")) > 0) {
+	if (dyn_num_site(&_dx6, NULL, _loc2_, "current") > 0) {
 		dyn_set_site(&_dx7, NULL, _loc2_, "current", any_num((-1)));
 	} else {
 		dyn_set_site(&_dx8, NULL, _loc2_, "current", any_num(0));

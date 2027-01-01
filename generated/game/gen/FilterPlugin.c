@@ -81,7 +81,7 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 	_loc8_ = (as3_is(any_to_inst(param1), &BitmapFilter_class) ? any_obj(Dict_new()) : param1);
 	self->_index = (-1);
 	if (!any_is_null(dyn_get_site(&_dx2, NULL, _loc8_, "index"))) {
-		self->_index = AS3_INT(any_to_num(dyn_get_site(&_dx3, NULL, _loc8_, "index")));
+		self->_index = AS3_INT(dyn_num_site(&_dx3, NULL, _loc8_, "index"));
 	} else {
 		_loc6_ = (int32_t)(List_length(AS3_NN(As3List *, _loc4_)));
 		while (as3_truthy(_loc6_--)) {
@@ -92,7 +92,7 @@ void FilterPlugin_initFilter(FilterPlugin *self, Any param1, BitmapFilter *param
 		}
 	}
 	if (((self->_index == (-1)) || any_is_null(List_get(_loc4_, self->_index))) || any_eq(dyn_get_site(&_dx4, NULL, _loc8_, "addFilter"), any_bool(true))) {
-		_t1 = self, AS3_NN(FilterPlugin *, _t1)->_index = (!any_is_null(dyn_get_site(&_dx5, NULL, _loc8_, "index")) ? AS3_INT(any_to_num(dyn_get_site(&_dx6, NULL, _loc8_, "index"))) : (int32_t)(List_length(AS3_NN(As3List *, _loc4_))));
+		_t1 = self, AS3_NN(FilterPlugin *, _t1)->_index = (!any_is_null(dyn_get_site(&_dx5, NULL, _loc8_, "index")) ? AS3_INT(dyn_num_site(&_dx6, NULL, _loc8_, "index")) : (int32_t)(List_length(AS3_NN(As3List *, _loc4_))));
 		List_set(_loc4_, self->_index, any_obj(param2));
 		dyn_set_site(&_dx7, NULL, self->_target, "filters", any_obj(_loc4_));
 	}

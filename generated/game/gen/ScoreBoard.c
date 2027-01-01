@@ -196,16 +196,16 @@ void ScoreBoard_onScoresLoaded(ScoreBoard *self, APIEvent *param1)
 	_loc2_ = APIEvent_get_data(param1);
 	AS3_STORE_FIELD(As3List *, self, self->_scores, List_new());
 	if (dyn_bool_site(&_dx1, &ScoreBoard_class, _loc2_, "first_result")) {
-		_loc3_ = AS3_UINT(any_to_num(dyn_get_site(&_dx2, &ScoreBoard_class, _loc2_, "first_result")));
+		_loc3_ = AS3_UINT(dyn_num_site(&_dx2, &ScoreBoard_class, _loc2_, "first_result"));
 	} else {
 		_loc3_ = self->_firstResult;
 	}
 	if (dyn_bool_site(&_dx3, &ScoreBoard_class, _loc2_, "scores")) {
 		_loc4_ = 0;
-		while (_loc4_ < any_to_num(dyn_get_site(&_dx5, &ScoreBoard_class, dyn_get_site(&_dx4, &ScoreBoard_class, _loc2_, "scores"), "length"))) {
-			_loc5_ = dyn_index_in(&ScoreBoard_class, dyn_get_site(&_dx6, &ScoreBoard_class, _loc2_, "scores"), any_num(_loc4_));
+		while (_loc4_ < dyn_length_num(&_dx5, &ScoreBoard_class, dyn_get_site(&_dx4, &ScoreBoard_class, _loc2_, "scores"))) {
+			_loc5_ = dyn_index_n(&ScoreBoard_class, dyn_get_site(&_dx6, &ScoreBoard_class, _loc2_, "scores"), _loc4_);
 			if (any_to_bool(_loc5_)) {
-				_t1 = self->_scores, _t2 = _loc4_, _t3 = Score_new(_loc3_, any_coerce_str(dyn_get_site(&_dx7, &ScoreBoard_class, _loc5_, "username")), any_coerce_str(dyn_get_site(&_dx8, &ScoreBoard_class, _loc5_, "value")), any_to_num(dyn_get_site(&_dx9, &ScoreBoard_class, _loc5_, "numeric_value")), any_coerce_str(dyn_get_site(&_dx10, &ScoreBoard_class, _loc5_, "tag"))), List_setU(_t1, _t2, any_obj(_t3));
+				_t1 = self->_scores, _t2 = _loc4_, _t3 = Score_new(_loc3_, any_coerce_str(dyn_get_site(&_dx7, &ScoreBoard_class, _loc5_, "username")), any_coerce_str(dyn_get_site(&_dx8, &ScoreBoard_class, _loc5_, "value")), dyn_num_site(&_dx9, &ScoreBoard_class, _loc5_, "numeric_value"), any_coerce_str(dyn_get_site(&_dx10, &ScoreBoard_class, _loc5_, "tag"))), List_setU(_t1, _t2, any_obj(_t3));
 			}
 			_loc4_++;
 			_loc3_++;

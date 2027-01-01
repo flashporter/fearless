@@ -354,7 +354,7 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 				dyn_set_site(&_dx23, NULL, _penv->result, "endian", any_str("bigEndian"));
 				dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(input)), 1, (Any[]){input});
 				dyn_set_site(&_dx24, NULL, byteOutput, "position", any_num(0));
-				{ const char *_ret = any_coerce_str(dyn_callv_site(&_dx25, NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_get_site(&_dx26, NULL, byteOutput, "length")}));
+				{ const char *_ret = any_coerce_str(dyn_callv_site(&_dx25, NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_length(&_dx26, NULL, byteOutput)}));
 				as3_try_leave();
 				return _ret; }
 			}
@@ -393,7 +393,7 @@ static const char *pkgfn_initDecodeJson_fn8(pkgfn_initDecodeJson_call_env *_penv
 			dyn_set_site(&_dx29, NULL, _penv->result, "endian", any_str("bigEndian"));
 			dyn_call_index_in(NULL, _penv->parse, any_str(any_typeof(input)), 1, (Any[]){input});
 			dyn_set_site(&_dx30, NULL, byteOutput, "position", any_num(0));
-			{ const char *_ret = any_coerce_str(dyn_callv_site(&_dx31, NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_get_site(&_dx32, NULL, byteOutput, "length")}));
+			{ const char *_ret = any_coerce_str(dyn_callv_site(&_dx31, NULL, byteOutput, "readUTFBytes", 1, (Any[]){dyn_length(&_dx32, NULL, byteOutput)}));
 			as3_try_leave();
 			return _ret; }
 			as3_try_leave();

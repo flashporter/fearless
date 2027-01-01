@@ -211,7 +211,7 @@ Any MedalPopup_frame15(MedalPopup *self)
 		if (self->medalPointsText != NULL) {
 			_t1 = self->medalPointsText, TextField_set_text(_t1, (_t2 = as3_num_toString(Medal_get_value(self->_unlockedMedal), 10)));
 		}
-		if (any_to_num(dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(self->medalNameClip), "textField"), "textWidth")) > V_DisplayObject_get_width(self->medalNameClip)) {
+		if (dyn_num_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(self->medalNameClip), "textField"), "textWidth") > V_DisplayObject_get_width(self->medalNameClip)) {
 			AS3_STORE_FIELD(Rectangle *, self, self->_medalScrollRect, Rectangle_alloc((-(V_DisplayObject_get_width(self->medalNameClip))), 0, V_DisplayObject_get_width(self->medalNameClip), V_DisplayObject_get_height(self->medalNameClip)));
 			dyn_set_site(&_dx9, NULL, dyn_get_site(&_dx8, NULL, any_obj(self->medalNameClip), "textField"), "width", any_num(1000));
 			AS3_STORE_WB(Rectangle *, AS3_NN(MovieClip *, self->medalNameClip)->scrollRect, self->_medalScrollRect);

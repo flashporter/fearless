@@ -176,17 +176,17 @@ SaveFile *SaveFile_fromObject(SaveGroup *param1, Any param2)
 	_loc3_ = SaveFile_new(param1);
 	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_name, any_coerce_str(dyn_get_site(&_dx1, &SaveFile_class, param2, "filename")));
 	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_description, any_coerce_str(dyn_get_site(&_dx2, &SaveFile_class, param2, "description")));
-	AS3_NN(SaveFile *, _loc3_)->_id = AS3_UINT(any_to_num(dyn_get_site(&_dx3, &SaveFile_class, param2, "save_id")));
-	AS3_NN(SaveFile *, _loc3_)->_authorId = AS3_UINT(any_to_num(dyn_get_site(&_dx4, &SaveFile_class, param2, "user_id")));
+	AS3_NN(SaveFile *, _loc3_)->_id = AS3_UINT(dyn_num_site(&_dx3, &SaveFile_class, param2, "save_id"));
+	AS3_NN(SaveFile *, _loc3_)->_authorId = AS3_UINT(dyn_num_site(&_dx4, &SaveFile_class, param2, "user_id"));
 	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_authorName, any_coerce_str(dyn_get_site(&_dx5, &SaveFile_class, param2, "user_name")));
 	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_createdDate, any_coerce_str(dyn_get_site(&_dx6, &SaveFile_class, param2, "created")));
 	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_modifiedDate, any_coerce_str(dyn_get_site(&_dx7, &SaveFile_class, param2, "last_update")));
-	AS3_NN(SaveFile *, _loc3_)->_views = AS3_UINT(any_to_num(dyn_get_site(&_dx8, &SaveFile_class, param2, "views")));
+	AS3_NN(SaveFile *, _loc3_)->_views = AS3_UINT(dyn_num_site(&_dx8, &SaveFile_class, param2, "views"));
 	if (dyn_bool_site(&_dx9, &SaveFile_class, param2, "thumb") && !as3_streq(any_to_str(dyn_get_site(&_dx10, &SaveFile_class, param2, "thumb")), "")) {
 		BitmapLoader_set_url(AS3_NN(SaveFile *, _loc3_)->_iconLoader, AS3_CAT(as3_str_add_any(SaveFile__imageFilePath, dyn_get_site(&_dx11, &SaveFile_class, param2, "thumb"))));
 	}
 	AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _loc3_), AS3_NN(SaveFile *, _loc3_)->_dataURL, AS3_CAT(as3_str_add_any(SaveFile__saveFilePath, dyn_get_site(&_dx12, &SaveFile_class, param2, "file"))));
-	AS3_NN(SaveFile *, _loc3_)->_fileSize = AS3_UINT(any_to_num(dyn_get_site(&_dx13, &SaveFile_class, param2, "file_size")));
+	AS3_NN(SaveFile *, _loc3_)->_fileSize = AS3_UINT(dyn_num_site(&_dx13, &SaveFile_class, param2, "file_size"));
 	AS3_NN(SaveFile *, _loc3_)->_approved = !any_eq(dyn_get_site(&_dx14, &SaveFile_class, param2, "status"), any_num(SaveFile_STATUS_UNAPPROVED));
 	AS3_NN(SaveFile *, _loc3_)->_readOnly = false;
 	AS3_NN(SaveFile *, _loc3_)->_public = (!any_eq(dyn_get_site(&_dx15, &SaveFile_class, param2, "status"), any_num(SaveFile_STATUS_PRIVATE)) && !any_eq(dyn_get_site(&_dx16, &SaveFile_class, param2, "status"), any_num(SaveFile_STATUS_UNAPPROVED)));
@@ -194,7 +194,7 @@ SaveFile *SaveFile_fromObject(SaveGroup *param1, Any param2)
 		if (!list_has_item(_l1, _i1))
 			continue;
 		_loc4_ = List_get(_l1, _i1);
-		_loc6_ = SaveGroup_getKeyById((SaveGroup *)param1, AS3_UINT(any_to_num(dyn_get_site(&_dx18, &SaveFile_class, _loc4_, "id"))));
+		_loc6_ = SaveGroup_getKeyById((SaveGroup *)param1, AS3_UINT(dyn_num_site(&_dx18, &SaveFile_class, _loc4_, "id")));
 		if (_loc6_ != NULL) {
 			_t2 = AS3_NN(SaveFile *, _loc3_)->_keys, _t3 = SaveKey_get_name(_loc6_), _t4 = SaveKey_validateValue((SaveKey *)_loc6_, dyn_get_site(&_dx19, &SaveFile_class, _loc4_, "value")), dyn_index_set_in(&SaveFile_class, _t2, any_str(_t3), _t4);
 		}
@@ -203,10 +203,10 @@ SaveFile *SaveFile_fromObject(SaveGroup *param1, Any param2)
 		if (!list_has_item(_l5, _i5))
 			continue;
 		_loc5_ = List_get(_l5, _i5);
-		_loc7_ = SaveGroup_getRatingById((SaveGroup *)param1, AS3_UINT(any_to_num(dyn_get_site(&_dx21, &SaveFile_class, _loc5_, "id"))));
+		_loc7_ = SaveGroup_getRatingById((SaveGroup *)param1, AS3_UINT(dyn_num_site(&_dx21, &SaveFile_class, _loc5_, "id")));
 		if (_loc7_ != NULL) {
 			_t6 = AS3_NN(SaveFile *, _loc3_)->_ratings, _t7 = SaveRating_get_name(_loc7_), _t8 = SaveRating_validateValue((SaveRating *)_loc7_, dyn_get_site(&_dx22, &SaveFile_class, _loc5_, "score")), dyn_index_set_in(&SaveFile_class, _t6, any_str(_t7), any_num(_t8));
-			_t9 = AS3_NN(SaveFile *, _loc3_)->_numVotes, _t10 = SaveRating_get_name(_loc7_), _t11 = AS3_INT(any_to_num(dyn_get_site(&_dx23, &SaveFile_class, _loc5_, "votes"))), dyn_index_set_in(&SaveFile_class, _t9, any_str(_t10), any_num(_t11));
+			_t9 = AS3_NN(SaveFile *, _loc3_)->_numVotes, _t10 = SaveRating_get_name(_loc7_), _t11 = AS3_INT(dyn_num_site(&_dx23, &SaveFile_class, _loc5_, "votes")), dyn_index_set_in(&SaveFile_class, _t9, any_str(_t10), any_num(_t11));
 		}
 	}
 	return _loc3_;
@@ -667,7 +667,7 @@ void SaveFile_encodeObject(SaveFile *self)
 		dyn_callv_site(&_dx42, &SaveFile_class, dyn_get_site(&_dx41, &SaveFile_class, _loc5_, "data"), "writeBytes", 1, (Any[]){dyn_callv_site(&_dx43, &SaveFile_class, _loc4_, "getPixels", 1, (Any[]){dyn_get_site(&_dx44, &SaveFile_class, _loc4_, "rect")})});
 		dyn_set_site(&_dx46, &SaveFile_class, dyn_get_site(&_dx45, &SaveFile_class, _loc5_, "data"), "position", any_num(0));
 	} else {
-		_loc5_ = any_obj(BitmapData_new(AS3_INT(any_to_num(dyn_get_site(&_dx47, &SaveFile_class, _loc4_, "width"))), AS3_INT(any_to_num(dyn_get_site(&_dx48, &SaveFile_class, _loc4_, "height"))), dyn_bool_site(&_dx49, &SaveFile_class, _loc4_, "transparent"), 4294967295));
+		_loc5_ = any_obj(BitmapData_new(AS3_INT(dyn_num_site(&_dx47, &SaveFile_class, _loc4_, "width")), AS3_INT(dyn_num_site(&_dx48, &SaveFile_class, _loc4_, "height")), dyn_bool_site(&_dx49, &SaveFile_class, _loc4_, "transparent"), 4294967295));
 		dyn_callv_site(&_dx50, &SaveFile_class, _loc5_, "setPixels", 2, (Any[]){dyn_get_site(&_dx51, &SaveFile_class, _loc5_, "rect"), dyn_get_site(&_dx52, &SaveFile_class, _loc4_, "data")});
 		dyn_index_set_in(&SaveFile_class, _loc2_, any_str(_loc3_), _loc5_);
 	}
@@ -741,7 +741,7 @@ void SaveFile_onSaveComplete(SaveFile *self, APIEvent *param1)
 	if (APIEvent_get_success(param1)) {
 		(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str(AS3_CAT("File \"", self->_name, "\" saved!"))));
 		if (any_to_bool(APIEvent_get_data(param1))) {
-			self->_id = AS3_UINT(any_to_num(dyn_get_site(&_dx53, &SaveFile_class, APIEvent_get_data(param1), "save_id")));
+			self->_id = AS3_UINT(dyn_num_site(&_dx53, &SaveFile_class, APIEvent_get_data(param1), "save_id"));
 			_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(SaveFile *, _t1), AS3_NN(SaveFile *, _t1)->_dataURL, pkgfn_unescape_call(any_coerce_str(dyn_get_site(&_dx54, &SaveFile_class, APIEvent_get_data(param1), "file_url"))));
 		}
 		V_EventDispatcher_dispatchEvent(self, (Event *)APIEvent_new(APIEvent_FILE_SAVED, any_obj(self), NULL));
@@ -786,7 +786,7 @@ void SaveFile_onVoteComplete(SaveFile *self, APIEvent *param1)
 		_loc2_ = APIEvent_ERROR_ALREADY_VOTED;
 	}
 	if (as3_streq(_loc2_, APIEvent_ERROR_NONE)) {
-		_loc3_ = SaveGroup_getRatingById((SaveGroup *)self->_group, AS3_UINT(any_to_num(dyn_get_site(&_dx56, &SaveFile_class, APIEvent_get_data(param1), "rating_id"))));
+		_loc3_ = SaveGroup_getRatingById((SaveGroup *)self->_group, AS3_UINT(dyn_num_site(&_dx56, &SaveFile_class, APIEvent_get_data(param1), "rating_id")));
 		if (_loc3_ != NULL) {
 			_t1 = self->_ratings, _t2 = SaveRating_get_name(_loc3_), _t3 = SaveRating_validateValue((SaveRating *)_loc3_, dyn_get_site(&_dx57, &SaveFile_class, APIEvent_get_data(param1), "score")), dyn_index_set_in(&SaveFile_class, _t1, any_str(_t2), any_num(_t3));
 		}
@@ -901,7 +901,7 @@ Any SaveFile_decodeObject(SaveFile *self, Any param1)
 	_loc3_ = NULL;
 	if (as3_streq(any_qualifiedClassName(param1), "Object")) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx58, &SaveFile_class, param1, "type")), "__bitmap")) {
-			_loc2_ = BitmapData_new(AS3_INT(any_to_num(dyn_get_site(&_dx59, &SaveFile_class, param1, "width"))), AS3_INT(any_to_num(dyn_get_site(&_dx60, &SaveFile_class, param1, "height"))), dyn_bool_site(&_dx61, &SaveFile_class, param1, "transparent"), 4294967295);
+			_loc2_ = BitmapData_new(AS3_INT(dyn_num_site(&_dx59, &SaveFile_class, param1, "width")), AS3_INT(dyn_num_site(&_dx60, &SaveFile_class, param1, "height")), dyn_bool_site(&_dx61, &SaveFile_class, param1, "transparent"), 4294967295);
 			BitmapData_setPixels((BitmapData *)_loc2_, BitmapData_get_rect(_loc2_), ((As3Bytes *)any_to_obj(dyn_get_site(&_dx62, &SaveFile_class, param1, "data"))));
 			param1 = any_obj(_loc2_);
 		} else {

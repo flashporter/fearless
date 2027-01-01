@@ -345,22 +345,22 @@ void API_doConnect(Any param1)
 				AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->username, any_coerce_str(dyn_get_site(&_dx4, &API_class, param1, "NewgroundsAPI_UserName")));
 			}
 			if (dyn_bool_site(&_dx5, &API_class, param1, "NewgroundsAPI_UserID")) {
-				AS3_NN(APIConnection *, API__connection)->userId = AS3_UINT(any_to_num(dyn_get_site(&_dx6, &API_class, param1, "NewgroundsAPI_UserID")));
+				AS3_NN(APIConnection *, API__connection)->userId = AS3_UINT(dyn_num_site(&_dx6, &API_class, param1, "NewgroundsAPI_UserID"));
 			}
 			if (dyn_bool_site(&_dx7, &API_class, param1, "NewgroundsAPI_PublisherID")) {
-				AS3_NN(APIConnection *, API__connection)->publisherId = AS3_UINT(any_to_num(dyn_get_site(&_dx8, &API_class, param1, "NewgroundsAPI_PublisherID")));
+				AS3_NN(APIConnection *, API__connection)->publisherId = AS3_UINT(dyn_num_site(&_dx8, &API_class, param1, "NewgroundsAPI_PublisherID"));
 			}
 			if (dyn_bool_site(&_dx9, &API_class, param1, "NewgroundsAPI_UserpageFormat")) {
-				AS3_NN(APIConnection *, API__connection)->userpageFormat = AS3_UINT(any_to_num(dyn_get_site(&_dx10, &API_class, param1, "NewgroundsAPI_UserpageFormat")));
+				AS3_NN(APIConnection *, API__connection)->userpageFormat = AS3_UINT(dyn_num_site(&_dx10, &API_class, param1, "NewgroundsAPI_UserpageFormat"));
 			}
 			if (dyn_bool_site(&_dx11, &API_class, param1, "NewgroundsAPI_SessionID")) {
 				AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->sessionId, any_coerce_str(dyn_get_site(&_dx12, &API_class, param1, "NewgroundsAPI_SessionID")));
 			}
 			if (dyn_bool_site(&_dx13, &API_class, param1, "NewgroundsAPI_SaveGroupID")) {
-				API__requestedSaveGroupId = AS3_UINT(any_to_num(dyn_get_site(&_dx14, &API_class, param1, "NewgroundsAPI_SaveGroupID")));
+				API__requestedSaveGroupId = AS3_UINT(dyn_num_site(&_dx14, &API_class, param1, "NewgroundsAPI_SaveGroupID"));
 			}
 			if (dyn_bool_site(&_dx15, &API_class, param1, "NewgroundsAPI_SaveFileID")) {
-				API__requestedSaveFileId = AS3_UINT(any_to_num(dyn_get_site(&_dx16, &API_class, param1, "NewgroundsAPI_SaveFileID")));
+				API__requestedSaveFileId = AS3_UINT(dyn_num_site(&_dx16, &API_class, param1, "NewgroundsAPI_SaveFileID"));
 			}
 		}
 	} else {
@@ -427,7 +427,7 @@ void API_onConnect(APIEvent *param1)
 	} else {
 		API__newVersion = false;
 	}
-	API__serverTime = Date_new(any_num(((Number)(AS3_INT(any_to_num(dyn_get_site(&_dx29, &API_class, _loc2_, "time")))) * 1000)), ANY_UNDEF, 1, 0, 0, 0, 0);
+	API__serverTime = Date_new(any_num(((Number)(AS3_INT(dyn_num_site(&_dx29, &API_class, _loc2_, "time"))) * 1000)), ANY_UNDEF, 1, 0, 0, 0, 0);
 	if (dyn_bool_site(&_dx30, &API_class, _loc2_, "request_portal_url")) {
 		APIConnection_sendSimpleCommand((APIConnection *)API__connection, "setPortalID", any_obj(NULL), any_obj(Dict_of(1, "portal_url", any_str(APIConnection_get_hostURL(API__connection)))), any_obj(NULL));
 	}
@@ -484,7 +484,7 @@ void API_onMetadataLoaded(APIEvent *param1)
 	}
 	_loc5_ = 0;
 	if (dyn_bool_site(&_dx31, &API_class, _loc2_, "medals")) {
-		_loc5_ = AS3_UINT(any_to_num(dyn_get_site(&_dx33, &API_class, dyn_get_site(&_dx32, &API_class, _loc2_, "medals"), "length")));
+		_loc5_ = AS3_UINT(dyn_length_num(&_dx33, &API_class, dyn_get_site(&_dx32, &API_class, _loc2_, "medals")));
 		if (API_get_hasUserSession()) {
 			_loc6_ = API_loadLocal(AS3_CAT("medals_unlocked_", API_get_username()));
 		} else {
@@ -492,14 +492,14 @@ void API_onMetadataLoaded(APIEvent *param1)
 		}
 		_loc3_ = 0;
 		while (_loc3_ < _loc5_) {
-			_loc7_ = dyn_index_in(&API_class, dyn_get_site(&_dx34, &API_class, _loc2_, "medals"), any_num(_loc3_));
+			_loc7_ = dyn_index_n(&API_class, dyn_get_site(&_dx34, &API_class, _loc2_, "medals"), _loc3_);
 			_loc8_ = dyn_bool_site(&_dx35, &API_class, _loc7_, "medal_unlocked");
 			_loc9_ = (any_to_bool(_loc6_) && any_to_bool(dyn_index_in(&API_class, _loc6_, dyn_get_site(&_dx36, &API_class, _loc7_, "medal_id"))));
 			_loc10_ = (API_get_hasUserSession() ? _loc8_ : _loc9_);
 			if (!as3_streq(API_get_debugMode(), API_RELEASE_MODE)) {
 				_loc10_ = false;
 			}
-			_loc11_ = (_t1 = API__connection, _t2 = AS3_UINT(any_to_num(dyn_get_site(&_dx37, &API_class, _loc7_, "medal_id"))), _t3 = any_coerce_str(dyn_get_site(&_dx38, &API_class, _loc7_, "medal_name")), _t4 = any_coerce_str(dyn_get_site(&_dx39, &API_class, _loc7_, "medal_description")), _t5 = (AS3_INT(any_to_num(dyn_get_site(&_dx40, &API_class, _loc7_, "secret"))) != 0), Medal_new(_t1, _t2, _t3, _t4, _t5, _loc10_, AS3_UINT(any_to_num(dyn_get_site(&_dx41, &API_class, _loc7_, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_dx42, &API_class, _loc7_, "medal_difficulty"))), any_coerce_str(dyn_get_site(&_dx43, &API_class, _loc7_, "medal_icon"))));
+			_loc11_ = (_t1 = API__connection, _t2 = AS3_UINT(dyn_num_site(&_dx37, &API_class, _loc7_, "medal_id")), _t3 = any_coerce_str(dyn_get_site(&_dx38, &API_class, _loc7_, "medal_name")), _t4 = any_coerce_str(dyn_get_site(&_dx39, &API_class, _loc7_, "medal_description")), _t5 = (AS3_INT(dyn_num_site(&_dx40, &API_class, _loc7_, "secret")) != 0), Medal_new(_t1, _t2, _t3, _t4, _t5, _loc10_, AS3_UINT(dyn_num_site(&_dx41, &API_class, _loc7_, "medal_value")), AS3_UINT(dyn_num_site(&_dx42, &API_class, _loc7_, "medal_difficulty")), any_coerce_str(dyn_get_site(&_dx43, &API_class, _loc7_, "medal_icon"))));
 			V_EventDispatcher_addEventListener(_loc11_, APIEvent_MEDAL_UNLOCKED, any_fn(NULL, (void *)API_onMedalUnlocked), false, 0, true);
 			V_EventDispatcher_addEventListener(_loc11_, APIEvent_MEDAL_UNLOCK_CONFIRMED, any_fn(NULL, (void *)API_onMedalUnlockConfirmed), false, 0, true);
 			dyn_index_set_in(&API_class, API__medals, any_str(Medal_get_name(_loc11_)), any_obj(_loc11_));
@@ -515,11 +515,11 @@ void API_onMetadataLoaded(APIEvent *param1)
 	(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str(AS3_CAT(as3_num_str(_loc5_), " medal", ((((int64_t)_loc5_ != (int64_t)1) ? "s" : "")), " initialized."))));
 	_loc5_ = 0;
 	if (dyn_bool_site(&_dx44, &API_class, _loc2_, "score_boards")) {
-		_loc5_ = AS3_UINT(any_to_num(dyn_get_site(&_dx46, &API_class, dyn_get_site(&_dx45, &API_class, _loc2_, "score_boards"), "length")));
+		_loc5_ = AS3_UINT(dyn_length_num(&_dx46, &API_class, dyn_get_site(&_dx45, &API_class, _loc2_, "score_boards")));
 		_loc3_ = 0;
 		while (_loc3_ < _loc5_) {
-			_loc12_ = dyn_index_in(&API_class, dyn_get_site(&_dx47, &API_class, _loc2_, "score_boards"), any_num(_loc3_));
-			_loc13_ = ScoreBoard_new(API__connection, any_coerce_str(dyn_get_site(&_dx48, &API_class, _loc12_, "name")), AS3_UINT(any_to_num(dyn_get_site(&_dx49, &API_class, _loc12_, "id"))));
+			_loc12_ = dyn_index_n(&API_class, dyn_get_site(&_dx47, &API_class, _loc2_, "score_boards"), _loc3_);
+			_loc13_ = ScoreBoard_new(API__connection, any_coerce_str(dyn_get_site(&_dx48, &API_class, _loc12_, "name")), AS3_UINT(dyn_num_site(&_dx49, &API_class, _loc12_, "id")));
 			dyn_index_set_in(&API_class, API__scoreBoards, any_str(ScoreBoard_get_name(_loc13_)), any_obj(_loc13_));
 			List_push(AS3_NN(As3List *, API__scoreBoardsArray), any_obj(_loc13_));
 			(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_obj(_loc13_)));
@@ -529,29 +529,29 @@ void API_onMetadataLoaded(APIEvent *param1)
 	(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_str(AS3_CAT(as3_num_str(_loc5_), " scoreboard", ((((int64_t)_loc5_ != (int64_t)1) ? "s" : "")), " initialized."))));
 	_loc5_ = 0;
 	if (dyn_bool_site(&_dx50, &API_class, _loc2_, "save_groups")) {
-		_loc5_ = AS3_UINT(any_to_num(dyn_get_site(&_dx52, &API_class, dyn_get_site(&_dx51, &API_class, _loc2_, "save_groups"), "length")));
+		_loc5_ = AS3_UINT(dyn_length_num(&_dx52, &API_class, dyn_get_site(&_dx51, &API_class, _loc2_, "save_groups")));
 		_loc3_ = 0;
 		while (_loc3_ < _loc5_) {
-			_loc14_ = dyn_index_in(&API_class, dyn_get_site(&_dx53, &API_class, _loc2_, "save_groups"), any_num(_loc3_));
+			_loc14_ = dyn_index_n(&API_class, dyn_get_site(&_dx53, &API_class, _loc2_, "save_groups"), _loc3_);
 			_loc15_ = List_new();
 			if (dyn_bool_site(&_dx54, &API_class, _loc14_, "keys")) {
 				_loc4_ = 0;
-				while (_loc4_ < any_to_num(dyn_get_site(&_dx56, &API_class, dyn_get_site(&_dx55, &API_class, _loc14_, "keys"), "length"))) {
-					_loc18_ = dyn_index_in(&API_class, dyn_get_site(&_dx57, &API_class, _loc14_, "keys"), any_num(_loc4_));
-					List_push(AS3_NN(As3List *, _loc15_), any_obj(SaveKey_new(any_coerce_str(dyn_get_site(&_dx58, &API_class, _loc18_, "name")), AS3_UINT(any_to_num(dyn_get_site(&_dx59, &API_class, _loc18_, "id"))), AS3_UINT(any_to_num(dyn_get_site(&_dx60, &API_class, _loc18_, "type"))))));
+				while (_loc4_ < dyn_length_num(&_dx56, &API_class, dyn_get_site(&_dx55, &API_class, _loc14_, "keys"))) {
+					_loc18_ = dyn_index_n(&API_class, dyn_get_site(&_dx57, &API_class, _loc14_, "keys"), _loc4_);
+					List_push(AS3_NN(As3List *, _loc15_), any_obj(SaveKey_new(any_coerce_str(dyn_get_site(&_dx58, &API_class, _loc18_, "name")), AS3_UINT(dyn_num_site(&_dx59, &API_class, _loc18_, "id")), AS3_UINT(dyn_num_site(&_dx60, &API_class, _loc18_, "type")))));
 					_loc4_++;
 				}
 			}
 			_loc16_ = List_new();
 			if (dyn_bool_site(&_dx61, &API_class, _loc14_, "ratings")) {
 				_loc4_ = 0;
-				while (_loc4_ < any_to_num(dyn_get_site(&_dx63, &API_class, dyn_get_site(&_dx62, &API_class, _loc14_, "ratings"), "length"))) {
-					_loc19_ = dyn_index_in(&API_class, dyn_get_site(&_dx64, &API_class, _loc14_, "ratings"), any_num(_loc4_));
-					List_push(AS3_NN(As3List *, _loc16_), any_obj(SaveRating_new(any_coerce_str(dyn_get_site(&_dx65, &API_class, _loc19_, "name")), AS3_UINT(any_to_num(dyn_get_site(&_dx66, &API_class, _loc19_, "id"))), dyn_bool_site(&_dx67, &API_class, _loc19_, "float"), any_to_num(dyn_get_site(&_dx68, &API_class, _loc19_, "min")), any_to_num(dyn_get_site(&_dx69, &API_class, _loc19_, "max")))));
+				while (_loc4_ < dyn_length_num(&_dx63, &API_class, dyn_get_site(&_dx62, &API_class, _loc14_, "ratings"))) {
+					_loc19_ = dyn_index_n(&API_class, dyn_get_site(&_dx64, &API_class, _loc14_, "ratings"), _loc4_);
+					List_push(AS3_NN(As3List *, _loc16_), any_obj(SaveRating_new(any_coerce_str(dyn_get_site(&_dx65, &API_class, _loc19_, "name")), AS3_UINT(dyn_num_site(&_dx66, &API_class, _loc19_, "id")), dyn_bool_site(&_dx67, &API_class, _loc19_, "float"), dyn_num_site(&_dx68, &API_class, _loc19_, "min"), dyn_num_site(&_dx69, &API_class, _loc19_, "max"))));
 					_loc4_++;
 				}
 			}
-			_loc17_ = SaveGroup_new(API__connection, any_coerce_str(dyn_get_site(&_dx70, &API_class, _loc14_, "group_name")), AS3_UINT(any_to_num(dyn_get_site(&_dx71, &API_class, _loc14_, "group_id"))), AS3_UINT(any_to_num(dyn_get_site(&_dx72, &API_class, _loc14_, "group_type"))), _loc15_, _loc16_);
+			_loc17_ = SaveGroup_new(API__connection, any_coerce_str(dyn_get_site(&_dx70, &API_class, _loc14_, "group_name")), AS3_UINT(dyn_num_site(&_dx71, &API_class, _loc14_, "group_id")), AS3_UINT(dyn_num_site(&_dx72, &API_class, _loc14_, "group_type")), _loc15_, _loc16_);
 			dyn_index_set_in(&API_class, API__saveGroups, any_str(SaveGroup_get_name(_loc17_)), any_obj(_loc17_));
 			List_push(AS3_NN(As3List *, API__saveGroupsArray), any_obj(_loc17_));
 			(Logger_inited ? (void)0 : Logger_static_init()), Logger_logMessage(LIST(any_obj(_loc17_)));
@@ -645,10 +645,10 @@ void API_onUserSignedIn(APIEvent *volatile param1)
 					AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->username, any_coerce_str(dyn_get_site(&_dx78, &API_class, _loc2_, "NewgroundsAPI_UserName")));
 				}
 				if (dyn_bool_site(&_dx79, &API_class, _loc2_, "NewgroundsAPI_UserID")) {
-					AS3_NN(APIConnection *, API__connection)->userId = AS3_UINT(any_to_num(dyn_get_site(&_dx80, &API_class, _loc2_, "NewgroundsAPI_UserID")));
+					AS3_NN(APIConnection *, API__connection)->userId = AS3_UINT(dyn_num_site(&_dx80, &API_class, _loc2_, "NewgroundsAPI_UserID"));
 				}
 				if (dyn_bool_site(&_dx81, &API_class, _loc2_, "NewgroundsAPI_PublisherID")) {
-					AS3_NN(APIConnection *, API__connection)->publisherId = AS3_UINT(any_to_num(dyn_get_site(&_dx82, &API_class, _loc2_, "NewgroundsAPI_PublisherID")));
+					AS3_NN(APIConnection *, API__connection)->publisherId = AS3_UINT(dyn_num_site(&_dx82, &API_class, _loc2_, "NewgroundsAPI_PublisherID"));
 				}
 				if (dyn_bool_site(&_dx83, &API_class, _loc2_, "NewgroundsAPI_SessionID")) {
 					AS3_STORE_FIELD(const char *, AS3_NN(APIConnection *, API__connection), AS3_NN(APIConnection *, API__connection)->sessionId, any_coerce_str(dyn_get_site(&_dx84, &API_class, _loc2_, "NewgroundsAPI_SessionID")));
@@ -870,7 +870,7 @@ void API_onFileLoaded(APIEvent *param1)
 	SaveGroup *_t1;
 	_loc2_ = NULL;
 	if (APIEvent_get_success(param1)) {
-		_loc2_ = (_t1 = API_getSaveGroupById(AS3_UINT(any_to_num(dyn_get_site(&_dx85, &API_class, APIEvent_get_data(param1), "group_id")))), ((SaveFile_inited ? (void)0 : SaveFile_static_init()), SaveFile_fromObject(_t1, dyn_get_site(&_dx86, &API_class, APIEvent_get_data(param1), "file"))));
+		_loc2_ = (_t1 = API_getSaveGroupById(AS3_UINT(dyn_num_site(&_dx85, &API_class, APIEvent_get_data(param1), "group_id"))), ((SaveFile_inited ? (void)0 : SaveFile_static_init()), SaveFile_fromObject(_t1, dyn_get_site(&_dx86, &API_class, APIEvent_get_data(param1), "file"))));
 		if (dyn_bool_site(&_dx87, &API_class, APIEvent_get_data(param1), "get_contents")) {
 			SaveFile_load((SaveFile *)_loc2_);
 		} else {
@@ -1103,12 +1103,18 @@ const char *API_trimWhitespace(const char *param1)
 		return NULL;
 	}
 	_loc2_ = 0;
-	while (as3_streq(as3_str_charAt(AS3_NN(const char *, param1), _loc2_), " ")) {
-		_loc2_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (as3_streq(Text_atNN(&_tx1, _loc2_), " ")) {
+			_loc2_++;
+		}
 	}
 	_loc3_ = (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, param1))) - 1));
-	while (as3_streq(as3_str_charAt(AS3_NN(const char *, param1), _loc3_), " ") && (_loc3_ >= 0)) {
-		_loc3_--;
+	{
+		As3Text _tx2 = {param1, -1, false, 0, 0, 0};
+		while (as3_streq(Text_atNN(&_tx2, _loc3_), " ") && (_loc3_ >= 0)) {
+			_loc3_--;
+		}
 	}
 	return as3_str_slice(AS3_NN(const char *, param1), _loc2_, (_loc3_ + 1));
 	return NULL;

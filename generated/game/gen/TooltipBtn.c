@@ -168,18 +168,18 @@ void TooltipBtn_update(TooltipBtn *self)
 			_loc1_ = ((((AS3_NN(Mouse *, FlxG_mouse)->x >= (self->x + 3)) && (AS3_NN(Mouse *, FlxG_mouse)->x < ((self->x + self->w) - 3))) && (AS3_NN(Mouse *, FlxG_mouse)->y >= (self->y + 2))) && (AS3_NN(Mouse *, FlxG_mouse)->y < ((self->y + self->h) - 2)));
 			if (_loc1_) {
 				if (any_to_num(List_getU(Core_Upgrades, self->gy)) < self->gx) {
-					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), self->gy), any_num(self->gx))), "");
+					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_n(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), self->gy), self->gx)), "");
 				}
 				if (any_eq(List_getU(Core_Upgrades, self->gy), any_num(self->gx))) {
-					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), self->gy), any_num(self->gx))), AS3_CAT("COST: ", any_to_str(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx)))));
-					V_FlxSprite_set_color(AS3_NN(ToolTip *, Core_Tooltip)->tip2, AS3_UINT(((any_to_num(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx))) > Core_Coins) ? 15429208 : 16052955)));
-					if (_loc2_ && (any_to_num(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx))) <= Core_Coins)) {
+					ToolTip_Set((ToolTip *)Core_Tooltip, any_obj(self), any_coerce_str(dyn_index_n(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_UpDesc)), self->gy), self->gx)), AS3_CAT("COST: ", any_to_str(dyn_index_n(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), self->gx))));
+					V_FlxSprite_set_color(AS3_NN(ToolTip *, Core_Tooltip)->tip2, AS3_UINT(((dyn_index_num(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), self->gx) > Core_Coins) ? 15429208 : 16052955)));
+					if (_loc2_ && (dyn_index_num(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), self->gx) <= Core_Coins)) {
 						any_callv(self->Clickback, 2, (Any[]){any_num(self->gy), any_num(self->gx)});
 						FlxSprite_set_alpha((FlxSprite *)self, 1);
 					} else {
 						FlxSprite_set_alpha((FlxSprite *)self, 0.5);
 						FlxSprite_set_frame((FlxSprite *)self, 4);
-						if (any_to_num(dyn_index_in(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), any_num(self->gx))) > Core_Coins) {
+						if (dyn_index_num(&TooltipBtn_class, List_getU((*((Core_inited ? (void)0 : Core_static_init()), &Core_Costs)), self->gy), self->gx) > Core_Coins) {
 							FlxSprite_set_tint((FlxSprite *)self, 2147418112);
 						}
 					}
