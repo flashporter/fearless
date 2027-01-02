@@ -19,7 +19,7 @@ static const As3GcRef Core_sfxBurn_gcRefs[] = {
 	{(uint16_t)offsetof(Core_sfxBurn, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_sfxBurn, _pcm), 0},
 	{(uint16_t)offsetof(Core_sfxBurn, url), 0},
-	{(uint16_t)offsetof(Core_sfxBurn, id3), 1},
+	{(uint16_t)offsetof(Core_sfxBurn, id3), 0},
 };
 const As3Class Core_sfxBurn_class = {
 	"Core_sfxBurn", &SoundAsset_class, (void *(*)(void))Core_sfxBurn_new,

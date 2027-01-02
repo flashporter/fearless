@@ -144,6 +144,7 @@ static const As3GcRef Core_btnMute_gcRefs[] = {
 	{(uint16_t)offsetof(Core_btnMute, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_btnMute, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_btnMute, _ct), 0},
+	{(uint16_t)offsetof(Core_btnMute, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_btnMute, _hitBox), 0},
 	{(uint16_t)offsetof(Core_btnMute, holder), 0},
 	{(uint16_t)offsetof(Core_btnMute, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_btnMute_class = {
 	"Core_btnMute", &BitmapAsset_class, (void *(*)(void))Core_btnMute_new,
 	.gvt = &Core_btnMute_gvt,
 	.gcRefs = Core_btnMute_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_btnMute *Core_btnMute_new(void)

@@ -144,6 +144,7 @@ static const As3GcRef Core_gEnemies_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gEnemies, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gEnemies, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gEnemies, _ct), 0},
+	{(uint16_t)offsetof(Core_gEnemies, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gEnemies, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gEnemies, holder), 0},
 	{(uint16_t)offsetof(Core_gEnemies, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gEnemies_class = {
 	"Core_gEnemies", &BitmapAsset_class, (void *(*)(void))Core_gEnemies_new,
 	.gvt = &Core_gEnemies_gvt,
 	.gcRefs = Core_gEnemies_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gEnemies *Core_gEnemies_new(void)

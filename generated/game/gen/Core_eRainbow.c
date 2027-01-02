@@ -144,6 +144,7 @@ static const As3GcRef Core_eRainbow_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eRainbow, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_eRainbow, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eRainbow, _ct), 0},
+	{(uint16_t)offsetof(Core_eRainbow, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_eRainbow, _hitBox), 0},
 	{(uint16_t)offsetof(Core_eRainbow, holder), 0},
 	{(uint16_t)offsetof(Core_eRainbow, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_eRainbow_class = {
 	"Core_eRainbow", &BitmapAsset_class, (void *(*)(void))Core_eRainbow_new,
 	.gvt = &Core_eRainbow_gvt,
 	.gcRefs = Core_eRainbow_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_eRainbow *Core_eRainbow_new(void)

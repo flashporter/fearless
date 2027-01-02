@@ -83,6 +83,7 @@ static const As3GcRef SimpleButton_gcRefs[] = {
 	{(uint16_t)offsetof(SimpleButton, _filterLocBd), 0},
 	{(uint16_t)offsetof(SimpleButton, _cacheBd), 0},
 	{(uint16_t)offsetof(SimpleButton, _ct), 0},
+	{(uint16_t)offsetof(SimpleButton, nativeProjection), 1},
 	{(uint16_t)offsetof(SimpleButton, _hitBox), 0},
 	{(uint16_t)offsetof(SimpleButton, holder), 0},
 	{(uint16_t)offsetof(SimpleButton, focusRect), 1},
@@ -100,7 +101,7 @@ const As3Class SimpleButton_class = {
 	"SimpleButton", &InteractiveObject_class, NULL,
 	.gvt = &SimpleButton_gvt,
 	.gcRefs = SimpleButton_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 32,
 	.qualified = "flash.display::SimpleButton",
 };
 

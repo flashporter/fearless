@@ -144,6 +144,7 @@ static const As3GcRef Core_credMusic_gcRefs[] = {
 	{(uint16_t)offsetof(Core_credMusic, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_credMusic, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_credMusic, _ct), 0},
+	{(uint16_t)offsetof(Core_credMusic, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_credMusic, _hitBox), 0},
 	{(uint16_t)offsetof(Core_credMusic, holder), 0},
 	{(uint16_t)offsetof(Core_credMusic, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_credMusic_class = {
 	"Core_credMusic", &BitmapAsset_class, (void *(*)(void))Core_credMusic_new,
 	.gvt = &Core_credMusic_gvt,
 	.gcRefs = Core_credMusic_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_credMusic *Core_credMusic_new(void)

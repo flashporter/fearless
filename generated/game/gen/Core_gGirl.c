@@ -144,6 +144,7 @@ static const As3GcRef Core_gGirl_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gGirl, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gGirl, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gGirl, _ct), 0},
+	{(uint16_t)offsetof(Core_gGirl, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gGirl, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gGirl, holder), 0},
 	{(uint16_t)offsetof(Core_gGirl, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gGirl_class = {
 	"Core_gGirl", &BitmapAsset_class, (void *(*)(void))Core_gGirl_new,
 	.gvt = &Core_gGirl_gvt,
 	.gcRefs = Core_gGirl_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gGirl *Core_gGirl_new(void)

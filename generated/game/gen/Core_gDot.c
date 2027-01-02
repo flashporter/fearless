@@ -144,6 +144,7 @@ static const As3GcRef Core_gDot_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gDot, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gDot, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gDot, _ct), 0},
+	{(uint16_t)offsetof(Core_gDot, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gDot, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gDot, holder), 0},
 	{(uint16_t)offsetof(Core_gDot, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gDot_class = {
 	"Core_gDot", &BitmapAsset_class, (void *(*)(void))Core_gDot_new,
 	.gvt = &Core_gDot_gvt,
 	.gcRefs = Core_gDot_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gDot *Core_gDot_new(void)

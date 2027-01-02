@@ -19,7 +19,7 @@ static const As3GcRef Core_sfxMedal_gcRefs[] = {
 	{(uint16_t)offsetof(Core_sfxMedal, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_sfxMedal, _pcm), 0},
 	{(uint16_t)offsetof(Core_sfxMedal, url), 0},
-	{(uint16_t)offsetof(Core_sfxMedal, id3), 1},
+	{(uint16_t)offsetof(Core_sfxMedal, id3), 0},
 };
 const As3Class Core_sfxMedal_class = {
 	"Core_sfxMedal", &SoundAsset_class, (void *(*)(void))Core_sfxMedal_new,

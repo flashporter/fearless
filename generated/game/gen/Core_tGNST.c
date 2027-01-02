@@ -144,6 +144,7 @@ static const As3GcRef Core_tGNST_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tGNST, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_tGNST, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tGNST, _ct), 0},
+	{(uint16_t)offsetof(Core_tGNST, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_tGNST, _hitBox), 0},
 	{(uint16_t)offsetof(Core_tGNST, holder), 0},
 	{(uint16_t)offsetof(Core_tGNST, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_tGNST_class = {
 	"Core_tGNST", &BitmapAsset_class, (void *(*)(void))Core_tGNST_new,
 	.gvt = &Core_tGNST_gvt,
 	.gcRefs = Core_tGNST_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_tGNST *Core_tGNST_new(void)

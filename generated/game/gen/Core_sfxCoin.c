@@ -19,7 +19,7 @@ static const As3GcRef Core_sfxCoin_gcRefs[] = {
 	{(uint16_t)offsetof(Core_sfxCoin, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_sfxCoin, _pcm), 0},
 	{(uint16_t)offsetof(Core_sfxCoin, url), 0},
-	{(uint16_t)offsetof(Core_sfxCoin, id3), 1},
+	{(uint16_t)offsetof(Core_sfxCoin, id3), 0},
 };
 const As3Class Core_sfxCoin_class = {
 	"Core_sfxCoin", &SoundAsset_class, (void *(*)(void))Core_sfxCoin_new,

@@ -88,6 +88,7 @@ static const As3GcRef Log_gcRefs[] = {
 	{(uint16_t)offsetof(Log, _filterLocBd), 0},
 	{(uint16_t)offsetof(Log, _cacheBd), 0},
 	{(uint16_t)offsetof(Log, _ct), 0},
+	{(uint16_t)offsetof(Log, nativeProjection), 1},
 	{(uint16_t)offsetof(Log, _hitBox), 0},
 	{(uint16_t)offsetof(Log, holder), 0},
 	{(uint16_t)offsetof(Log, focusRect), 1},
@@ -117,7 +118,7 @@ const As3Class Log_class = {
 	"Log", &FlxWindow_class, NULL,
 	.gvt = &Log_gvt,
 	.gcRefs = Log_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 	.qualified = "org.flixel.system.debug::Log",
 };
 

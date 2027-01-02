@@ -112,6 +112,7 @@ static const As3GcRef ScoreBrowser_gcRefs[] = {
 	{(uint16_t)offsetof(ScoreBrowser, _filterLocBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _cacheBd), 0},
 	{(uint16_t)offsetof(ScoreBrowser, _ct), 0},
+	{(uint16_t)offsetof(ScoreBrowser, nativeProjection), 1},
 	{(uint16_t)offsetof(ScoreBrowser, _hitBox), 0},
 	{(uint16_t)offsetof(ScoreBrowser, holder), 0},
 	{(uint16_t)offsetof(ScoreBrowser, focusRect), 1},
@@ -154,7 +155,7 @@ const As3Class ScoreBrowser_class = {
 	"ScoreBrowser", &MovieClip_class, (void *(*)(void))ScoreBrowser_new,
 	.gvt = &ScoreBrowser_gvt,
 	.gcRefs = ScoreBrowser_gcRefs,
-	.gcRefCount = 57,
+	.gcRefCount = 58,
 	.qualified = "com.newgrounds.components::ScoreBrowser",
 };
 

@@ -144,6 +144,7 @@ static const As3GcRef Core_mHouse_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mHouse, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_mHouse, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_mHouse, _ct), 0},
+	{(uint16_t)offsetof(Core_mHouse, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_mHouse, _hitBox), 0},
 	{(uint16_t)offsetof(Core_mHouse, holder), 0},
 	{(uint16_t)offsetof(Core_mHouse, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_mHouse_class = {
 	"Core_mHouse", &BitmapAsset_class, (void *(*)(void))Core_mHouse_new,
 	.gvt = &Core_mHouse_gvt,
 	.gcRefs = Core_mHouse_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_mHouse *Core_mHouse_new(void)

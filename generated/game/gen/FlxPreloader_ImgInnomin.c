@@ -144,6 +144,7 @@ static const As3GcRef FlxPreloader_ImgInnomin_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _ct), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _hitBox), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, holder), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgInnomin, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class FlxPreloader_ImgInnomin_class = {
 	"FlxPreloader_ImgInnomin", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgInnomin_new,
 	.gvt = &FlxPreloader_ImgInnomin_gvt,
 	.gcRefs = FlxPreloader_ImgInnomin_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system::FlxPreloader_ImgInnomin",
 };
 

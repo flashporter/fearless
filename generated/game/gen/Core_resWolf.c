@@ -144,6 +144,7 @@ static const As3GcRef Core_resWolf_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resWolf, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_resWolf, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resWolf, _ct), 0},
+	{(uint16_t)offsetof(Core_resWolf, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_resWolf, _hitBox), 0},
 	{(uint16_t)offsetof(Core_resWolf, holder), 0},
 	{(uint16_t)offsetof(Core_resWolf, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_resWolf_class = {
 	"Core_resWolf", &BitmapAsset_class, (void *(*)(void))Core_resWolf_new,
 	.gvt = &Core_resWolf_gvt,
 	.gcRefs = Core_resWolf_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_resWolf *Core_resWolf_new(void)

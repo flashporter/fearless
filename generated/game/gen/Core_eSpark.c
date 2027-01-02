@@ -144,6 +144,7 @@ static const As3GcRef Core_eSpark_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eSpark, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_eSpark, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eSpark, _ct), 0},
+	{(uint16_t)offsetof(Core_eSpark, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_eSpark, _hitBox), 0},
 	{(uint16_t)offsetof(Core_eSpark, holder), 0},
 	{(uint16_t)offsetof(Core_eSpark, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_eSpark_class = {
 	"Core_eSpark", &BitmapAsset_class, (void *(*)(void))Core_eSpark_new,
 	.gvt = &Core_eSpark_gvt,
 	.gcRefs = Core_eSpark_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_eSpark *Core_eSpark_new(void)

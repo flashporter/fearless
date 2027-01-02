@@ -144,6 +144,7 @@ static const As3GcRef VCR_ImgStep_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgStep, _filterLocBd), 0},
 	{(uint16_t)offsetof(VCR_ImgStep, _cacheBd), 0},
 	{(uint16_t)offsetof(VCR_ImgStep, _ct), 0},
+	{(uint16_t)offsetof(VCR_ImgStep, nativeProjection), 1},
 	{(uint16_t)offsetof(VCR_ImgStep, _hitBox), 0},
 	{(uint16_t)offsetof(VCR_ImgStep, holder), 0},
 	{(uint16_t)offsetof(VCR_ImgStep, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class VCR_ImgStep_class = {
 	"VCR_ImgStep", &BitmapAsset_class, (void *(*)(void))VCR_ImgStep_new,
 	.gvt = &VCR_ImgStep_gvt,
 	.gcRefs = VCR_ImgStep_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system.debug::VCR_ImgStep",
 };
 

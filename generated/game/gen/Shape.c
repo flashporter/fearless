@@ -82,6 +82,7 @@ static const As3GcRef Shape_gcRefs[] = {
 	{(uint16_t)offsetof(Shape, _filterLocBd), 0},
 	{(uint16_t)offsetof(Shape, _cacheBd), 0},
 	{(uint16_t)offsetof(Shape, _ct), 0},
+	{(uint16_t)offsetof(Shape, nativeProjection), 1},
 	{(uint16_t)offsetof(Shape, _hitBox), 0},
 	{(uint16_t)offsetof(Shape, holder), 0},
 	{(uint16_t)offsetof(Shape, _graphics), 0},
@@ -90,7 +91,7 @@ const As3Class Shape_class = {
 	"Shape", &DisplayObject_class, (void *(*)(void))Shape_new,
 	.gvt = &Shape_gvt,
 	.gcRefs = Shape_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 23,
 	.qualified = "flash.display::Shape",
 };
 

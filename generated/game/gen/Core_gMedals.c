@@ -144,6 +144,7 @@ static const As3GcRef Core_gMedals_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gMedals, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gMedals, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gMedals, _ct), 0},
+	{(uint16_t)offsetof(Core_gMedals, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gMedals, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gMedals, holder), 0},
 	{(uint16_t)offsetof(Core_gMedals, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gMedals_class = {
 	"Core_gMedals", &BitmapAsset_class, (void *(*)(void))Core_gMedals_new,
 	.gvt = &Core_gMedals_gvt,
 	.gcRefs = Core_gMedals_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gMedals *Core_gMedals_new(void)

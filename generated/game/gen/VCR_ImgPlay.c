@@ -144,6 +144,7 @@ static const As3GcRef VCR_ImgPlay_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgPlay, _filterLocBd), 0},
 	{(uint16_t)offsetof(VCR_ImgPlay, _cacheBd), 0},
 	{(uint16_t)offsetof(VCR_ImgPlay, _ct), 0},
+	{(uint16_t)offsetof(VCR_ImgPlay, nativeProjection), 1},
 	{(uint16_t)offsetof(VCR_ImgPlay, _hitBox), 0},
 	{(uint16_t)offsetof(VCR_ImgPlay, holder), 0},
 	{(uint16_t)offsetof(VCR_ImgPlay, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class VCR_ImgPlay_class = {
 	"VCR_ImgPlay", &BitmapAsset_class, (void *(*)(void))VCR_ImgPlay_new,
 	.gvt = &VCR_ImgPlay_gvt,
 	.gcRefs = VCR_ImgPlay_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system.debug::VCR_ImgPlay",
 };
 

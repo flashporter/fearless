@@ -19,7 +19,7 @@ static const As3GcRef Core_sfxEndPop_gcRefs[] = {
 	{(uint16_t)offsetof(Core_sfxEndPop, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_sfxEndPop, _pcm), 0},
 	{(uint16_t)offsetof(Core_sfxEndPop, url), 0},
-	{(uint16_t)offsetof(Core_sfxEndPop, id3), 1},
+	{(uint16_t)offsetof(Core_sfxEndPop, id3), 0},
 };
 const As3Class Core_sfxEndPop_class = {
 	"Core_sfxEndPop", &SoundAsset_class, (void *(*)(void))Core_sfxEndPop_new,

@@ -144,6 +144,7 @@ static const As3GcRef Core_bMed1_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bMed1, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_bMed1, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bMed1, _ct), 0},
+	{(uint16_t)offsetof(Core_bMed1, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_bMed1, _hitBox), 0},
 	{(uint16_t)offsetof(Core_bMed1, holder), 0},
 	{(uint16_t)offsetof(Core_bMed1, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_bMed1_class = {
 	"Core_bMed1", &BitmapAsset_class, (void *(*)(void))Core_bMed1_new,
 	.gvt = &Core_bMed1_gvt,
 	.gcRefs = Core_bMed1_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_bMed1 *Core_bMed1_new(void)

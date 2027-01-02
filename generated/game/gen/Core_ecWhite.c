@@ -144,6 +144,7 @@ static const As3GcRef Core_ecWhite_gcRefs[] = {
 	{(uint16_t)offsetof(Core_ecWhite, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_ecWhite, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_ecWhite, _ct), 0},
+	{(uint16_t)offsetof(Core_ecWhite, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_ecWhite, _hitBox), 0},
 	{(uint16_t)offsetof(Core_ecWhite, holder), 0},
 	{(uint16_t)offsetof(Core_ecWhite, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_ecWhite_class = {
 	"Core_ecWhite", &BitmapAsset_class, (void *(*)(void))Core_ecWhite_new,
 	.gvt = &Core_ecWhite_gvt,
 	.gcRefs = Core_ecWhite_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_ecWhite *Core_ecWhite_new(void)

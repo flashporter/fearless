@@ -144,6 +144,7 @@ static const As3GcRef Core_resBear_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resBear, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_resBear, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resBear, _ct), 0},
+	{(uint16_t)offsetof(Core_resBear, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_resBear, _hitBox), 0},
 	{(uint16_t)offsetof(Core_resBear, holder), 0},
 	{(uint16_t)offsetof(Core_resBear, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_resBear_class = {
 	"Core_resBear", &BitmapAsset_class, (void *(*)(void))Core_resBear_new,
 	.gvt = &Core_resBear_gvt,
 	.gcRefs = Core_resBear_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_resBear *Core_resBear_new(void)

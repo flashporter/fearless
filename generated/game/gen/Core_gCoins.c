@@ -144,6 +144,7 @@ static const As3GcRef Core_gCoins_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gCoins, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gCoins, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gCoins, _ct), 0},
+	{(uint16_t)offsetof(Core_gCoins, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gCoins, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gCoins, holder), 0},
 	{(uint16_t)offsetof(Core_gCoins, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gCoins_class = {
 	"Core_gCoins", &BitmapAsset_class, (void *(*)(void))Core_gCoins_new,
 	.gvt = &Core_gCoins_gvt,
 	.gcRefs = Core_gCoins_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gCoins *Core_gCoins_new(void)

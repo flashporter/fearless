@@ -144,6 +144,7 @@ static const As3GcRef Mouse_ImgDefaultCursor_gcRefs[] = {
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _filterLocBd), 0},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _cacheBd), 0},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _ct), 0},
+	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, nativeProjection), 1},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _hitBox), 0},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, holder), 0},
 	{(uint16_t)offsetof(Mouse_ImgDefaultCursor, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Mouse_ImgDefaultCursor_class = {
 	"Mouse_ImgDefaultCursor", &BitmapAsset_class, (void *(*)(void))Mouse_ImgDefaultCursor_new,
 	.gvt = &Mouse_ImgDefaultCursor_gvt,
 	.gcRefs = Mouse_ImgDefaultCursor_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system.input::Mouse_ImgDefaultCursor",
 };
 

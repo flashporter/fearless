@@ -144,6 +144,7 @@ static const As3GcRef FlxWindow_ImgHandle_gcRefs[] = {
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _ct), 0},
+	{(uint16_t)offsetof(FlxWindow_ImgHandle, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _hitBox), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, holder), 0},
 	{(uint16_t)offsetof(FlxWindow_ImgHandle, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class FlxWindow_ImgHandle_class = {
 	"FlxWindow_ImgHandle", &BitmapAsset_class, (void *(*)(void))FlxWindow_ImgHandle_new,
 	.gvt = &FlxWindow_ImgHandle_gvt,
 	.gcRefs = FlxWindow_ImgHandle_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system::FlxWindow_ImgHandle",
 };
 

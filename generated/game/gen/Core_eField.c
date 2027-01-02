@@ -144,6 +144,7 @@ static const As3GcRef Core_eField_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eField, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_eField, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eField, _ct), 0},
+	{(uint16_t)offsetof(Core_eField, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_eField, _hitBox), 0},
 	{(uint16_t)offsetof(Core_eField, holder), 0},
 	{(uint16_t)offsetof(Core_eField, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_eField_class = {
 	"Core_eField", &BitmapAsset_class, (void *(*)(void))Core_eField_new,
 	.gvt = &Core_eField_gvt,
 	.gcRefs = Core_eField_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_eField *Core_eField_new(void)

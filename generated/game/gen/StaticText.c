@@ -82,6 +82,7 @@ static const As3GcRef StaticText_gcRefs[] = {
 	{(uint16_t)offsetof(StaticText, _filterLocBd), 0},
 	{(uint16_t)offsetof(StaticText, _cacheBd), 0},
 	{(uint16_t)offsetof(StaticText, _ct), 0},
+	{(uint16_t)offsetof(StaticText, nativeProjection), 1},
 	{(uint16_t)offsetof(StaticText, _hitBox), 0},
 	{(uint16_t)offsetof(StaticText, holder), 0},
 	{(uint16_t)offsetof(StaticText, _graphics), 0},
@@ -92,7 +93,7 @@ const As3Class StaticText_class = {
 	"StaticText", &SwfShape_class, NULL,
 	.gvt = &StaticText_gvt,
 	.gcRefs = StaticText_gcRefs,
-	.gcRefCount = 24,
+	.gcRefCount = 25,
 	.qualified = "flash.text::StaticText",
 };
 

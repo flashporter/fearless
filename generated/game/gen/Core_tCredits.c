@@ -144,6 +144,7 @@ static const As3GcRef Core_tCredits_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tCredits, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_tCredits, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tCredits, _ct), 0},
+	{(uint16_t)offsetof(Core_tCredits, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_tCredits, _hitBox), 0},
 	{(uint16_t)offsetof(Core_tCredits, holder), 0},
 	{(uint16_t)offsetof(Core_tCredits, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_tCredits_class = {
 	"Core_tCredits", &BitmapAsset_class, (void *(*)(void))Core_tCredits_new,
 	.gvt = &Core_tCredits_gvt,
 	.gcRefs = Core_tCredits_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_tCredits *Core_tCredits_new(void)

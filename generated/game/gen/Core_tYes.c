@@ -144,6 +144,7 @@ static const As3GcRef Core_tYes_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tYes, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_tYes, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tYes, _ct), 0},
+	{(uint16_t)offsetof(Core_tYes, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_tYes, _hitBox), 0},
 	{(uint16_t)offsetof(Core_tYes, holder), 0},
 	{(uint16_t)offsetof(Core_tYes, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_tYes_class = {
 	"Core_tYes", &BitmapAsset_class, (void *(*)(void))Core_tYes_new,
 	.gvt = &Core_tYes_gvt,
 	.gcRefs = Core_tYes_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_tYes *Core_tYes_new(void)

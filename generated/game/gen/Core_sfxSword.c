@@ -19,7 +19,7 @@ static const As3GcRef Core_sfxSword_gcRefs[] = {
 	{(uint16_t)offsetof(Core_sfxSword, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_sfxSword, _pcm), 0},
 	{(uint16_t)offsetof(Core_sfxSword, url), 0},
-	{(uint16_t)offsetof(Core_sfxSword, id3), 1},
+	{(uint16_t)offsetof(Core_sfxSword, id3), 0},
 };
 const As3Class Core_sfxSword_class = {
 	"Core_sfxSword", &SoundAsset_class, (void *(*)(void))Core_sfxSword_new,

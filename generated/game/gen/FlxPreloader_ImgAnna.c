@@ -144,6 +144,7 @@ static const As3GcRef FlxPreloader_ImgAnna_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _ct), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgAnna, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _hitBox), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, holder), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgAnna, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class FlxPreloader_ImgAnna_class = {
 	"FlxPreloader_ImgAnna", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgAnna_new,
 	.gvt = &FlxPreloader_ImgAnna_gvt,
 	.gcRefs = FlxPreloader_ImgAnna_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system::FlxPreloader_ImgAnna",
 };
 

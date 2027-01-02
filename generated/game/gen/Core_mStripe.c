@@ -144,6 +144,7 @@ static const As3GcRef Core_mStripe_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mStripe, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_mStripe, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_mStripe, _ct), 0},
+	{(uint16_t)offsetof(Core_mStripe, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_mStripe, _hitBox), 0},
 	{(uint16_t)offsetof(Core_mStripe, holder), 0},
 	{(uint16_t)offsetof(Core_mStripe, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_mStripe_class = {
 	"Core_mStripe", &BitmapAsset_class, (void *(*)(void))Core_mStripe_new,
 	.gvt = &Core_mStripe_gvt,
 	.gcRefs = Core_mStripe_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_mStripe *Core_mStripe_new(void)

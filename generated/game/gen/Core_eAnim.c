@@ -144,6 +144,7 @@ static const As3GcRef Core_eAnim_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eAnim, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_eAnim, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eAnim, _ct), 0},
+	{(uint16_t)offsetof(Core_eAnim, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_eAnim, _hitBox), 0},
 	{(uint16_t)offsetof(Core_eAnim, holder), 0},
 	{(uint16_t)offsetof(Core_eAnim, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_eAnim_class = {
 	"Core_eAnim", &BitmapAsset_class, (void *(*)(void))Core_eAnim_new,
 	.gvt = &Core_eAnim_gvt,
 	.gcRefs = Core_eAnim_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_eAnim *Core_eAnim_new(void)

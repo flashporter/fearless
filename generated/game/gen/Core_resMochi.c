@@ -144,6 +144,7 @@ static const As3GcRef Core_resMochi_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resMochi, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_resMochi, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resMochi, _ct), 0},
+	{(uint16_t)offsetof(Core_resMochi, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_resMochi, _hitBox), 0},
 	{(uint16_t)offsetof(Core_resMochi, holder), 0},
 	{(uint16_t)offsetof(Core_resMochi, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_resMochi_class = {
 	"Core_resMochi", &BitmapAsset_class, (void *(*)(void))Core_resMochi_new,
 	.gvt = &Core_resMochi_gvt,
 	.gcRefs = Core_resMochi_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_resMochi *Core_resMochi_new(void)

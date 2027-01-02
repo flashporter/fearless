@@ -95,6 +95,7 @@ static const As3GcRef MedalPopup_gcRefs[] = {
 	{(uint16_t)offsetof(MedalPopup, _filterLocBd), 0},
 	{(uint16_t)offsetof(MedalPopup, _cacheBd), 0},
 	{(uint16_t)offsetof(MedalPopup, _ct), 0},
+	{(uint16_t)offsetof(MedalPopup, nativeProjection), 1},
 	{(uint16_t)offsetof(MedalPopup, _hitBox), 0},
 	{(uint16_t)offsetof(MedalPopup, holder), 0},
 	{(uint16_t)offsetof(MedalPopup, focusRect), 1},
@@ -130,7 +131,7 @@ const As3Class MedalPopup_class = {
 	"MedalPopup", &MovieClip_class, (void *(*)(void))MedalPopup_new,
 	.gvt = &MedalPopup_gvt,
 	.gcRefs = MedalPopup_gcRefs,
-	.gcRefCount = 50,
+	.gcRefCount = 51,
 	.qualified = "com.newgrounds.components::MedalPopup",
 };
 

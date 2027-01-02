@@ -144,6 +144,7 @@ static const As3GcRef Core_gBubble_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBubble, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gBubble, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gBubble, _ct), 0},
+	{(uint16_t)offsetof(Core_gBubble, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gBubble, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gBubble, holder), 0},
 	{(uint16_t)offsetof(Core_gBubble, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gBubble_class = {
 	"Core_gBubble", &BitmapAsset_class, (void *(*)(void))Core_gBubble_new,
 	.gvt = &Core_gBubble_gvt,
 	.gcRefs = Core_gBubble_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gBubble *Core_gBubble_new(void)

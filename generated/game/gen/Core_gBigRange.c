@@ -144,6 +144,7 @@ static const As3GcRef Core_gBigRange_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gBigRange, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gBigRange, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gBigRange, _ct), 0},
+	{(uint16_t)offsetof(Core_gBigRange, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gBigRange, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gBigRange, holder), 0},
 	{(uint16_t)offsetof(Core_gBigRange, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gBigRange_class = {
 	"Core_gBigRange", &BitmapAsset_class, (void *(*)(void))Core_gBigRange_new,
 	.gvt = &Core_gBigRange_gvt,
 	.gcRefs = Core_gBigRange_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gBigRange *Core_gBigRange_new(void)

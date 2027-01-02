@@ -144,6 +144,7 @@ static const As3GcRef Core_bMenu_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bMenu, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_bMenu, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bMenu, _ct), 0},
+	{(uint16_t)offsetof(Core_bMenu, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_bMenu, _hitBox), 0},
 	{(uint16_t)offsetof(Core_bMenu, holder), 0},
 	{(uint16_t)offsetof(Core_bMenu, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_bMenu_class = {
 	"Core_bMenu", &BitmapAsset_class, (void *(*)(void))Core_bMenu_new,
 	.gvt = &Core_bMenu_gvt,
 	.gcRefs = Core_bMenu_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_bMenu *Core_bMenu_new(void)

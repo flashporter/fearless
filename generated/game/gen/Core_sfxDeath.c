@@ -19,7 +19,7 @@ static const As3GcRef Core_sfxDeath_gcRefs[] = {
 	{(uint16_t)offsetof(Core_sfxDeath, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_sfxDeath, _pcm), 0},
 	{(uint16_t)offsetof(Core_sfxDeath, url), 0},
-	{(uint16_t)offsetof(Core_sfxDeath, id3), 1},
+	{(uint16_t)offsetof(Core_sfxDeath, id3), 0},
 };
 const As3Class Core_sfxDeath_class = {
 	"Core_sfxDeath", &SoundAsset_class, (void *(*)(void))Core_sfxDeath_new,

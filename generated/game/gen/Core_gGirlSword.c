@@ -144,6 +144,7 @@ static const As3GcRef Core_gGirlSword_gcRefs[] = {
 	{(uint16_t)offsetof(Core_gGirlSword, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, _ct), 0},
+	{(uint16_t)offsetof(Core_gGirlSword, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_gGirlSword, _hitBox), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, holder), 0},
 	{(uint16_t)offsetof(Core_gGirlSword, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_gGirlSword_class = {
 	"Core_gGirlSword", &BitmapAsset_class, (void *(*)(void))Core_gGirlSword_new,
 	.gvt = &Core_gGirlSword_gvt,
 	.gcRefs = Core_gGirlSword_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_gGirlSword *Core_gGirlSword_new(void)

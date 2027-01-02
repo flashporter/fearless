@@ -103,6 +103,7 @@ static const As3GcRef ContentDisplay_gcRefs[] = {
 	{(uint16_t)offsetof(ContentDisplay, _filterLocBd), 0},
 	{(uint16_t)offsetof(ContentDisplay, _cacheBd), 0},
 	{(uint16_t)offsetof(ContentDisplay, _ct), 0},
+	{(uint16_t)offsetof(ContentDisplay, nativeProjection), 1},
 	{(uint16_t)offsetof(ContentDisplay, _hitBox), 0},
 	{(uint16_t)offsetof(ContentDisplay, holder), 0},
 	{(uint16_t)offsetof(ContentDisplay, focusRect), 1},
@@ -129,7 +130,7 @@ const As3Class ContentDisplay_class = {
 	"ContentDisplay", &Sprite_class, NULL,
 	.gvt = &ContentDisplay_gvt,
 	.gcRefs = ContentDisplay_gcRefs,
-	.gcRefCount = 40,
+	.gcRefCount = 41,
 	.qualified = "com.greensock.loading.display::ContentDisplay",
 };
 

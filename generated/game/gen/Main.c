@@ -84,6 +84,7 @@ static const As3GcRef Main_gcRefs[] = {
 	{(uint16_t)offsetof(Main, _filterLocBd), 0},
 	{(uint16_t)offsetof(Main, _cacheBd), 0},
 	{(uint16_t)offsetof(Main, _ct), 0},
+	{(uint16_t)offsetof(Main, nativeProjection), 1},
 	{(uint16_t)offsetof(Main, _hitBox), 0},
 	{(uint16_t)offsetof(Main, holder), 0},
 	{(uint16_t)offsetof(Main, focusRect), 1},
@@ -101,7 +102,7 @@ const As3Class Main_class = {
 	"Main", &Sprite_class, (void *(*)(void))Main_new,
 	.gvt = &Main_gvt,
 	.gcRefs = Main_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 32,
 };
 
 Main *Main_new(void)

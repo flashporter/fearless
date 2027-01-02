@@ -144,6 +144,7 @@ static const As3GcRef Core_tAtk_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tAtk, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_tAtk, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tAtk, _ct), 0},
+	{(uint16_t)offsetof(Core_tAtk, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_tAtk, _hitBox), 0},
 	{(uint16_t)offsetof(Core_tAtk, holder), 0},
 	{(uint16_t)offsetof(Core_tAtk, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_tAtk_class = {
 	"Core_tAtk", &BitmapAsset_class, (void *(*)(void))Core_tAtk_new,
 	.gvt = &Core_tAtk_gvt,
 	.gcRefs = Core_tAtk_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_tAtk *Core_tAtk_new(void)

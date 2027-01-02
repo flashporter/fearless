@@ -144,6 +144,7 @@ static const As3GcRef FlxGame_ImgLogo_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_ImgLogo, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_ImgLogo, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, _hitBox), 0},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, holder), 0},
 	{(uint16_t)offsetof(FlxGame_ImgLogo, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class FlxGame_ImgLogo_class = {
 	"FlxGame_ImgLogo", &BitmapAsset_class, (void *(*)(void))FlxGame_ImgLogo_new,
 	.gvt = &FlxGame_ImgLogo_gvt,
 	.gcRefs = FlxGame_ImgLogo_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel::FlxGame_ImgLogo",
 };
 

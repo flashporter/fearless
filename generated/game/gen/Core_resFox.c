@@ -144,6 +144,7 @@ static const As3GcRef Core_resFox_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resFox, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_resFox, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resFox, _ct), 0},
+	{(uint16_t)offsetof(Core_resFox, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_resFox, _hitBox), 0},
 	{(uint16_t)offsetof(Core_resFox, holder), 0},
 	{(uint16_t)offsetof(Core_resFox, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_resFox_class = {
 	"Core_resFox", &BitmapAsset_class, (void *(*)(void))Core_resFox_new,
 	.gvt = &Core_resFox_gvt,
 	.gcRefs = Core_resFox_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_resFox *Core_resFox_new(void)

@@ -19,7 +19,7 @@ static const As3GcRef Core_musicMenu_gcRefs[] = {
 	{(uint16_t)offsetof(Core_musicMenu, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_musicMenu, _pcm), 0},
 	{(uint16_t)offsetof(Core_musicMenu, url), 0},
-	{(uint16_t)offsetof(Core_musicMenu, id3), 1},
+	{(uint16_t)offsetof(Core_musicMenu, id3), 0},
 };
 const As3Class Core_musicMenu_class = {
 	"Core_musicMenu", &SoundAsset_class, (void *(*)(void))Core_musicMenu_new,

@@ -82,6 +82,7 @@ static const As3GcRef Bitmap_gcRefs[] = {
 	{(uint16_t)offsetof(Bitmap, _filterLocBd), 0},
 	{(uint16_t)offsetof(Bitmap, _cacheBd), 0},
 	{(uint16_t)offsetof(Bitmap, _ct), 0},
+	{(uint16_t)offsetof(Bitmap, nativeProjection), 1},
 	{(uint16_t)offsetof(Bitmap, _hitBox), 0},
 	{(uint16_t)offsetof(Bitmap, holder), 0},
 	{(uint16_t)offsetof(Bitmap, _bitmapData), 0},
@@ -91,7 +92,7 @@ const As3Class Bitmap_class = {
 	"Bitmap", &DisplayObject_class, NULL,
 	.gvt = &Bitmap_gvt,
 	.gcRefs = Bitmap_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 	.qualified = "flash.display::Bitmap",
 };
 

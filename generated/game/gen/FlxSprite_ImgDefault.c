@@ -144,6 +144,7 @@ static const As3GcRef FlxSprite_ImgDefault_gcRefs[] = {
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, _ct), 0},
+	{(uint16_t)offsetof(FlxSprite_ImgDefault, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, _hitBox), 0},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, holder), 0},
 	{(uint16_t)offsetof(FlxSprite_ImgDefault, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class FlxSprite_ImgDefault_class = {
 	"FlxSprite_ImgDefault", &BitmapAsset_class, (void *(*)(void))FlxSprite_ImgDefault_new,
 	.gvt = &FlxSprite_ImgDefault_gvt,
 	.gcRefs = FlxSprite_ImgDefault_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel::FlxSprite_ImgDefault",
 };
 

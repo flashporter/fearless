@@ -144,6 +144,7 @@ static const As3GcRef Core_bf5_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bf5, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_bf5, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bf5, _ct), 0},
+	{(uint16_t)offsetof(Core_bf5, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_bf5, _hitBox), 0},
 	{(uint16_t)offsetof(Core_bf5, holder), 0},
 	{(uint16_t)offsetof(Core_bf5, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_bf5_class = {
 	"Core_bf5", &BitmapAsset_class, (void *(*)(void))Core_bf5_new,
 	.gvt = &Core_bf5_gvt,
 	.gcRefs = Core_bf5_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_bf5 *Core_bf5_new(void)

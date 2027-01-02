@@ -144,6 +144,7 @@ static const As3GcRef Vis_ImgBounds_gcRefs[] = {
 	{(uint16_t)offsetof(Vis_ImgBounds, _filterLocBd), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _cacheBd), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _ct), 0},
+	{(uint16_t)offsetof(Vis_ImgBounds, nativeProjection), 1},
 	{(uint16_t)offsetof(Vis_ImgBounds, _hitBox), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, holder), 0},
 	{(uint16_t)offsetof(Vis_ImgBounds, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Vis_ImgBounds_class = {
 	"Vis_ImgBounds", &BitmapAsset_class, (void *(*)(void))Vis_ImgBounds_new,
 	.gvt = &Vis_ImgBounds_gvt,
 	.gcRefs = Vis_ImgBounds_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system.debug::Vis_ImgBounds",
 };
 

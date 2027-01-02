@@ -144,6 +144,7 @@ static const As3GcRef Core_bPause_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bPause, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_bPause, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bPause, _ct), 0},
+	{(uint16_t)offsetof(Core_bPause, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_bPause, _hitBox), 0},
 	{(uint16_t)offsetof(Core_bPause, holder), 0},
 	{(uint16_t)offsetof(Core_bPause, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_bPause_class = {
 	"Core_bPause", &BitmapAsset_class, (void *(*)(void))Core_bPause_new,
 	.gvt = &Core_bPause_gvt,
 	.gcRefs = Core_bPause_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_bPause *Core_bPause_new(void)

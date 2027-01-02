@@ -144,6 +144,7 @@ static const As3GcRef VCR_ImgRestart_gcRefs[] = {
 	{(uint16_t)offsetof(VCR_ImgRestart, _filterLocBd), 0},
 	{(uint16_t)offsetof(VCR_ImgRestart, _cacheBd), 0},
 	{(uint16_t)offsetof(VCR_ImgRestart, _ct), 0},
+	{(uint16_t)offsetof(VCR_ImgRestart, nativeProjection), 1},
 	{(uint16_t)offsetof(VCR_ImgRestart, _hitBox), 0},
 	{(uint16_t)offsetof(VCR_ImgRestart, holder), 0},
 	{(uint16_t)offsetof(VCR_ImgRestart, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class VCR_ImgRestart_class = {
 	"VCR_ImgRestart", &BitmapAsset_class, (void *(*)(void))VCR_ImgRestart_new,
 	.gvt = &VCR_ImgRestart_gvt,
 	.gcRefs = VCR_ImgRestart_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel.system.debug::VCR_ImgRestart",
 };
 

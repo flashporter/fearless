@@ -144,6 +144,7 @@ static const As3GcRef Core_ecPink_gcRefs[] = {
 	{(uint16_t)offsetof(Core_ecPink, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_ecPink, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_ecPink, _ct), 0},
+	{(uint16_t)offsetof(Core_ecPink, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_ecPink, _hitBox), 0},
 	{(uint16_t)offsetof(Core_ecPink, holder), 0},
 	{(uint16_t)offsetof(Core_ecPink, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_ecPink_class = {
 	"Core_ecPink", &BitmapAsset_class, (void *(*)(void))Core_ecPink_new,
 	.gvt = &Core_ecPink_gvt,
 	.gcRefs = Core_ecPink_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_ecPink *Core_ecPink_new(void)

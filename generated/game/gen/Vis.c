@@ -84,6 +84,7 @@ static const As3GcRef Vis_gcRefs[] = {
 	{(uint16_t)offsetof(Vis, _filterLocBd), 0},
 	{(uint16_t)offsetof(Vis, _cacheBd), 0},
 	{(uint16_t)offsetof(Vis, _ct), 0},
+	{(uint16_t)offsetof(Vis, nativeProjection), 1},
 	{(uint16_t)offsetof(Vis, _hitBox), 0},
 	{(uint16_t)offsetof(Vis, holder), 0},
 	{(uint16_t)offsetof(Vis, focusRect), 1},
@@ -103,7 +104,7 @@ const As3Class Vis_class = {
 	"Vis", &Sprite_class, (void *(*)(void))Vis_new,
 	.gvt = &Vis_gvt,
 	.gcRefs = Vis_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 34,
 	.qualified = "org.flixel.system.debug::Vis",
 };
 

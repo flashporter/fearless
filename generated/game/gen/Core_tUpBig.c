@@ -144,6 +144,7 @@ static const As3GcRef Core_tUpBig_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tUpBig, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_tUpBig, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tUpBig, _ct), 0},
+	{(uint16_t)offsetof(Core_tUpBig, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_tUpBig, _hitBox), 0},
 	{(uint16_t)offsetof(Core_tUpBig, holder), 0},
 	{(uint16_t)offsetof(Core_tUpBig, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_tUpBig_class = {
 	"Core_tUpBig", &BitmapAsset_class, (void *(*)(void))Core_tUpBig_new,
 	.gvt = &Core_tUpBig_gvt,
 	.gcRefs = Core_tUpBig_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_tUpBig *Core_tUpBig_new(void)

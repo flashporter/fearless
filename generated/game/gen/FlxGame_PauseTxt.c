@@ -144,6 +144,7 @@ static const As3GcRef FlxGame_PauseTxt_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _ct), 0},
+	{(uint16_t)offsetof(FlxGame_PauseTxt, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _hitBox), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, holder), 0},
 	{(uint16_t)offsetof(FlxGame_PauseTxt, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class FlxGame_PauseTxt_class = {
 	"FlxGame_PauseTxt", &BitmapAsset_class, (void *(*)(void))FlxGame_PauseTxt_new,
 	.gvt = &FlxGame_PauseTxt_gvt,
 	.gcRefs = FlxGame_PauseTxt_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel::FlxGame_PauseTxt",
 };
 

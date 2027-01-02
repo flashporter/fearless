@@ -19,7 +19,7 @@ static const As3GcRef Core_sfxJump2_gcRefs[] = {
 	{(uint16_t)offsetof(Core_sfxJump2, _dispatchTarget), 1},
 	{(uint16_t)offsetof(Core_sfxJump2, _pcm), 0},
 	{(uint16_t)offsetof(Core_sfxJump2, url), 0},
-	{(uint16_t)offsetof(Core_sfxJump2, id3), 1},
+	{(uint16_t)offsetof(Core_sfxJump2, id3), 0},
 };
 const As3Class Core_sfxJump2_class = {
 	"Core_sfxJump2", &SoundAsset_class, (void *(*)(void))Core_sfxJump2_new,

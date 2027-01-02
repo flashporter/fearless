@@ -144,6 +144,7 @@ static const As3GcRef Core_tTryAgain_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tTryAgain, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_tTryAgain, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tTryAgain, _ct), 0},
+	{(uint16_t)offsetof(Core_tTryAgain, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_tTryAgain, _hitBox), 0},
 	{(uint16_t)offsetof(Core_tTryAgain, holder), 0},
 	{(uint16_t)offsetof(Core_tTryAgain, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_tTryAgain_class = {
 	"Core_tTryAgain", &BitmapAsset_class, (void *(*)(void))Core_tTryAgain_new,
 	.gvt = &Core_tTryAgain_gvt,
 	.gcRefs = Core_tTryAgain_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_tTryAgain *Core_tTryAgain_new(void)

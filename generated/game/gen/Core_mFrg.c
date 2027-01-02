@@ -144,6 +144,7 @@ static const As3GcRef Core_mFrg_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mFrg, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_mFrg, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_mFrg, _ct), 0},
+	{(uint16_t)offsetof(Core_mFrg, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_mFrg, _hitBox), 0},
 	{(uint16_t)offsetof(Core_mFrg, holder), 0},
 	{(uint16_t)offsetof(Core_mFrg, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_mFrg_class = {
 	"Core_mFrg", &BitmapAsset_class, (void *(*)(void))Core_mFrg_new,
 	.gvt = &Core_mFrg_gvt,
 	.gcRefs = Core_mFrg_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_mFrg *Core_mFrg_new(void)

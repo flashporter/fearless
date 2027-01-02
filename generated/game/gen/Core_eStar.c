@@ -144,6 +144,7 @@ static const As3GcRef Core_eStar_gcRefs[] = {
 	{(uint16_t)offsetof(Core_eStar, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_eStar, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_eStar, _ct), 0},
+	{(uint16_t)offsetof(Core_eStar, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_eStar, _hitBox), 0},
 	{(uint16_t)offsetof(Core_eStar, holder), 0},
 	{(uint16_t)offsetof(Core_eStar, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_eStar_class = {
 	"Core_eStar", &BitmapAsset_class, (void *(*)(void))Core_eStar_new,
 	.gvt = &Core_eStar_gvt,
 	.gcRefs = Core_eStar_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_eStar *Core_eStar_new(void)

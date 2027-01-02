@@ -144,6 +144,7 @@ static const As3GcRef Core_bRetro_gcRefs[] = {
 	{(uint16_t)offsetof(Core_bRetro, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_bRetro, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_bRetro, _ct), 0},
+	{(uint16_t)offsetof(Core_bRetro, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_bRetro, _hitBox), 0},
 	{(uint16_t)offsetof(Core_bRetro, holder), 0},
 	{(uint16_t)offsetof(Core_bRetro, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_bRetro_class = {
 	"Core_bRetro", &BitmapAsset_class, (void *(*)(void))Core_bRetro_new,
 	.gvt = &Core_bRetro_gvt,
 	.gcRefs = Core_bRetro_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_bRetro *Core_bRetro_new(void)

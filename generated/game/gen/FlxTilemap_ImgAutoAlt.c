@@ -144,6 +144,7 @@ static const As3GcRef FlxTilemap_ImgAutoAlt_gcRefs[] = {
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _filterLocBd), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _ct), 0},
+	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, nativeProjection), 1},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _hitBox), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, holder), 0},
 	{(uint16_t)offsetof(FlxTilemap_ImgAutoAlt, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class FlxTilemap_ImgAutoAlt_class = {
 	"FlxTilemap_ImgAutoAlt", &BitmapAsset_class, (void *(*)(void))FlxTilemap_ImgAutoAlt_new,
 	.gvt = &FlxTilemap_ImgAutoAlt_gvt,
 	.gcRefs = FlxTilemap_ImgAutoAlt_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 	.qualified = "org.flixel::FlxTilemap_ImgAutoAlt",
 };
 

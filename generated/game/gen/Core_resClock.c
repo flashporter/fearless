@@ -144,6 +144,7 @@ static const As3GcRef Core_resClock_gcRefs[] = {
 	{(uint16_t)offsetof(Core_resClock, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_resClock, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_resClock, _ct), 0},
+	{(uint16_t)offsetof(Core_resClock, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_resClock, _hitBox), 0},
 	{(uint16_t)offsetof(Core_resClock, holder), 0},
 	{(uint16_t)offsetof(Core_resClock, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_resClock_class = {
 	"Core_resClock", &BitmapAsset_class, (void *(*)(void))Core_resClock_new,
 	.gvt = &Core_resClock_gvt,
 	.gcRefs = Core_resClock_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_resClock *Core_resClock_new(void)

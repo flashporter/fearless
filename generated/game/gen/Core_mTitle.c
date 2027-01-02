@@ -144,6 +144,7 @@ static const As3GcRef Core_mTitle_gcRefs[] = {
 	{(uint16_t)offsetof(Core_mTitle, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_mTitle, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_mTitle, _ct), 0},
+	{(uint16_t)offsetof(Core_mTitle, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_mTitle, _hitBox), 0},
 	{(uint16_t)offsetof(Core_mTitle, holder), 0},
 	{(uint16_t)offsetof(Core_mTitle, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_mTitle_class = {
 	"Core_mTitle", &BitmapAsset_class, (void *(*)(void))Core_mTitle_new,
 	.gvt = &Core_mTitle_gvt,
 	.gcRefs = Core_mTitle_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_mTitle *Core_mTitle_new(void)

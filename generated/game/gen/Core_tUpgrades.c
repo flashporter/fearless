@@ -144,6 +144,7 @@ static const As3GcRef Core_tUpgrades_gcRefs[] = {
 	{(uint16_t)offsetof(Core_tUpgrades, _filterLocBd), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, _cacheBd), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, _ct), 0},
+	{(uint16_t)offsetof(Core_tUpgrades, nativeProjection), 1},
 	{(uint16_t)offsetof(Core_tUpgrades, _hitBox), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, holder), 0},
 	{(uint16_t)offsetof(Core_tUpgrades, _bitmapData), 0},
@@ -156,7 +157,7 @@ const As3Class Core_tUpgrades_class = {
 	"Core_tUpgrades", &BitmapAsset_class, (void *(*)(void))Core_tUpgrades_new,
 	.gvt = &Core_tUpgrades_gvt,
 	.gcRefs = Core_tUpgrades_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 Core_tUpgrades *Core_tUpgrades_new(void)
